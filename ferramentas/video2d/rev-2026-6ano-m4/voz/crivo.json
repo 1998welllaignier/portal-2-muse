@@ -1,0 +1,92 @@
+[
+ {
+  "cena": 0,
+  "arquivo": "00-8339a5c38f.mp3",
+  "segundos": 6.14,
+  "pal_por_s": 1.79,
+  "crivo": "ok",
+  "dif": [],
+  "texto": "[animado] Trem da Revisão! Estação Missão 4: guardar, compactar e achar arquivos."
+ },
+ {
+  "cena": 1,
+  "arquivo": "01-faa2e5c55e.mp3",
+  "segundos": 9.02,
+  "pal_por_s": 2.33,
+  "crivo": "ok",
+  "dif": [],
+  "texto": "[suspense] Lembra do celular da Duda, que apitou armazenamento cheio? [animado] Ela desceu nesta estação para relembrar o segredo dos bits e bytes."
+ },
+ {
+  "cena": 2,
+  "arquivo": "02-0a9c6b4229.mp3",
+  "segundos": 13.94,
+  "pal_por_s": 2.44,
+  "crivo": "ok",
+  "dif": [],
+  "texto": "[explicando] Dentro do computador, tudo vira zero e um. Cada zero ou um é um bit, como uma lâmpada apagada ou acesa. Oito bits formam um byte, mais ou menos o espaço de uma letra."
+ },
+ {
+  "cena": 3,
+  "arquivo": "03-a4d532b4c3.mp3",
+  "segundos": 19.46,
+  "pal_por_s": 1.8,
+  "crivo": "ok",
+  "dif": [],
+  "texto": "[explicando] Os arquivos têm muitos bytes, então usamos medidas maiores, cada uma cerca de mil vezes maior: quilobyte, megabyte, gigabyte e terabyte. Um texto ocupa poucos quilobytes; uma foto, alguns megabytes; um vídeo, centenas de megabytes."
+ },
+ {
+  "cena": 4,
+  "arquivo": "04-877bf71e3f.mp3",
+  "segundos": 16.63,
+  "pal_por_s": 2.77,
+  "crivo": "ok",
+  "dif": [],
+  "texto": "[explicando] Para mandar muitos arquivos de uma vez, dá para compactar: juntar tudo num arquivo zip, menor. Para usar, é só descompactar. E, para achar um arquivo, busque pelo nome na lupa e olhe a extensão, as letras depois do ponto, que mostram o tipo do arquivo."
+ },
+ {
+  "cena": 5,
+  "arquivo": "05-20f974e509.mp3",
+  "segundos": 14.64,
+  "pal_por_s": 1.84,
+  "crivo": "ok",
+  "dif": [],
+  "texto": "[explicando] Opa, pegadinha! A Duda achou que as mensagens de texto encheram o celular, porque eram mil. Não! Texto ocupa pouquinho; os vídeos é que ocupam muito espaço."
+ },
+ {
+  "cena": 6,
+  "arquivo": "06-672535b624.mp3",
+  "segundos": 10.7,
+  "pal_por_s": 2.24,
+  "crivo": "ok",
+  "dif": [],
+  "texto": "[explicando] Desafio relâmpago do fiscal! [suspense] O que ocupa mais espaço: um texto de uma página ou um vídeo de um minuto? [explicando] Pense bem... O vídeo!"
+ },
+ {
+  "cena": 7,
+  "arquivo": "07-46b546a107.mp3",
+  "segundos": 4.51,
+  "pal_por_s": 2.22,
+  "crivo": "ok",
+  "dif": [],
+  "texto": "[explicando] Carimbo no passaporte! Mais uma estação para a sua coleção."
+ },
+ {
+  "cena": 8,
+  "arquivo": "08-5bbfd2781c.mp3",
+  "segundos": 11.04,
+  "pal_por_s": 2.45,
+  "crivo": "ok",
+  "dif": [],
+  "texto": "[suspense] Onde eu uso isso? [explicando] No aviso de armazenamento cheio do celular, ao mandar vários arquivos de uma vez num zip e ao procurar uma foto pelo nome."
+ },
+ {
+  "cena": 9,
+  "arquivo": "09-d4b17b916e.mp3",
+  "segundos": 6.38,
+  "pal_por_s": 1.72,
+  "crivo": "ok",
+  "dif": [],
+  "texto": "[animado] Estação Missão 4 revisada! Todos a bordo: o trem segue viagem!"
+ }
+]

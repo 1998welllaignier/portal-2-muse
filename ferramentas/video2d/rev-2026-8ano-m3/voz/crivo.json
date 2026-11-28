@@ -1,0 +1,92 @@
+[
+ {
+  "cena": 0,
+  "arquivo": "00-c7f0c54413.mp3",
+  "segundos": 6.79,
+  "pal_por_s": 1.62,
+  "crivo": "ok",
+  "dif": [],
+  "texto": "[animado] Trem da Revisão! Estação Missão 3: dados pessoais e informação confiável."
+ },
+ {
+  "cena": 1,
+  "arquivo": "01-81e3e32a9e.mp3",
+  "segundos": 10.99,
+  "pal_por_s": 2.46,
+  "crivo": "ok",
+  "dif": [],
+  "texto": "[suspense] Lembra do aplicativo de lanterna da Bia, que pedia acesso aos contatos? [animado] Ela desceu nesta estação para relembrar como proteger os dados e não espalhar notícia falsa."
+ },
+ {
+  "cena": 2,
+  "arquivo": "02-8329f13e73.mp3",
+  "segundos": 21.36,
+  "pal_por_s": 1.69,
+  "crivo": "ok",
+  "dif": [],
+  "texto": "[explicando] Dado pessoal é tudo o que identifica você: nome, endereço, telefone, CPF, foto e localização. Os dados sensíveis pedem cuidado extra, como saúde, religião e biometria. E a LGPD é a lei que protege esses dados."
+ },
+ {
+  "cena": 3,
+  "arquivo": "03-604b36ffcd.mp3",
+  "segundos": 16.82,
+  "pal_por_s": 1.78,
+  "crivo": "ok",
+  "dif": [],
+  "texto": "[suspense] Nas permissões, pergunte: o aplicativo precisa disso para funcionar? [explicando] Lanterna pedindo contatos é motivo para desconfiar. E tudo o que você publica, curte e comenta forma a sua pegada digital."
+ },
+ {
+  "cena": 4,
+  "arquivo": "04-4a97fc4db0.mp3",
+  "segundos": 16.7,
+  "pal_por_s": 1.68,
+  "crivo": "ok",
+  "dif": [],
+  "texto": "[suspense] Antes de compartilhar uma notícia, faça as quatro perguntas do checador: quem publicou? Quando? Outros confirmam? E como está escrita? [explicando] Notícia falsa é desinformação, a famosa fake news."
+ },
+ {
+  "cena": 5,
+  "arquivo": "05-675e7d136c.mp3",
+  "segundos": 14.28,
+  "pal_por_s": 2.03,
+  "crivo": "ok",
+  "dif": [],
+  "texto": "[explicando] Opa, pegadinha! A Bia achou que, depois de apagar uma postagem, ela some para sempre. Não! Alguém pode ter salvado um print: a pegada digital pode durar muitos anos."
+ },
+ {
+  "cena": 6,
+  "arquivo": "06-b887abe562.mp3",
+  "segundos": 16.63,
+  "pal_por_s": 1.86,
+  "crivo": "ok",
+  "dif": [],
+  "texto": "[explicando] Desafio relâmpago do fiscal! Um jogo de corrida pede acesso ao seu microfone e aos seus contatos. [suspense] Você permite ou desconfia? [explicando] Pense bem... Desconfia! O jogo não precisa disso para funcionar."
+ },
+ {
+  "cena": 7,
+  "arquivo": "07-9bbc2edd4e.mp3",
+  "segundos": 4.27,
+  "pal_por_s": 2.34,
+  "crivo": "ok",
+  "dif": [],
+  "texto": "[explicando] Carimbo no passaporte! Mais uma estação para a sua coleção."
+ },
+ {
+  "cena": 8,
+  "arquivo": "08-030b7a5d10.mp3",
+  "segundos": 9.36,
+  "pal_por_s": 2.35,
+  "crivo": "ok",
+  "dif": [],
+  "texto": "[suspense] Onde eu uso isso? [explicando] No cadastro que pede CPF e localização, nas permissões dos jogos e nas correntes do grupo da família."
+ },
+ {
+  "cena": 9,
+  "arquivo": "09-75e9ce56a9.mp3",
+  "segundos": 5.4,
+  "pal_por_s": 2.04,
+  "crivo": "ok",
+  "dif": [],
+  "texto": "[animado] Estação Missão 3 revisada! Todos a bordo: o trem segue viagem!"
+ }
+]

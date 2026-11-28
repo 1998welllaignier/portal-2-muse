@@ -1,0 +1,92 @@
+[
+ {
+  "cena": 0,
+  "arquivo": "00-e71bb621bb.mp3",
+  "segundos": 4.46,
+  "pal_por_s": 1.79,
+  "crivo": "ok",
+  "dif": [],
+  "texto": "[animado] Trem da Revisão! Estação Missão 3: cidadão digital."
+ },
+ {
+  "cena": 1,
+  "arquivo": "01-72c8a753bd.mp3",
+  "segundos": 10.63,
+  "pal_por_s": 2.54,
+  "crivo": "ok",
+  "dif": [],
+  "texto": "[suspense] Lembra do grupo da turma, onde mandaram uma foto do Leo com um apelido feio? [animado] Ele desceu nesta estação para relembrar como ser um bom cidadão digital."
+ },
+ {
+  "cena": 2,
+  "arquivo": "02-f4dbaeec55.mp3",
+  "segundos": 14.78,
+  "pal_por_s": 2.23,
+  "crivo": "ok",
+  "dif": [],
+  "texto": "[explicando] Na internet, escreva como se a pessoa estivesse na sua frente. Ofender, zombar ou espalhar fotos de alguém, várias vezes, é cyberbullying. E, se algo assustar você, conte a um adulto de confiança."
+ },
+ {
+  "cena": 3,
+  "arquivo": "03-0a25eef746.mp3",
+  "segundos": 14.06,
+  "pal_por_s": 1.85,
+  "crivo": "ok",
+  "dif": [],
+  "texto": "[explicando] Para se proteger: não divulgue endereço, telefone nem senhas, e desconfie de prêmios fáceis e de estranhos. Use senha forte: longa, com letras, números e símbolos."
+ },
+ {
+  "cena": 4,
+  "arquivo": "04-e7138f55a7.mp3",
+  "segundos": 20.83,
+  "pal_por_s": 2.16,
+  "crivo": "ok",
+  "dif": [],
+  "texto": "[explicando] Trocar um aparelho que ainda funciona só porque ficou velho é obsolescência. E aparelho jogado no lixo comum vira lixo eletrônico, que contamina o solo e a água. As atitudes conscientes são: consertar, doar, usar por mais tempo e levar a um ponto de coleta."
+ },
+ {
+  "cena": 5,
+  "arquivo": "05-828a1bec4d.mp3",
+  "segundos": 13.56,
+  "pal_por_s": 2.51,
+  "crivo": "ok",
+  "dif": [],
+  "texto": "[explicando] Opa, pegadinha! O Leo achou que a data do aniversário é uma boa senha, porque é fácil de lembrar. Não! Senha com data, com nome ou com um, dois, três é fácil de descobrir."
+ },
+ {
+  "cena": 6,
+  "arquivo": "06-784584bfc3.mp3",
+  "segundos": 13.32,
+  "pal_por_s": 2.03,
+  "crivo": "ok",
+  "dif": [],
+  "texto": "[explicando] Desafio relâmpago do fiscal! O tablet da família quebrou a tela, mas ainda liga. [suspense] O que é mais consciente: consertar ou jogar no lixo? [explicando] Pense bem... Consertar!"
+ },
+ {
+  "cena": 7,
+  "arquivo": "07-46b546a107.mp3",
+  "segundos": 3.91,
+  "pal_por_s": 2.56,
+  "crivo": "ok",
+  "dif": [],
+  "texto": "[explicando] Carimbo no passaporte! Mais uma estação para a sua coleção."
+ },
+ {
+  "cena": 8,
+  "arquivo": "08-f8bed1f069.mp3",
+  "segundos": 7.75,
+  "pal_por_s": 2.97,
+  "crivo": "ok",
+  "dif": [],
+  "texto": "[suspense] Onde eu uso isso? [explicando] No grupo da turma no WhatsApp, na senha do celular e do jogo, e no celular velho da família."
+ },
+ {
+  "cena": 9,
+  "arquivo": "09-f7bcbb6734.mp3",
+  "segundos": 5.78,
+  "pal_por_s": 1.9,
+  "crivo": "ok",
+  "dif": [],
+  "texto": "[animado] Estação Missão 3 revisada! Todos a bordo: o trem segue viagem!"
+ }
+]

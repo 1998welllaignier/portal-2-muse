@@ -1,0 +1,92 @@
+[
+ {
+  "cena": 0,
+  "arquivo": "00-9aa1a6acb2.mp3",
+  "segundos": 7.15,
+  "pal_por_s": 1.4,
+  "crivo": "ok",
+  "dif": [],
+  "texto": "[animado] Trem da Revisão! Estação Missão 1: buscar e ordenar listas."
+ },
+ {
+  "cena": 1,
+  "arquivo": "01-fd672e5f3b.mp3",
+  "segundos": 11.04,
+  "pal_por_s": 2.45,
+  "crivo": "ok",
+  "dif": [],
+  "texto": "[suspense] Lembra da Bia, procurando o contato de um amigo no meio de centenas de nomes? [animado] Ela desceu nesta estação para relembrar como o computador busca e ordena."
+ },
+ {
+  "cena": 2,
+  "arquivo": "02-e1940c2c6e.mp3",
+  "segundos": 11.64,
+  "pal_por_s": 2.23,
+  "crivo": "ok",
+  "dif": [],
+  "texto": "[explicando] Na busca sequencial, olhamos os itens um por um, do começo ao fim, até achar. Funciona em qualquer lista, mesmo bagunçada, mas numa lista grande demora."
+ },
+ {
+  "cena": 3,
+  "arquivo": "03-5183e6318f.mp3",
+  "segundos": 18.67,
+  "pal_por_s": 2.09,
+  "crivo": "ok",
+  "dif": [],
+  "texto": "[explicando] Na busca binária, olhamos o item do meio. Se o procurado for maior, descartamos a metade da esquerda; se for menor, a da direita. A cada tentativa, metade da lista vai embora. Mas ela só funciona em lista ordenada."
+ },
+ {
+  "cena": 4,
+  "arquivo": "04-0af094c0f7.mp3",
+  "segundos": 13.51,
+  "pal_por_s": 2.81,
+  "crivo": "ok",
+  "dif": [],
+  "texto": "[explicando] Para ordenar, existe o método da bolha: comparar os vizinhos e trocar os que estão fora de ordem. As passadas se repetem até não haver nenhuma troca, e o maior vai subindo para o fim, como uma bolha."
+ },
+ {
+  "cena": 5,
+  "arquivo": "05-e173c66409.mp3",
+  "segundos": 10.44,
+  "pal_por_s": 2.39,
+  "crivo": "ok",
+  "dif": [],
+  "texto": "[explicando] Opa, pegadinha! A Bia achou que a busca binária começa pelo primeiro item da lista. Não! A busca binária começa sempre pelo item do meio."
+ },
+ {
+  "cena": 6,
+  "arquivo": "06-271cbbbec3.mp3",
+  "segundos": 15.72,
+  "pal_por_s": 1.84,
+  "crivo": "ok",
+  "dif": [],
+  "texto": "[explicando] Desafio relâmpago do fiscal! [suspense] Na lista dois, quatro, seis, oito, dez, procurando o dez, qual item a busca binária olha primeiro? [explicando] Pense bem... O seis, que está no meio!"
+ },
+ {
+  "cena": 7,
+  "arquivo": "07-9bbc2edd4e.mp3",
+  "segundos": 4.08,
+  "pal_por_s": 2.45,
+  "crivo": "ok",
+  "dif": [],
+  "texto": "[explicando] Carimbo no passaporte! Mais uma estação para a sua coleção."
+ },
+ {
+  "cena": 8,
+  "arquivo": "08-d63ce9b3d8.mp3",
+  "segundos": 10.46,
+  "pal_por_s": 2.58,
+  "crivo": "ok",
+  "dif": [],
+  "texto": "[suspense] Onde eu uso isso? [explicando] Nos contatos do celular em ordem alfabética, na tabela do campeonato e no botão de ordenar por menor preço da loja on-line."
+ },
+ {
+  "cena": 9,
+  "arquivo": "09-66d848b38b.mp3",
+  "segundos": 5.66,
+  "pal_por_s": 1.94,
+  "crivo": "ok",
+  "dif": [],
+  "texto": "[animado] Estação Missão 1 revisada! Todos a bordo: o trem segue viagem!"
+ }
+]

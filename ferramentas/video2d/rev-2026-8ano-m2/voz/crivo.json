@@ -1,0 +1,101 @@
+[
+ {
+  "cena": 0,
+  "arquivo": "00-c835dc1433.mp3",
+  "segundos": 5.06,
+  "pal_por_s": 1.97,
+  "crivo": "ok",
+  "dif": [],
+  "texto": "[animado] Trem da Revisão! Estação Missão 2: a internet por dentro."
+ },
+ {
+  "cena": 1,
+  "arquivo": "01-67fb891c2a.mp3",
+  "segundos": 7.75,
+  "pal_por_s": 2.84,
+  "crivo": "ok",
+  "dif": [],
+  "texto": "[suspense] Lembra do vídeo da Bia, que veio lá do outro lado do mundo? [animado] Ela desceu nesta estação para relembrar o caminho dele."
+ },
+ {
+  "cena": 2,
+  "arquivo": "02-222a76215c.mp3",
+  "segundos": 8.23,
+  "pal_por_s": 2.31,
+  "crivo": "ok",
+  "dif": [],
+  "texto": "[explicando] Primeiro, o DNS, a agenda de contatos da internet, troca o nome do site pelo endereço IP do servidor."
+ },
+ {
+  "cena": 3,
+  "arquivo": "03-72cbdf6b89.mp3",
+  "segundos": 14.3,
+  "pal_por_s": 2.1,
+  "crivo": "ok",
+  "dif": [],
+  "texto": "[explicando] O pedido sai pelo roteador, passa pelo provedor e entra no backbone, as estradas principais da internet. Para atravessar o oceano, os dados viajam por cabos submarinos de fibra óptica."
+ },
+ {
+  "cena": 4,
+  "arquivo": "04-283e78d1be.mp3",
+  "segundos": 13.32,
+  "pal_por_s": 2.1,
+  "crivo": "ok",
+  "dif": [],
+  "texto": "[explicando] O vídeo fica num data center: um prédio com milhares de servidores ligados o tempo todo. Guardar as suas fotos nesses servidores, pela internet, é usar a nuvem."
+ },
+ {
+  "cena": 5,
+  "arquivo": "05-f50226e69b.mp3",
+  "segundos": 12.26,
+  "pal_por_s": 2.12,
+  "crivo": "ok",
+  "dif": [],
+  "texto": "[explicando] Dividir uma tarefa em partes, feitas ao mesmo tempo por vários núcleos, é processamento em paralelo. E quando vários computadores disputam a mesma impressora, é concorrência."
+ },
+ {
+  "cena": 6,
+  "arquivo": "06-b003e369c8.mp3",
+  "segundos": 12.26,
+  "pal_por_s": 2.45,
+  "crivo": "ok",
+  "dif": [],
+  "texto": "[explicando] Opa, pegadinha! A Bia achou que, se um data center ficar sem energia, todas as fotos somem. Não! As empresas guardam cópias em vários data centers: é um sistema distribuído."
+ },
+ {
+  "cena": 7,
+  "arquivo": "07-82ec26ceec.mp3",
+  "segundos": 12.84,
+  "pal_por_s": 1.95,
+  "crivo": "ok",
+  "dif": [],
+  "texto": "[explicando] Desafio relâmpago do fiscal! Um trabalho leva sessenta minutos com um núcleo só. [suspense] Com quatro núcleos em paralelo, quanto tempo leva? [explicando] Pense bem... Quinze minutos!"
+ },
+ {
+  "cena": 8,
+  "arquivo": "08-9bbc2edd4e.mp3",
+  "segundos": 3.74,
+  "pal_por_s": 2.67,
+  "crivo": "ok",
+  "dif": [],
+  "texto": "[explicando] Carimbo no passaporte! Mais uma estação para a sua coleção."
+ },
+ {
+  "cena": 9,
+  "arquivo": "09-321b6c9bdc.mp3",
+  "segundos": 11.11,
+  "pal_por_s": 2.61,
+  "crivo": "ok",
+  "dif": [],
+  "texto": "[suspense] Onde eu uso isso? [explicando] O vídeo que você assiste vem de um data center, as fotos na nuvem aparecem em outro celular e a fila da impressora é concorrência."
+ },
+ {
+  "cena": 10,
+  "arquivo": "10-71be89b9b7.mp3",
+  "segundos": 5.64,
+  "pal_por_s": 1.95,
+  "crivo": "ok",
+  "dif": [],
+  "texto": "[animado] Estação Missão 2 revisada! Todos a bordo: o trem segue viagem!"
+ }
+]
