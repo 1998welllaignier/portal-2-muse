@@ -10,12 +10,12 @@ deixou a ordem a critério do Claude ("sigo o que você achar melhor").
 
 ## Etapa 0: alicerce (como as telas conversam)
 - Regras do Firebase não mudam. O aluno só grava os próprios documentos e não lê os dos colegas.
-- **Aluno → painel:** o aluno grava os pedidos dele em `progresso/<aluno>_sala` (`{ tipo: "sala", turma, dia, fila: [{ id, ac, para, jogo, dados, em }] }`), com no máximo 20 itens; os antigos saem.
-- **Painel → todos:** o painel do professor, aberto na aba Aula (que já ouve todo o `progresso` da turma), valida cada pedido (limites, quem está na sala, de quem é a vez) e publica em `config/sala_<turma>` (`{ dia, eventos: [últimos 40], partidas: { id: estado }, meta, liga }`).
+- **Aluno → painel:** o aluno grava os pedidos dele em `progresso/<aluno>_juntos` (`{ tipo: "juntos", turma, dia, fila: [{ id, ac, para, jogo, dados, em }] }`), com no máximo 20 itens; os antigos saem.
+- **Painel → todos:** o painel do professor, aberto na aba Aula (que já ouve todo o `progresso` da turma), valida cada pedido (limites, quem está na sala, de quem é a vez) e publica em `config/juntos_<turma>` (`{ dia, eventos: [últimos 40], partidas: { id: estado }, meta, liga }`).
 - **Ações:** `fig` (figurinha), `toca` (toca aqui), `comemora`, `convite` / `aceita` / `recusa`, `fila`, `jogada`, `sai`.
 - **Anti-bagunça:** 1 figurinha a cada 5 s; 1 toca-aqui por par por aula; boas-vindas +1 uma vez por colega; nada de texto livre; `liga: false` (botão no painel) desliga tudo.
 - **Atraso esperado:** 1 a 2 s, por isso os jogos são de vez, de somar ou de comparar (nada de reflexo cara a cara).
-- **Teste:** `roteiro-sala.js`, com 4 alunos simulados e o painel (convite, aceite, jogada, limites e o desligar).
+- **Teste:** `roteiro-juntos.js` (módulo `js/juntos.js`, `PORTAL.juntos`; nomes escolhidos para não colidir com a Sala ao vivo do vídeo, `js/sala.js`), com 4 alunos simulados e o painel (convite, aceite, jogada, limites e o desligar).
 
 ## Etapa 1: lobby vivo
 - Figurinhas, toca aqui, comemoração, entrada em campo, desafio 1×1 e meta da turma (40/60/80 pontos por aluno, mínimo de 120; +5 em cada degrau; ajustável no painel).

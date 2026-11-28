@@ -342,6 +342,8 @@
     const { t, C, ap, rotulo } = ctx, db = N().app(0).db, hRef = db.collection("config").doc("hoje_" + t.id);
     const box = document.createElement("div"); box.className = "painel es-prof"; box.hidden = true; depoisDe.after(box);
     let h = {}, alunos = [], prog = [], desligar = null;
+    const carteiro = P.juntos ? P.juntos.carteiro(t.id) : null;   // 🎮 sala ao vivo (Etapa 0): o painel confere e repassa as interações dos alunos
+    let salaLiga = true;
     const fmt = ms => new Date(ms).toTimeString().slice(0, 5);
     const nome = a => esc((a.nome || "").split(" ").slice(0, 2).join(" "));
     /* 🏆 RECORDES DA TURMA E DA SÉRIE (20/11/2026, "pode fazer o recorde… como você julgar necessário"):
@@ -384,7 +386,7 @@
       const mm = C.missoes.find(m => m.id === h.mid);
       publicarSala(dentro, d);
       box.className = "painel es-prof";
-      box.innerHTML = `<div class="es-prof-topo"><h2>🚦 Sala de espera · ${esc(rotulo)}</h2><span class="es-prof-n"><b>${dentro.length}</b> de ${dentro.length + fora.length} já entraram</span></div>
+      box.innerHTML = `<div class="es-prof-topo"><h2>🚦 Sala de espera · ${esc(rotulo)}</h2><span class="es-prof-n"><b>${dentro.length}</b> de ${dentro.length + fora.length} já entraram</span>${carteiro ? `<button type="button" class="btn btn-sec btn-peq es-sala-liga" title="Figurinhas, toca aqui e jogos juntos entre os alunos">${salaLiga ? "🎉 Interações: ligadas" : "🔕 Interações: desligadas"}</button>` : ""}</div>
         <div class="es-prof-listas">
           <div><p class="es-prof-t">✅ Já entraram (${dentro.length})</p><p class="es-chips">${dentro.length ? dentro.map(a => `<span class="es-chip ok">${nome(a)}${pe[a.id] ? ` <small>${pe[a.id]} pts</small>` : ""}</span>`).join("") : `<span class="ajuda">ninguém ainda</span>`}</p></div>
           <div><p class="es-prof-t">⏳ Ainda não entraram (${fora.length})</p><p class="es-chips">${fora.length ? fora.map(a => `<span class="es-chip">${nome(a)}</span>`).join("") : `<span class="ajuda">todo mundo entrou 🎉</span>`}</p></div></div>
@@ -395,6 +397,7 @@
         <div class="es-prof-acao">${P.aulaAoVivo ? `<button type="button" class="btn btn-grande es-aovivo" data-m="video" ${vid ? "" : "disabled title=\"Esta missão ainda não tem vídeo\""}>🎬 Começar pelo vídeo</button><button type="button" class="btn btn-grande es-aovivo" data-m="leitura">📖 Começar pela leitura</button>` : ""}<button type="button" class="btn btn-grande btn-ok es-largada">🏁 Dar a largada</button>
           <p class="ajuda">🎬 e 📖 aparecem em todas as telas ao mesmo tempo; ao fechar, todos voltam para cá. A 🏁 largada abre as tarefas para todos juntos (cada um no seu ritmo). Quem chegar depois da largada entra direto na missão.</p></div>`;
       box.querySelectorAll(".es-aovivo").forEach(b => b.onclick = () => P.aulaAoVivo(t, b.dataset.m));
+      const bl = box.querySelector(".es-sala-liga"); if (bl) bl.onclick = async () => { bl.disabled = true; try { await carteiro.ligar(!salaLiga); salaLiga = !salaLiga; P.toast && P.toast(salaLiga ? "🎉 Interações ligadas" : "🔕 Interações desligadas: figurinhas e jogos juntos pausados"); } catch (e) { P.toast && P.toast("Não deu: " + (e.message || e)); } desenhar(); };
       box.querySelectorAll("[data-lib]").forEach(b => b.onclick = async () => { b.disabled = true;
         try { const g = db.collection("config").doc("geral"), sn = await g.get(), at = (sn.exists && sn.data().jogosLiberados) || [];
           await g.set({ jogosLiberados: [...new Set([...at, b.dataset.lib])] }, { merge: true }); b.textContent = "✅ liberado"; P.toast && P.toast("🎮 Jogo liberado! Os alunos veem na próxima vez que abrirem os jogos."); }
@@ -409,7 +412,9 @@
     };
     (async () => {
       try { const pt = await ctx.participantes(); alunos = pt.alunos;
-        const uP = ctx.ouvirProg(pt.turmasProg, p => { prog = p; desenhar(); publicarRecordes(); }, () => {});
+        const uP = ctx.ouvirProg(pt.turmasProg, p => { prog = p; desenhar(); publicarRecordes();
+          if (carteiro) { const nd = {}; alunos.forEach(a => { nd[a.id] = (a.nome || "").split(" ")[0]; }); carteiro.processar(prog, nd).catch(e => console.warn("sala", e)); } }, () => {});
+        if (carteiro) carteiro.ligada().then(v => { salaLiga = v; desenhar(); }).catch(() => {});
         const uH = hRef.onSnapshot(sn => { h = sn.exists ? sn.data() : {}; desenhar(); }, () => {});
         desligar = () => { try { uP(); uH(); } catch (e) {} };
         const iv = setInterval(() => { if (!box.isConnected) { clearInterval(iv); desligar(); } }, 3000);

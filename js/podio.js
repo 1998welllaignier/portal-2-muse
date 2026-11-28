@@ -92,7 +92,7 @@
     ["👨‍🏫 Prof. Welington", { tipo: "m", pele: 1, cabelo: "topete", corCabelo: 0, rosto: "barba", blusa: "lisa", cor1: 10, calca: "calca", corCalca: 6, objeto: "notebook" }],
     ["👩‍💼 Diretora Geane", { tipo: "f", pele: 3, cabelo: "longo", corCabelo: 0, oculos: "fino", blusa: "regata", cor1: 8, calca: "bermuda", corCalca: 8, cinto: true }],
     ["📋 Coordenadora Marcileia", { tipo: "f", pele: 3, cabelo: "longo", corCabelo: 0, blusa: "polo", cor1: 10, calca: "calca", corCalca: 6, cinto: true }],
-    ["🌸 Coordenadora Célia", { tipo: "f", pele: 4, cabelo: "longo", corCabelo: 0, blusa: "floral", cor1: 10, cor2: 8, calca: "calca", corCalca: 9 }],
+    ["👓 Coordenadora Célia", { tipo: "f", pele: 3, cabelo: "longo", corCabelo: 0, oculos: "quadrado", blusa: "regata", cor1: 9, calca: "calca", corCalca: 9, colar: true }],   // foto atual (28/11): óculos de armação preta, blusa preta sem manga, colar com medalha dourada
     ["🗂️ Secretária Railena", { tipo: "f", pele: 4, cabelo: "longo", corCabelo: 0, blusa: "lisa", cor1: 9, calca: "calca", corCalca: 11, objeto: "bolsa" }],
     ["🕶️ Tia Marckeily", { tipo: "f", pele: 2, cabelo: "longo", corCabelo: 0, blusa: "regata", cor1: 9, calca: "bermuda", corCalca: 5, oculos: "escuro" }]
   ];
@@ -175,6 +175,7 @@
     const O = a.objeto, hx = 90, hy = 114;
     if (O === "estetoscopio") objeto = `<path d="M50 70 Q48 92 58 96 Q68 92 70 70" stroke="#475569" stroke-width="2.4" fill="none"/><circle cx="58" cy="98" r="4" fill="#94a3b8" stroke="#475569" stroke-width="1.5"/>`;
     if (O === "bolsa") objeto = `<path d="M44 69 L82 110" stroke="#6b7280" stroke-width="2.6" stroke-linecap="round"/><rect x="77" y="106" width="17" height="14" rx="4" fill="#1f2937"/><rect x="81" y="108" width="9" height="2.4" rx="1" fill="#d4a017"/>`;
+    if (a.colar) objeto = `<path d="M52 69 Q60 84 68 69" stroke="#d4a017" stroke-width="1.2" fill="none"/><rect x="57.5" y="82" width="5" height="8" rx="2" fill="#e8c66a" stroke="#b8860b" stroke-width=".8"/>` + objeto;
     if (a.cinto) objeto = `<rect x="38" y="108" width="44" height="5" rx="2" fill="#a16207"/><rect x="56" y="107" width="8" height="7" rx="1.5" fill="none" stroke="#facc15" stroke-width="1.6"/>` + objeto;
     if (O === "biblia") objeto = `<rect x="${hx - 3}" y="${hy - 17}" width="18" height="22" rx="2" fill="#1f2937" stroke="#0b0f19"/><rect x="${hx + 13}" y="${hy - 16}" width="2" height="20" fill="#f5f5f4"/><rect x="${hx + 4.6}" y="${hy - 13}" width="2.4" height="12" fill="#d4a017"/><rect x="${hx + 1.8}" y="${hy - 10}" width="8" height="2.4" fill="#d4a017"/><rect x="${hx + 3}" y="${hy + 3}" width="1.6" height="7" fill="#b91c1c"/>`;
     if (O === "livro") objeto = `<rect x="${hx - 2}" y="${hy - 16}" width="16" height="20" rx="2" fill="#2563eb"/><rect x="${hx}" y="${hy - 14}" width="2" height="16" fill="#facc15"/>`;
