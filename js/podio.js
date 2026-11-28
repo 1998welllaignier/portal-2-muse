@@ -21,15 +21,15 @@
   const OPC = {
     tipo: [["m", "Masculino"], ["f", "Feminino"]],
     cabelo: [["careca", "Careca"], ["curto", "Curto"], ["espetado", "Espetado"], ["cacheado", "Cacheado"], ["black", "Black power"], ["longo", "Longo"], ["coque", "Coque"], ["trancas", "Tranças"], ["moicano", "Moicano"], ["topete", "Penteado para trás"]],
-    blusa: [["uniforme", "Uniforme da escola"], ["lisa", "Lisa"], ["listras", "Listras"], ["faixa", "Faixa"], ["futebol", "⚽ Camisa de futebol"], ["regata", "Regata"]],
+    blusa: [["uniforme", "Uniforme da escola"], ["lisa", "Lisa"], ["listras", "Listras"], ["faixa", "Faixa"], ["futebol", "⚽ Camisa de futebol"], ["regata", "Regata"], ["polo", "Polo (com gola)"], ["floral", "Florida"]],
     calca: [["calca", "Calça"], ["bermuda", "Bermuda"], ["saia", "Saia"]],
     bone: [["nenhum", "Sem boné"], ["frente", "Boné"], ["tras", "Aba para trás"]],
     estilo: [["lisa", "Lisa"], ["vertical", "Listras em pé"], ["horizontal", "Listras deitadas"], ["faixa", "Faixa"], ["metade", "Metade e metade"], ["gola", "Gola e mangas"]],
     roupa: [["nenhuma", "Nada por cima"], ["jaleco", "Jaleco"], ["terno", "Terno e gravata"], ["macacao", "Macacão"], ["colete", "Colete refletivo"], ["avental", "Avental"], ["bombeiro", "Roupa de bombeiro"], ["farda", "Farda"], ["astronauta", "Roupa de astronauta"], ["batina", "Batina de padre"]],
     chapeu: [["nenhum", "Nada"], ["capacete", "Capacete de obra"], ["chef", "Chapéu de chef"], ["quepe", "Quepe"], ["bombeiro", "Capacete de bombeiro"], ["palha", "Chapéu de palha"], ["boina", "Boina"], ["fone", "Fone de ouvido"], ["astronauta", "Capacete espacial"], ["cartola", "Cartola"], ["detetive", "Chapéu de detetive"], ["peruca", "Peruca colorida"], ["mergulho", "Máscara de mergulho"], ["coroa", "Coroa"], ["pirata", "Chapéu de pirata"]],
     rosto: [["nenhum", "Nada"], ["nariz", "Nariz de palhaço"], ["bigode", "Bigode"], ["mascara", "Máscara cirúrgica"], ["tapaolho", "Tapa-olho"], ["barba", "Barba"]],
-    objeto: [["nenhum", "Nada"], ["biblia", "Bíblia"], ["estetoscopio", "Estetoscópio"], ["livro", "Livro"], ["prancheta", "Prancheta"], ["planta", "Planta da obra"], ["maleta", "Maleta"], ["notebook", "Notebook"], ["chave", "Chave inglesa"], ["pincel", "Pincel"], ["microfone", "Microfone"], ["tubo", "Tubo de ensaio"], ["colher", "Colher de pau"], ["bola", "Bola"], ["violao", "Violão"], ["mangueira", "Mangueira"], ["regador", "Regador"], ["pa", "Pá"], ["tijolo", "Colher e tijolo"], ["varinha", "Varinha mágica"], ["lupa", "Lupa"], ["boia", "Boia"], ["vara", "Vara de pescar"], ["vassoura", "Vassoura"], ["pao", "Pão"], ["bolo", "Bolo"], ["camera", "Câmera"], ["carta", "Carta"], ["balao", "Balões"], ["pizza", "Pizza"]],
-    oculos: [["nenhum", "Sem óculos"], ["redondo", "Redondo"], ["quadrado", "Quadrado"], ["escuro", "Escuro"]]
+    objeto: [["nenhum", "Nada"], ["biblia", "Bíblia"], ["bolsa", "Bolsa transversal"], ["estetoscopio", "Estetoscópio"], ["livro", "Livro"], ["prancheta", "Prancheta"], ["planta", "Planta da obra"], ["maleta", "Maleta"], ["notebook", "Notebook"], ["chave", "Chave inglesa"], ["pincel", "Pincel"], ["microfone", "Microfone"], ["tubo", "Tubo de ensaio"], ["colher", "Colher de pau"], ["bola", "Bola"], ["violao", "Violão"], ["mangueira", "Mangueira"], ["regador", "Regador"], ["pa", "Pá"], ["tijolo", "Colher e tijolo"], ["varinha", "Varinha mágica"], ["lupa", "Lupa"], ["boia", "Boia"], ["vara", "Vara de pescar"], ["vassoura", "Vassoura"], ["pao", "Pão"], ["bolo", "Bolo"], ["camera", "Câmera"], ["carta", "Carta"], ["balao", "Balões"], ["pizza", "Pizza"]],
+    oculos: [["nenhum", "Sem óculos"], ["redondo", "Redondo"], ["quadrado", "Quadrado"], ["escuro", "Escuro"], ["fino", "Fino de aro claro"]]
   };
   // ideias de uniformes (combinações de cores e modelos; sem escudos nem nomes de times)
   const IDEIAS = [
@@ -50,7 +50,6 @@
   const LIMPA = { roupa: "nenhuma", chapeu: "nenhum", objeto: "nenhum", rosto: "nenhum", bone: "nenhum" };
   const PROF = [
     ["⛪ Padre", { blusa: "lisa", cor1: 9, calca: "calca", corCalca: 9, roupa: "batina", objeto: "biblia" }],   // ⛪ 28/11/2026: pedido do professor (um aluno do 6º ano sonha ser padre)
-    ["👨‍🏫 Prof. Welington", { tipo: "m", pele: 1, cabelo: "topete", corCabelo: 0, rosto: "barba", blusa: "lisa", cor1: 10, calca: "calca", corCalca: 6, objeto: "notebook" }],
     ["🩺 Médica(o)", { blusa: "lisa", cor1: 5, calca: "calca", corCalca: 6, roupa: "jaleco", objeto: "estetoscopio" }],
     ["💉 Enfermeira(o)", { blusa: "lisa", cor1: 4, calca: "calca", corCalca: 4, objeto: "prancheta", rosto: "mascara" }],
     ["🦷 Dentista", { blusa: "lisa", cor1: 5, calca: "calca", corCalca: 10, roupa: "jaleco", rosto: "mascara" }],
@@ -87,6 +86,16 @@
     ["🏴‍☠️ Pirata", { blusa: "listras", cor1: 10, cor2: 0, calca: "bermuda", corCalca: 9, chapeu: "pirata", rosto: "tapaolho", objeto: "nenhum" }],
     ["👑 Rei ou rainha", { blusa: "lisa", cor1: 7, calca: "calca", corCalca: 7, chapeu: "coroa", objeto: "varinha" }]
   ];
+  /* 🏫 PERSONAGENS DA ESCOLA JK (28/11/2026, pedido do professor; a partir das fotos que ele mandou, usadas só como referência
+     e não guardadas): a equipe da escola como "fantasia" do avatar. Mais personagens podem entrar depois. */
+  const ESCOLA = [
+    ["👨‍🏫 Prof. Welington", { tipo: "m", pele: 1, cabelo: "topete", corCabelo: 0, rosto: "barba", blusa: "lisa", cor1: 10, calca: "calca", corCalca: 6, objeto: "notebook" }],
+    ["👩‍💼 Diretora Geane", { tipo: "f", pele: 3, cabelo: "longo", corCabelo: 0, oculos: "fino", blusa: "regata", cor1: 8, calca: "bermuda", corCalca: 8, cinto: true }],
+    ["📋 Coordenadora Marcileia", { tipo: "f", pele: 3, cabelo: "longo", corCabelo: 0, blusa: "polo", cor1: 10, calca: "calca", corCalca: 6, cinto: true }],
+    ["🌸 Coordenadora Célia", { tipo: "f", pele: 4, cabelo: "longo", corCabelo: 0, blusa: "floral", cor1: 10, cor2: 8, calca: "calca", corCalca: 9 }],
+    ["🗂️ Secretária Railena", { tipo: "f", pele: 4, cabelo: "longo", corCabelo: 0, blusa: "lisa", cor1: 9, calca: "calca", corCalca: 11, objeto: "bolsa" }],
+    ["🕶️ Tia Marckeily", { tipo: "f", pele: 2, cabelo: "longo", corCabelo: 0, blusa: "regata", cor1: 9, calca: "bermuda", corCalca: 5, oculos: "escuro" }]
+  ];
   const PADRAO = { pele: 2, cabelo: "curto", corCabelo: 1, blusa: "uniforme", cor1: 10, cor2: 6, numero: 10, calca: "calca", corCalca: 6, estilo: "vertical", corCalcao: 10, corMeiao: 10, corChuteira: 9, bone: "nenhum", corBone: 0, roupa: "nenhuma", corRoupa: 9, chapeu: "nenhum", objeto: "nenhum", rosto: "nenhum", oculos: "nenhum" };
   const norm = a => { const x = Object.assign({}, PADRAO, a || {}); if (x.blusa === "time") x.blusa = "futebol"; return x; };
 
@@ -114,6 +123,8 @@
     let estampa = "";
     if (uni) estampa = `<rect x="36" y="84" width="48" height="11" fill="${AZ}"/><rect x="36" y="80" width="48" height="1.6" fill="#facc15"/><rect x="36" y="81.6" width="48" height="1.6" fill="#22c55e"/><rect x="36" y="83.2" width="48" height="1.2" fill="#ef4444"/><rect x="70" y="86" width="9" height="7" rx="1.5" fill="#ffffff"/><rect x="71.5" y="87.5" width="6" height="4" fill="#3b82f6"/>`;
     if (a.blusa === "listras") estampa = [44, 54, 64, 74].map(x => `<rect x="${x}" y="70" width="5" height="46" fill="${c2}"/>`).join("");
+    if (a.blusa === "floral") estampa = [[42, 76, "#f472b6"], [56, 72, "#facc15"], [70, 78, "#f472b6"], [80, 90, "#a855f7"], [46, 94, "#facc15"], [62, 90, "#a855f7"], [74, 104, "#facc15"], [40, 108, "#f472b6"], [56, 108, "#22c55e"]].map(([x, y, c]) => `<circle cx="${x}" cy="${y}" r="3.6" fill="${c}"/><circle cx="${x}" cy="${y}" r="1.3" fill="#fef3c7"/><path d="M${x + 3} ${y + 3} l4 2" stroke="#16a34a" stroke-width="1.6"/>`).join("");
+    if (a.blusa === "polo") estampa = `<path d="M49 68 L56 77 L60 71 L64 77 L71 68 Z" fill="${c1 === "#ffffff" ? "#e5e7eb" : "rgba(255,255,255,.35)"}" stroke="#cbd5e1" stroke-width="1"/><rect x="59" y="71" width="2" height="12" fill="#cbd5e1"/><circle cx="60" cy="75" r="1" fill="#94a3b8"/><circle cx="60" cy="80" r="1" fill="#94a3b8"/>`;
     if (a.blusa === "faixa") estampa = `<path d="M36 72 L48 70 L86 112 L74 116 Z" fill="${c2}"/>`;
     if (fut) { const E = a.estilo;
       estampa = E === "vertical" ? [40, 50, 60, 70, 80].map(x => `<rect x="${x - 2.5}" y="68" width="5" height="50" fill="${c2}"/>`).join("")
@@ -163,6 +174,8 @@
     if (CH === "astronauta") { antesCabeca = ``; chapeu = `<circle cx="60" cy="42" r="33" fill="rgba(186,230,253,.35)" stroke="#e2e8f0" stroke-width="4"/><path d="M38 28 Q44 18 54 16" stroke="#ffffff" stroke-width="3" fill="none" opacity=".8"/>`; }
     const O = a.objeto, hx = 90, hy = 114;
     if (O === "estetoscopio") objeto = `<path d="M50 70 Q48 92 58 96 Q68 92 70 70" stroke="#475569" stroke-width="2.4" fill="none"/><circle cx="58" cy="98" r="4" fill="#94a3b8" stroke="#475569" stroke-width="1.5"/>`;
+    if (O === "bolsa") objeto = `<path d="M44 69 L82 110" stroke="#6b7280" stroke-width="2.6" stroke-linecap="round"/><rect x="77" y="106" width="17" height="14" rx="4" fill="#1f2937"/><rect x="81" y="108" width="9" height="2.4" rx="1" fill="#d4a017"/>`;
+    if (a.cinto) objeto = `<rect x="38" y="108" width="44" height="5" rx="2" fill="#a16207"/><rect x="56" y="107" width="8" height="7" rx="1.5" fill="none" stroke="#facc15" stroke-width="1.6"/>` + objeto;
     if (O === "biblia") objeto = `<rect x="${hx - 3}" y="${hy - 17}" width="18" height="22" rx="2" fill="#1f2937" stroke="#0b0f19"/><rect x="${hx + 13}" y="${hy - 16}" width="2" height="20" fill="#f5f5f4"/><rect x="${hx + 4.6}" y="${hy - 13}" width="2.4" height="12" fill="#d4a017"/><rect x="${hx + 1.8}" y="${hy - 10}" width="8" height="2.4" fill="#d4a017"/><rect x="${hx + 3}" y="${hy + 3}" width="1.6" height="7" fill="#b91c1c"/>`;
     if (O === "livro") objeto = `<rect x="${hx - 2}" y="${hy - 16}" width="16" height="20" rx="2" fill="#2563eb"/><rect x="${hx}" y="${hy - 14}" width="2" height="16" fill="#facc15"/>`;
     if (O === "prancheta") objeto = `<rect x="${hx - 2}" y="${hy - 18}" width="16" height="22" rx="2" fill="#b45309"/><rect x="${hx}" y="${hy - 14}" width="12" height="16" fill="#ffffff"/><rect x="${hx + 3}" y="${hy - 20}" width="6" height="4" fill="#6b7280"/><path d="M${hx + 2} ${hy - 10} h8 M${hx + 2} ${hy - 6} h8 M${hx + 2} ${hy - 2} h6" stroke="#9ca3af"/>`;
@@ -207,6 +220,7 @@
     let oc = "";
     if (a.oculos === "redondo") oc = `<g fill="none" stroke="#111827" stroke-width="2.4"><circle cx="51" cy="44" r="7"/><circle cx="69" cy="44" r="7"/><path d="M58 44 H62"/></g>`;
     if (a.oculos === "quadrado") oc = `<g fill="none" stroke="#111827" stroke-width="2.4"><rect x="43" y="38" width="15" height="11" rx="3"/><rect x="62" y="38" width="15" height="11" rx="3"/><path d="M58 43 H62"/></g>`;
+    if (a.oculos === "fino") oc = `<g><path d="M41 39 Q50 36 58 39 L57 46 Q51 50 44 47 Z M62 39 Q70 36 79 39 L76 47 Q69 50 63 46 Z" fill="rgba(196,181,253,.28)" stroke="#e8b4a0" stroke-width="1.3"/><path d="M41 39 Q50 36 58 39 M62 39 Q70 36 79 39" stroke="#d9967c" stroke-width="2" fill="none"/><path d="M58 40 Q60 38.6 62 40" stroke="#d9967c" stroke-width="1.4" fill="none"/></g>`;
     if (a.oculos === "escuro") oc = `<g fill="#111827"><rect x="42" y="38" width="16" height="11" rx="4"/><rect x="62" y="38" width="16" height="11" rx="4"/><rect x="57" y="41" width="6" height="2.5"/></g>`;
     const olhos = a.oculos === "escuro" ? "" : `<circle cx="51" cy="44" r="2.8" fill="#1f2937"/><circle cx="69" cy="44" r="2.8" fill="#1f2937"/><circle cx="52" cy="43" r="1" fill="#fff"/><circle cx="70" cy="43" r="1" fill="#fff"/>`;
     const fem = a.tipo === "f" && a.oculos !== "escuro" ? `<path d="M46 41 l-3 -2.5 M47.5 39.8 l-2 -3 M74 41 l3 -2.5 M72.5 39.8 l2 -3" stroke="#1f2937" stroke-width="1.4" stroke-linecap="round"/>` : "";
@@ -255,7 +269,7 @@
               <div class="av-row"><small>Calção:</small> ${sw(COR, "corCalcao")}</div><div class="av-row"><small>Meião:</small> ${sw(COR, "corMeiao")}</div><div class="av-row"><small>Chuteira:</small> ${sw(COR, "corChuteira")}</div>
               <p class="ajuda">Dica: monte com as cores do seu time do coração! 💚💛 Os times prontos ficam logo abaixo de 👕 Blusa.</p></div>
             <div class="av-calca"><p class="av-t">👖 Calça</p><div class="av-row">${op("calca")}</div><div class="av-row">${sw(COR, "corCalca")}</div></div>
-            <p class="av-t">💼 Profissão <button type="button" class="btn btn-peq av-ideias-btn" id="av-prof">💼 Ver profissões</button></p>
+            <p class="av-t">💼 Profissão <button type="button" class="btn btn-peq av-ideias-btn" id="av-prof">💼 Ver profissões</button> <button type="button" class="btn btn-peq av-ideias-btn" id="av-escola">🏫 Personagens da Escola JK</button></p>
             <div class="av-row"><small>Roupa por cima:</small> ${op("roupa")}</div><div class="av-row"><small>Cor da roupa:</small> ${sw(COR, "corRoupa")}</div>
             <div class="av-row"><small>Na cabeça:</small> ${op("chapeu")}</div><div class="av-row"><small>Na mão:</small> ${op("objeto")}</div><div class="av-row"><small>No rosto:</small> ${op("rosto")}</div>
             <p class="av-t">🧢 Boné</p><div class="av-row">${op("bone")}</div><div class="av-row">${sw(COR, "corBone")}</div>
@@ -305,6 +319,15 @@
           <div class="row-btns"><button class="btn" value="x">Fechar</button></div></form>`;
         document.body.appendChild(d); d.showModal(); d.addEventListener("close", () => d.remove());
         d.querySelectorAll("[data-i]").forEach(b => b.onclick = () => { mexeu = true; Object.assign(a, LIMPA, { oculos: "nenhum" }, PROF[+b.dataset.i][1]); pinta(); d.close(); });
+        const fecha = setInterval(() => { if (acabou) { clearInterval(fecha); if (d.open) d.close(); } else if (!d.isConnected) clearInterval(fecha); }, 300);
+      };
+      el.querySelector("#av-escola").onclick = () => {
+        const d = document.createElement("dialog"); d.className = "pp-dlg pp-dlg-larga av-ideias";
+        d.innerHTML = `<form method="dialog"><h2>🏫 Personagens da Escola JK <span class="av-tempo av-tempo-dlg">⏱️ <span class="av-s">${Math.max(0, Math.ceil((fim - Date.now()) / 1000))}</span>s</span></h2><p class="ajuda">Toque num personagem da escola para se vestir como ele. Depois, mude as cores e o que quiser. ⏱️ O tempo continua correndo!</p>
+          <div class="av-ideias-grid">${ESCOLA.map(([rot, x], i) => `<button type="button" class="av-ideia" data-i="${i}">${svg(Object.assign({}, a, LIMPA, { oculos: "nenhum" }, x), 110)}<span>${rot}</span></button>`).join("")}</div>
+          <div class="row-btns"><button class="btn" value="x">Fechar</button></div></form>`;
+        document.body.appendChild(d); d.showModal(); d.addEventListener("close", () => d.remove());
+        d.querySelectorAll("[data-i]").forEach(b => b.onclick = () => { mexeu = true; Object.assign(a, LIMPA, { oculos: "nenhum" }, ESCOLA[+b.dataset.i][1]); pinta(); d.close(); });
         const fecha = setInterval(() => { if (acabou) { clearInterval(fecha); if (d.open) d.close(); } else if (!d.isConnected) clearInterval(fecha); }, 300);
       };
       el.querySelector("#av-num").oninput = e => { mexeu = true; a.numero = Math.max(0, Math.min(99, +e.target.value || 0)); pinta(); };
@@ -546,6 +569,6 @@
   }
   function sortear(sexo) { const n = k => Math.floor(Math.random() * k);
     return Object.assign({}, PADRAO, { tipo: sexo === "m" || sexo === "f" ? sexo : OPC.tipo[n(2)][0], pele: n(PELE.length), cabelo: OPC.cabelo[n(OPC.cabelo.length)][0], corCabelo: n(4) }); }
-  P.avatar = { svg, editor, fluxoLogin, daSessao, PADRAO, sortear, garantirSexo, garantirUm, perguntarSexo };
+  P.avatar = { ESCOLA, svg, editor, fluxoLogin, daSessao, PADRAO, sortear, garantirSexo, garantirUm, perguntarSexo };
   P.podio = { setBonus, ouvirBonus, ranking, pontosDoc, xpDoc, xpDe, xpPartes, sequencia, linhaPlacar, podioHTML, confete, nomeCurto, MED, coroa, reis, tituloRei };
 })();

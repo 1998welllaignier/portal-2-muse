@@ -887,3 +887,9 @@ O botão 🎮 Sala de jogos (o mesmo do 5º ano) aparece na lista de missões de
 - Só mostra dado verdadeiro: o que o portal ainda não guarda (pódios, rei, conquistas) não aparece inventado.
 - Movimentos leves (raios, respiração, piscar, nuvens, números subindo, colega chegando, saída na largada) e nada se mexe para quem pede "reduzir movimento".
 - Teste: ferramentas/aula-simulada/roteiro-lobby.js.
+
+## 🏫 Personagens da Escola JK no avatar (28/11/2026)
+- Aba própria no editor ("🏫 Personagens da Escola JK"), separada das profissões: Prof. Welington, Diretora Geane, Coordenadora Marcileia, Coordenadora Célia, Secretária Railena, Tia Marckeily. Mais personagens entram nela.
+- Regra de nomes (do professor): professor(a), diretor(a), coordenador(a) e secretário(a) levam o cargo; todas as outras funções usam "Tio" / "Tia".
+- Desenhos feitos a partir de fotos enviadas pelo professor, só como referência (as fotos não ficam no portal).
+- Profissões começam pelo ⛪ Padre (pedido do professor para um aluno do 6º ano).
