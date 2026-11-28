@@ -3,6 +3,10 @@
 > Vale para o Claude, o ChatGPT/Codex ou qualquer outro assistente.
 > Leia este arquivo inteiro **antes** de mudar qualquer coisa.
 
+> 📋 **NO COMEÇO DE TODA CONVERSA (regra do professor, 28/11/2026, automática, sem ele precisar pedir):** leia a "Lista única de pendências" no topo de `docs/PLANO-DE-ACAO.md` e a `docs/CAIXA-DE-IDEIAS.md`.
+> - **Conversa de trabalho:** no fim do trabalho do dia, passe as ideias da caixa para o plano (💡 Ideias ou 📋 Pendências, encaixadas pelo calendário), apague da caixa as que passou e mova para ✅ Feito o que terminou. Faça `git pull --rebase` antes de publicar.
+> - **Conversa "📥 Anotações e ideias":** só escreve na caixa (uma linha por ideia, com data); não mexe no código nem no plano. Ela é a "dona" desta regra: se o professor perguntar o que dizer numa conversa nova, ela responde.
+
 > ✅ **No fim de TODA mudança, siga `docs/CHECKLIST-DE-MUDANCAS.md`** (ajuda das abas, padrão de qualidade, plano, versão, celular, aluno de casa…). Pedido do professor em 14/11/2026: nada pode ficar para trás.
 
 > 🏭 **Conversa nova de produção?** Leia também `docs/PASSAGEM-PRODUCAO.md` (passagem de bastão de 23/11/2026: o que está em andamento, pendências por série, como cada material é feito e o que não está no repositório).
