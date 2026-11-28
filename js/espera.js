@@ -174,23 +174,63 @@
     let pontos = Math.max(0, ...docs.map(x => x.dia === d ? x.pontos || 0 : 0)), bonus = Math.max(0, ...docs.map(x => x.dia === d ? x.avatarBonus || 0 : 0));
     let gravarTm = null;
     const gravar = () => { clearTimeout(gravarTm); gravarTm = setTimeout(() => refs.forEach((r, i) => r.set({ tipo: "espera", alunoId: ids[i], turma: s.turma, dia: d, pontos, avatarBonus: bonus, atualizado: Date.now() }, { merge: true }).catch(e => console.warn("espera", e))), 800); };
-    const el = mount(`<section class="tela es-tela">
-      <div class="es-topo"><div><h1>🎉 Parabéns, você${ids.length > 1 ? "s entraram" : " entrou"}!</h1>
-        <p class="es-sub">Aguarde todos entrarem: a aula já vai começar. <b>O que você${ids.length > 1 ? "s querem" : " quer"} fazer enquanto espera?</b></p></div>
-        <div class="es-placar" title="Pontos de aquecimento: entram no placar da aula"><span class="es-pts">${pontos + bonus}</span><small>pontos de aquecimento</small><i><b style="width:${pontos % 100}%"></b></i></div></div>
-      <p class="es-status" aria-live="polite">${h.antes || !valendo(h) ? "⏳ Esperando o professor iniciar a aula…" : "🚦 Aula iniciada: esperando o professor dar a 🏁 largada…"}</p>
-      <div class="es-cards">
-        <button type="button" class="es-card" data-op="jogos"><span class="es-card-ic">🎮</span><b>Jogos de aquecimento</b><small>+${PONTO} pontos por acerto (sem limite!)</small></button>
-        <button type="button" class="es-card" data-op="avatar"><span class="es-card-ic">🧑‍🎨</span><b>Montar o meu avatar</b><small>${bonus ? "✅ bônus já ganho hoje" : `+${BONUS_AVATAR} pontos ao salvar`}</small></button>
-        <button type="button" class="es-card" data-op="espiar"><span class="es-card-ic">👀</span><b>Espiar a missão de hoje</b><small>o que vamos aprender</small></button>
-        <button type="button" class="es-card" data-op="sabia"><span class="es-card-ic">💡</span><b>Você sabia?</b><small>curiosidades de informática</small></button>
+    /* 🏟️ LOBBY "ARENA CÉU" (28/11/2026, estilo A1 escolhido pelo professor): avatar no pedestal com raios, nome, botão de
+       trocar o visual, pontos da sala de espera em destaque (quanto mais pontos, mais perto do pódio), dias no portal, jornada
+       das missões, botões dizendo quanto vale cada um e a faixa dos colegas que já entraram (publicada pelo painel). */
+    const tAula0 = (h && h._turma) || s.turma, rot = /^\d[A-Z]$/.test(tAula0) ? tAula0[0] + "º " + tAula0[1] : tAula0;
+    const avsSess = ((P.sess.get() || {}).avatares || []).slice();
+    const el = mount(`<section class="tela es-tela es-lobby">
+      <div class="es-arena">
+        <div class="es-nuvem n1" aria-hidden="true"></div><div class="es-nuvem n2" aria-hidden="true"></div><div class="es-nuvem n3" aria-hidden="true"></div>
+        <aside class="es-eu">
+          <div class="es-pedestal"><div class="es-raios" aria-hidden="true"></div><div class="es-avs${ids.length > 1 ? " dupla" : ""}"></div><div class="es-base" aria-hidden="true"></div></div>
+          <div class="es-nome">${nomes.map(esc).join(" & ")}</div>
+          <button type="button" class="es-card es-skin" data-op="avatar"><span class="es-card-ic">🎨</span><b>Trocar meu visual</b><small>${bonus ? "✅ bônus já ganho hoje" : `<i class="es-vale">+${BONUS_AVATAR} pontos</i> ao salvar`}</small></button>
+        </aside>
+        <div class="es-dir">
+          <div class="es-topo"><h1 class="es-titulo">🏟️ Sala de espera · ${esc(rot)}</h1>
+            <p class="es-sub">🎉 Parabéns, você${ids.length > 1 ? "s entraram" : " entrou"}! Aguarde todos entrarem: a aula já vai começar.</p></div>
+          <div class="es-placar" title="Pontos de aquecimento: entram no placar da aula">
+            <div class="es-placar-n"><span class="es-estrela" aria-hidden="true">⭐</span><span class="es-pts">0</span><small>pontos na sala de espera</small></div>
+            <p class="es-placar-tx">🏆 <b>Quanto mais pontos você juntar aqui, mais chances de subir no pódio no fim da aula:</b> estes pontos entram no placar, e você já começa na frente!</p>
+            <i><b style="width:${pontos % 100}%"></b></i></div>
+          <p class="es-status" aria-live="polite">${h.antes || !valendo(h) ? "⏳ Esperando o professor iniciar a aula…" : "🚦 Aula iniciada: esperando o professor dar a 🏁 largada…"}</p>
+          <div class="es-bloco es-jornada" hidden><span class="es-selo azul">Sua jornada</span><div class="es-trilha"></div></div>
+          <div class="es-cards">
+            <button type="button" class="es-card c-jogos" data-op="jogos"><span class="es-card-ic">🎮</span><b>Jogos de aquecimento</b><small><i class="es-vale">+${PONTO} por acerto</i> sem limite!</small></button>
+            <button type="button" class="es-card c-espiar" data-op="espiar"><span class="es-card-ic">👀</span><b>Espiar a missão</b><small>o que vamos aprender</small></button>
+            <button type="button" class="es-card c-sabia" data-op="sabia"><span class="es-card-ic">💡</span><b>Você sabia?</b><small>curiosidades de informática</small></button>
+          </div>
+        </div>
+        <div class="es-bloco es-turma"><span class="es-selo roxo">Turma</span><span class="es-turma-n">esperando os colegas…</span><div class="es-colegas"></div></div>
       </div>
       <div class="painel es-palco" hidden></div>
-      <p class="ajuda es-rodape">🏆 Quem entra cedo e espera no lugar já sai na frente: estes pontos entram no placar da aula. Quando o professor der a 🏁 largada, a missão abre para todos ao mesmo tempo.</p>
+      <p class="ajuda es-rodape">Quando o professor der a 🏁 largada, a missão abre para todos ao mesmo tempo.</p>
     </section>`);
+    // 🙂 avatar(es) no pedestal: os da sessão; se faltar, o salvo na nuvem; se não houver, um sorteado (só para mostrar)
+    const pintarAvs = avs => { const b = el.querySelector(".es-avs"); if (b && P.avatar) b.innerHTML = avs.map(a => P.avatar.svg(a || P.avatar.PADRAO, ids.length > 1 ? 150 : 200)).join(""); };
+    pintarAvs(ids.map((_, i) => avsSess[i] || null));
+    Promise.all(ids.map((id, i) => avsSess[i] ? avsSess[i] : N().app(i).db.collection("progresso").doc(id + "_avatar").get().then(x => (x.exists && x.data().avatar) || null).catch(() => null)))
+      .then(avs => { if (el.isConnected && avs.some(Boolean)) pintarAvs(avs); });
+    // 🔢 números sobem do 0 até o valor ao entrar
+    const contar = (node, alvo, ms) => { if (!node) return; const t0 = performance.now(), rm = matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (rm || !alvo) { node.textContent = alvo; return; }
+      const f = t => { const k = Math.min(1, (t - t0) / ms); node.textContent = Math.round(alvo * (1 - Math.pow(1 - k, 3))); if (k < 1 && node.isConnected && node.dataset.contando === "1") requestAnimationFrame(f); else delete node.dataset.contando; };
+      node.dataset.contando = "1"; requestAnimationFrame(f); };
+    contar(el.querySelector(".es-pts"), pontos + bonus, 1100);
+    // 🗺️ jornada das missões da apostila de hoje: ✔ = já tem tarefa feita · ⭐ = missão de hoje · ○ = vem aí
+    (async () => { try {
+      if (!h || !h.aid) return; await P.carregarApostila(h.aid); const C = P.conteudo && P.conteudo[h.aid]; if (!C || !el.isConnected) return;
+      const ms = C.missoes.filter(m => /^m\d+$/.test(m.id)).slice(0, 10); if (!ms.length) return;
+      const feitos = await Promise.all(ms.map(m => N().app(0).db.collection("progresso").doc(ids[0] + "_" + h.aid + "_" + m.id).get().then(x => { if (!x.exists) return false; let a = x.data().atv; try { a = typeof a === "string" ? JSON.parse(a) : (a || {}); } catch (e) { a = {}; } return Object.values(a).some(v => v && v.status); }).catch(() => false)));
+      const iHoje = ms.findIndex(m => m.id === h.mid);
+      const tr = el.querySelector(".es-trilha"); if (!tr) return;
+      tr.innerHTML = ms.map((m, k) => `${k ? `<span class="es-fio${feitos[k] || k <= iHoje ? " ok" : ""}"></span>` : ""}<span class="es-m${k === iHoje ? " hoje" : feitos[k] ? " ok" : ""}" title="${esc(m.titulo || "")}${k === iHoje ? " (hoje)" : feitos[k] ? " (você já fez tarefa)" : ""}">M${m.id.slice(1)}</span>`).join("");
+      el.querySelector(".es-jornada").hidden = false;
+    } catch (e) { console.warn("jornada", e); } })();
     const palco = el.querySelector(".es-palco"), pts = el.querySelector(".es-pts"), barraP = el.querySelector(".es-placar b"), st = el.querySelector(".es-status");
     let pararJogo = null, largou = false, emAvatar = false;
-    const pintar = () => { pts.textContent = pontos + bonus; barraP.style.width = (pontos % 100) + "%"; /* a barrinha enche a cada 100 pontos */ };
+    const pintar = () => { delete pts.dataset.contando; pts.textContent = pontos + bonus; pts.classList.remove("pula"); void pts.offsetWidth; pts.classList.add("pula"); barraP.style.width = (pontos % 100) + "%"; /* a barrinha enche a cada 100 pontos */ };
     const ganhar = (n, alvoEl) => {
       if (pontos >= TETO) { if (!el.querySelector(".es-teto")) palco.insertAdjacentHTML("afterbegin", `<p class="es-teto">🏆 Você chegou ao máximo de ${TETO} pontos de aquecimento! Pode continuar jogando só por diversão.</p>`); return; }
       pontos = Math.min(TETO, pontos + n); pintar(); gravar();
@@ -221,7 +261,7 @@
 
     // 🧑‍🎨 avatar sem pressa: abre o editor dentro do palco; tempo só até a largada
     async function montarAvatar() {
-      if (largou) return;
+      if (largou || emAvatar) return;
       emAvatar = true; el.querySelector(".es-cards").hidden = true;
       const subMount = html => { palco.innerHTML = html; return palco.firstElementChild; };
       for (let i = 0; i < ids.length; i++) {
@@ -232,7 +272,7 @@
         const r = await P.avatar.editor(subMount, { nome: nomes[i], anterior, sexo, segundos: 3600, espera: { parar: () => largou } });
         if (r && r.salvo) {
           try { await ref.set({ alunoId: ids[i], turma: s.turma, tipo: "avatar", usadoEm: d, avatar: r.avatar, atualizado: Date.now() }, { merge: true }); } catch (e) { console.warn("avatar", e); }
-          const ss = P.sess.get(); if (ss) { const avs = (ss.avatares || ids.map(() => null)).slice(); avs[i] = r.avatar; P.sess.set(Object.assign({}, ss, { avatares: avs })); }
+          const ss = P.sess.get(); if (ss) { const avs = (ss.avatares || ids.map(() => null)).slice(); avs[i] = r.avatar; P.sess.set(Object.assign({}, ss, { avatares: avs })); avsSess[i] = r.avatar; pintarAvs(ids.map((_, k) => avsSess[k] || null)); }
         }
       }
       emAvatar = false;
@@ -246,9 +286,11 @@
     // 🏁 largada (ou o professor iniciou sem sala de espera): fecha o avatar de quem não montou e vai para a missão
     async function sair(silencioso) {
       if (largou) return; largou = true; vivo = null;
-      if (pararJogo) pararJogo(); clearInterval(iv); unsub && unsub(); clearTimeout(gravarTm);
+      if (pararJogo) pararJogo(); clearInterval(iv); unsub && unsub(); unsubT && unsubT(); clearTimeout(gravarTm);
       if (pontos || bonus) refs.forEach((r, i) => r.set({ tipo: "espera", alunoId: ids[i], turma: s.turma, dia: d, pontos, avatarBonus: bonus, atualizado: Date.now() }, { merge: true }).catch(() => {}));
       if (silencioso === true) return;
+      // 🏁 todo mundo "sai de campo": animação curtinha antes de ir para a missão
+      if (el.isConnected) { el.classList.add("es-sai"); await new Promise(r => setTimeout(r, 650)); }
       // quem não montou: fica com o da última vez (ou um sorteado com o uniforme, na primeira vez); o avatar trava até o fim da aula
       if (emAvatar) await new Promise(r => setTimeout(r, 600));
       await Promise.all(ids.map(async (id, i) => { const ref = N().app(i).db.collection("progresso").doc(id + "_avatar");
@@ -262,6 +304,13 @@
       else location.hash = "#/apostilas";
     }
     vivo = { sair };
+    // 👥 colegas que já entraram (o painel do professor publica 1º nome + avatar em config/espera_<turma>; alunos não leem o progresso dos colegas)
+    let unsubT = null; const vistos = new Set();
+    try { unsubT = N().app(0).db.collection("config").doc("espera_" + tAula0).onSnapshot(sn => { const x = sn.exists ? sn.data() : {};
+      const q = x.dia === d ? (x.quem || []) : [], box = el.querySelector(".es-colegas"), nn = el.querySelector(".es-turma-n"); if (!box) return;
+      nn.innerHTML = q.length ? `<b>${q.length}</b> ${q.length === 1 ? "pessoa já entrou" : "já entraram"}` : "esperando os colegas…";
+      box.innerHTML = q.map(c => `<span class="es-colega${vistos.has(c.n + "|" + c.k) ? "" : " novo"}" title="${esc(c.n)}">${P.avatar ? P.avatar.svg(c.av || P.avatar.PADRAO, 52, true) : ""}<small>${esc(c.n)}</small></span>`).join("");
+      q.forEach(c => vistos.add(c.n + "|" + c.k)); }, () => {}); } catch (e) {}
     // ouve a missão de hoje da turma: quando o professor der a largada (ou iniciar sem sala de espera), a sala fecha sozinha
     let unsub = null;
     const tAula = (h && h._turma) || s.turma;   // 🏫 a turma em que o aluno assiste à aula (a dele ou a outra turma)
@@ -272,7 +321,7 @@
     // e, a cada 20 s, confere se ainda está na janela da aula (sem início, a sala não fica aberta para sempre)
     const iv = setInterval(async () => { if (!el.isConnected) { if (!largou) sair(true); return clearInterval(iv); }
       memo = { k: "", em: 0, v: null }; const v = await ativaPara(P.sess.get()); if (!v) sair(); }, 20000);
-    addEventListener("hashchange", function fora() { if (!/^#\/espera/.test(location.hash)) { removeEventListener("hashchange", fora); if (!largou) { largou = true; if (pararJogo) pararJogo(); clearInterval(iv); unsub && unsub(); } } });
+    addEventListener("hashchange", function fora() { if (!/^#\/espera/.test(location.hash)) { removeEventListener("hashchange", fora); if (!largou) { largou = true; if (pararJogo) pararJogo(); clearInterval(iv); unsub && unsub(); unsubT && unsubT(); } } });
   }
 
   async function espiar(palco, h) {
@@ -314,6 +363,14 @@
         await rS.set({ jogos: jS, atualizado: Date.now() });
       } catch (e) { recPub = ""; console.warn("recordes", e); }
     };
+    // 👥 faixa da turma no lobby do aluno: 1º nome + avatar de quem já entrou (como o pódio), em config/espera_<turma>
+    let salaPub = "";
+    const publicarSala = (dentro, d) => {
+      const av = {}; prog.forEach(p => { if (p.tipo === "avatar" && p.avatar) av[p.alunoId] = p.avatar; });
+      const quem = dentro.slice(0, 40).map((a, k) => ({ n: (a.nome || "").split(" ")[0], k, av: av[a.id] || null }));
+      const chave = d + JSON.stringify(quem); if (chave === salaPub) return; salaPub = chave;
+      db.collection("config").doc("espera_" + t.id).set({ dia: d, quem, atualizado: Date.now() }).catch(e => { salaPub = ""; console.warn("sala", e); });
+    };
     const desenhar = () => {
       if (!box.isConnected) { desligar && desligar(); return; }
       const d = hoje(), iniHoje = h.dia === d && h.iniciadaDia === d;
@@ -325,6 +382,7 @@
       const dentro = alunos.filter(a => ent.has(a.id)), fora = alunos.filter(a => !ent.has(a.id) && !a.casa);
       const vid = (() => { const v = ((P.videosMissao || {})[ap.base || ap.id] || {})[h.mid]; const l = (Array.isArray(v) ? v : [v]).filter(x => x && /^[\w-]{11}$/.test(x.id || x)); return l.length ? (l[0].id || l[0]) : null; })();
       const mm = C.missoes.find(m => m.id === h.mid);
+      publicarSala(dentro, d);
       box.className = "painel es-prof";
       box.innerHTML = `<div class="es-prof-topo"><h2>🚦 Sala de espera · ${esc(rotulo)}</h2><span class="es-prof-n"><b>${dentro.length}</b> de ${dentro.length + fora.length} já entraram</span></div>
         <div class="es-prof-listas">

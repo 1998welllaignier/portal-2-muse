@@ -879,3 +879,11 @@ O botão 🎮 Sala de jogos (o mesmo do 5º ano) aparece na lista de missões de
 
 ## ♾️ Sem teto de pontos na sala de espera e no Laboratório sem fim (decisão do professor, 28/11/2026)
 - Com motivo para ganhar pontos, o aluno fica no lugar jogando em vez de levantar. Não há risco de "morar" na sala de espera: a 🏁 largada fecha a sala (só reabre se o professor ativar ou na próxima aula) e os jogos livres só voltam depois que o aluno termina a tarefa. Vale também para o futuro treino de digitação.
+
+
+## 🏟️ Sala de espera = lobby "Arena Céu" (28/11/2026)
+- Estilo escolhido pelo professor (A1): céu e gramado, cartões brancos com contorno grosso e sombra dura, selos coloridos nos títulos, avatar real no pedestal.
+- Todo botão que vale ponto diz quanto vale (selo amarelo); os pontos da sala de espera ficam em destaque com o aviso de que eles ajudam a chegar ao pódio.
+- Só mostra dado verdadeiro: o que o portal ainda não guarda (pódios, rei, conquistas) não aparece inventado.
+- Movimentos leves (raios, respiração, piscar, nuvens, números subindo, colega chegando, saída na largada) e nada se mexe para quem pede "reduzir movimento".
+- Teste: ferramentas/aula-simulada/roteiro-lobby.js.
