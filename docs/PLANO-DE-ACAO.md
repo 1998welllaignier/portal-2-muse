@@ -4,6 +4,18 @@
 **Calendário que manda na ordem:** última semana de aulas antes das provas de 30/11 a 03/12; **provas de 07 a 11/12** (cada turma no seu dia); Conselho de Classe em 14/12; formatura do 9º em 15/12; aulas até 18/12 (a aula pós-prova de cada turma cai entre 14 e 17/12).
 **Regra:** toda funcionalidade nova nasce com o seu controle no painel (ligar, desligar e ajustar). As publicações que mexem na aula são feitas fora do horário de aula, com a regressão completa.
 
+**🚨 0º (MAIS URGENTE): vídeos da 🔁 Revisão do 4º bimestre de 2026**, feitos na própria semana, como combinado (sem versões antecipadas). A atividade de Revisão já existe e filtra só as missões que cada turma viu (14/11); falta o **vídeo**.
+| Turma | Dia da Revisão | Missões que entram | Vídeo pronto até |
+|---|---|---|---|
+| 7º A, 7º D, 9º C | ter 01/12 | M1, M2, M3 | **seg 30/11** |
+| 7º B | ter 01/12 | M1 a M4 | **seg 30/11** |
+| 8º A, B, C, D | qua 02/12 | M1 a M4 | ter 01/12 |
+| 6º A, 6º B | qui 03/12 | M1 a M4 | qua 02/12 |
+| 9º D | qui 03/12 | M1 a M4 | qua 02/12 |
+| 6º C, 7º C, 9º A, 9º B (segunda) | já foi em 23/11 | M1, M2 | — (a prova delas é em 07/12, só com M1 e M2) |
+- **Onde guardar sem misturar com 2027:** o vídeo entra no mapa de vídeos da **apostila de 2026** (`informatica-Xano-4bim` → `rv`). As apostilas de 2027 têm ids próprios (`informatica-Xano-2027-…`), então não há como 2027 pegar a revisão de 2026. Título no YouTube e no portal: "🔁 Revisão · 4º bimestre 2026 · Xº ano (M1–M3)" ou "(M1–M4)". Cada turma mostra só a versão com as missões que ela viu. Anotar também em docs/VIDEOS-A-POSTAR.md.
+- **A confirmar com o professor:** (a) uma versão por conjunto de missões (M1–M3 e M1–M4) ou um vídeo só, com uma parte por missão, que pula a M4 para quem não viu; (b) o que as turmas de segunda fazem em 30/11 (o planejamento de 14/11 deixou a M3 para depois da prova).
+
 **🔴 1º: pronto até sex 04/12 (antes da semana de provas)**
 1. 📝 **Modo prova**: projetor com barra de título, horário final, relógio, cronômetro regressivo, contador "X de Y entregaram" e música lo-fi automática (umas 10 faixas novas, de licença livre ou feitas por nós, com a troca de música liberada); modos de fim "vai para casa" / "pode ficar", trocáveis a qualquer hora; avisos de 10 e de 5 min; "+5 minutos" para a turma ou para um aluno; no modo "pode ficar", só atividades silenciosas e individuais. Detalhes em 💡 Ideias.
 2. 🧑‍🏫 **O professor revisa as questões das provas** (arquivo "Gabarito-Provas-4bim.md"; pendente desde 08/11). Lembrar ele.
