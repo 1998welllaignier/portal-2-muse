@@ -28,47 +28,30 @@
  },
  {
   "cena": 3,
-  "arquivo": "03-61cd492860.mp3",
-  "segundos": 11.4,
-  "pal_por_s": 2.54,
-  "crivo": "DIFERENÇA",
-  "dif": [
-   {
-    "op": "delete",
-    "texto": "d casas",
-    "ouvido": ""
-   }
-  ],
-  "texto": "[explicando] Na cifra de César, cada letra anda um número fixo de casas no alfabeto. Com a chave três, o á vira dê. E a palavra oi vira érre, ele."
+  "arquivo": "03-49b8a513f2.mp3",
+  "segundos": 12.12,
+  "pal_por_s": 2.48,
+  "crivo": "ok",
+  "dif": [],
+  "texto": "[explicando] Na cifra de César, cada letra anda no alfabeto sempre o mesmo número de casas. Com a chave três, o á vira dê. E a palavra oi vira érre, ele."
  },
  {
   "cena": 4,
-  "arquivo": "04-cc20c83db5.mp3",
-  "segundos": 14.66,
-  "pal_por_s": 2.52,
+  "arquivo": "04-3f0315bf31.mp3",
+  "segundos": 13.99,
+  "pal_por_s": 2.57,
   "crivo": "ok",
   "dif": [],
-  "texto": "[explicando] Testar todas as senhas, uma por uma, até acertar, é o ataque de força bruta. Por isso a senha longa protege: uma senha de quatro dígitos tem dez mil combinações; uma de seis dígitos tem um milhão."
+  "texto": "[explicando] Testar todas as senhas, uma por uma, até acertar, é o ataque de força bruta. Por isso a senha longa protege: uma senha com quatro números tem dez mil combinações; com seis números, tem um milhão."
  },
  {
   "cena": 5,
-  "arquivo": "05-37df098c59.mp3",
-  "segundos": 16.92,
-  "pal_por_s": 2.54,
-  "crivo": "DIFERENÇA",
-  "dif": [
-   {
-    "op": "replace",
-    "texto": "rensomuer",
-    "ouvido": "ransomware"
-   },
-   {
-    "op": "replace",
-    "texto": "becap",
-    "ouvido": "backup"
-   }
-  ],
-  "texto": "[explicando] O rensomuér tranca os arquivos e pede dinheiro para devolvê-los: a melhor defesa é ter bécap, uma cópia de segurança. E a engenharia social engana a pessoa, e não o computador, como o fíchin, a mensagem falsa que pede a sua senha."
+  "arquivo": "05-5e8200aed4.mp3",
+  "segundos": 18.14,
+  "pal_por_s": 2.37,
+  "crivo": "ok",
+  "dif": [],
+  "texto": "[explicando] O ransomware tranca os arquivos e pede dinheiro para devolvê-los: a melhor defesa é ter backup, uma cópia de segurança. E a engenharia social engana a pessoa, e não o computador, como o phishing, a mensagem falsa que pede a sua senha."
  },
  {
   "cena": 6,
@@ -99,18 +82,12 @@
  },
  {
   "cena": 9,
-  "arquivo": "09-5831059099.mp3",
-  "segundos": 7.7,
-  "pal_por_s": 2.86,
-  "crivo": "DIFERENÇA",
-  "dif": [
-   {
-    "op": "replace",
-    "texto": "becap",
-    "ouvido": "backup"
-   }
-  ],
-  "texto": "[animado] Onde eu uso isso? Nas conversas com criptografia de ponta a ponta, no aplicativo do banco e no bécap dos seus arquivos."
+  "arquivo": "09-4d29690ab1.mp3",
+  "segundos": 8.54,
+  "pal_por_s": 2.57,
+  "crivo": "ok",
+  "dif": [],
+  "texto": "[animado] Onde eu uso isso? Nas conversas com criptografia de ponta a ponta, no aplicativo do banco e no backup dos seus arquivos."
  },
  {
   "cena": 10,

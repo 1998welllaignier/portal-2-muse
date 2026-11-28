@@ -6,6 +6,7 @@ playlist da série e do bimestre, ex.: "7º ano · 4º bimestre 2026") e o Claud
 e, no vídeo do estudo em casa, `catalogo.videoCasa`). Depois de ligado, o vídeo passa para "✅ No ar".
 
 ## 🎬 Prontos, esperando postar
+- **🚂 Trem da Revisão · 4º bim. 2026 (28/11/2026)**, versão SEM vinheta, no computador de casa em `Downloads\Trem-da-Revisao\`: 6º M1, 6º M2, 7º M1, 7º M2, 9º M1, 9º M2. Subir como **Não listado**, "conteúdo para crianças", playlist "Xº ano · 4º bimestre 2026", título "🚂 Trem da Revisão · Estação Missão N · <tema> · Xº ano". Depois ligar em `P.videosRevisao` (js/historia.js): `"informatica-Xano-4bim": { m1: "<id>", m2: "<id>" }`. Faltam ainda: 7º M3, 9º M3 (terça), 8º M1–M3 (quarta), 6º M3–M4 (quinta).
 _(nenhum: em 18/11/2026 o professor revisou e aprovou todos; os privados viraram "Não listado")_
 
 ## ⏳ Esperando o áudio (MP3) do professor

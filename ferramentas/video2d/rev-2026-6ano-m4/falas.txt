@@ -1,0 +1,19 @@
+Trem da Revisão! Estação Missão 4: guardar, compactar e achar arquivos.
+
+Lembra do celular da Duda, que apitou armazenamento cheio? Ela desceu nesta estação para relembrar o segredo dos bits e bytes.
+
+Dentro do computador, tudo vira zero e um. Cada zero ou um é um bit, como uma lâmpada apagada ou acesa. Oito bits formam um byte, mais ou menos o espaço de uma letra.
+
+Os arquivos têm muitos bytes, então usamos medidas maiores, cada uma cerca de mil vezes maior: quilobyte, megabyte, gigabyte e terabyte. Um texto ocupa poucos quilobytes; uma foto, alguns megabytes; um vídeo, centenas de megabytes.
+
+Para mandar muitos arquivos de uma vez, dá para compactar: juntar tudo num arquivo zip, menor. Para usar, é só descompactar. E, para achar um arquivo, busque pelo nome na lupa e olhe a extensão, as letras depois do ponto, que mostram o tipo do arquivo.
+
+Opa, pegadinha! A Duda achou que as mensagens de texto encheram o celular, porque eram mil. Não! Texto ocupa pouquinho; os vídeos é que ocupam muito espaço.
+
+Desafio relâmpago do fiscal! O que ocupa mais espaço: um texto de uma página ou um vídeo de um minuto? Pense bem... O vídeo!
+
+Carimbo no passaporte! Mais uma estação para a sua coleção.
+
+Onde eu uso isso? No aviso de armazenamento cheio do celular, ao mandar vários arquivos de uma vez num zip e ao procurar uma foto pelo nome.
+
+Estação Missão 4 revisada! Todos a bordo: o trem segue viagem!

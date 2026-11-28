@@ -1,0 +1,21 @@
+Trem da Revisão! Estação Missão 2: a internet por dentro.
+
+Lembra do vídeo da Bia, que veio lá do outro lado do mundo? Ela desceu nesta estação para relembrar o caminho dele.
+
+Primeiro, o DNS, a agenda de contatos da internet, troca o nome do site pelo endereço IP do servidor.
+
+O pedido sai pelo roteador, passa pelo provedor e entra no backbone, as estradas principais da internet. Para atravessar o oceano, os dados viajam por cabos submarinos de fibra óptica.
+
+O vídeo fica num data center: um prédio com milhares de servidores ligados o tempo todo. Guardar as suas fotos nesses servidores, pela internet, é usar a nuvem.
+
+Dividir uma tarefa em partes, feitas ao mesmo tempo por vários núcleos, é processamento em paralelo. E quando vários computadores disputam a mesma impressora, é concorrência.
+
+Opa, pegadinha! A Bia achou que, se um data center ficar sem energia, todas as fotos somem. Não! As empresas guardam cópias em vários data centers: é um sistema distribuído.
+
+Desafio relâmpago do fiscal! Um trabalho leva sessenta minutos com um núcleo só. Com quatro núcleos em paralelo, quanto tempo leva? Pense bem... Quinze minutos!
+
+Carimbo no passaporte! Mais uma estação para a sua coleção.
+
+Onde eu uso isso? O vídeo que você assiste vem de um data center, as fotos na nuvem aparecem em outro celular e a fila da impressora é concorrência.
+
+Estação Missão 2 revisada! Todos a bordo: o trem segue viagem!

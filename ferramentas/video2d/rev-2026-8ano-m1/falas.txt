@@ -1,0 +1,19 @@
+Trem da Revisão! Estação Missão 1: buscar e ordenar listas.
+
+Lembra da Bia, procurando o contato de um amigo no meio de centenas de nomes? Ela desceu nesta estação para relembrar como o computador busca e ordena.
+
+Na busca sequencial, olhamos os itens um por um, do começo ao fim, até achar. Funciona em qualquer lista, mesmo bagunçada, mas numa lista grande demora.
+
+Na busca binária, olhamos o item do meio. Se o procurado for maior, descartamos a metade da esquerda; se for menor, a da direita. A cada tentativa, metade da lista vai embora. Mas ela só funciona em lista ordenada.
+
+Para ordenar, existe o método da bolha: comparar os vizinhos e trocar os que estão fora de ordem. As passadas se repetem até não haver nenhuma troca, e o maior vai subindo para o fim, como uma bolha.
+
+Opa, pegadinha! A Bia achou que a busca binária começa pelo primeiro item da lista. Não! A busca binária começa sempre pelo item do meio.
+
+Desafio relâmpago do fiscal! Na lista dois, quatro, seis, oito, dez, procurando o dez, qual item a busca binária olha primeiro? Pense bem... O seis, que está no meio!
+
+Carimbo no passaporte! Mais uma estação para a sua coleção.
+
+Onde eu uso isso? Nos contatos do celular em ordem alfabética, na tabela do campeonato e no botão de ordenar por menor preço da loja on-line.
+
+Estação Missão 1 revisada! Todos a bordo: o trem segue viagem!

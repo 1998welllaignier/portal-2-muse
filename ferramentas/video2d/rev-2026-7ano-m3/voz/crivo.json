@@ -1,0 +1,110 @@
+[
+ {
+  "cena": 0,
+  "arquivo": "00-51bf1dcceb.mp3",
+  "segundos": 4.56,
+  "pal_por_s": 2.19,
+  "crivo": "ok",
+  "dif": [],
+  "texto": "[animado] Trem da Revisão! Estação Missão 3: segurança e convivência digital."
+ },
+ {
+  "cena": 1,
+  "arquivo": "01-8528db8a9b.mp3",
+  "segundos": 10.51,
+  "pal_por_s": 2.47,
+  "crivo": "ok",
+  "dif": [],
+  "texto": "[suspense] Lembra do celular do Leo, que apitou com um prêmio falso? [animado] Ele desceu nesta estação para relembrar como se proteger e como conviver bem na internet."
+ },
+ {
+  "cena": 2,
+  "arquivo": "02-ba456d59f0.mp3",
+  "segundos": 21.48,
+  "pal_por_s": 2.19,
+  "crivo": "ok",
+  "dif": [],
+  "texto": "[explicando] Golpe é uma mensagem falsa que finge ser de um banco, de uma loja ou de um amigo, para roubar senhas e dados. Esse golpe também se chama phishing. Os sinais são: pressa, prêmio fácil, link estranho, erros de português e pedido de senha ou de código."
+ },
+ {
+  "cena": 3,
+  "arquivo": "03-33f5f45533.mp3",
+  "segundos": 12.5,
+  "pal_por_s": 2.56,
+  "crivo": "ok",
+  "dif": [],
+  "texto": "[explicando] Para se proteger: nunca passe o código que chega por SMS, use senha forte e diferente em cada conta, e ative a verificação em duas etapas, um código extra além da senha."
+ },
+ {
+  "cena": 4,
+  "arquivo": "04-b8e8b927c7.mp3",
+  "segundos": 8.4,
+  "pal_por_s": 2.14,
+  "crivo": "ok",
+  "dif": [],
+  "texto": "[explicando] E nada de baixar jogos de sites desconhecidos: eles podem trazer malware, um programa malicioso, como o vírus."
+ },
+ {
+  "cena": 5,
+  "arquivo": "05-e2861c5780.mp3",
+  "segundos": 11.59,
+  "pal_por_s": 2.42,
+  "crivo": "ok",
+  "dif": [],
+  "texto": "[explicando] Na convivência, discordar é normal: critique a ideia, nunca a pessoa. Isso é empatia: se colocar no lugar do outro e pensar em como ele vai se sentir."
+ },
+ {
+  "cena": 6,
+  "arquivo": "06-80717a8938.mp3",
+  "segundos": 16.68,
+  "pal_por_s": 1.92,
+  "crivo": "ok",
+  "dif": [],
+  "texto": "[explicando] Quando alguém ofende, exclui ou expõe uma pessoa várias vezes na internet, isso é cyberbullying. O que fazer: guardar provas com um print, bloquear, denunciar e contar a um adulto de confiança."
+ },
+ {
+  "cena": 7,
+  "arquivo": "07-3cc784d415.mp3",
+  "segundos": 11.04,
+  "pal_por_s": 2.36,
+  "crivo": "ok",
+  "dif": [],
+  "texto": "[explicando] Opa, pegadinha! O Leo achou que um jogo baixado de qualquer site é seguro, porque é só um jogo. Não! Um site desconhecido pode trazer malware."
+ },
+ {
+  "cena": 8,
+  "arquivo": "08-8c6746a33a.mp3",
+  "segundos": 14.54,
+  "pal_por_s": 2.27,
+  "crivo": "ok",
+  "dif": [],
+  "texto": "[explicando] Desafio relâmpago do fiscal! A mensagem diz: oi, sou eu, sua tia, troquei de número, me passa o código que chegou aí. [suspense] Isso é golpe ou é de verdade? [explicando] Pense bem... É golpe!"
+ },
+ {
+  "cena": 9,
+  "arquivo": "09-ef9eaa825a.mp3",
+  "segundos": 4.34,
+  "pal_por_s": 2.3,
+  "crivo": "ok",
+  "dif": [],
+  "texto": "[explicando] Carimbo no passaporte! Mais uma estação para a sua coleção."
+ },
+ {
+  "cena": 10,
+  "arquivo": "10-640f2369ac.mp3",
+  "segundos": 10.22,
+  "pal_por_s": 2.93,
+  "crivo": "ok",
+  "dif": [],
+  "texto": "[animado] Onde eu uso isso? Na mensagem de troquei de número que chega para a família, no código do WhatsApp, que nunca se passa, e nos comentários de vídeos e jogos."
+ },
+ {
+  "cena": 11,
+  "arquivo": "11-858ae515a4.mp3",
+  "segundos": 5.66,
+  "pal_por_s": 1.94,
+  "crivo": "ok",
+  "dif": [],
+  "texto": "[animado] Estação Missão 3 revisada! Todos a bordo: o trem segue viagem!"
+ }
+]
