@@ -5,29 +5,9 @@
 **📥 Ideias novas do professor chegam primeiro em docs/CAIXA-DE-IDEIAS.md** (para a conversa que anota não esbarrar na que trabalha): ler a caixa no começo de toda conversa.
 **Regra:** toda funcionalidade nova nasce com o seu controle no painel (ligar, desligar e ajustar). As publicações que mexem na aula são feitas fora do horário de aula, com a regressão completa.
 
-**🚨 0º (MAIS URGENTE): vídeos da 🔁 Revisão do 4º bimestre de 2026**, feitos na própria semana, como combinado (sem versões antecipadas). A atividade de Revisão já existe e filtra só as missões que cada turma viu (14/11); falta o **vídeo**.
-| Turma | Dia da Revisão | Partes (missões vistas, pelo Diário/Panorama em 28/11) | Vídeo pronto até |
-|---|---|---|---|
-| **6º C · 7º C · 9º A** (segunda) | **seg 30/11** | M1, M2 | **dom 29/11** 🚨 |
-| **9º B** (segunda) | **seg 30/11** | M1 | **dom 29/11** 🚨 |
-| 7º A, 7º B, 9º C | ter 01/12 | M1, M2, M3 | seg 30/11 |
-| 7º D | ter 01/12 | M1 | seg 30/11 |
-| 8º A, 8º B | qua 02/12 | M1, M2 e M3? (a aula de 04/11 não tem a missão registrada; se ninguém lembrar, entra a M3) | ter 01/12 |
-| 8º C | qua 02/12 | M1 | ter 01/12 |
-| 8º D | qua 02/12 | M1, M2 | ter 01/12 |
-| 6º A, 6º B | qui 03/12 | M1 a M4 | qua 02/12 |
-| 9º D | qui 03/12 | M1, M2 | qua 02/12 |
-(Correção de 28/11: o plano dizia 7º B e 9º D "M1 a M4"; o Diário mostra 7º B até a M3 e 9º D só M1 e M2.)
-- **📍 Situação em 28/11, 19h:** o modo 🚂 Trem da Revisão está NO AR no portal (regressão completa: 35 de 35). Vídeos das estações prontos com voz: 6º M1–M2, 7º M1–M3, 9º M1–M2; em produção: 9º M3, 8º M1–M3, 6º M3–M4. **Falta:** subir no YouTube (o professor escolhe os arquivos; o Claude preenche) e ligar os ids em `P.videosRevisao` (js/historia.js). Sem o vídeo cadastrado, a estação vai direto para as perguntas (funciona igual).
-- **✅ Decidido pelo professor (28/11, 17h12): 🚂 Trem da Revisão.** Cada parte é uma **estação** (uma por missão) e o trem só para nas estações que a turma visitou. Em cada estação: o trem chega e o personagem da missão desce → relembra os conceitos com visual → 🚨 pegadinha (o bonequinho cai no erro comum) → ⚡ desafio relâmpago com o fiscal e o relógio 3-2-1 (parecido com a prova, nunca igual) → carimbo no passaporte e "Onde eu uso isso?" → apito e o trem segue. Uns 2 a 3 min por parte. Rascunho em `ferramentas/video2d/rev-2026-6ano-m1` e peças em `ferramentas/video2d/revisao-2026/helpers-revisao.js`.
-- **✅ Decidido (28/11):** o verificador ganha uma **regra própria para "parte de revisão"** (menos cenas), com todas as outras exigências mantidas.
-- **✅ Decidido (28/11):** na aula de Revisão, a **leitura guiada** usa o **📚 Relembre de cada missão vista**, com a roleta e as Perguntas rápidas entre uma missão e outra (hoje o "Para começar" da revisão só explica como fazer). Aula: espera → vídeo (vinheta + estações) → leitura guiada → atividades (Relembre + Básico por missão; Desafio e Turbo misturados) → pódio e jogos.
-- **Onde guardar sem misturar com 2027:** o vídeo entra no mapa de vídeos da **apostila de 2026** (`informatica-Xano-4bim` → `rv`). As apostilas de 2027 têm ids próprios (`informatica-Xano-2027-…`), então não há como 2027 pegar a revisão de 2026. Título no YouTube e no portal: "🔁 Revisão · 4º bimestre 2026 · Xº ano (M1–M3)" ou "(M1–M4)". Cada turma mostra só a versão com as missões que ela viu. Anotar também em docs/VIDEOS-A-POSTAR.md.
-- **Ideia do professor (28/11): Revisão em partes.** Um mini vídeo por missão (Rev M1, Rev M2, Rev M3, Rev M4). Ao dar o play, o portal toca **a vinheta e, em seguida, só as partes das missões que aquela turma viu**, emendadas como se fossem um vídeo só, e sincronizadas na tela dos alunos. Resolve as versões M1–M3 / M1–M4 e as turmas que pularam missão.
-  - **Para esta semana (proposta do Claude):** as partes saem do nosso processo de vídeo 2D de sempre (mesma qualidade, mesma voz) e vão para o YouTube como vídeos curtos não listados; o portal já sabe sincronizar vídeo do YouTube na tela dos alunos, então falta só a emenda automática (playlist da turma) e a vinheta no começo.
-  - **Decidido pelo professor (28/11):** opção A (partes no YouTube, emendadas pelo portal); uma piscada curta entre as partes não tem problema. Regra de reaproveitamento em docs/PADRAO-VIDEOS-2D.md: nada de ano, bimestre ou turma dentro do vídeo.
-  - **Para o futuro:** as partes geradas no próprio navegador (desenho em canvas + áudio MP3, como a vinheta), mais leves e sem envio ao YouTube; exige refazer o motor de cenas em JavaScript para manter o padrão 2D.
-- **A confirmar com o professor:** (a) uma versão por conjunto de missões (M1–M3 e M1–M4) ou um vídeo só, com uma parte por missão, que pula a M4 para quem não viu; (b) ✅ resolvido: as turmas de segunda fazem a Revisão em 30/11. Falta só confirmar o que elas tiveram em 23/11, para ajustar o missoes4 do catálogo.
+**✅ 0º FEITO (28/11): 🚂 Trem da Revisão** (detalhes em ✅ Feito e em docs/PADRAO-DE-QUALIDADE.md). **Só falta:** subir os 3 vídeos do 6º (Estação M1, M2, M3), bloqueados pelo limite diário do YouTube, que estão em `Downloads\Trem-da-Revisao-FALTAM-SUBIR` no computador de casa. Há uma tarefa agendada para **dom 29/11, 19h50**, que avisa o professor; depois, ligar os ids em `P.videosRevisao["informatica-6ano-4bim"]`. Sem vídeo, a estação vai direto para as perguntas.
+- **⚠️ Para confirmar com o professor:** `calendarioRede.semAula` (dados/catalogo.js) marca **30/11 como dia sem aula**, mas a Revisão das turmas de segunda (6º C, 7º C, 9º A, 9º B) foi marcada para 30/11. Se 30/11 for feriado mesmo, elas vão para a prova (07/12) sem a aula de Revisão: decidir o que fazer (Trem da Revisão como abertura do dia da prova? estudo em casa?).
+- Missões que cada turma viu (pelo Diário, 28/11): 6º C, 7º C e 9º A: M1, M2 · 9º B: M1 · 7º A, 7º B, 9º C: M1–M3 · 7º D: M1 · 8º A, 8º B: M1–M3 (o M3 de 04/11 sem registro; ficou incluído) · 8º C: M1 · 8º D: M1, M2 · 6º A, 6º B: M1–M4 · 9º D: M1, M2. O `missoes4` das turmas de segunda foi corrigido no catálogo em 28/11.
 
 **🔴 1º: pronto até sex 04/12 (antes da semana de provas)**
 1. 📝 **Modo prova**: projetor com barra de título, horário final, relógio, cronômetro regressivo, contador "X de Y entregaram" e música lo-fi automática (umas 10 faixas novas, de licença livre ou feitas por nós, com a troca de música liberada); modos de fim "vai para casa" / "pode ficar", trocáveis a qualquer hora; avisos de 10 e de 5 min; "+5 minutos" para a turma ou para um aluno; no modo "pode ficar", só atividades silenciosas e individuais. Detalhes em 💡 Ideias.
@@ -63,6 +43,12 @@
 - **📋 Aba "Plano" no painel do professor:** mostrar esta lista (pendências, feito e ideias) para ele acompanhar pelo celular sem precisar perguntar.
 
 ## ✅ FEITO (o que sai das pendências vem para cá, com data; resumir por mês quando crescer)
+- **28/11/2026 — 🚂 Trem da Revisão (ideia do professor):**
+  - na Aula ao vivo da Revisão, cada missão vista é uma estação: vídeo "Rev Mx" → perguntas da missão (a partir dos termos, nunca do banco da prova) → próxima estação → 🏁 largada;
+  - 🤖 automático (padrão) ou ✋ manual; liga/desliga e ➖/➕ perguntas por estação (padrão 3), na Aula ao vivo; mapa da viagem numa linha (`🚂 M1 ━ M2 ━ 🏁`) e ⭐ pontos do aluno na barra;
+  - slide de pergunta com cara própria (amarelo, faixa "🤔 PERGUNTA!", som "pling-plong"), também na leitura guiada normal;
+  - 13 vídeos de estação no padrão 2D com o mundo do trem (`ferramentas/video2d/rev-2026-*`, peças em `revisao-2026/`), voz Gemini com crivo (US$ 0,98 no total), sons de trem 8 bits ("tchuc-tchuc" e "piuí"); 10 no YouTube (Não listado, playlist da série) e ligados em `P.videosRevisao`;
+  - verificador com regra própria das partes `rev-*`; conserto no narrar.py (troca aceita pelo crivo parava a montagem); teste `roteiro-trem.js`; regressão completa 35/35.
 - 28/11/2026: lobby "Arena Céu" na sala de espera; ⛪ Padre nas profissões; aba 🏫 Personagens da Escola JK (com a Célia pela foto nova); Etapa 0 do lobby multijogador (js/juntos.js + botão 🎉/🔕); memória do Claude enxugada (regras de vídeo em docs/PADRAO-VIDEOS-2D.md).
 
 ## 🔄 DEPOIS DA RENOVAÇÃO DO LIMITE (anotado em 26/11/2026, 17h, a pedido do professor) — LER PRIMEIRO
