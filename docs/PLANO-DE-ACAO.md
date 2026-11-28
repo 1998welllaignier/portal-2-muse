@@ -26,6 +26,13 @@ Ordem sugerida; cada item com o professor confirmando antes de construir. Detalh
 16. 🎮 Jogo do Byte com a cara da JK: esperar as fotos da escola; o professor vira protagonista e a equipe vira personagens.
 17. 👣 Trocar o aluno para o Passo a Passo na hora, pelo painel.
 
+## 💡 IDEIAS PARA O FUTURO (anotadas pelo professor; desenhar e aprovar antes de construir)
+- **📝 Dia de prova no projetor (28/11/2026):** no projetor, o **tempo para terminar** a prova (contagem regressiva grande) e uma **música calma, estilo lo-fi**, de licença livre ou feita por nós, nunca música com direitos autorais. Um **modo do que acontece quando o aluno termina**: "terminar e ir embora" OU "terminar e fazer alguma coisa" (jogos, digitação, leitura…), e o professor pode escolher **antes ou durante** a prova. Anotação dele: "cada um mostra uma coisa ao final da aula". Confirmar o sentido com ele: cada modo mostra uma tela diferente no fim, ou cada aluno mostra o que fez?
+- **📋 Aba "Plano" no painel do professor:** mostrar esta lista (pendências, feito e ideias) para ele acompanhar pelo celular sem precisar perguntar.
+
+## ✅ FEITO (o que sai das pendências vem para cá, com data; resumir por mês quando crescer)
+- 28/11/2026: lobby "Arena Céu" na sala de espera; ⛪ Padre nas profissões; aba 🏫 Personagens da Escola JK (com a Célia pela foto nova); Etapa 0 do lobby multijogador (js/juntos.js + botão 🎉/🔕); memória do Claude enxugada (regras de vídeo em docs/PADRAO-VIDEOS-2D.md).
+
 ## 🔄 DEPOIS DA RENOVAÇÃO DO LIMITE (anotado em 26/11/2026, 17h, a pedido do professor) — LER PRIMEIRO
 Tudo o que ficou combinado para depois da renovação. Fazer nesta ordem, um assunto de cada vez, com teste de regressão antes de publicar.
 
