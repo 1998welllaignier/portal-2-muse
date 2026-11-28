@@ -5,10 +5,10 @@ categorias por número de jogadores, tutorial pulável e tela cheia com Sair). E
 deixou a ordem a critério do Claude ("sigo o que você achar melhor").
 
 ## Decisão de publicação
-- Etapas 0 e 1 sobem juntas assim que estiverem prontas e testadas (o lobby vivo já anima a turma); as etapas 2 a 5 sobem de uma vez no fim.
+- A Etapa 0 subiu junto com a Célia nova (28/11), e por enquanto só aparece o botão 🎉/🔕 no painel; a Etapa 1 sobe quando ficar pronta; as etapas 2 a 5 sobem de uma vez no fim.
 - Fim de cada etapa: prints + vídeo curto para o professor aprovar antes de seguir.
 
-## Etapa 0: alicerce (como as telas conversam)
+## Etapa 0: alicerce (como as telas conversam) ✅ publicada em 28/11 (34 roteiros ok)
 - Regras do Firebase não mudam. O aluno só grava os próprios documentos e não lê os dos colegas.
 - **Aluno → painel:** o aluno grava os pedidos dele em `progresso/<aluno>_juntos` (`{ tipo: "juntos", turma, dia, fila: [{ id, ac, para, jogo, dados, em }] }`), com no máximo 20 itens; os antigos saem.
 - **Painel → todos:** o painel do professor, aberto na aba Aula (que já ouve todo o `progresso` da turma), valida cada pedido (limites, quem está na sala, de quem é a vez) e publica em `config/juntos_<turma>` (`{ dia, eventos: [últimos 40], partidas: { id: estado }, meta, liga }`).
