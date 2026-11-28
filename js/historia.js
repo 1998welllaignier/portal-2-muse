@@ -27,6 +27,10 @@
   // Ficam na apostila de 2026 (as de 2027 têm ids próprios, então um ano não pega a revisão do outro).
   // abertura: vídeo opcional de abertura da viagem; m1, m2…: "Rev M1", "Rev M2"… (js/palco.js monta as estações).
   P.videosRevisao = {
+    "informatica-6ano-4bim": { m4: "rl4azx0aOzY" },   // 28/11/2026 · M1–M3 entram depois (limite diário de envios do YouTube)
+    "informatica-7ano-4bim": { m1: "F8Okq-BWOTE", m2: "KiIzXUnjxfQ", m3: "zO0xwNI831I" },
+    "informatica-8ano-4bim": { m1: "zVcvHh6kh_A", m2: "YXfPQyGCrOw", m3: "PCRLIgLgNV0" },
+    "informatica-9ano-4bim": { m1: "ABdjaNmSZRM", m2: "pq71Qgszg5o", m3: "QGDadjvGYlc" }
   };
   P.videosMissao = {
     "informatica-6ano-4bim": { m1: "c6VL4LyYfoU", m2: "tewalJ_tQyA", m3: "8HyYA5FcGaQ", m4: ["hXc5rYZ3ZVA", { id: "t8OrHlUPoKE", nome: "🎞️ Versão anterior (sem vinheta)", sub: "o mesmo vídeo, sem a abertura em pixel art" }] },
