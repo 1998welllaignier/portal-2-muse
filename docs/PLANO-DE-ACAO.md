@@ -1,30 +1,28 @@
 # Plano de ação — Portal da Informática (combinado em 07/11/2026)
 
-## 📋 LISTA ÚNICA DE PENDÊNCIAS (28/11/2026, à tarde) — LER PRIMEIRO em toda conversa nova do projeto
-Ordem sugerida; cada item com o professor confirmando antes de construir. Detalhes nas seções abaixo.
+## 📋 LISTA ÚNICA DE PENDÊNCIAS (reorganizada em 28/11/2026 pelo calendário) — LER PRIMEIRO em toda conversa nova do projeto
+**Calendário que manda na ordem:** última semana de aulas antes das provas de 30/11 a 03/12; **provas de 07 a 11/12** (cada turma no seu dia); Conselho de Classe em 14/12; formatura do 9º em 15/12; aulas até 18/12 (a aula pós-prova de cada turma cai entre 14 e 17/12).
+**Regra:** toda funcionalidade nova nasce com o seu controle no painel (ligar, desligar e ajustar). As publicações que mexem na aula são feitas fora do horário de aula, com a regressão completa.
 
-**Em andamento**
-1. 🎮 Lobby multijogador, Etapa 1 (lobby vivo: figurinhas, toca aqui, comemoração, entrada em campo e meta da turma de 40/60/80 por aluno, mínimo 120); depois as Etapas 2 a 5 (docs/LOBBY-MULTIJOGADOR.md).
-2. 📊 Histórico de pódios e de "vezes rei" gravado no fim de cada aula, para o lobby mostrar números verdadeiros (faz parte da Etapa 1).
+**🔴 1º: pronto até sex 04/12 (antes da semana de provas)**
+1. 📝 **Modo prova**: projetor com barra de título, horário final, relógio, cronômetro regressivo, contador "X de Y entregaram" e música lo-fi automática (umas 10 faixas novas, de licença livre ou feitas por nós, com a troca de música liberada); modos de fim "vai para casa" / "pode ficar", trocáveis a qualquer hora; avisos de 10 e de 5 min; "+5 minutos" para a turma ou para um aluno; no modo "pode ficar", só atividades silenciosas e individuais. Detalhes em 💡 Ideias.
+2. 🧑‍🏫 **O professor revisa as questões das provas** (arquivo "Gabarito-Provas-4bim.md"; pendente desde 08/11). Lembrar ele.
 
-**Aguardando decisão ou aprovação do professor**
-3. 🟨🟥 Árbitro: aprovar a prévia do boneco (ele não gostou dos desenhos em pixel dele; refazer a partir da foto) e depois construir os cartões verde, amarelo e vermelho.
-4. ⌨️ Treino de digitação: relembrar e definir os níveis, os jogos e os recordes.
-5. 🃏 Cartas colecionáveis: definir as regras (raridades por conquista).
-6. 🔐 Login dos alunos: código de 4 dígitos OU data de nascimento, com confirmação tocando no próprio avatar (em stand-by).
-7. 🌟 Modo Helena: aprovar as telas da dupla com o Cartão da Helena.
-8. 🎬 Faixa "onde estou e o que vem depois" e slide de pergunta com cara e som próprios.
-9. 🎒 Encontro dos Agregados: 3 decisões pendentes.
-10. 🎨 Trocar as cores do portal (identidade visual nova), quando ele quiser.
-11. 🎞️ Estilo dos vídeos de 2027: Pixel Neon como padrão? Testar mais uma missão antes.
-12. 🧑‍🏫 O professor em pixel para os tutoriais (por enquanto, o Byte explica).
+**🟠 2º: pronto até dom 06/12 (a 1ª prova é em 07/12 e a nota sai no dia seguinte)**
+3. 📒 **Boletim no lobby**: ano e bimestre; nota da prova com a correção comentada, tarefas e nota final; libera sozinho à meia-noite do dia da prova; botões de segurar e de liberar antes.
 
-**Trabalho do Claude que já estava na fila**
-13. 🎬 Vídeos: subir para o YouTube e ligar no portal os 7 que estão prontos (6º b2 M2, M4–M8 · 7º M3); fila de voz Gemini; os que faltam do 3º bimestre (M4 de 7º, 8º e 9º) e todo o 4º bimestre de 2027.
-14. 🗓️ Editor de horários em ⚙️ Configurar (aprovado em 26/11).
-15. 🔐 Segurança: limite de tentativas no código, gabaritos fora dos arquivos públicos, conferir a visualização do professor, revisar as regras do Firestore; seção 6 (itens 2 a 10: leituras e cópia de segurança).
-16. 🎮 Jogo do Byte com a cara da JK: esperar as fotos da escola; o professor vira protagonista e a equipe vira personagens.
-17. 👣 Trocar o aluno para o Passo a Passo na hora, pelo painel.
+**🟡 3º: pronto até dom 13/12 (aulas pós-prova de 14 a 17/12)**
+4. 🧾 **Correção comentada da prova em leitura guiada**, com o índice de acerto da turma em cada questão (sem nomes); curta.
+
+**🟢 4º: depois das provas (14 a 18/12, a última semana, de festa)**
+5. 🎮 **Lobby multijogador, Etapa 1** (lobby vivo: figurinhas, toca aqui, comemoração, entrada em campo e meta da turma) e o histórico de pódios e de "vezes rei". A Etapa 0 já está no ar e não atrapalha nada parada; as Etapas 2 a 5 (os 21 jogos) ficam para janeiro e fevereiro.
+
+**🔵 Férias (jan/fev 2027), para o ano novo começar com tudo**
+6. 🔐 Login dos alunos (código OU data de nascimento) + segurança do site (tentativas de login, gabaritos fora dos arquivos públicos, regras do Firestore, cópia de segurança).
+7. 🗓️ Editor de horários em ⚙️ Configurar (os horários de 2027 mudam).
+8. 🎬 Vídeos: subir os 7 prontos para o YouTube, a fila de voz e os vídeos de 2027; decidir se o Pixel Neon vira o padrão.
+9. ⌨️ Treino de digitação · 🃏 Cartas colecionáveis · 🟨🟥 Árbitro (o professor em pixel refeito a partir da foto) · 🎮 Jogo do Byte com a cara da JK (esperar as fotos).
+10. 🌟 Modo Helena (aprovar as telas) · 🎬 faixa "onde estou" e slide de pergunta · 🎒 Agregados (3 decisões) · 👣 Passo a Passo na hora · 🎨 cores novas do portal · 📋 aba "Plano" no painel.
 
 ## 💡 IDEIAS PARA O FUTURO (anotadas pelo professor; desenhar e aprovar antes de construir)
 - **📝 Dia de prova no projetor (28/11/2026, explicado pelo professor):**

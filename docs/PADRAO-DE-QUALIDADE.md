@@ -893,3 +893,8 @@ O botão 🎮 Sala de jogos (o mesmo do 5º ano) aparece na lista de missões de
 - Regra de nomes (do professor): professor(a), diretor(a), coordenador(a) e secretário(a) levam o cargo; todas as outras funções usam "Tio" / "Tia".
 - Desenhos feitos a partir de fotos enviadas pelo professor, só como referência (as fotos não ficam no portal).
 - Profissões começam pelo ⛪ Padre (pedido do professor para um aluno do 6º ano).
+
+
+## 🎛️ Toda funcionalidade tem controle no painel (regra do professor, 28/11/2026)
+- Tudo o que for implementado nasce com um lugar no painel do professor para **ligar, desligar, ajustar e mudar manualmente** (modos, tempos, músicas, metas, liberações). Assim ele não precisa pedir ao Claude cada ajuste.
+- Os padrões vêm prontos e escolhidos ("padrão inteligente"), mas o professor sempre pode mudar.
