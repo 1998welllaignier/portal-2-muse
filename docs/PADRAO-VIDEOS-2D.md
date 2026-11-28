@@ -140,3 +140,16 @@ Antes de todo vídeo de missão: o Prof. Welington em pixel art (o do jogo Byte)
 - O verificador reprova qualquer texto que **encoste** no selo (antes só reprovava quando cobria mais de 15% do texto).
 - `palavra()` (lib.js) desvia sozinha do selo: desliza para a esquerda ou, se não couber, desce.
 - A placa do "MISSÃO CUMPRIDA!" foi para `rr(70, 92, 860, 112)`, com o texto em (500, 148), longe do selo.
+
+## 📌 Regras do professor sobre vídeos (trazidas da memória do Claude em 28/11/2026, para a memória ficar mais leve)
+Estas regras valem em toda conversa. A memória do Claude passou a apontar para esta seção.
+- Os slides foram substituídos por vídeos narrados das missões, um por missão, no padrão 2D (18/11/2026). Eles são projetados na sala (os PCs dos alunos não têm som) e ficam no painel do professor; quem estuda em casa assiste no portal.
+- Vinheta de abertura e de encerramento em todos os vídeos, com música baixinha; a de entrada é a de 10 s em pixel art com o professor, no estilo do jogo Byte (ferramentas/video2d/vinheta), desde 25/11/2026.
+- Voz: Gemini TTS (gemini-2.5-pro-tts, voz Charon), a mesma em todos os vídeos, com ajuste leve de tom por série (26/11/2026). As cenas se encaixam na voz, sem esticar nem alterar a voz; música de fundo baixinha em volume fixo; o nome do professor, com a série e as turmas, em destaque em todos os vídeos.
+- Narração um pouco mais animada onde couber, com surpresa e suspense nos momentos certos (direções de emoção entre colchetes, que a voz não lê) (26/11/2026).
+- Crivo da narração, sem deixar passar nada: transcrever e comparar com o texto. Um desvio pequeno e inofensivo é aceito e a legenda se ajusta (desde 27/11/2026). Mudou sentido, termo técnico, número ou nome: gerar de novo. Conferir os segundos e o custo (por segundo de áudio) e fiscalizar o gasto real no Google Cloud a cada lote.
+- Padrão de qualidade ("selo Tabajara", 09/11/2026): historinha problema → solução, câmera que entra nas coisas, profundidade, bonequinho que pisca, aponta e reage, conceito em letras grandes amarelas, etiquetas com seta, balões e o selo do professor. Abertura "digna de um Oscar": título e problema da aula com uma mini cena própria de cada missão, e o nome do professor em destaque. 3D descartado.
+- Pausa perceptível ao mudar de assunto; a legenda nunca cobre informação da cena; a legenda fica sincronizada com a voz ao milésimo.
+- Duração de até uns 16 min não é problema, desde que prenda a atenção. O vídeo "ultra explicado" é extra, só quando o professor pedir.
+- Nunca simplificar o padrão por conta própria: abaixo do padrão, refaz (mesmo que seja preciso refazer o áudio).
+- O professor não confere vídeo por vídeo: tudo passa pelo verificador (ferramentas/video2d/verificador.py), e se passar é só avisar e seguir.
