@@ -27,7 +27,12 @@ Ordem sugerida; cada item com o professor confirmando antes de construir. Detalh
 17. 👣 Trocar o aluno para o Passo a Passo na hora, pelo painel.
 
 ## 💡 IDEIAS PARA O FUTURO (anotadas pelo professor; desenhar e aprovar antes de construir)
-- **📝 Dia de prova no projetor (28/11/2026):** no projetor, o **tempo para terminar** a prova (contagem regressiva grande) e uma **música calma, estilo lo-fi**, de licença livre ou feita por nós, nunca música com direitos autorais. Um **modo do que acontece quando o aluno termina**: "terminar e ir embora" OU "terminar e fazer alguma coisa" (jogos, digitação, leitura…), e o professor pode escolher **antes ou durante** a prova. Anotação dele: "cada um mostra uma coisa ao final da aula". Confirmar o sentido com ele: cada modo mostra uma tela diferente no fim, ou cada aluno mostra o que fez?
+- **📝 Dia de prova no projetor (28/11/2026, explicado pelo professor):**
+  - **Projetor:** a barra de título de sempre (nome do professor, turma e informações da aula); **bem grandes:** o horário final para entregar, um relógio com a hora atual e um cronômetro regressivo; e uma **música lo-fi** para a concentração, de licença livre ou feita por nós.
+  - **Modo de fim de prova**, escolhido pelo professor no começo ou durante a aula, a qualquer momento:
+    - 🏠 **"Terminou, vai para casa"** (turma agitada): "Você finalizou a avaliação. Não precisa mexer em nada, deixe o computador como está e pode ir para casa."
+    - 🎮 **"Terminou, pode ficar"** (turma tranquila): "Você finalizou a prova. O professor permite que você fique mais um período, desde que não atrapalhe os colegas que ainda estão fazendo a avaliação."
+  - Sugestões do Claude, para ele aprovar: quantos já entregaram no projetor, só o número e sem nomes; avisos de 10 e de 5 minutos com um toque suave, com a música baixando; botão de volume e de liga/desliga da música; no modo "pode ficar", só atividades silenciosas e individuais, com as interações e os jogos em dupla desligados sozinhos durante a prova; botão "+5 minutos" para a turma toda ou para um aluno (tempo extra de quem precisa, AEE); ao trocar o modo, a mensagem de quem já terminou se atualiza na hora.
 - **📋 Aba "Plano" no painel do professor:** mostrar esta lista (pendências, feito e ideias) para ele acompanhar pelo celular sem precisar perguntar.
 
 ## ✅ FEITO (o que sai das pendências vem para cá, com data; resumir por mês quando crescer)
