@@ -43,7 +43,7 @@ _(nenhum: todos os áudios combinados chegaram)_
 
 ## 📌 Anotado em 25/11/2026 (combinados do professor)
 - **Vinheta de 10 s** (ferramentas/video2d/vinheta) em todos os vídeos de 2027 (regra) e, de 2026, só nos que ainda vão ser dados em aula. Levantamento no Registro das aulas do painel (25/11): de 2026 faltam só **6º ano M4** (6º A e 6º B, 26/11) e **9º ano M3** (9º D, 26/11). Subir de novo com vinheta (privado → revisão → não listado), trocar o link no portal e **deixar o vídeo antigo no canal** como link alternativo. Subir em lotes por dia (o YouTube tem limite diário que não divulga).
-- **🔁 Vídeo da Revisão:** a Revisão também é aula e pode ter vídeo. Como cada turma chega à Revisão com missões diferentes, **decidir e produzir só na semana da Revisão**, quando já se souber quais missões cada turma teve (sugestão: capítulos curtos por missão, que o portal toca conforme as missões dadas da turma).
+- ✅ (28/11, virou o 🚂 Trem da Revisão: uma estação de vídeo por missão) **🔁 Vídeo da Revisão:** a Revisão também é aula e pode ter vídeo. Como cada turma chega à Revisão com missões diferentes, **decidir e produzir só na semana da Revisão**, quando já se souber quais missões cada turma teve (sugestão: capítulos curtos por missão, que o portal toca conforme as missões dadas da turma).
 
 
 - ✅ 25/11/2026 (22h50): **6º M4** (https://youtu.be/hXc5rYZ3ZVA) e **9º M3** (https://youtu.be/ktBI5GZfEvo) de 2026 subidos **com a vinheta**, não listados, nas playlists do 4º bimestre 2026; trocados no portal (js/historia.js), com o vídeo antigo como "versão anterior". Regra nova do professor (25/11): passou no verificador → sobe direto como não listado e já troca no portal, avisando o que foi feito.
