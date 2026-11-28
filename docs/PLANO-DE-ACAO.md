@@ -1,5 +1,31 @@
 # Plano de ação — Portal da Informática (combinado em 07/11/2026)
 
+## 📋 LISTA ÚNICA DE PENDÊNCIAS (28/11/2026, à tarde) — LER PRIMEIRO em toda conversa nova do projeto
+Ordem sugerida; cada item com o professor confirmando antes de construir. Detalhes nas seções abaixo.
+
+**Em andamento**
+1. 🎮 Lobby multijogador, Etapa 1 (lobby vivo: figurinhas, toca aqui, comemoração, entrada em campo e meta da turma de 40/60/80 por aluno, mínimo 120); depois as Etapas 2 a 5 (docs/LOBBY-MULTIJOGADOR.md).
+2. 📊 Histórico de pódios e de "vezes rei" gravado no fim de cada aula, para o lobby mostrar números verdadeiros (faz parte da Etapa 1).
+
+**Aguardando decisão ou aprovação do professor**
+3. 🟨🟥 Árbitro: aprovar a prévia do boneco (ele não gostou dos desenhos em pixel dele; refazer a partir da foto) e depois construir os cartões verde, amarelo e vermelho.
+4. ⌨️ Treino de digitação: relembrar e definir os níveis, os jogos e os recordes.
+5. 🃏 Cartas colecionáveis: definir as regras (raridades por conquista).
+6. 🔐 Login dos alunos: código de 4 dígitos OU data de nascimento, com confirmação tocando no próprio avatar (em stand-by).
+7. 🌟 Modo Helena: aprovar as telas da dupla com o Cartão da Helena.
+8. 🎬 Faixa "onde estou e o que vem depois" e slide de pergunta com cara e som próprios.
+9. 🎒 Encontro dos Agregados: 3 decisões pendentes.
+10. 🎨 Trocar as cores do portal (identidade visual nova), quando ele quiser.
+11. 🎞️ Estilo dos vídeos de 2027: Pixel Neon como padrão? Testar mais uma missão antes.
+12. 🧑‍🏫 O professor em pixel para os tutoriais (por enquanto, o Byte explica).
+
+**Trabalho do Claude que já estava na fila**
+13. 🎬 Vídeos: subir para o YouTube e ligar no portal os 7 que estão prontos (6º b2 M2, M4–M8 · 7º M3); fila de voz Gemini; os que faltam do 3º bimestre (M4 de 7º, 8º e 9º) e todo o 4º bimestre de 2027.
+14. 🗓️ Editor de horários em ⚙️ Configurar (aprovado em 26/11).
+15. 🔐 Segurança: limite de tentativas no código, gabaritos fora dos arquivos públicos, conferir a visualização do professor, revisar as regras do Firestore; seção 6 (itens 2 a 10: leituras e cópia de segurança).
+16. 🎮 Jogo do Byte com a cara da JK: esperar as fotos da escola; o professor vira protagonista e a equipe vira personagens.
+17. 👣 Trocar o aluno para o Passo a Passo na hora, pelo painel.
+
 ## 🔄 DEPOIS DA RENOVAÇÃO DO LIMITE (anotado em 26/11/2026, 17h, a pedido do professor) — LER PRIMEIRO
 Tudo o que ficou combinado para depois da renovação. Fazer nesta ordem, um assunto de cada vez, com teste de regressão antes de publicar.
 
