@@ -15,6 +15,8 @@
 
 > ⭐ **Leia primeiro `docs/PADRAO-DE-QUALIDADE.md`**: a lista viva de tudo o que o professor já aprovou. Todo material novo segue tudo de lá, e **cada melhoria aprovada entra lá no mesmo dia** (regra de 11/11/2026).
 
+> 🔁 **Releia o padrão ANTES de propor qualquer design (regra do professor, 28/11/2026):** antes de propor um vídeo, uma tela, uma atividade ou um jogo, **releia** `docs/PADRAO-DE-QUALIDADE.md` (sobretudo o topo: edutretenimento, com um "mundo" próprio, personagens, humor e surpresa) e o padrão do tipo de material (vídeo: `docs/PADRAO-VIDEOS-2D.md`; ilustração: Regra de ouro 4). Isso vale mesmo no meio de uma conversa longa: numa conversa grande (ou compactada), o que fica "na cabeça" é o que se conversou por último, não tudo o que ficou definido (perda de contexto). Exemplo real: a Revisão em partes foi proposta como "programa de auditório", sem um mundo; a versão certa é o 🚂 Trem da Revisão.
+
 ## 1. O que é o projeto
 
 **Portal da Informática**: apostilas digitais interativas de Informática do

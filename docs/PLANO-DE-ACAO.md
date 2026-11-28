@@ -6,14 +6,21 @@
 **Regra:** toda funcionalidade nova nasce com o seu controle no painel (ligar, desligar e ajustar). As publicações que mexem na aula são feitas fora do horário de aula, com a regressão completa.
 
 **🚨 0º (MAIS URGENTE): vídeos da 🔁 Revisão do 4º bimestre de 2026**, feitos na própria semana, como combinado (sem versões antecipadas). A atividade de Revisão já existe e filtra só as missões que cada turma viu (14/11); falta o **vídeo**.
-| Turma | Dia da Revisão | Missões que entram | Vídeo pronto até |
+| Turma | Dia da Revisão | Partes (missões vistas, pelo Diário/Panorama em 28/11) | Vídeo pronto até |
 |---|---|---|---|
-| 7º A, 7º D, 9º C | ter 01/12 | M1, M2, M3 | **seg 30/11** |
-| 7º B | ter 01/12 | M1 a M4 | **seg 30/11** |
-| 8º A, B, C, D | qua 02/12 | M1 a M4 | ter 01/12 |
+| **6º C · 7º C · 9º A** (segunda) | **seg 30/11** | M1, M2 | **dom 29/11** 🚨 |
+| **9º B** (segunda) | **seg 30/11** | M1 | **dom 29/11** 🚨 |
+| 7º A, 7º B, 9º C | ter 01/12 | M1, M2, M3 | seg 30/11 |
+| 7º D | ter 01/12 | M1 | seg 30/11 |
+| 8º A, 8º B | qua 02/12 | M1, M2 e M3? (a aula de 04/11 não tem a missão registrada; se ninguém lembrar, entra a M3) | ter 01/12 |
+| 8º C | qua 02/12 | M1 | ter 01/12 |
+| 8º D | qua 02/12 | M1, M2 | ter 01/12 |
 | 6º A, 6º B | qui 03/12 | M1 a M4 | qua 02/12 |
-| 9º D | qui 03/12 | M1 a M4 | qua 02/12 |
-| **6º C, 7º C, 9º A, 9º B (segunda)** | **seg 30/11** (correção do professor em 28/11: a Revisão NÃO aconteceu em 23/11, ninguém fez revisão ainda; o catálogo marcava 23/11 por engano) | M1, M2 (confirmar o que foi dado em 23/11) | **dom 29/11** 🚨 |
+| 9º D | qui 03/12 | M1, M2 | qua 02/12 |
+(Correção de 28/11: o plano dizia 7º B e 9º D "M1 a M4"; o Diário mostra 7º B até a M3 e 9º D só M1 e M2.)
+- **✅ Decidido pelo professor (28/11, 17h12): 🚂 Trem da Revisão.** Cada parte é uma **estação** (uma por missão) e o trem só para nas estações que a turma visitou. Em cada estação: o trem chega e o personagem da missão desce → relembra os conceitos com visual → 🚨 pegadinha (o bonequinho cai no erro comum) → ⚡ desafio relâmpago com o fiscal e o relógio 3-2-1 (parecido com a prova, nunca igual) → carimbo no passaporte e "Onde eu uso isso?" → apito e o trem segue. Uns 2 a 3 min por parte. Rascunho em `ferramentas/video2d/rev-2026-6ano-m1` e peças em `ferramentas/video2d/revisao-2026/helpers-revisao.js`.
+- **✅ Decidido (28/11):** o verificador ganha uma **regra própria para "parte de revisão"** (menos cenas), com todas as outras exigências mantidas.
+- **✅ Decidido (28/11):** na aula de Revisão, a **leitura guiada** usa o **📚 Relembre de cada missão vista**, com a roleta e as Perguntas rápidas entre uma missão e outra (hoje o "Para começar" da revisão só explica como fazer). Aula: espera → vídeo (vinheta + estações) → leitura guiada → atividades (Relembre + Básico por missão; Desafio e Turbo misturados) → pódio e jogos.
 - **Onde guardar sem misturar com 2027:** o vídeo entra no mapa de vídeos da **apostila de 2026** (`informatica-Xano-4bim` → `rv`). As apostilas de 2027 têm ids próprios (`informatica-Xano-2027-…`), então não há como 2027 pegar a revisão de 2026. Título no YouTube e no portal: "🔁 Revisão · 4º bimestre 2026 · Xº ano (M1–M3)" ou "(M1–M4)". Cada turma mostra só a versão com as missões que ela viu. Anotar também em docs/VIDEOS-A-POSTAR.md.
 - **Ideia do professor (28/11): Revisão em partes.** Um mini vídeo por missão (Rev M1, Rev M2, Rev M3, Rev M4). Ao dar o play, o portal toca **a vinheta e, em seguida, só as partes das missões que aquela turma viu**, emendadas como se fossem um vídeo só, e sincronizadas na tela dos alunos. Resolve as versões M1–M3 / M1–M4 e as turmas que pularam missão.
   - **Para esta semana (proposta do Claude):** as partes saem do nosso processo de vídeo 2D de sempre (mesma qualidade, mesma voz) e vão para o YouTube como vídeos curtos não listados; o portal já sabe sincronizar vídeo do YouTube na tela dos alunos, então falta só a emenda automática (playlist da turma) e a vinheta no começo.
