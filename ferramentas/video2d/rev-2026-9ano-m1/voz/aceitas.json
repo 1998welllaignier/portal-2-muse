@@ -1,0 +1,22 @@
+[
+ {
+  "cena": 9,
+  "fala_antiga": "Onde eu uso isso? No aplicativo de mapas, nas sugestões de amizade das redes sociais e nas pastas do celular.",
+  "fala_nova": "Onde eu uso isso? No aplicativo de mapas, nas sugestões de amizade nas redes sociais e nas pastas do celular.",
+  "verdes": [
+   {
+    "ini": 67,
+    "fim": 70,
+    "novo": "nas",
+    "de": "das",
+    "para": "nas"
+   }
+  ],
+  "trocas": [
+   {
+    "de": "das",
+    "para": "nas"
+   }
+  ]
+ }
+]

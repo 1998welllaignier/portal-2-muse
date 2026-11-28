@@ -54,7 +54,9 @@ GANCHO = r"""
 """
 EMBRULHA = r"""
 (() => { const emb = (n, t) => { const f = window[n]; if (typeof f !== "function") return; window[n] = function () { window.__tag.push(t); try { return f.apply(this, arguments); } finally { window.__tag.pop(); } }; };
-  emb("legenda", "legenda"); emb("selo", "selo"); emb("chip", "chip"); emb("abertura", "abertura");
+  emb("legenda", "legenda"); emb("selo", "selo"); emb("chip", "chip"); emb("abertura", "abertura"); emb("aberturaTrem", "abertura");
+  // 🚂 partes da Revisão (28/11/2026): a abertura do trem conta como abertura() e a partida do trem como o cartão final do professor
+  [["aberturaTrem", "abertura"], ["fimTrem", "fimCartao"]].forEach(([n, k]) => { const f = window[n]; if (typeof f === "function") window[n] = function () { window.__ch[k] = 1; return f.apply(this, arguments); }; });
   ["camera", "palavra", "etiqueta", "seta", "setaCurva", "balao", "cumprida", "fimCartao", "abertura"].forEach(n => { const f = window[n]; if (typeof f === "function") { const f2 = window[n]; window[n] = function () { window.__ch[n] = 1; return f2.apply(this, arguments); }; } });
   ["boneco", "robozinho", "pessoa"].forEach(n => { const f = window[n]; if (typeof f === "function") window[n] = function () { window.__np++; return f.apply(this, arguments); }; });
   const r = window.render; window.render = function (t) { window.__ops = []; window.__tag = []; window.__np = 0; window.__ch = {}; return r(t); }; return true; })()
@@ -110,9 +112,12 @@ def dicionario():
 
 def apostila(pasta):
     m = re.match(r"2027-(\d)ano-(?:b(\d)-)?m(\d)", os.path.basename(pasta))
-    if not m: return None
-    serie, bim, mis = m.group(1), m.group(2) or "1", m.group(3)
-    arq = f"{RAIZ}/dados/conteudo/informatica-{serie}ano-2027-{bim}bim.js"
+    r26 = re.match(r"rev-2026-(\d)ano-m(\d)", os.path.basename(pasta))   # 🚂 parte da Revisão do 4º bim. 2026: confere com a missão da apostila de 2026
+    if not m and not r26: return None
+    if r26: serie, mis = r26.group(1), r26.group(2); arq = f"{RAIZ}/dados/conteudo/informatica-{serie}ano-4bim.js"
+    else:
+        serie, bim, mis = m.group(1), m.group(2) or "1", m.group(3)
+        arq = f"{RAIZ}/dados/conteudo/informatica-{serie}ano-2027-{bim}bim.js"
     if not os.path.exists(arq): return None
     js = "global.PORTAL={registrarConteudo:(n,d)=>{const m=d.missoes||d.modulos||[];const x=(m.find?m:Object.values(m)).find(o=>o.id==='m%s');console.log(JSON.stringify(x||null))}};require(%s)" % (mis, json.dumps(arq))
     r = subprocess.run(["node", "-e", js], capture_output=True, text=True)
@@ -125,6 +130,7 @@ async def verificar(pg, pasta, dic, extra_ok):
     await pg.evaluate(EMBRULHA)
     info = await pg.evaluate("""(()=>{const a=[0];DUR.forEach(d=>a.push(a[a.length-1]+d));return {ini:a, cenas:CENAS.map(c=>({chip:c.chip||'', fala:c.fala||'', leg:c.legenda||'', sfx:(c.sfx||[]).length, src:c.draw.toString()}))}})()""")
     ini, cenas = info["ini"], info["cenas"]; n = len(cenas); extra = "extra" in nome
+    rev = nome.startswith("rev-")   # 🚂 regra própria das partes da Revisão (aprovada pelo professor em 28/11/2026): parte curta, sem "Missão cumprida"; o resto do padrão vale igual
     # ---------- cenas e roteiro ----------
     c0 = cenas[0]["src"]
     meio = cenas[1:-1]
@@ -183,7 +189,7 @@ async def verificar(pg, pasta, dic, extra_ok):
     if fr("palavra") < .25: rel.append(("ERRO", f"poucas palavras-conceito amarelas: {round(fr('palavra')*100)}% das cenas (mínimo 25%)"))
     if (len(usa.get("etiqueta", set()) | usa.get("seta", set()) | usa.get("setaCurva", set()))) / meio_ < .15: rel.append(("AVISO", "poucas etiquetas/setas apontando"))
     if not usa.get("balao"): rel.append(("AVISO", "nenhum balão de fala"))
-    if not extra and not usa.get("cumprida"): rel.append(("AVISO", "sem “Missão cumprida”"))
+    if not extra and not rev and not usa.get("cumprida"): rel.append(("AVISO", "sem “Missão cumprida”"))
     fp = len([i for i in com_pers if 0 < i < n - 1]) / max(1, n - 2)
     if not any(i in com_pers for i in (1, 2, 3)): rel.append(("AVISO", "o começo não apresenta personagem/história (cenas 2 a 4)"))
     if fp < .3: rel.append(("ERRO", f"poucos personagens (bonequinhos/robô) em cena: {round(fp*100)}% das cenas (mínimo 30%)"))

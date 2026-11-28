@@ -1,0 +1,124 @@
+[
+ {
+  "cena": 0,
+  "arquivo": "00-b4e0ba1730.mp3",
+  "segundos": 5.4,
+  "pal_por_s": 1.67,
+  "crivo": "ok",
+  "dif": [],
+  "texto": "[animado] Trem da Revisão! Estação Missão 2: criptografia e ataques."
+ },
+ {
+  "cena": 1,
+  "arquivo": "01-1d44d5b45e.mp3",
+  "segundos": 10.2,
+  "pal_por_s": 2.45,
+  "crivo": "ok",
+  "dif": [],
+  "texto": "[suspense] Lembra da mensagem secreta da Lia para o Davi? [animado] Ela desceu nesta estação para relembrar como proteger uma mensagem e como se defender dos ataques."
+ },
+ {
+  "cena": 2,
+  "arquivo": "02-08d4eb7a7c.mp3",
+  "segundos": 11.3,
+  "pal_por_s": 2.3,
+  "crivo": "ok",
+  "dif": [],
+  "texto": "[explicando] Criptografar é transformar a mensagem para que só quem tem a chave consiga ler. A mensagem original é o texto claro; embaralhada, ela vira texto cifrado."
+ },
+ {
+  "cena": 3,
+  "arquivo": "03-61cd492860.mp3",
+  "segundos": 11.4,
+  "pal_por_s": 2.54,
+  "crivo": "DIFERENÇA",
+  "dif": [
+   {
+    "op": "delete",
+    "texto": "d casas",
+    "ouvido": ""
+   }
+  ],
+  "texto": "[explicando] Na cifra de César, cada letra anda um número fixo de casas no alfabeto. Com a chave três, o á vira dê. E a palavra oi vira érre, ele."
+ },
+ {
+  "cena": 4,
+  "arquivo": "04-cc20c83db5.mp3",
+  "segundos": 14.66,
+  "pal_por_s": 2.52,
+  "crivo": "ok",
+  "dif": [],
+  "texto": "[explicando] Testar todas as senhas, uma por uma, até acertar, é o ataque de força bruta. Por isso a senha longa protege: uma senha de quatro dígitos tem dez mil combinações; uma de seis dígitos tem um milhão."
+ },
+ {
+  "cena": 5,
+  "arquivo": "05-37df098c59.mp3",
+  "segundos": 16.92,
+  "pal_por_s": 2.54,
+  "crivo": "DIFERENÇA",
+  "dif": [
+   {
+    "op": "replace",
+    "texto": "rensomuer",
+    "ouvido": "ransomware"
+   },
+   {
+    "op": "replace",
+    "texto": "becap",
+    "ouvido": "backup"
+   }
+  ],
+  "texto": "[explicando] O rensomuér tranca os arquivos e pede dinheiro para devolvê-los: a melhor defesa é ter bécap, uma cópia de segurança. E a engenharia social engana a pessoa, e não o computador, como o fíchin, a mensagem falsa que pede a sua senha."
+ },
+ {
+  "cena": 6,
+  "arquivo": "06-379a6afa00.mp3",
+  "segundos": 11.54,
+  "pal_por_s": 2.34,
+  "crivo": "ok",
+  "dif": [],
+  "texto": "[explicando] Opa, pegadinha! A Lia disse que engenharia social é um programa que testa todas as senhas. Não! Isso é força bruta. Engenharia social é enganar a pessoa."
+ },
+ {
+  "cena": 7,
+  "arquivo": "07-b1219df99a.mp3",
+  "segundos": 10.63,
+  "pal_por_s": 1.98,
+  "crivo": "ok",
+  "dif": [],
+  "texto": "[explicando] Desafio relâmpago do fiscal! [suspense] Com a chave três, a letra bê vira qual letra? [explicando] Pense... três, dois, um! A letra ê!"
+ },
+ {
+  "cena": 8,
+  "arquivo": "08-cdc504c53b.mp3",
+  "segundos": 3.86,
+  "pal_por_s": 2.59,
+  "crivo": "ok",
+  "dif": [],
+  "texto": "[explicando] Carimbo no passaporte! Mais uma estação para a sua coleção."
+ },
+ {
+  "cena": 9,
+  "arquivo": "09-5831059099.mp3",
+  "segundos": 7.7,
+  "pal_por_s": 2.86,
+  "crivo": "DIFERENÇA",
+  "dif": [
+   {
+    "op": "replace",
+    "texto": "becap",
+    "ouvido": "backup"
+   }
+  ],
+  "texto": "[animado] Onde eu uso isso? Nas conversas com criptografia de ponta a ponta, no aplicativo do banco e no bécap dos seus arquivos."
+ },
+ {
+  "cena": 10,
+  "arquivo": "10-e6586f2f27.mp3",
+  "segundos": 7.58,
+  "pal_por_s": 2.24,
+  "crivo": "ok",
+  "dif": [],
+  "texto": "[animado] Estação Missão 2 revisada! E lembre: use o que aprendeu só para se proteger. Todos a bordo!"
+ }
+]

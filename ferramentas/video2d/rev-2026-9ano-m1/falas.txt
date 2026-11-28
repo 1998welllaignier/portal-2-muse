@@ -1,0 +1,21 @@
+Trem da Revisão! Estação Missão 1: grafos e árvores.
+
+Lembra da corrida do Davi até a praça? Ele desceu nesta estação para relembrar como o computador acha o melhor caminho.
+
+Um grafo tem pontos, chamados vértices, ligados por linhas, chamadas arestas. Cada esquina é um vértice, e cada rua é uma aresta.
+
+Cada aresta pode ter um peso: a distância, o tempo ou o custo. E o comprimento de um caminho é a soma dos pesos.
+
+Veja este exemplo. O caminho á, bê, dê soma quatro mais cinco: nove. O caminho á, cê, dê soma três mais três: seis. O mais curto é á, cê, dê.
+
+Uma árvore é um grafo sem ciclos, que começa na raiz e se divide até as folhas. As pastas do computador formam uma árvore. E, numa árvore de decisão, cada pergunta é de sim ou não, e cada folha é uma resposta.
+
+Opa, pegadinha! O Davi disse que o caminho com menos paradas é sempre o mais curto. Não! O mais curto é o que tem a menor soma dos pesos.
+
+Desafio relâmpago do fiscal! Um caminho tem os pesos cinco e cinco. O outro tem os pesos dois, dois e dois. Qual é o mais curto? Pense bem... O de três paradas, que soma seis!
+
+Carimbo no passaporte! Mais uma estação para a sua coleção.
+
+Onde eu uso isso? No aplicativo de mapas, nas sugestões de amizade nas redes sociais e nas pastas do celular.
+
+Estação Missão 1 revisada! Todos a bordo: o trem segue viagem!

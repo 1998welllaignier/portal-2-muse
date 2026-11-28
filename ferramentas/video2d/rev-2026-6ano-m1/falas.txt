@@ -1,0 +1,21 @@
+Trem da Revisão! Estação Missão 1: o computador e meus arquivos.
+
+Lembra da Ana, que perdeu o desenho porque fechou o programa sem salvar? Ela desceu nesta estação para relembrar tudo com a gente, bem rapidinho.
+
+O computador trabalha em três etapas: entrada, processamento e saída. Entrada é quando ele recebe informações, pelo teclado, pelo mouse ou pelo microfone. Processamento é o trabalho da CPU, o cérebro do computador. E saída é quando ele mostra o resultado, no monitor, na caixa de som ou na impressora.
+
+As peças que dá para tocar são o hardware. Os programas, como o navegador e os jogos, são o software.
+
+Para não perder o trabalho, salve! Escolha onde guardar, dê um nome e clique em Salvar, ou use Control mais S. Se fechar o programa sem salvar, você pode perder tudo.
+
+As pastas são como gavetas: servem para organizar os arquivos. E cada arquivo tem nome, tipo, tamanho e data. Essas informações sobre o arquivo se chamam metadados.
+
+Opa, pegadinha! A Ana disse que o monitor é entrada. Não! Ele só mostra o resultado, então é saída. Já o teclado é entrada, porque é por ele que você manda as informações.
+
+Desafio relâmpago do fiscal! O microfone é entrada ou saída? Pense... três, dois, um! Entrada! Ele recebe a sua voz.
+
+Carimbo no passaporte! Mais uma estação para a sua coleção.
+
+Onde eu uso isso? Toda foto que você tira no celular vira um arquivo, com nome, tamanho e data. E quando separa as fotos em álbuns, está organizando em pastas.
+
+Estação Missão 1 revisada! Todos a bordo: o trem segue viagem!

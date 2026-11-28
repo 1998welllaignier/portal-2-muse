@@ -23,6 +23,11 @@
   // 📺 vídeos das missões (com a voz), hospedados no canal do professor no YouTube (@professorwelllaignier),
   // NÃO LISTADOS e "conteúdo para crianças". Aparecem só no painel do professor (aba Aula), nunca para os alunos.
   // Para acrescentar um vídeo: apostila base → missão → id do YouTube (o que vem depois de youtu.be/).
+  // 🚂 TREM DA REVISÃO (28/11/2026): as partes da Revisão, uma por missão (estação), NÃO LISTADAS no YouTube.
+  // Ficam na apostila de 2026 (as de 2027 têm ids próprios, então um ano não pega a revisão do outro).
+  // abertura: vídeo opcional de abertura da viagem; m1, m2…: "Rev M1", "Rev M2"… (js/palco.js monta as estações).
+  P.videosRevisao = {
+  };
   P.videosMissao = {
     "informatica-6ano-4bim": { m1: "c6VL4LyYfoU", m2: "tewalJ_tQyA", m3: "8HyYA5FcGaQ", m4: ["hXc5rYZ3ZVA", { id: "t8OrHlUPoKE", nome: "🎞️ Versão anterior (sem vinheta)", sub: "o mesmo vídeo, sem a abertura em pixel art" }] },
     "informatica-7ano-4bim": { m1: ["H-I9rr3zvcA", { id: "CU1eC_bPv-w", nome: "🔌 Curiosidade: o cabo de rede por dentro", sub: "o que tem dentro do cabo da sala de informática", curiosidade: true }], m2: "GZV5XHt8ffQ", m3: "pXqdg8IYbMI", m4: "KZi4Yco_RwI" },

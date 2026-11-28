@@ -1,0 +1,21 @@
+Trem da Revisão! Estação Missão 1: redes e internet.
+
+Lembra do áudio do Léo, que chegou na casa da prima em um segundo? Ele desceu nesta estação para relembrar essa viagem com a gente.
+
+Uma rede é formada por aparelhos ligados para trocar informações. E a internet não é um único computador gigante: é uma rede de redes, com milhões de redes ligadas no mundo inteiro.
+
+Cada aparelho tem um endereço í pê, como o endereço de uma casa. O roteador mostra o caminho, como um carteiro. E os sites e os vídeos ficam guardados nos servidores.
+
+As mensagens não viajam inteiras: elas são divididas em pacotes numerados. Os pacotes podem chegar fora de ordem, e os números ajudam a montar tudo de novo.
+
+Para todos se entenderem, os aparelhos seguem protocolos: regras combinadas, como as regras de trânsito. E o cadeado com agá tê tê pê ésse no navegador mostra que a conexão é protegida.
+
+Opa, pegadinha! O Léo disse que o cadeado no navegador quer dizer conexão sem proteção. Não! O cadeado mostra que a conexão está protegida.
+
+Desafio relâmpago do fiscal! Quem mostra o caminho dos pacotes na rede: o servidor ou o roteador? Pense... três, dois, um! O roteador!
+
+Carimbo no passaporte! Mais uma estação para a sua coleção.
+
+Onde eu uso isso? Toda mensagem, todo vídeo e todo jogo online viaja pela internet em pacotes, seguindo protocolos.
+
+Estação Missão 1 revisada! Todos a bordo: o trem segue viagem!

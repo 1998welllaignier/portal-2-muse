@@ -174,7 +174,8 @@ if aceitas:
     print("🟢 TROCAS ACEITAS (o texto e a legenda agora mostram o que a voz falou):")
     for ac in aceitas: print(f"   cena {ac['cena']}: " + "; ".join(f'"{t["de"]}" → "{t["para"]}"' for t in ac["trocas"]))
 json.dump(rel, open(f"{pasta}/voz/crivo.json", "w"), ensure_ascii=False, indent=1)
-ruins = [r for r in rel if r["crivo"] != "ok"]; lentos = [r for r in rel if not (1.4 <= r["pal_por_s"] <= 3.6)]
+# "ok (🟢 aceito)" também é ok (conserto de 28/11/2026: antes a troca aceita parava a montagem)
+ruins = [r for r in rel if not str(r["crivo"]).startswith("ok")]; lentos = [r for r in rel if not (1.4 <= r["pal_por_s"] <= 3.6)]
 if lentos: print("⚠️ velocidade fora da faixa (1,4 a 3,6 palavras/s):", [(r["cena"], r["pal_por_s"]) for r in lentos])
 if ruins: print("⛔ CRIVO: cenas com diferença depois de 3 tentativas:", [r["cena"] for r in ruins]); sys.exit(4)
 # junta as cenas com 0,3 s de silêncio entre elas; os cortes são esses silêncios (finalizar.py ainda põe 0,9 s de respiro)

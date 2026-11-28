@@ -88,6 +88,18 @@ def fx(tipo):
         for k, m in enumerate((72, 76, 79, 84)):
             t = tt(.5); x = np.sin(2 * np.pi * nota(m) * t) * np.exp(-t * 6) * .22; s = int(k * .09 * SR); out[s:s + len(x)] += x
         return out
+    # 🚂 Trem da Revisão (28/11/2026, pedido do professor): sons de trem em 8 bits (onda quadrada, como videogame antigo)
+    if tipo == "piui":   # apito "piuí!": duas notas quadradas, a segunda sobe
+        out = []
+        for m, d in ((81, .22), (85, .5)):
+            t = tt(d); f = nota(m) * (1 + .015 * np.sin(2 * np.pi * 6 * t)); x = np.sign(np.sin(2 * np.pi * np.cumsum(f) / SR)) * env(len(t), .01, .12) * .16; out.append(x); out.append(np.zeros(int(SR * .04)))
+        return np.concatenate(out)
+    if tipo in ("tchuc", "tchuc-sai"):   # "tchuc-tchuc" do trem andando: batidas de ruído 8 bits, freando (chega) ou acelerando (sai)
+        n = 10; gaps = np.linspace(.12, .3, n) if tipo == "tchuc" else np.linspace(.3, .1, n); out = np.zeros(int(SR * (gaps.sum() + .3))); pos = 0.0
+        for k, g in enumerate(gaps):
+            b = np.sign(rng.standard_normal(int(SR * .06))) * np.exp(-tt(.06) * 45) * (.22 if k % 2 == 0 else .14); b = lp(b, 2500)
+            s0 = int(pos * SR); out[s0:s0 + len(b)] += b; pos += g
+        return out
     return np.zeros(10)
 
 if __name__ == "__main__":

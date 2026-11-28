@@ -1,0 +1,101 @@
+[
+ {
+  "cena": 0,
+  "arquivo": "00-b4e031570b.mp3",
+  "segundos": 4.82,
+  "pal_por_s": 1.45,
+  "crivo": "ok",
+  "dif": [],
+  "texto": "[animado] Trem da Revisão! Estação Missão 2: algoritmos."
+ },
+ {
+  "cena": 1,
+  "arquivo": "01-13d44b3ee8.mp3",
+  "segundos": 8.4,
+  "pal_por_s": 2.5,
+  "crivo": "ok",
+  "dif": [],
+  "texto": "[suspense] Lembra da festa surpresa da turma da Ana? [animado] Ela desceu nesta estação para relembrar as quatro ideias que deixaram tudo pronto."
+ },
+ {
+  "cena": 2,
+  "arquivo": "02-67409ce6bb.mp3",
+  "segundos": 11.16,
+  "pal_por_s": 1.88,
+  "crivo": "ok",
+  "dif": [],
+  "texto": "[explicando] A primeira é a decomposição: dividir um problema grande em partes menores, mais fáceis de resolver. Convites, comida, música e decoração."
+ },
+ {
+  "cena": 3,
+  "arquivo": "03-3b21a28dad.mp3",
+  "segundos": 12.07,
+  "pal_por_s": 2.15,
+  "crivo": "ok",
+  "dif": [],
+  "texto": "[explicando] A segunda é a lista. Os dados ficam em ordem, e cada item ocupa uma posição. Na posição um, o bolo; na posição dois, os balões."
+ },
+ {
+  "cena": 4,
+  "arquivo": "04-1db6ffb7b1.mp3",
+  "segundos": 9.74,
+  "pal_por_s": 2.46,
+  "crivo": "ok",
+  "dif": [],
+  "texto": "[explicando] A terceira é o reúso. Você dá um nome a um bloco de passos, como desenhar casa, e usa quantas vezes quiser, sem reescrever."
+ },
+ {
+  "cena": 5,
+  "arquivo": "05-1bd2041c44.mp3",
+  "segundos": 10.46,
+  "pal_por_s": 2.48,
+  "crivo": "ok",
+  "dif": [],
+  "texto": "[explicando] A quarta é a depuração. Um erro no algoritmo se chama bug. Depurar é procurar e corrigir o erro. E, depois de corrigir, teste de novo!"
+ },
+ {
+  "cena": 6,
+  "arquivo": "06-cf9ae3b127.mp3",
+  "segundos": 11.16,
+  "pal_por_s": 2.51,
+  "crivo": "ok",
+  "dif": [],
+  "texto": "[explicando] Opa, pegadinha! A Ana disse que reúso é escrever a mesma parte várias vezes. Não! No reúso, você escreve uma vez, dá um nome e usa de novo."
+ },
+ {
+  "cena": 7,
+  "arquivo": "07-dd8f72fb3e.mp3",
+  "segundos": 17.52,
+  "pal_por_s": 1.43,
+  "crivo": "ok",
+  "dif": [],
+  "texto": "[explicando] Desafio relâmpago do fiscal! A casinha saiu de cabeça para baixo. [suspense] Procurar e corrigir esse erro é decomposição ou depuração? [explicando] Pense... três, dois, um! Depuração!"
+ },
+ {
+  "cena": 8,
+  "arquivo": "08-ef9eaa825a.mp3",
+  "segundos": 4.32,
+  "pal_por_s": 2.31,
+  "crivo": "ok",
+  "dif": [],
+  "texto": "[explicando] Carimbo no passaporte! Mais uma estação para a sua coleção."
+ },
+ {
+  "cena": 9,
+  "arquivo": "09-06002bfcf6.mp3",
+  "segundos": 8.66,
+  "pal_por_s": 2.89,
+  "crivo": "ok",
+  "dif": [],
+  "texto": "[animado] Onde eu uso isso? Ao dividir as tarefas de um trabalho em grupo, na lista de compras e quando você revisa uma redação procurando erros."
+ },
+ {
+  "cena": 10,
+  "arquivo": "10-289eb6bbd1.mp3",
+  "segundos": 5.71,
+  "pal_por_s": 1.93,
+  "crivo": "ok",
+  "dif": [],
+  "texto": "[animado] Estação Missão 2 revisada! Todos a bordo: o trem segue viagem!"
+ }
+]

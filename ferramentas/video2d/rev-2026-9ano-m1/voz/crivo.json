@@ -1,0 +1,101 @@
+[
+ {
+  "cena": 0,
+  "arquivo": "00-a80edec2ad.mp3",
+  "segundos": 4.58,
+  "pal_por_s": 1.96,
+  "crivo": "ok",
+  "dif": [],
+  "texto": "[animado] Trem da Revisão! Estação Missão 1: grafos e árvores."
+ },
+ {
+  "cena": 1,
+  "arquivo": "01-80bfeae5ff.mp3",
+  "segundos": 8.35,
+  "pal_por_s": 2.51,
+  "crivo": "ok",
+  "dif": [],
+  "texto": "[suspense] Lembra da corrida do Davi até a praça? [animado] Ele desceu nesta estação para relembrar como o computador acha o melhor caminho."
+ },
+ {
+  "cena": 2,
+  "arquivo": "02-fe3e9072e5.mp3",
+  "segundos": 9.62,
+  "pal_por_s": 2.29,
+  "crivo": "ok",
+  "dif": [],
+  "texto": "[explicando] Um grafo tem pontos, chamados vértices, ligados por linhas, chamadas arestas. Cada esquina é um vértice, e cada rua é uma aresta."
+ },
+ {
+  "cena": 3,
+  "arquivo": "03-21de44b730.mp3",
+  "segundos": 9.96,
+  "pal_por_s": 2.41,
+  "crivo": "ok",
+  "dif": [],
+  "texto": "[explicando] Cada aresta pode ter um peso: a distância, o tempo ou o custo. E o comprimento de um caminho é a soma dos pesos."
+ },
+ {
+  "cena": 4,
+  "arquivo": "04-0b456910ab.mp3",
+  "segundos": 18.48,
+  "pal_por_s": 1.62,
+  "crivo": "ok",
+  "dif": [],
+  "texto": "[explicando] Veja este exemplo. O caminho á, bê, dê soma quatro mais cinco: nove. O caminho á, cê, dê soma três mais três: seis. O mais curto é á, cê, dê."
+ },
+ {
+  "cena": 5,
+  "arquivo": "05-974fd8057e.mp3",
+  "segundos": 15.55,
+  "pal_por_s": 2.7,
+  "crivo": "ok",
+  "dif": [],
+  "texto": "[explicando] Uma árvore é um grafo sem ciclos, que começa na raiz e se divide até as folhas. As pastas do computador formam uma árvore. E, numa árvore de decisão, cada pergunta é de sim ou não, e cada folha é uma resposta."
+ },
+ {
+  "cena": 6,
+  "arquivo": "06-c928fb6083.mp3",
+  "segundos": 11.71,
+  "pal_por_s": 2.48,
+  "crivo": "ok",
+  "dif": [],
+  "texto": "[explicando] Opa, pegadinha! O Davi disse que o caminho com menos paradas é sempre o mais curto. Não! O mais curto é o que tem a menor soma dos pesos."
+ },
+ {
+  "cena": 7,
+  "arquivo": "07-8ba866d262.mp3",
+  "segundos": 17.4,
+  "pal_por_s": 2.01,
+  "crivo": "ok",
+  "dif": [],
+  "texto": "[explicando] Desafio relâmpago do fiscal! Um caminho tem os pesos cinco e cinco. O outro tem os pesos dois, dois e dois. [suspense] Qual é o mais curto? [explicando] Pense bem... O de três paradas, que soma seis!"
+ },
+ {
+  "cena": 8,
+  "arquivo": "08-cdc504c53b.mp3",
+  "segundos": 4.39,
+  "pal_por_s": 2.28,
+  "crivo": "ok",
+  "dif": [],
+  "texto": "[explicando] Carimbo no passaporte! Mais uma estação para a sua coleção."
+ },
+ {
+  "cena": 9,
+  "arquivo": "09-73c3143c0d.mp3",
+  "segundos": 9.02,
+  "pal_por_s": 2.22,
+  "crivo": "ok",
+  "dif": [],
+  "texto": "[animado] Onde eu uso isso? No aplicativo de mapas, nas sugestões de amizade nas redes sociais e nas pastas do celular."
+ },
+ {
+  "cena": 10,
+  "arquivo": "10-b0876a7df3.mp3",
+  "segundos": 5.04,
+  "pal_por_s": 2.18,
+  "crivo": "ok",
+  "dif": [],
+  "texto": "[animado] Estação Missão 1 revisada! Todos a bordo: o trem segue viagem!"
+ }
+]

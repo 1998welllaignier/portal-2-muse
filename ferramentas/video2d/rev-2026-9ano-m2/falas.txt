@@ -1,0 +1,21 @@
+Trem da Revisão! Estação Missão 2: criptografia e ataques.
+
+Lembra da mensagem secreta da Lia para o Davi? Ela desceu nesta estação para relembrar como proteger uma mensagem e como se defender dos ataques.
+
+Criptografar é transformar a mensagem para que só quem tem a chave consiga ler. A mensagem original é o texto claro; embaralhada, ela vira texto cifrado.
+
+Na cifra de César, cada letra anda no alfabeto sempre o mesmo número de casas. Com a chave três, o á vira dê. E a palavra oi vira érre, ele.
+
+Testar todas as senhas, uma por uma, até acertar, é o ataque de força bruta. Por isso a senha longa protege: uma senha com quatro números tem dez mil combinações; com seis números, tem um milhão.
+
+O ransomware tranca os arquivos e pede dinheiro para devolvê-los: a melhor defesa é ter backup, uma cópia de segurança. E a engenharia social engana a pessoa, e não o computador, como o phishing, a mensagem falsa que pede a sua senha.
+
+Opa, pegadinha! A Lia disse que engenharia social é um programa que testa todas as senhas. Não! Isso é força bruta. Engenharia social é enganar a pessoa.
+
+Desafio relâmpago do fiscal! Com a chave três, a letra bê vira qual letra? Pense... três, dois, um! A letra ê!
+
+Carimbo no passaporte! Mais uma estação para a sua coleção.
+
+Onde eu uso isso? Nas conversas com criptografia de ponta a ponta, no aplicativo do banco e no backup dos seus arquivos.
+
+Estação Missão 2 revisada! E lembre: use o que aprendeu só para se proteger. Todos a bordo!

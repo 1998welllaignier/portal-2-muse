@@ -1,0 +1,21 @@
+Trem da Revisão! Estação Missão 2: algoritmos.
+
+Lembra da festa surpresa da turma da Ana? Ela desceu nesta estação para relembrar as quatro ideias que deixaram tudo pronto.
+
+A primeira é a decomposição: dividir um problema grande em partes menores, mais fáceis de resolver. Convites, comida, música e decoração.
+
+A segunda é a lista. Os dados ficam em ordem, e cada item ocupa uma posição. Na posição um, o bolo; na posição dois, os balões.
+
+A terceira é o reúso. Você dá um nome a um bloco de passos, como desenhar casa, e usa quantas vezes quiser, sem reescrever.
+
+A quarta é a depuração. Um erro no algoritmo se chama bug. Depurar é procurar e corrigir o erro. E, depois de corrigir, teste de novo!
+
+Opa, pegadinha! A Ana disse que reúso é escrever a mesma parte várias vezes. Não! No reúso, você escreve uma vez, dá um nome e usa de novo.
+
+Desafio relâmpago do fiscal! A casinha saiu de cabeça para baixo. Procurar e corrigir esse erro é decomposição ou depuração? Pense... três, dois, um! Depuração!
+
+Carimbo no passaporte! Mais uma estação para a sua coleção.
+
+Onde eu uso isso? Ao dividir as tarefas de um trabalho em grupo, na lista de compras e quando você revisa uma redação procurando erros.
+
+Estação Missão 2 revisada! Todos a bordo: o trem segue viagem!

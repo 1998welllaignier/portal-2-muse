@@ -1,0 +1,101 @@
+[
+ {
+  "cena": 0,
+  "arquivo": "00-cf400fbf7d.mp3",
+  "segundos": 4.58,
+  "pal_por_s": 2.4,
+  "crivo": "ok",
+  "dif": [],
+  "texto": "[animado] Trem da Revisão! Estação Missão 1: o computador e meus arquivos."
+ },
+ {
+  "cena": 1,
+  "arquivo": "01-473fbe88d5.mp3",
+  "segundos": 8.78,
+  "pal_por_s": 2.85,
+  "crivo": "ok",
+  "dif": [],
+  "texto": "[suspense] Lembra da Ana, que perdeu o desenho porque fechou o programa sem salvar? [animado] Ela desceu nesta estação para relembrar tudo com a gente, bem rapidinho."
+ },
+ {
+  "cena": 2,
+  "arquivo": "02-e16bc07fbd.mp3",
+  "segundos": 24.62,
+  "pal_por_s": 2.03,
+  "crivo": "ok",
+  "dif": [],
+  "texto": "[explicando] O computador trabalha em três etapas: entrada, processamento e saída. Entrada é quando ele recebe informações, pelo teclado, pelo mouse ou pelo microfone. Processamento é o trabalho da CPU, o cérebro do computador. E saída é quando ele mostra o resultado, no monitor, na caixa de som ou na impressora."
+ },
+ {
+  "cena": 3,
+  "arquivo": "03-bbc8c7bcf9.mp3",
+  "segundos": 6.79,
+  "pal_por_s": 2.94,
+  "crivo": "ok",
+  "dif": [],
+  "texto": "[explicando] As peças que dá para tocar são o hardware. Os programas, como o navegador e os jogos, são o software."
+ },
+ {
+  "cena": 4,
+  "arquivo": "04-f22649f9fd.mp3",
+  "segundos": 13.94,
+  "pal_por_s": 2.22,
+  "crivo": "ok",
+  "dif": [],
+  "texto": "[explicando] Para não perder o trabalho, salve! Escolha onde guardar, dê um nome e clique em Salvar, ou use Control mais S. Se fechar o programa sem salvar, você pode perder tudo."
+ },
+ {
+  "cena": 5,
+  "arquivo": "05-4b2342984d.mp3",
+  "segundos": 14.47,
+  "pal_por_s": 1.87,
+  "crivo": "ok",
+  "dif": [],
+  "texto": "[explicando] As pastas são como gavetas: servem para organizar os arquivos. E cada arquivo tem nome, tipo, tamanho e data. Essas informações sobre o arquivo se chamam metadados."
+ },
+ {
+  "cena": 6,
+  "arquivo": "06-85554cd2c6.mp3",
+  "segundos": 13.51,
+  "pal_por_s": 2.44,
+  "crivo": "ok",
+  "dif": [],
+  "texto": "[explicando] Opa, pegadinha! A Ana disse que o monitor é entrada. Não! Ele só mostra o resultado, então é saída. Já o teclado é entrada, porque é por ele que você manda as informações."
+ },
+ {
+  "cena": 7,
+  "arquivo": "07-138c2539a1.mp3",
+  "segundos": 14.76,
+  "pal_por_s": 1.36,
+  "crivo": "ok",
+  "dif": [],
+  "texto": "[explicando] Desafio relâmpago do fiscal! [suspense] O microfone é entrada ou saída? [explicando] Pense... três, dois, um! Entrada! Ele recebe a sua voz."
+ },
+ {
+  "cena": 8,
+  "arquivo": "08-46b546a107.mp3",
+  "segundos": 4.15,
+  "pal_por_s": 2.41,
+  "crivo": "ok",
+  "dif": [],
+  "texto": "[explicando] Carimbo no passaporte! Mais uma estação para a sua coleção."
+ },
+ {
+  "cena": 9,
+  "arquivo": "09-29d50f70b9.mp3",
+  "segundos": 12.0,
+  "pal_por_s": 2.5,
+  "crivo": "ok",
+  "dif": [],
+  "texto": "[animado] Onde eu uso isso? Toda foto que você tira no celular vira um arquivo, com nome, tamanho e data. E quando separa as fotos em álbuns, está organizando em pastas."
+ },
+ {
+  "cena": 10,
+  "arquivo": "10-68cf8731a8.mp3",
+  "segundos": 5.95,
+  "pal_por_s": 1.85,
+  "crivo": "ok",
+  "dif": [],
+  "texto": "[animado] Estação Missão 1 revisada! Todos a bordo: o trem segue viagem!"
+ }
+]

@@ -117,3 +117,7 @@ ibge
 gov
 feed
 mail
+bâg
+bécap
+fíchin
+rensomuér

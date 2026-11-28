@@ -1,0 +1,21 @@
+Trem da Revisão! Estação Missão 2: algoritmos.
+
+Lembra do robozinho da Duda, que ficou parado quando ela disse só: vai lá? Ela desceu nesta estação para relembrar como ele chegou à estrela.
+
+Algoritmo é uma sequência de passos, em ordem, para resolver um problema. Uma receita de bolo é um algoritmo. E a ordem importa: se os passos trocarem de lugar, dá errado!
+
+São três tipos de instrução. A primeira é a sequência: um passo depois do outro. Ande, vire, ande.
+
+A repetição faz um passo acontecer várias vezes. Em vez de ande, ande, ande, ande, escreva: repita quatro vezes, ande. O algoritmo fica mais curto e faz a mesma coisa.
+
+E a seleção escolhe um caminho: se a porta estiver aberta, então passe; senão, abra a porta. A pergunta é a condição, e a resposta só pode ser sim ou não.
+
+Opa, pegadinha! A Duda disse que repetir passos deixa o algoritmo mais longo. Não! A repetição deixa o algoritmo mais curto, e ele faz a mesma coisa.
+
+Desafio relâmpago do fiscal! O despertador que toca todo dia, na mesma hora, é sequência, repetição ou seleção? Pense... três, dois, um! Repetição!
+
+Carimbo no passaporte! Mais uma estação para a sua coleção.
+
+Onde eu uso isso? Na receita de bolo, no despertador que toca todo dia e na senha do celular: se estiver certa, abre; senão, mostra erro.
+
+Estação Missão 2 revisada! Todos a bordo: o trem segue viagem!

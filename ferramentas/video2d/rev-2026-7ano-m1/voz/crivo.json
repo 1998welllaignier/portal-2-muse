@@ -1,0 +1,101 @@
+[
+ {
+  "cena": 0,
+  "arquivo": "00-646cc8bc7b.mp3",
+  "segundos": 4.7,
+  "pal_por_s": 1.91,
+  "crivo": "ok",
+  "dif": [],
+  "texto": "[animado] Trem da Revisão! Estação Missão 1: redes e internet."
+ },
+ {
+  "cena": 1,
+  "arquivo": "01-9c15e95903.mp3",
+  "segundos": 8.42,
+  "pal_por_s": 2.97,
+  "crivo": "ok",
+  "dif": [],
+  "texto": "[suspense] Lembra do áudio do Léo, que chegou na casa da prima em um segundo? [animado] Ele desceu nesta estação para relembrar essa viagem com a gente."
+ },
+ {
+  "cena": 2,
+  "arquivo": "02-cfcde9562a.mp3",
+  "segundos": 13.15,
+  "pal_por_s": 2.43,
+  "crivo": "ok",
+  "dif": [],
+  "texto": "[explicando] Uma rede é formada por aparelhos ligados para trocar informações. E a internet não é um único computador gigante: é uma rede de redes, com milhões de redes ligadas no mundo inteiro."
+ },
+ {
+  "cena": 3,
+  "arquivo": "03-bf753b23e9.mp3",
+  "segundos": 12.07,
+  "pal_por_s": 2.57,
+  "crivo": "ok",
+  "dif": [],
+  "texto": "[explicando] Cada aparelho tem um endereço í pê, como o endereço de uma casa. O roteador mostra o caminho, como um carteiro. E os sites e os vídeos ficam guardados nos servidores."
+ },
+ {
+  "cena": 4,
+  "arquivo": "04-3562c81c41.mp3",
+  "segundos": 11.66,
+  "pal_por_s": 2.31,
+  "crivo": "ok",
+  "dif": [],
+  "texto": "[explicando] As mensagens não viajam inteiras: elas são divididas em pacotes numerados. Os pacotes podem chegar fora de ordem, e os números ajudam a montar tudo de novo."
+ },
+ {
+  "cena": 5,
+  "arquivo": "05-10c1f9d8ec.mp3",
+  "segundos": 13.58,
+  "pal_por_s": 2.36,
+  "crivo": "ok",
+  "dif": [],
+  "texto": "[explicando] Para todos se entenderem, os aparelhos seguem protocolos: regras combinadas, como as regras de trânsito. E o cadeado com agá tê tê pê ésse no navegador mostra que a conexão é protegida."
+ },
+ {
+  "cena": 6,
+  "arquivo": "06-c9f6ea8529.mp3",
+  "segundos": 12.62,
+  "pal_por_s": 1.9,
+  "crivo": "ok",
+  "dif": [],
+  "texto": "[explicando] Opa, pegadinha! O Léo disse que o cadeado no navegador quer dizer conexão sem proteção. Não! O cadeado mostra que a conexão está protegida."
+ },
+ {
+  "cena": 7,
+  "arquivo": "07-12709a4bbb.mp3",
+  "segundos": 12.31,
+  "pal_por_s": 1.87,
+  "crivo": "ok",
+  "dif": [],
+  "texto": "[explicando] Desafio relâmpago do fiscal! [suspense] Quem mostra o caminho dos pacotes na rede: o servidor ou o roteador? [explicando] Pense... três, dois, um! O roteador!"
+ },
+ {
+  "cena": 8,
+  "arquivo": "08-ef9eaa825a.mp3",
+  "segundos": 4.15,
+  "pal_por_s": 2.41,
+  "crivo": "ok",
+  "dif": [],
+  "texto": "[explicando] Carimbo no passaporte! Mais uma estação para a sua coleção."
+ },
+ {
+  "cena": 9,
+  "arquivo": "09-2711ccd92b.mp3",
+  "segundos": 9.12,
+  "pal_por_s": 2.08,
+  "crivo": "ok",
+  "dif": [],
+  "texto": "[animado] Onde eu uso isso? Toda mensagem, todo vídeo e todo jogo online viaja pela internet em pacotes, seguindo protocolos."
+ },
+ {
+  "cena": 10,
+  "arquivo": "10-c4a979c9ff.mp3",
+  "segundos": 5.23,
+  "pal_por_s": 2.1,
+  "crivo": "ok",
+  "dif": [],
+  "texto": "[animado] Estação Missão 1 revisada! Todos a bordo: o trem segue viagem!"
+ }
+]

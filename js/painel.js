@@ -572,9 +572,10 @@
     if (qual === "roleta") rol();
     else { const hjL = await missaoDeHoje(t); const aidL = hjL.aid || (cat().apostilas.find(a => a.serie === t.serie.id && P.doPeriodo(a) && !a.oculta && !a.trilha) || {}).id;
       const midL = hjL.fixo ? hjL.mid : missaoDaTurmaHoje(prog, hjL.mid);
-      let juntas = []; try { const sh = await db().collection("config").doc("hoje_" + t.id).get(); const hd = sh.exists ? sh.data() : {}; if (hd.dia === N.hoje()) juntas = hd.junto || []; } catch (e) {}
+      let juntas = [], revisaL = []; try { const sh = await db().collection("config").doc("hoje_" + t.id).get(); const hd = sh.exists ? sh.data() : {}; if (hd.dia === N.hoje()) { juntas = hd.junto || []; revisaL = hd.revisa || []; } } catch (e) {}
+      if (midL === "rv" && !revisaL.length) revisaL = await revisaDaTurma(t);   // 🚂 Trem da Revisão: as estações = missões que a turma viu
       if (!P.palco) return toast("Aula ao vivo indisponível.");
-      P.palco.abrir({ t, alunos, getProg: () => prog, turmas: PART.turmasProg, turmasJuntas: juntas, aid: aidL, mid: midL, nomeTurma: nomeTurma(t.id), roleta: rol, modo, jan: jan0 }, Object.assign({ momento: qual === "palco" ? "espera" : qual }, op || {})); }
+      P.palco.abrir({ t, alunos, getProg: () => prog, turmas: PART.turmasProg, turmasJuntas: juntas, aid: aidL, mid: midL, revisa: revisaL, nomeTurma: nomeTurma(t.id), roleta: rol, modo, jan: jan0 }, Object.assign({ momento: qual === "palco" ? "espera" : qual }, op || {})); }
     let vazio = 0; const iv = setInterval(() => { if (aberto()) { vazio = 0; return; } if (++vazio >= 3) { clearInterval(iv); try { u1(); } catch (e) {} } }, 5000);
   }
   P.aulaAoVivo = ferramentaLeitura;

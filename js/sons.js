@@ -74,6 +74,9 @@
       sq(74, 0.34, 0.12, 0.11); nota(hz(43), 0.34, 0.12, 0.12, "triangle"); ruido(0.34, 0.05, 0.12, 1200);   // tan…
       [79, 83, 86].forEach(m => sq(m, 0.56, 0.95, 0.07)); nota(hz(43), 0.56, 0.95, 0.13, "triangle"); ruido(0.56, 0.1, 0.18, 3800);   // DAM!
       for (let i = 0; i < 8; i++) sq(i % 2 ? 91 : 88, 0.62 + i * 0.07, 0.07, 0.04); },   // brilho no agudo
+    // 🤔 "pling-plong" de atenção quando entra um slide de PERGUNTA (28/11/2026, pedido do professor: o aluno desatento percebe que mudou)
+    pergunta() { abafa(1600); if (!pronto()) return; const sq = (m, t, d, v) => nota(hz(m), t, d, v || 0.09, "square");
+      sq(76, 0, 0.12, 0.1); sq(83, 0.13, 0.12, 0.1); sq(88, 0.26, 0.32, 0.09); nota(hz(52), 0.26, 0.32, 0.12, "triangle"); },
     sorteado() { abafa(5500); if (!pronto()) return; const d = tcharam(0); estalos(0.3, d); }
   };
   P.sons = S;

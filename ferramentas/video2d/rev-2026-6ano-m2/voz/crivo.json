@@ -1,0 +1,101 @@
+[
+ {
+  "cena": 0,
+  "arquivo": "00-e1ce7e937d.mp3",
+  "segundos": 5.64,
+  "pal_por_s": 1.24,
+  "crivo": "ok",
+  "dif": [],
+  "texto": "[animado] Trem da Revisão! Estação Missão 2: algoritmos."
+ },
+ {
+  "cena": 1,
+  "arquivo": "01-b63143955f.mp3",
+  "segundos": 9.74,
+  "pal_por_s": 2.57,
+  "crivo": "ok",
+  "dif": [],
+  "texto": "[suspense] Lembra do robozinho da Duda, que ficou parado quando ela disse só: vai lá? [animado] Ela desceu nesta estação para relembrar como ele chegou à estrela."
+ },
+ {
+  "cena": 2,
+  "arquivo": "02-22e6b4b228.mp3",
+  "segundos": 12.72,
+  "pal_por_s": 2.44,
+  "crivo": "ok",
+  "dif": [],
+  "texto": "[explicando] Algoritmo é uma sequência de passos, em ordem, para resolver um problema. Uma receita de bolo é um algoritmo. E a ordem importa: se os passos trocarem de lugar, dá errado!"
+ },
+ {
+  "cena": 3,
+  "arquivo": "03-2f09f8b9ab.mp3",
+  "segundos": 8.88,
+  "pal_por_s": 2.03,
+  "crivo": "ok",
+  "dif": [],
+  "texto": "[explicando] São três tipos de instrução. A primeira é a sequência: um passo depois do outro. Ande, vire, ande."
+ },
+ {
+  "cena": 4,
+  "arquivo": "04-9268f3221b.mp3",
+  "segundos": 14.64,
+  "pal_por_s": 2.05,
+  "crivo": "ok",
+  "dif": [],
+  "texto": "[explicando] A repetição faz um passo acontecer várias vezes. Em vez de ande, ande, ande, ande, escreva: repita quatro vezes, ande. O algoritmo fica mais curto e faz a mesma coisa."
+ },
+ {
+  "cena": 5,
+  "arquivo": "05-f9d4c515ce.mp3",
+  "segundos": 13.2,
+  "pal_por_s": 2.35,
+  "crivo": "ok",
+  "dif": [],
+  "texto": "[explicando] E a seleção escolhe um caminho: se a porta estiver aberta, então passe; senão, abra a porta. A pergunta é a condição, e a resposta só pode ser sim ou não."
+ },
+ {
+  "cena": 6,
+  "arquivo": "06-d018b8a8b7.mp3",
+  "segundos": 11.83,
+  "pal_por_s": 2.28,
+  "crivo": "ok",
+  "dif": [],
+  "texto": "[explicando] Opa, pegadinha! A Duda disse que repetir passos deixa o algoritmo mais longo. Não! A repetição deixa o algoritmo mais curto, e ele faz a mesma coisa."
+ },
+ {
+  "cena": 7,
+  "arquivo": "07-8ea739fb9b.mp3",
+  "segundos": 15.67,
+  "pal_por_s": 1.47,
+  "crivo": "ok",
+  "dif": [],
+  "texto": "[explicando] Desafio relâmpago do fiscal! [suspense] O despertador que toca todo dia, na mesma hora, é sequência, repetição ou seleção? [explicando] Pense... três, dois, um! Repetição!"
+ },
+ {
+  "cena": 8,
+  "arquivo": "08-46b546a107.mp3",
+  "segundos": 4.34,
+  "pal_por_s": 2.3,
+  "crivo": "ok",
+  "dif": [],
+  "texto": "[explicando] Carimbo no passaporte! Mais uma estação para a sua coleção."
+ },
+ {
+  "cena": 9,
+  "arquivo": "09-72ec0b921d.mp3",
+  "segundos": 11.95,
+  "pal_por_s": 2.18,
+  "crivo": "ok",
+  "dif": [],
+  "texto": "[animado] Onde eu uso isso? Na receita de bolo, no despertador que toca todo dia e na senha do celular: se estiver certa, abre; senão, mostra erro."
+ },
+ {
+  "cena": 10,
+  "arquivo": "10-5d3758e8de.mp3",
+  "segundos": 5.52,
+  "pal_por_s": 1.99,
+  "crivo": "ok",
+  "dif": [],
+  "texto": "[animado] Estação Missão 2 revisada! Todos a bordo: o trem segue viagem!"
+ }
+]
