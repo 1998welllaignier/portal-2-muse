@@ -2,6 +2,7 @@
 
 ## 📋 LISTA ÚNICA DE PENDÊNCIAS (reorganizada em 28/11/2026 pelo calendário) — LER PRIMEIRO em toda conversa nova do projeto
 **Calendário que manda na ordem:** última semana de aulas antes das provas de 30/11 a 03/12; **provas de 07 a 11/12** (cada turma no seu dia); Conselho de Classe em 14/12; formatura do 9º em 15/12; aulas até 18/12 (a aula pós-prova de cada turma cai entre 14 e 17/12).
+**📥 Ideias novas do professor chegam primeiro em docs/CAIXA-DE-IDEIAS.md** (para a conversa que anota não esbarrar na que trabalha): ler a caixa no começo de toda conversa.
 **Regra:** toda funcionalidade nova nasce com o seu controle no painel (ligar, desligar e ajustar). As publicações que mexem na aula são feitas fora do horário de aula, com a regressão completa.
 
 **🚨 0º (MAIS URGENTE): vídeos da 🔁 Revisão do 4º bimestre de 2026**, feitos na própria semana, como combinado (sem versões antecipadas). A atividade de Revisão já existe e filtra só as missões que cada turma viu (14/11); falta o **vídeo**.
