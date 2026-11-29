@@ -59,6 +59,10 @@
     const ok = m => m && C.missoes.some(x => x.id === m);
     try {
       const h = await historicoCache(t), hoje = N.hoje();
+      // 🚂 dia de prova de turma que não teve a Revisão: sugere a 🔁 Revisão (Trem rápido) antes de ligar a prova
+      const lpH = h.linhas.find(x => x.d === hoje && x.prova && x.revJunto);
+      if (lpH && ok("rv")) { const cp = await db().collection("config").doc(P.docProva(t.id)).get().catch(() => null);
+        if (!(cp && cp.exists && cp.data().semRevRapida)) return "rv"; }
       const l = h.linhas.find(x => x.d === hoje && !x.ocorr && ok(x.mid)) || h.linhas.find(x => x.d > hoje && !x.ocorr && ok(x.mid));
       if (l) return l.mid;
     } catch (e) { console.warn("missão sugerida", e); }
@@ -325,6 +329,7 @@
       "Toque no cartão para abrir a ✅ Chamada daquele dia (a lista de quem veio fica lá). A 📝 Prova usa este mesmo histórico para marcar as missões já dadas."]],
     prova: ["A prova do bimestre, feita no portal.", [
       "<b>Antes de ligar</b>: confira as missões marcadas. O painel já marca as missões <b>dadas de verdade</b> (com a data de cada aula, mesmo fora da ordem) e deixa desmarcadas as que ainda não foram dadas. Você pode desmarcar ou marcar à vontade.",
+      "<b>🚂 Revisão rápida antes da prova</b>: turma que chega à prova sem ter tido a aula de 🔁 Revisão (ex.: feriado) ganha um aviso azul aqui. No dia: ▶️ Iniciar aula (já vem 🔁 Revisão) → leitura guiada → ➖ até 2 perguntas por estação → 🚂 Começar o Trem → no 🏁, sem dar a largada, volte aqui e ligue o Dia de prova. O botão do aviso liga/desliga isso para a turma.",
       "<b>📝 Ligar o Dia de prova</b>: o aluno digita o código e cai direto na prova. O relógio vai até o horário-limite; quando acaba, a prova é enviada sozinha.",
       "<b>3 alternativas</b>: toque no aluno 🧩 cujo PEI pede prova adaptada.",
       "<b>Liberar recuperação</b>: abre uma 2ª tentativa da prova só para aquele aluno. Vale a maior nota.",
@@ -1161,6 +1166,7 @@
       <div class="painel pp-login"><h1>📊 Painel do professor</h1>
         <p>${esc(cat().portal)} · <strong>${esc(cat().professor)}</strong></p>
         <p>Entre com a <strong>conta Google de professor</strong>. Os alunos não têm acesso a esta área.</p>
+        <p><label class="pp-manter"><input type="checkbox" id="pp-manter" ${N.manterConectado && N.manterConectado() ? "checked" : ""}> 💻 <strong>Manter conectado neste computador</strong> (só no seu computador; nos computadores dos alunos, deixe desmarcado)</label></p>
         <button class="btn btn-grande" id="g" type="button">Entrar com o Google</button>
         <p class="erro" id="e" role="alert" hidden></p>
         <p class="ajuda">Use este painel só no seu computador. No computador dos alunos, saia do painel ao terminar.</p></div>`);
@@ -1169,6 +1175,7 @@
         const e = el.querySelector("#e"); e.hidden = true;
         try {
           if (u && u.isAnonymous) await auth().signOut();
+          if (N.definirManter) await N.definirManter(!!(el.querySelector("#pp-manter") || {}).checked);
           const prov = new firebase.auth.GoogleAuthProvider();
           prov.setCustomParameters({ prompt: "select_account", login_hint: N.EMAIL_PROFESSOR });
           const r = await auth().signInWithPopup(prov);
@@ -1758,6 +1765,8 @@
         ${t.aula ? `<p class="ajuda">Aula da turma: ${["", "segunda", "terça", "quarta", "quinta", "sexta"][t.aula.dia]}, das ${t.aula.ini} às ${hm(new Date("2000-01-01T" + t.aula.ini + ":00").getTime() + (cat().duracaoAula || 75) * 60000)}.</p>` : ""}
         ${hist.prova ? `<p class="pp-dia-prova">📆 <strong>Dia da prova desta turma</strong> (semana de Avaliação Bimestral do calendário da rede): <strong>${esc(semana(hist.prova))}, ${esc(dataBR(hist.prova))}</strong>${hist.linhas.some(l => l.trabalho) ? " · nenhuma missão dada: vira 📝 Trabalho avaliativo em aula" : ""}</p>` : ""}
         ${aulasTxt}
+        ${hist.revJunto ? `<div class="pp-revjunto"><p>🚂 <strong>Esta turma chega à prova sem ter tido a aula de 🔁 Revisão</strong> (ex.: a revisão caiu num feriado). ${cfg.semRevRapida ? "No dia da prova, a aula começa direto na prova." : "No dia da prova, o 🎤 Iniciar aula já sugere a 🔁 Revisão: faça o 🚂 Trem rápido na leitura guiada (dá para diminuir as perguntas por estação) e depois ligue a prova aqui."}</p>
+          <p class="row-btns"><button class="btn btn-sec" id="pv-rr" type="button">🚂 Revisão rápida antes da prova: <b>${cfg.semRevRapida ? "DESLIGADA" : "LIGADA"}</b></button></p></div>` : ""}
         <div class="pp-missoes-prova"><p><strong>A prova cobra só as missões marcadas</strong>. O painel já marcou as que foram dadas nas aulas (com a data de cada uma); confira antes de ligar. Pode desmarcar ou marcar à vontade.</p><div class="pp-mis-grade">${caixasM}</div></div>
         <p class="ajuda">Ligado, o aluno digita o código e cai direto na prova. Um relógio mostra quanto falta até o horário-limite; quando o tempo acaba, a prova é enviada sozinha com as respostas marcadas. Ao terminar, o aluno vê a nota e o portal sai sozinho.</p>
         <div class="row-btns">${ligada ? `<button class="btn btn-sec" id="pv-cx-tg" type="button" title="Liga ou desliga a caixa de ferramentas na prova de quem está fazendo agora">🧰 Caixa de ferramentas: <b>${cfg.ferramentas ? "LIGADA" : "DESLIGADA"}</b></button><button class="btn" id="pv-off" type="button">⏹️ Encerrar a prova</button>` : `<label class="pv-cx-op" title="Calculadora, conversor de tamanhos e rascunho. O dicionário não aparece na prova, porque daria as respostas."><input type="checkbox" id="pv-cx" ${cfg.ferramentas ? "checked" : ""}> 🧰 Com caixa de ferramentas (🧮 calculadora, 📏 conversor e 📝 rascunho)</label><label>A prova termina às <input type="time" id="pv-ate" value="${hm(fimPadrao)}"></label><button class="btn btn-grande" id="pv-on" type="button">📝 Ligar o Dia de prova</button>`}
@@ -1781,6 +1790,8 @@
       const ferramentas = !!(corpo.querySelector("#pv-cx") || {}).checked;
       await cfgRef.set({ aberta: true, dia: hoje, abertaEm: Date.now(), ate: fim.getTime(), ateTs: ts, ferramentas, recuperacao: [...rec], missoes, tres: [...tres], recAtv: [...recAtv], ...(cfg.recMissoes ? { recMissoes: cfg.recMissoes } : {}) });
       toast("Dia de prova ligado até as " + hm(fim.getTime())); recarregar(); };
+    { const rr = corpo.querySelector("#pv-rr"); if (rr) rr.onclick = async () => { rr.disabled = true; await cfgRef0.set({ semRevRapida: !cfg.semRevRapida }, { merge: true });
+        toast(cfg.semRevRapida ? "🚂 Revisão rápida antes da prova: ligada." : "🚂 Revisão rápida antes da prova: desligada."); recarregar(); }; }
     { const tg = corpo.querySelector("#pv-cx-tg"); if (tg) tg.onclick = async () => { tg.disabled = true; await cfgRef.set({ ferramentas: !cfg.ferramentas }, { merge: true });
         toast(cfg.ferramentas ? "🧰 Caixa de ferramentas desligada na prova." : "🧰 Caixa de ferramentas ligada na prova."); recarregar(); }; }
     if (off) off.onclick = async () => { off.disabled = true; await cfgRef.set({ aberta: false, encerradaEm: Date.now() }, { merge: true }); toast("Prova encerrada."); recarregar(); };
@@ -1924,7 +1935,12 @@
     // nenhuma missão dada até o dia da prova → no lugar da prova, um trabalho avaliativo que começa e termina na aula
     const lp = linhas.find(l => l.prova);
     if (lp && !Object.keys(dadas).length && !linhas.some(l => l.d < lp.d && l.d >= hoje && l.mid && l.mid !== "rv")) { lp.encontro = lp.titulo = "📝 Trabalho avaliativo em aula"; lp.trabalho = true; }
-    return { t, alunos, linhas, dadas, tituloM, base, semVaga, prova: lp ? lp.d : null };
+    /* 🚂 Revisão rápida no dia da prova (28/11/2026, pedido do professor): a turma chega à prova sem ter tido a aula de
+       🔁 Revisão (ex.: a revisão caiu num feriado) → no dia da prova, começa com o Trem da Revisão rápido e depois a prova.
+       Liga/desliga por turma em 📝 Prova (config/prova_<turma>.semRevRapida). */
+    if (lp && !lp.trabalho && temRv && Object.keys(dadas).some(m => /^m\d+$/.test(m)) && !linhas.some(l => l.d < lp.d && l.mid === "rv" && !l.ocorr)) {
+      lp.revJunto = true; lp.encontro = lp.titulo = "🚂 Revisão rápida + 📝 Avaliação bimestral"; }
+    return { t, alunos, linhas, dadas, tituloM, base, semVaga, prova: lp ? lp.d : null, revJunto: !!(lp && lp.revJunto) };
   }
   const ST_PAN = { dada: ["✅", "Aula dada"], prevista: ["⏩", "Próxima aula"], hoje: ["⏳", "Hoje"], semregistro: ["❔", "Sem registro"] };
   const FONTE_M = { registrada: "📌 escolhida no painel", portal: "⚡ pelo que os alunos abriram", cronograma: "previsto no cronograma (sem registro do que foi dado)" };
@@ -1978,7 +1994,7 @@
     const st = l.ocorr ? [OCORR_CURTO[l.status] ? OCORR_CURTO[l.status].split(" ")[0] : "📌", OCORR_CURTO[l.status] ? OCORR_CURTO[l.status].replace(/^\S+\s/, "") : "Sem aula"] : ST_PAN[l.status];
     const classe = l.status === "dada" ? "ok" : l.status === "ninguem" ? "ninguem" : l.ocorr ? "sem" : l.status;
     const [, mm, dd] = l.d.split("-");
-    const missao = l.ocorr ? "" : l.prova ? `<span class="pan-m pan-m-prova">📝 ${l.trabalho ? "Trabalho" : "Prova"}</span>` : l.mid ? `<span class="pan-m${l.fonte === "cronograma" ? " pan-m-prev" : ""}" title="${esc(l.titulo)}${l.fonte ? " · " + FONTE_M[l.fonte] : ""}${l.plano ? " · ajustado (o cronograma previa " + esc(l.plano.toUpperCase()) + ")" : ""}">${esc(SIG(l.mid))}${l.fonte === "cronograma" ? " <small>previsto</small>" : ""}</span><span class="pan-t">${esc(tituloCurto({ titulo: l.titulo }))}</span>` : (l.encontro ? `<span class="pan-m pan-m-txt" title="${esc(l.encontro)}">${esc(l.encontro.split(/ [–-] /)[0].trim())}</span>` : "");
+    const missao = l.ocorr ? "" : l.prova ? `<span class="pan-m pan-m-prova">${l.revJunto ? "🚂 Revisão rápida + " : ""}📝 ${l.trabalho ? "Trabalho" : "Prova"}</span>` : l.mid ? `<span class="pan-m${l.fonte === "cronograma" ? " pan-m-prev" : ""}" title="${esc(l.titulo)}${l.fonte ? " · " + FONTE_M[l.fonte] : ""}${l.plano ? " · ajustado (o cronograma previa " + esc(l.plano.toUpperCase()) + ")" : ""}">${esc(SIG(l.mid))}${l.fonte === "cronograma" ? " <small>previsto</small>" : ""}</span><span class="pan-t">${esc(tituloCurto({ titulo: l.titulo }))}</span>` : (l.encontro ? `<span class="pan-m pan-m-txt" title="${esc(l.encontro)}">${esc(l.encontro.split(/ [–-] /)[0].trim())}</span>` : "");
     const pres = l.status === "dada" ? `<span class="pan-p">👥 ${l.presentes}</span>` : "";
     const nota = l.ocorr && l.ocorr.nota ? ` · ${l.ocorr.nota}` : "";
     return `<a class="pan-c pan-${classe}" href="#/painel/diario/${tid}/chamada" data-pan-dia="${l.d}" data-pan-t="${tid}" title="${esc(dataBR(l.d))} · ${esc(st[1] + nota)}${l.mid ? " · " + esc(l.titulo) : ""}">

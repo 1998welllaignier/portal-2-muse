@@ -900,3 +900,12 @@ O botão 🎮 Sala de jogos (o mesmo do 5º ano) aparece na lista de missões de
 ## 🎛️ Toda funcionalidade tem controle no painel (regra do professor, 28/11/2026)
 - Tudo o que for implementado nasce com um lugar no painel do professor para **ligar, desligar, ajustar e mudar manualmente** (modos, tempos, músicas, metas, liberações). Assim ele não precisa pedir ao Claude cada ajuste.
 - Os padrões vêm prontos e escolhidos ("padrão inteligente"), mas o professor sempre pode mudar.
+
+## 🚂 Revisão rápida no dia da prova (28/11/2026, decisão do professor)
+- Turma que chega à prova **sem ter tido a aula de 🔁 Revisão** (ex.: a revisão caiu num feriado) faz, no dia da prova, o **Trem da Revisão rápido** (sugestão: 2 perguntas por estação) e logo depois a prova.
+- Automático: o painel detecta, avisa em 📝 Prova, já escolhe a 🔁 Revisão no Iniciar aula daquele dia e mostra "🚂 Revisão rápida + 📝 Prova" no Panorama. Controle: botão **🚂 Revisão rápida antes da prova: ligada/desligada** (por turma, em 📝 Prova).
+
+## 💻 Manter o professor conectado (28/11/2026)
+- No login do painel, a caixa **💻 Manter conectado neste computador** (a escolha fica guardada em cada computador; vem desmarcada até ele marcar). Marcada, o login só sai quando ele clica em Sair. Nos computadores dos alunos, deixar desmarcada.
+- Continua valendo: quando um aluno entra (código ou Modo Explorador) no mesmo navegador, o painel do professor sai (segurança).
+

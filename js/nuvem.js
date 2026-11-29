@@ -28,12 +28,15 @@
   /* Um "app" por aluno: o aluno 1 usa o app principal; o colega da dupla usa o app "dupla".
      Cada um tem a sua entrada anônima, a sua sessão e grava só o próprio progresso. */
   const apps = [];
+  const MANTER = "pp-manter-conectado";
+  function manter() { try { return localStorage.getItem(MANTER) === "1"; } catch (e) { return false; } }
   function app(i) {
     if (apps[i]) return apps[i];
     const a = i === 0 ? firebase.initializeApp(CONFIG) : firebase.initializeApp(CONFIG, "dupla" + i);
     const auth = a.auth();
-    // a entrada vale só enquanto a aba estiver aberta (computadores compartilhados)
-    const pronto = auth.setPersistence(firebase.auth.Auth.Persistence.SESSION).catch(() => null);
+    // a entrada vale só enquanto a aba estiver aberta (computadores compartilhados). Exceção (28/11/2026): no computador
+    // em que o professor marcou "💻 Manter conectado" no login do painel, o app principal guarda a entrada até ele clicar em Sair.
+    const pronto = auth.setPersistence(i === 0 && manter() ? firebase.auth.Auth.Persistence.LOCAL : firebase.auth.Auth.Persistence.SESSION).catch(() => null);
     apps[i] = { a, auth, db: a.firestore(), pronto };
     return apps[i];
   }
@@ -42,6 +45,12 @@
   N.db = () => app(0).db;
   N.auth = () => app(0).auth;
   N.FV = firebase.firestore.FieldValue;
+  /* 💻 Manter o professor conectado neste computador (escolha guardada no próprio computador) */
+  N.manterConectado = manter;
+  N.definirManter = async function (on) {
+    try { if (on) localStorage.setItem(MANTER, "1"); else localStorage.removeItem(MANTER); } catch (e) {}
+    await app(0).auth.setPersistence(on ? firebase.auth.Auth.Persistence.LOCAL : firebase.auth.Auth.Persistence.SESSION).catch(() => null);
+  };
 
   const hoje = () => { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
   N.hoje = hoje;
