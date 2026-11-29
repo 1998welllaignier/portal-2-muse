@@ -13,6 +13,11 @@
 - **Engrenagem que se reaproveita (Regra 0):** a escolha secreta com revelação ao mesmo tempo já existe no ✊ pedra, papel e tesoura da 🎲 Praça das Mesas, que está no ramo `lobby-etapa2` (o servidor no painel guarda as escolhas e só mostra quando todos escolheram). A conversa decide com o professor se traz esse pedaço para o `main` junto com a roleta ou se publica a Etapa 2 antes. A roleta já roda com o painel aberto na aula, então o "servidor" está sempre lá.
 - **Prazo (levantamento de urgência abaixo):** pronta e publicada até **dom 13/12** (aulas pós-prova de 14 a 17/12, quando volta a leitura guiada); se ficar pronta e aprovada até a noite de ter 01/12, já dá para usar em 02 e 03/12. Publicar fora do horário de aula, com a regressão completa.
 
+## 🚀 COMO PUBLICAR A ETAPA 2 (🎲 Praça das Mesas + 🛡️ Labirinto Antivírus), quando o professor decidir
+- Está pronta e testada no ramo **`lobby-etapa2`** (regressão 43/43 em 29/11). **Não está no ar.** Quando publicar: o professor decide (sugestão no levantamento abaixo: 14 a 18/12, como "presente de fim de ano", ou nas férias junto com as Etapas 3 a 5). Se a 🎡 roleta precisar da escolha secreta antes disso, publicar a Etapa 2 junto com a roleta é o caminho mais simples (a praça pode ir desligada no painel).
+- Passos: `git fetch origin lobby-etapa2` → trazer o ramo para o `main` (rebase ou merge, resolvendo conflitos com o que entrou no `main` depois de 29/11) → conferir que o `index.html` carrega `js/praca.js` e trocar a versão → **regressão completa** (`testar-tudo.sh`, inclui `roteiro-praca.js`) → publicar fora do horário de aula → mandar os prints. A praça nasce **ligada** (padrão escolhido pelo professor); se ele quiser estrear desligada, desligar na gaveta 🎲 do painel logo depois de publicar.
+- Linguagem dos avisos para o aluno (pedido do professor, 29/11): **sem termos técnicos** (nada de "painel", "servidor") e **nem informal demais**: equilíbrio. Ex.: "🪑 As mesas estão fechadas agora. Elas abrem na hora da aula, quando o professor libera."
+
 ## 🗓️ LEVANTAMENTO DE URGÊNCIA (29/11/2026, pelo calendário acima)
 | Quando | O quê | Por quê nessa data |
 |---|---|---|
