@@ -3357,6 +3357,7 @@ body.hz-aberta .cx-bt,body.hz-aberta .cx-caixa{z-index:9001}body.hz-aberta .cx-b
 .es-fig { font-size: 1.5rem; line-height: 1; padding: .35rem .55rem; border: 3px solid #1d1d3a; border-radius: 14px; background: #fff; box-shadow: 0 4px 0 #1d1d3a; cursor: pointer; transition: transform .1s; }
 .es-fig:hover { transform: translateY(-2px); } .es-fig:active { transform: translateY(3px); box-shadow: 0 1px 0 #1d1d3a; }
 .es-fig.es-comemora { font-size: 1rem; font-weight: 800; background: #fde68a; }
+.es-fig.es-comemora.trava, .es-reacoes.recarga .es-fig.es-comemora.trava { opacity: .5; background: #e5e7eb; } .es-reacoes.recarga .es-fig.es-comemora:not(.trava) { opacity: 1; }
 .es-reacoes.recarga .es-fig { opacity: .55; } .es-fig.espera { animation: es-nao .35s; }
 @keyframes es-nao { 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
 .es-vivo-dica { margin: 0; font-size: .85rem; color: #475569; }

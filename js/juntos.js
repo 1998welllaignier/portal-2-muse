@@ -15,7 +15,7 @@
   // ações que o painel aceita (o resto é ignorado) e os limites de cada uma
   const ACOES = { fig: 1, toca: 1, comemora: 1, boasvindas: 1, convite: 1, aceita: 1, recusa: 1, fila: 1, jogada: 1, sai: 1 };
   const FIGS = ["👏", "🔥", "😂", "⭐", "🤝", "🎉", "👋"];
-  const ESPERA_FIG = 5000;
+  const ESPERA_FIG = 5000, ESPERA_DANCA = 60000;   // 🕺 comemorar: 1 por minuto por aluno (29/11/2026)
   const novoId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
 
   /* ---------------- lado do ALUNO ---------------- */
@@ -33,7 +33,7 @@
     try {
       unsub = N().app(0).db.collection("config").doc("juntos_" + turma).onSnapshot(sn => {
         const x = sn.exists ? sn.data() : {}; const valeHoje = x.dia === d;
-        onEstado && onEstado({ liga: valeHoje ? x.liga !== false : true, meta: valeHoje ? x.meta || null : null, partidas: valeHoje ? x.partidas || {} : {} });
+        onEstado && onEstado({ liga: valeHoje ? x.liga !== false : true, meta: valeHoje ? x.meta || null : null, danca: x.danca || "vitoria", partidas: valeHoje ? x.partidas || {} : {} });
         const evs = valeHoje ? x.eventos || [] : [];
         // na 1ª leitura, o que já aconteceu antes de eu entrar só é marcado como visto (não pipoca tudo de novo na tela)
         evs.forEach(e => { if (vistos.has(e.id)) return; vistos.add(e.id); if (!primeira && onEvento) onEvento(e, e.de === eu || e.para === eu); });
@@ -50,12 +50,12 @@
     let estado = null, carregando = null, gravando = Promise.resolve();
     const carregar = () => carregando || (carregando = ref.get().then(sn => {
       const x = sn.exists ? sn.data() : {}, d = hoje();
-      estado = x.dia === d ? { dia: d, liga: x.liga !== false, eventos: x.eventos || [], vistos: x.vistos || {}, tocas: x.tocas || {}, ultFig: {}, meta: x.meta || null, partidas: x.partidas || {} }
-        : { dia: d, liga: x.liga !== false, eventos: [], vistos: {}, tocas: {}, ultFig: {}, meta: null, partidas: {} };
-    }).catch(() => { estado = { dia: hoje(), liga: true, eventos: [], vistos: {}, tocas: {}, ultFig: {}, meta: null, partidas: {} }; }));
-    const publicar = () => { const e = estado; gravando = gravando.then(() => ref.set({ dia: e.dia, liga: e.liga, eventos: e.eventos.slice(-MAX_EVENTOS), vistos: e.vistos, tocas: e.tocas, meta: e.meta, partidas: e.partidas, atualizado: Date.now() }).catch(err => console.warn("sala painel", err))); return gravando; };
+      estado = x.dia === d ? { dia: d, liga: x.liga !== false, eventos: x.eventos || [], vistos: x.vistos || {}, tocas: x.tocas || {}, ultFig: {}, ultDanca: {}, danca: x.danca || "vitoria", meta: x.meta || null, partidas: x.partidas || {} }
+        : { dia: d, liga: x.liga !== false, eventos: [], vistos: {}, tocas: {}, ultFig: {}, ultDanca: {}, danca: x.danca || "vitoria", meta: null, partidas: {} };
+    }).catch(() => { estado = { dia: hoje(), liga: true, eventos: [], vistos: {}, tocas: {}, ultFig: {}, ultDanca: {}, danca: "vitoria", meta: null, partidas: {} }; }));
+    const publicar = () => { const e = estado; gravando = gravando.then(() => ref.set({ dia: e.dia, liga: e.liga, eventos: e.eventos.slice(-MAX_EVENTOS), vistos: e.vistos, tocas: e.tocas, meta: e.meta, danca: e.danca || "vitoria", partidas: e.partidas, atualizado: Date.now() }).catch(err => console.warn("sala painel", err))); return gravando; };
     async function processar(prog, nomeDe) {
-      await carregar(); const d = hoje(); if (estado.dia !== d) { estado = { dia: d, liga: estado.liga, eventos: [], vistos: {}, tocas: {}, ultFig: {}, meta: null, partidas: {} }; }
+      await carregar(); const d = hoje(); if (estado.dia !== d) { estado = { dia: d, liga: estado.liga, eventos: [], vistos: {}, tocas: {}, ultFig: {}, ultDanca: {}, danca: estado.danca, meta: null, partidas: {} }; }
       let mudou = false;
       prog.forEach(p => {
         if (p.tipo !== "juntos" || p.dia !== d || !Array.isArray(p.fila)) return;
@@ -72,6 +72,10 @@
             if (it.em - (estado.ultFig[de] || 0) < ESPERA_FIG) return;   // 1 a cada 5 s (pela hora do próprio pedido)
             estado.ultFig[de] = it.em; ev.fig = it.fig;
           }
+          if (it.ac === "comemora") {                                                     // 🕺 desligado no painel, ou antes de 1 minuto: ignora
+            if (estado.danca === "off" || it.em - ((estado.ultDanca || {})[de] || 0) < ESPERA_DANCA) return;
+            (estado.ultDanca = estado.ultDanca || {})[de] = it.em;
+          }
           if (it.ac === "toca" || it.ac === "boasvindas") {
             if (!ev.para) return; const par = it.ac + ":" + [de, ev.para].sort().join("+");
             if (estado.tocas[par]) return;                                                 // 1 por dupla por aula
@@ -86,9 +90,11 @@
     async function ligar(v) { await carregar(); estado.liga = !!v; await publicar(); }
     // 🎯 meta da turma (Etapa 1): { degraus: [a, b, c], soma } — só números, calculados pelo painel com os pontos da sala de espera
     async function meta(m) { await carregar(); if (JSON.stringify(estado.meta) === JSON.stringify(m)) return; estado.meta = m; await publicar(); }
+    // 🕺 modo do comemorar: "vitoria" (padrão: só depois de uma conquista), "livre" ou "off"
+    async function danca(m) { await carregar(); m = ["vitoria", "livre", "off"].includes(m) ? m : "vitoria"; if (estado.danca === m) return; estado.danca = m; await publicar(); }
     async function ligada() { await carregar(); return estado.liga; }
-    return { processar, ligar, ligada, meta };
+    return { processar, ligar, ligada, meta, danca };
   }
 
-  P.juntos = { entrar, carteiro, FIGS, ESPERA_FIG };
+  P.juntos = { entrar, carteiro, FIGS, ESPERA_FIG, ESPERA_DANCA };
 })();

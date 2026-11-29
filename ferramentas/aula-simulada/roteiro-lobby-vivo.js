@@ -39,8 +39,24 @@ const feed = pg => pg.locator(".es-feed").innerText().catch(() => "");
   conf(/venceu o desafio/.test(r0) && /venceu desta vez/.test(r1), "resultado: quem clicou mais vence (+5)");
   await al0.screenshot({ path: "/tmp/lobby-vivo-desafio.png" });
   // comemorar e meta
-  await al2.locator(".es-comemora").click(); await al0.waitForTimeout(4000);
-  conf(/está comemorando/.test(await feed(al0)), "🕺 comemoração aparece para a turma");
+  // 🕺 anti-bagunça: padrão "só na vitória" + 1 por minuto
+  conf(/só na vitória/.test(await prof.locator(".es-danca-tg").innerText()), "painel: 🕺 Comemorar começa em \"só na vitória\"");
+  conf(/🔒/.test(await al2.locator(".es-comemora").innerText()), "quem não venceu nada vê o 🕺 trancado");
+  await al2.locator(".es-comemora").click(); await al1.waitForTimeout(3500);
+  conf(!/comemorando/.test(await feed(al1)), "trancado: clicar não faz dançar");
+  conf(!/🔒/.test(await al0.locator(".es-comemora").innerText()), "quem venceu (toca aqui + desafio) tem o 🕺 liberado");
+  await al0.locator(".es-comemora").click(); await al1.waitForTimeout(4000);
+  conf(/está comemorando/.test(await feed(al1)), "🕺 comemoração aparece para a turma");
+  conf(/Daqui a pouco/.test(await al0.locator(".es-comemora").innerText()), "depois de comemorar, espera 1 minuto");
+  await prof.locator(".es-danca-tg").click(); await prof.waitForTimeout(1500);
+  conf(/livre/.test(await prof.locator(".es-danca-tg").innerText()), "painel troca para 🕺 livre");
+  await al2.waitForTimeout(3500);
+  conf(!/🔒/.test(await al2.locator(".es-comemora").innerText()), "no modo livre, o aluno destrava na hora (sem recarregar)");
+  await prof.locator(".es-danca-tg").click(); await prof.waitForTimeout(3500);
+  conf(/desligado/.test(await prof.locator(".es-danca-tg").innerText()) && await al2.locator(".es-comemora:not([hidden])").count() === 0, "desligado: o botão 🕺 some do aluno");
+  await prof.locator(".es-danca-tg").click(); await prof.waitForTimeout(1500);
+  await prof.reload(); await prof.waitForTimeout(6000);
+  conf(/só na vitória/.test(await prof.locator(".es-danca-tg").innerText().catch(() => "")), "a escolha fica salva no painel (recarregou e continua)");
   conf(await al0.locator(".es-meta:not([hidden])").count() === 1 && /A turma tem/.test(await al0.locator(".es-meta-n").innerText()), "🎯 meta da turma aparece");
   await al0.locator(".es-turma").scrollIntoViewIfNeeded(); await al0.screenshot({ path: "/tmp/lobby-vivo.png", fullPage: true });
   const erros = [prof, al0, al1, al2].flatMap(p => p.erros || []); conf(!erros.length, "sem erros de JavaScript " + JSON.stringify(erros).slice(0, 300));

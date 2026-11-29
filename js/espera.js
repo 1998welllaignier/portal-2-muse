@@ -161,13 +161,27 @@
 
   /* ---------------- 🎮 lobby vivo (Etapa 1) ---------------- */
   const VIVO = (() => {
-    const V = { on: false, prontos: false, J: null, el: null, ids: [], nomes: [], cb: null, desafio: null, metaVista: 0 };
+    const V = { on: false, prontos: false, J: null, el: null, ids: [], nomes: [], cb: null, desafio: null, metaVista: 0, dancaModo: "vitoria", fichas: 0, ultDanca: 0, dancando: 0, grupoDanca: null };
     const FIG_NOME = { "👏": "palmas", "🔥": "fogo", "😂": "risada", "⭐": "estrela", "🤝": "parceria", "🎉": "festa", "👋": "oi" };
     V.feed = (html, cls) => { const f = V.el && V.el.querySelector(".es-feed"); if (!f) return; const p = document.createElement("p"); p.className = "es-feed-i " + (cls || ""); p.innerHTML = html; f.prepend(p);
-      [...f.children].slice(4).forEach(x => x.remove()); setTimeout(() => p.classList.add("sai"), 6000); setTimeout(() => p.remove(), 6800); };
+      [...f.children].slice(4).forEach(x => x.remove()); setTimeout(() => p.classList.add("sai"), 6000); setTimeout(() => p.remove(), 6800); return p; };
     const bolha = (id, txt) => { const c = V.el && V.el.querySelector(`.es-colegas [data-cid="${CSS.escape(id)}"], .es-colegas [data-eu="${CSS.escape(id)}"]`) || (V.ids.includes(id) ? V.el.querySelector(".es-avs") : null); if (!c) return;
       const b = document.createElement("span"); b.className = "es-bolha"; b.textContent = txt; c.appendChild(b); setTimeout(() => b.remove(), 2200); };
-    const danca = id => { const c = V.ids.includes(id) ? V.el.querySelector(".es-avs") : V.el.querySelector(`.es-colegas [data-cid="${CSS.escape(id)}"]`); if (!c) return; c.classList.remove("es-danca"); void c.offsetWidth; c.classList.add("es-danca"); };
+    /* 🕺 anti-bagunça (29/11/2026): no máximo 2 bonecos dançando ao mesmo tempo na tela; comemorações seguidas viram 1 linha só no mural */
+    const danca = (id, sempre) => { const c = V.ids.includes(id) ? V.el.querySelector(".es-avs") : V.el.querySelector(`.es-colegas [data-cid="${CSS.escape(id)}"]`); if (!c) return;
+      if (!sempre && V.dancando >= 2) return; V.dancando++; setTimeout(() => { V.dancando = Math.max(0, V.dancando - 1); }, 1900);
+      c.classList.remove("es-danca"); void c.offsetWidth; c.classList.add("es-danca"); };
+    const feedDanca = nome => { const G = V.grupoDanca, agora = Date.now();
+      if (G && G.p.isConnected && agora - G.em < 5000) { if (!G.nomes.includes(nome)) G.nomes.push(nome); G.em = agora; const ns = G.nomes;
+        G.p.innerHTML = `🕺 <b>${ns.slice(0, 2).join("</b>, <b>")}</b>${ns.length > 2 ? ` e <b>+${ns.length - 2}</b>` : ""} estão comemorando!`; return; }
+      const p = V.feed(`🕺 <b>${nome}</b> está comemorando!`); V.grupoDanca = p ? { p, em: agora, nomes: [nome] } : null; };
+    /* 🕺 modo do comemorar (painel): "vitoria" = só depois de uma conquista (vencer desafio, toca aqui, medalha da meta); "livre"; "off". Sempre 1 por minuto. */
+    const pintarDanca = () => { const b = V.el && V.el.querySelector(".es-comemora"); if (!b) return; const m = V.dancaModo;
+      b.hidden = m === "off"; const falta = Math.ceil((V.ultDanca + P.juntos.ESPERA_DANCA - Date.now()) / 1000), espera = falta > 0, trava = m === "vitoria" && V.fichas < 1;
+      b.classList.toggle("trava", espera || trava);
+      b.textContent = espera ? "🕺 Daqui a pouco" : trava ? "🕺 Comemorar 🔒" : m === "vitoria" && V.fichas > 1 ? `🕺 Comemorar ×${V.fichas}` : "🕺 Comemorar";
+      b.title = espera ? "Você já comemorou! Dá para comemorar de novo em 1 minuto." : trava ? "Comemoração é prêmio: vença um desafio relâmpago, troque um toca aqui ou ajude a turma a bater uma medalha da meta!" : "Seu boneco dança na tela da turma"; };
+    V.ganharFicha = () => { if (V.dancaModo !== "vitoria") return; const antes = V.fichas; V.fichas = Math.min(3, V.fichas + 1); if (!antes && V.fichas) V.feed("🕺 <b>Comemoração liberada!</b> Toque em 🕺 para dançar na tela da turma.", "ok"); pintarDanca(); };
     V.ligarColegas = () => { if (!V.on || !V.el) return; V.el.querySelectorAll(".es-colegas [data-cid]").forEach(b => { b.classList.add("toca"); b.setAttribute("role", "button"); b.tabIndex = 0;
       b.onclick = () => menu(b); b.onkeydown = ev => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); menu(b); } }; }); };
     function menu(b) {
@@ -195,13 +209,13 @@
       const ganhei = D.meu > D.dele, empate = D.meu === D.dele, pts = ganhei ? 5 : empate ? 3 : 0;
       if (ar) ar.innerHTML = `<div class="es-rel fim"><p class="es-rel-ic">${ganhei ? "🏆" : empate ? "🤝" : "💪"}</p><h3>${ganhei ? "Você venceu o desafio!" : empate ? "Empate!" : `${esc(D.rival.n)} venceu desta vez!`}</h3>
         <p>Você: <b>${D.meu}</b> × ${esc(D.rival.n)}: <b>${D.dele}</b></p><p>${pts ? `<b>+${pts} pontos</b> para você!` : "Bora treinar nos jogos e pedir revanche! 😉"}</p></div>`;
-      if (pts) V.cb.ganhar(pts, ar); V.desafio = null; }
+      if (pts) V.cb.ganhar(pts, ar); if (ganhei) V.ganharFicha(); V.desafio = null; }
     function evento(e) {
       const eu = V.ids.includes(e.de), paraMim = V.ids.includes(e.para), nome = esc(e.nome || "Alguém");
       if (e.ac === "fig") { bolha(e.de, e.fig); if (!eu) V.feed(`${e.fig} <b>${nome}</b> mandou ${FIG_NOME[e.fig] || "uma figurinha"}`); }
-      else if (e.ac === "comemora") { danca(e.de); if (!eu) V.feed(`🕺 <b>${nome}</b> está comemorando!`); }
+      else if (e.ac === "comemora") { if (!eu) { danca(e.de); feedDanca(nome); } }
       else if (e.ac === "toca") { const outro = paraMim ? nome : null;
-        if (eu || paraMim) { V.cb.ganhar(1, V.el.querySelector(".es-avs")); V.feed(paraMim ? `🙌 <b>${outro}</b> mandou um toca aqui para você! <b>+1</b>` : `🙌 Toca aqui confirmado! <b>+1</b>`, "ok"); }
+        if (eu || paraMim) { V.cb.ganhar(1, V.el.querySelector(".es-avs")); V.ganharFicha(); V.feed(paraMim ? `🙌 <b>${outro}</b> mandou um toca aqui para você! <b>+1</b>` : `🙌 Toca aqui confirmado! <b>+1</b>`, "ok"); }
         else V.feed(`🙌 <b>${nome}</b> mandou um toca aqui para um colega`); bolha(e.de, "🙌"); if (e.para) bolha(e.para, "🙌"); }
       else if (e.ac === "convite" && paraMim && e.jogo === "relampago") {
         if (V.desafio) { V.J.enviar("recusa", { para: e.de, jogo: "relampago" }); return; }
@@ -219,7 +233,7 @@
       box.querySelector(".es-meta-barra").innerHTML = `<i style="width:${pct}%"></i>${m.degraus.map((g, k) => `<b class="${m.soma >= g ? "ok" : ""}" style="left:${Math.round(100 * g / topo)}%">${["🥉", "🥈", "🥇"][k] || "⭐"}</b>`).join("")}`;
       const prox = m.degraus.find(g => m.soma < g); box.querySelector(".es-meta-n").innerHTML = prox ? `A turma tem <b>${m.soma}</b> pontos · faltam <b>${prox - m.soma}</b> para a próxima medalha (+5 para todos!)` : `🏆 <b>A turma bateu todas as metas!</b>`;
       const at = m.degraus.filter(g => m.soma >= g).length, ja = V.cb.premioMeta();
-      if (at > ja) { V.cb.setPremioMeta(at); V.cb.ganhar(5 * (at - ja), box); V.feed(`🎉 <b>A turma bateu a meta ${["🥉", "🥈", "🥇"][at - 1] || ""}!</b> +5 para todo mundo!`, "ok"); if (P.podio && P.podio.confete) try { P.podio.confete(); } catch (x) {} } }
+      if (at > ja) { V.cb.setPremioMeta(at); V.cb.ganhar(5 * (at - ja), box); V.ganharFicha(); V.feed(`🎉 <b>A turma bateu a meta ${["🥉", "🥈", "🥇"][at - 1] || ""}!</b> +5 para todo mundo!`, "ok"); if (P.podio && P.podio.confete) try { P.podio.confete(); } catch (x) {} } }
     V.liga = async (ids, nomes, turma, el, cb) => {
       V.parar(); V.ids = ids; V.nomes = nomes; V.el = el; V.cb = cb; V.prontos = false;
       const g = await N().app(0).db.collection("config").doc("geral").get().then(x => x.exists ? x.data() : {}).catch(() => ({}));
@@ -227,13 +241,17 @@
       V.on = true; el.querySelector(".es-vivo").hidden = false; el.classList.add("es-vivo-on");
       const rc = el.querySelector(".es-reacoes"); let ult = 0;
       rc.innerHTML = P.juntos.FIGS.map(f => `<button type="button" class="es-fig" data-f="${f}" title="Mandar ${FIG_NOME[f] || "figurinha"} para a turma">${f}</button>`).join("") + `<button type="button" class="es-fig es-comemora" data-c="1">🕺 Comemorar</button>`;
-      rc.onclick = ev => { const b = ev.target.closest("button"); if (!b) return; if (Date.now() - ult < P.juntos.ESPERA_FIG) { b.classList.add("espera"); setTimeout(() => b.classList.remove("espera"), 400); return; } ult = Date.now();
+      rc.onclick = ev => { const b = ev.target.closest("button"); if (!b) return;
+        if (b.dataset.c) { const espera = Date.now() - V.ultDanca < P.juntos.ESPERA_DANCA, trava = V.dancaModo === "vitoria" && V.fichas < 1;
+          if (V.dancaModo === "off" || espera || trava) { b.classList.add("espera"); setTimeout(() => b.classList.remove("espera"), 400); if (trava && !espera && P.toast) P.toast("🔒 " + b.title); return; }
+          if (V.dancaModo === "vitoria") V.fichas--; V.ultDanca = Date.now(); V.J.enviar("comemora"); danca(ids[0], true); pintarDanca(); setTimeout(pintarDanca, P.juntos.ESPERA_DANCA + 200); return; }
+        if (Date.now() - ult < P.juntos.ESPERA_FIG) { b.classList.add("espera"); setTimeout(() => b.classList.remove("espera"), 400); return; } ult = Date.now();
         rc.classList.add("recarga"); setTimeout(() => rc.classList.remove("recarga"), P.juntos.ESPERA_FIG);
-        if (b.dataset.c) { V.J.enviar("comemora"); danca(ids[0]); } else { V.J.enviar("fig", { fig: b.dataset.f }); bolha(ids[0], b.dataset.f); } };
-      V.J = P.juntos.entrar({ turma, ids, nomes, onEvento: e => { try { evento(e); } catch (x) { console.warn("lobby", x); } }, onEstado: st => { el.classList.toggle("es-vivo-pausa", !st.liga); pintarMeta(st.meta); } });
-      V.ligarColegas();
+        V.J.enviar("fig", { fig: b.dataset.f }); bolha(ids[0], b.dataset.f); };
+      V.J = P.juntos.entrar({ turma, ids, nomes, onEvento: e => { try { evento(e); } catch (x) { console.warn("lobby", x); } }, onEstado: st => { el.classList.toggle("es-vivo-pausa", !st.liga); V.dancaModo = st.danca || "vitoria"; pintarDanca(); pintarMeta(st.meta); } });
+      V.ligarColegas(); pintarDanca();
     };
-    V.parar = () => { try { V.J && V.J.sair(); } catch (e) {} V.J = null; V.on = false; V.desafio = null; };
+    V.parar = () => { try { V.J && V.J.sair(); } catch (e) {} V.J = null; V.on = false; V.desafio = null; V.fichas = 0; V.ultDanca = 0; V.dancando = 0; V.grupoDanca = null; };
     return V;
   })();
 
@@ -441,6 +459,7 @@
     let h = {}, alunos = [], prog = [], desligar = null;
     const carteiro = P.juntos ? P.juntos.carteiro(t.id) : null;   // 🎮 sala ao vivo (Etapa 0): o painel confere e repassa as interações dos alunos
     let salaLiga = true, geral = {};   // geral.lobbyVivo (🎮 Etapa 1) e geral.metaTurma ([40, 60, 80] pontos por aluno)
+    const DANCAS = { vitoria: "🕺 Comemorar: só na vitória", livre: "🕺 Comemorar: livre", off: "🕺 Comemorar: desligado" }, dancaDe = () => (DANCAS[geral.danca] ? geral.danca : "vitoria");
     const METAS = [[30, 45, 60], [40, 60, 80], [60, 90, 120]], metaDe = () => (Array.isArray(geral.metaTurma) && geral.metaTurma.length === 3 ? geral.metaTurma : METAS[1]);
     db.collection("config").doc("geral").get().then(x => { geral = x.exists ? x.data() : {}; desenhar(); }).catch(() => {});
     const fmt = ms => new Date(ms).toTimeString().slice(0, 5);
@@ -486,9 +505,10 @@
       publicarSala(dentro, d);
       // 🎯 meta da turma: degraus = pontos por aluno × quem entrou (mínimo 120 no 1º); soma = pontos da sala de espera de quem entrou
       if (carteiro && geral.lobbyVivo && dentro.length) { const mt = metaDe(), n = dentro.length;
+        carteiro.danca(dancaDe()).catch(e => console.warn("danca", e));
         carteiro.meta({ degraus: mt.map(x => Math.max(x * n, Math.round(120 * x / mt[0]))), soma: dentro.reduce((a, al) => a + (pe[al.id] || 0), 0) }).catch(e => console.warn("meta", e)); }
       box.className = "painel es-prof";
-      box.innerHTML = `<div class="es-prof-topo"><h2>🚦 Sala de espera · ${esc(rotulo)}</h2><span class="es-prof-n"><b>${dentro.length}</b> de ${dentro.length + fora.length} já entraram</span>${carteiro ? `<button type="button" class="btn btn-sec btn-peq es-sala-liga" title="Figurinhas, toca aqui e jogos juntos entre os alunos">${salaLiga ? "🎉 Interações: ligadas" : "🔕 Interações: desligadas"}</button>` : ""}${carteiro ? `<button type="button" class="btn btn-sec btn-peq es-lobby-vivo" title="Etapa 1 do lobby: figurinhas, toca aqui, comemorar, entrada em campo, desafio relâmpago e meta da turma">${geral.lobbyVivo ? "🎮 Lobby vivo: ligado" : "🎮 Lobby vivo: desligado"}</button>${geral.lobbyVivo ? `<button type="button" class="btn btn-sec btn-peq es-meta-tg" title="Pontos por aluno para cada medalha da meta da turma (mínimo de 120 no 1º degrau)">🎯 Meta: ${metaDe().join("/")} por aluno</button>` : ""}` : ""}</div>
+      box.innerHTML = `<div class="es-prof-topo"><h2>🚦 Sala de espera · ${esc(rotulo)}</h2><span class="es-prof-n"><b>${dentro.length}</b> de ${dentro.length + fora.length} já entraram</span>${carteiro ? `<button type="button" class="btn btn-sec btn-peq es-sala-liga" title="Figurinhas, toca aqui e jogos juntos entre os alunos">${salaLiga ? "🎉 Interações: ligadas" : "🔕 Interações: desligadas"}</button>` : ""}${carteiro ? `<button type="button" class="btn btn-sec btn-peq es-lobby-vivo" title="Etapa 1 do lobby: figurinhas, toca aqui, comemorar, entrada em campo, desafio relâmpago e meta da turma">${geral.lobbyVivo ? "🎮 Lobby vivo: ligado" : "🎮 Lobby vivo: desligado"}</button>${geral.lobbyVivo ? `<button type="button" class="btn btn-sec btn-peq es-meta-tg" title="Pontos por aluno para cada medalha da meta da turma (mínimo de 120 no 1º degrau)">🎯 Meta: ${metaDe().join("/")} por aluno</button><button type="button" class="btn btn-sec btn-peq es-danca-tg" title="Quando o aluno pode fazer o boneco dançar na tela da turma (sempre no máximo 1 vez por minuto e 2 bonecos dançando por vez). Só na vitória = depois de vencer um desafio, trocar um toca aqui ou a turma bater uma medalha.">${DANCAS[dancaDe()]}</button>` : ""}` : ""}</div>
         <div class="es-prof-listas">
           <div><p class="es-prof-t">✅ Já entraram (${dentro.length})</p><p class="es-chips">${dentro.length ? dentro.map(a => `<span class="es-chip ok">${nome(a)}${pe[a.id] ? ` <small>${pe[a.id]} pts</small>` : ""}</span>`).join("") : `<span class="ajuda">ninguém ainda</span>`}</p></div>
           <div><p class="es-prof-t">⏳ Ainda não entraram (${fora.length})</p><p class="es-chips">${fora.length ? fora.map(a => `<span class="es-chip">${nome(a)}</span>`).join("") : `<span class="ajuda">todo mundo entrou 🎉</span>`}</p></div></div>
@@ -503,6 +523,9 @@
         await db.collection("config").doc("geral").set({ lobbyVivo: geral.lobbyVivo }, { merge: true }).catch(() => {}); P.toast && P.toast(geral.lobbyVivo ? "🎮 Lobby vivo ligado: vale para quem entrar ou recarregar a sala de espera" : "🎮 Lobby vivo desligado"); desenhar(); };
       const bm = box.querySelector(".es-meta-tg"); if (bm) bm.onclick = async () => { const i0 = METAS.findIndex(x => x.join() === metaDe().join()), nv = METAS[(i0 + 1) % METAS.length]; geral.metaTurma = nv;
         await db.collection("config").doc("geral").set({ metaTurma: nv }, { merge: true }).catch(() => {}); P.toast && P.toast("🎯 Meta da turma: " + nv.join("/") + " pontos por aluno"); desenhar(); };
+      const bd = box.querySelector(".es-danca-tg"); if (bd) bd.onclick = async () => { const ks = Object.keys(DANCAS), nv = ks[(ks.indexOf(dancaDe()) + 1) % ks.length]; geral.danca = nv; bd.disabled = true;
+        await db.collection("config").doc("geral").set({ danca: nv }, { merge: true }).catch(() => {}); if (carteiro) await carteiro.danca(nv).catch(() => {});
+        P.toast && P.toast(DANCAS[nv] + (nv === "vitoria" ? " (depois de vencer um desafio, toca aqui ou medalha)" : nv === "livre" ? " (1 vez por minuto)" : "")); desenhar(); };
       const bl = box.querySelector(".es-sala-liga"); if (bl) bl.onclick = async () => { bl.disabled = true; try { await carteiro.ligar(!salaLiga); salaLiga = !salaLiga; P.toast && P.toast(salaLiga ? "🎉 Interações ligadas" : "🔕 Interações desligadas: figurinhas e jogos juntos pausados"); } catch (e) { P.toast && P.toast("Não deu: " + (e.message || e)); } desenhar(); };
       box.querySelectorAll("[data-lib]").forEach(b => b.onclick = async () => { b.disabled = true;
         try { const g = db.collection("config").doc("geral"), sn = await g.get(), at = (sn.exists && sn.data().jogosLiberados) || [];
