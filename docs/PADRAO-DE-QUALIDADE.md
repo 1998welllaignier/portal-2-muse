@@ -915,7 +915,7 @@ O botão 🎮 Sala de jogos (o mesmo do 5º ano) aparece na lista de missões de
 - No dia da prova ele pode dar qualquer missão (🎤 Iniciar aula › trocar a sugerida). A prova só abre quando ele toca em Ligar, em qualquer dia.
 - **Quem já está no portal vai sozinho para a prova** no instante em que ela é ligada (aviso "📝 O professor ligou a prova. Boa prova!").
 
-## 📽️ Modo prova (29/11/2026, item 1 do plano; desenho para o professor aprovar)
+## 📽️ Modo prova (29/11/2026, item 1 do plano; aprovado pelo professor)
 - **Projetor** (`#/painel/provatela/<turma>`, aberto em 📝 Prova › 📽️ Abrir a tela da prova no projetor): a barra de sempre (prova do bimestre, professor, turma, data) e, bem grandes, **⏰ Entregar até**, **⏳ Tempo restante** (cronômetro regressivo; fica laranja e pulsando nos últimos 5 min) e **🕒 Agora são**; **"X de Y já entregaram"** (só números, sem nomes); a regra de quem terminou (🏠/🎮); avisos grandes de **10 e 5 minutos** e de tempo esgotado, com um "ding-dong" suave e a música abaixando.
 - **Música:** a tela da prova já liga o aleatório **só de ☕ lo-fi** (10 faixas novas, originais, feitas pelo navegador: Lo-fi 1 a 10); as outras continuam no 🎵; ao sair da tela, volta a música de antes. Botão "☕ Lo-fi automático: ligado/desligado" na própria tela (fica guardado no computador).
 - **Fim da prova** (aluno): a nota **não aparece** (padrão; "📒 Sua nota sai no Boletim, a partir de amanhã"); botão no painel 📊 Mostrar a nota ao terminar. 🏠 **Vai para casa**: a mensagem dele e sai sozinho em 15 s. 🎮 **Pode ficar**: a mensagem dele e o botão 🎮 Sala de jogos (só jogos individuais, sem som nos PCs). Trocar o modo muda a tela de quem já terminou na hora; no 🏠, quem está nos jogos recebe "Hora de ir para casa" e sai em 15 s.
