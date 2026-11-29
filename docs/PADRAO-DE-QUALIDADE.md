@@ -940,3 +940,18 @@ O botão 🎮 Sala de jogos (o mesmo do 5º ano) aparece na lista de missões de
 ## 🕺 Interação entre alunos sem bagunça (29/11/2026, decisão do professor)
 - Toda interação que aparece na tela dos colegas (comemorar, figurinhas, jogos juntos) nasce com **anti-bagunça**: (1) é **prêmio**, não botão de zoeira, quando fizer sentido (o 🕺 Comemorar padrão só libera depois de uma vitória: desafio, toca aqui ou medalha da turma); (2) **limite por tempo** por aluno, conferido também pelo painel (comemorar: 1 por minuto; figurinha: 1 a cada 5 s); (3) **limite na tela** (no máximo 2 bonecos dançando ao mesmo tempo); (4) **mural que agrupa** repetições ("🕺 Ana, João e +3 estão comemorando!"), para os avisos importantes (toca aqui, convite de desafio) não se perderem; (5) sem som na tela dos colegas.
 - **Controle no painel** (🎤 Aula › Sala de espera): **🕺 Comemorar: só na vitória (padrão) / livre / desligado**. A escolha fica salva (`config/geral.danca`) até o professor trocar, e vale na hora para quem está na sala de espera.
+
+## 🗄️ Controles do painel em gavetas (29/11/2026, pedido do professor)
+- Para não virar "aquele monte de controle tudo junto": os controles ficam em **gavetas** (*acordeão*, uma forma de revelação progressiva). Cada gaveta tem um **nome sugestivo do que tem dentro** e um resumo do que está escolhido; só abre quando ele toca no título; a gaveta que ele abriu **continua aberta** quando a tela se redesenha. ⭐ marca o padrão já escolhido.
+- Vale para **tudo o que for criado** (regra "🎛️ Toda funcionalidade tem controle no painel", 28/11/2026) e para os controles antigos, aos poucos (lista da varredura em `docs/VARREDURA-CONTROLES.md`).
+- Começou no quadro 🚦 Sala de espera: 🎉 Interações · 🎮 Lobby vivo · 🌳 Jogos de sozinho · 🎲 Praça das Mesas · 📡 Mesas jogando agora.
+
+## 🎲 Praça das Mesas: jogos com os colegas (29/11/2026, Etapa 2 do lobby multijogador; decisões do professor)
+- **Mundo próprio (Regra 0):** uma praça de cidade com mesas de jogos. 🌳 Banquinho = sozinho · 🪑 Mesinhas = dupla · 🪑🪑 Mesa grande = 2 a 4 · 🎪 Coreto = turma toda.
+- **Instruções sempre na tela:** "👉 SUA VEZ!" ou "⏳ Vez de fulano: está pensando na jogada…", com o relógio. **Passou o tempo, perde a vez**; 3 vezes seguidas, sai da mesa e o colega vence.
+- **As regras de pontos são avisadas** antes de jogar (na mesa) e no fim (aviso da mesma dupla). Padrão 5 · 3 · 2 (venceu · empate · jogou até o fim); mesma dupla: depois de 3 partidas juntos, metade.
+- **Placar de vitórias de todos, do 1º ao último** (decisão do professor: "não tem isso com a gente"), com a opção "só os 3 primeiros" ou "esconder" no painel. O **mural** mostra quem venceu e os empates; o nome de quem perdeu não aparece no mural.
+- **Anti-bagunça** (regra de 29/11): convite é chamado para a mesa, 1 por vez, 3 por minuto, some em 30 s; 2 "agora não" para o mesmo colega = não recebe mais dele na aula; 🔕 "não quero convites"; nada de texto livre; sem som; confirmação de sair/desistir com 2 toques (sem janela por cima, para não sair da tela cheia).
+- **Tutorial pulável** com o Byte (abre sozinho na 1ª vez de cada jogo; depois, "❓ Como joga"); **tela cheia** com "✕ Sair".
+- **Jogo "parecido, mas nosso":** quando o professor pedir para imitar um jogo famoso, o portal faz com nome, desenho e regras próprios e com um papel pedagógico (ex.: o 🛡️ Labirinto Antivírus no lugar do Pac-Man: o antivírus é o que deixa o Byte apagar os vírus).
+- Detalhes técnicos: `docs/LOBBY-MULTIJOGADOR.md` (Etapa 2). Teste: `ferramentas/aula-simulada/roteiro-praca.js`.

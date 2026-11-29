@@ -20,7 +20,8 @@
 4. ✅ (29/11, virou a ⚔️ **Revanche da Prova**, ver o padrão de qualidade) 🧾 **Correção comentada da prova em leitura guiada**, com o índice de acerto da turma em cada questão (sem nomes); curta. **Pedido do professor (29/11):** na tela de cada aluno que fez a prova, só para ele, aparece se ele acertou ou errou aquela questão ("✅ Você acertou esta!" / "❌ Você marcou X"); o projetor mostra só o combinado (pergunta, certa, porquê e % da turma, sem nomes).
 
 **🟢 4º: depois das provas (14 a 18/12, a última semana, de festa)**
-5. ✅ (29/11, construída e no ar DESLIGADA até o professor aprovar pelos prints) 🎮 **Lobby multijogador, Etapa 1** (lobby vivo: figurinhas, toca aqui, comemoração, entrada em campo e meta da turma) e o histórico de pódios e de "vezes rei". A Etapa 0 já está no ar e não atrapalha nada parada; as Etapas 2 a 5 (os 21 jogos) ficam para janeiro e fevereiro.
+4b. 🎛️ **Controles de tudo no painel (pedido do professor, 29/11):** implementar os itens da `docs/VARREDURA-CONTROLES.md`, em gavetas, na ordem que ele escolher (sugestão 🔴 → 🟠 → 🟡).
+5. ✅ (29/11, construída e no ar DESLIGADA até o professor aprovar pelos prints) 🎮 **Lobby multijogador, Etapa 1** (lobby vivo: figurinhas, toca aqui, comemoração, entrada em campo e meta da turma) e o histórico de pódios e de "vezes rei". A Etapa 0 já está no ar e não atrapalha nada parada; as Etapas 2 a 5 (os 21 jogos) ficam para janeiro e fevereiro. **✅ Etapa 2 (🎲 Praça das Mesas) construída em 29/11**, guardada no ramo `lobby-etapa2`.
 
 **🔵 Férias (jan/fev 2027), para o ano novo começar com tudo**
 6. 🔐 Login dos alunos (código OU data de nascimento) + segurança do site (tentativas de login, gabaritos fora dos arquivos públicos, regras do Firestore, cópia de segurança).
@@ -43,6 +44,7 @@
 - **📋 Aba "Plano" no painel do professor:** mostrar esta lista (pendências, feito e ideias) para ele acompanhar pelo celular sem precisar perguntar.
 
 ## ✅ FEITO (o que sai das pendências vem para cá, com data; resumir por mês quando crescer)
+- **29/11/2026 — 🎲 Etapa 2 do lobby multijogador: Praça das Mesas** (desenho aprovado pelo professor; guardada no ramo `lobby-etapa2`, sobe junto com as Etapas 3 a 5): abas 🌳 Banquinho / 🪑 Mesinhas / 🪑🪑 Mesa grande / 🎪 Coreto, filtros, chamar e sentar-esperar, tutorial pulável com o Byte, tela cheia com Sair; ⭕ Jogo da velha, 🔴 Lig 4 e ✊ Pedra, papel e tesoura (escolha secreta); servidor no painel (vez, tempo, perde a vez, pontos 5·3·2, mesma dupla, revanche); 📽️ praça no projetor; controles do quadro da sala de espera em **gavetas**; 🛡️ **Labirinto Antivírus** (o "Pac-Man nosso", sozinho); a praça também na 🎮 Sala de jogos para quem terminou o Básico; **varredura do que não tem controle no painel** em `docs/VARREDURA-CONTROLES.md` (13 itens, esperando o professor escolher a ordem). Teste `roteiro-praca.js`.
 - **28/11/2026 — 🚂 Trem da Revisão (ideia do professor):**
   - na Aula ao vivo da Revisão, cada missão vista é uma estação: vídeo "Rev Mx" → perguntas da missão (a partir dos termos, nunca do banco da prova) → próxima estação → 🏁 largada;
   - 🤖 automático (padrão) ou ✋ manual; liga/desliga e ➖/➕ perguntas por estação (padrão 3), na Aula ao vivo; mapa da viagem numa linha (`🚂 M1 ━ M2 ━ 🏁`) e ⭐ pontos do aluno na barra;
