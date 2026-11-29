@@ -699,6 +699,38 @@
     inicio();
   }
   /* 🏆 Placar ao vivo (para o projetor): ranking que muda na hora; congela nos últimos 5 min; vira pódio ao finalizar */
+  /* 📒 BOLETIM DO ALUNO (29/11/2026, decisão do professor): o painel publica o boletim de cada aluno em boletins/ (as
+     contas são as do 🧮 Boletim do Diário). A 📝 prova (com recuperação e nota final) só aparece para o aluno a partir da
+     meia-noite do dia seguinte à prova; o professor segura ou libera antes em 📝 Prova (config/boletim_<turma>_<bimestre>).
+     As regras do Firebase (docs/firestore.rules) é que garantem: cada aluno lê só o seu. */
+  const diaSeguinte = d => { const x = new Date((d || N.hoje()) + "T00:00:00-03:00"); x.setDate(x.getDate() + 1); return x.getTime(); };
+  async function publicarBoletins(t, alunos, boletim, provaInfo, cron) {
+    const pid = P.periodoAtual(), per = (cat().periodos || []).find(x => x.id === pid) || {};
+    const lpData = ((cron || []).find(c => c.prova) || {}).data || "";
+    const TS = ms => firebase.firestore.Timestamp ? firebase.firestore.Timestamp.fromMillis(ms) : ms;
+    let gravou = 0, erro = null;
+    for (const a of alunos) {
+      const b = boletim(a.id), pi = provaInfo[a.id] || null;
+      const ap = { alunoId: a.id, turma: t.id, pid, bim: per.nome || pid, ano: String(per.inicio || pid).slice(0, 4),
+        A: b.A, basC: b.basC, bas: Math.min(b.bas, b.nAulas || b.bas), nAulas: b.nAulas, bonus: b.bonus, ext: b.ext,
+        faltaApostila: b.falta.filter(f => /^Básico/.test(f)), provaEm: pi ? pi.dia : lpData, liberaEm: undefined };
+      delete ap.liberaEm;
+      const pv = (b.B != null || b.r != null) ? { alunoId: a.id, turma: t.id, pid, B: b.B, provaManual: b.provaManual, acertos: pi && !b.provaManual ? pi.acertos : null, nq: pi ? pi.nq : 10,
+        aid: pi ? pi.aid : null, r: b.r, recUsada: b.recUsada, nota: b.nota, final: b.final, sit: b.sit, faltaProva: b.falta.filter(f => !/^Básico/.test(f)),
+        liberaMs: diaSeguinte(pi && pi.dia ? pi.dia : lpData && lpData <= N.hoje() ? lpData : N.hoje()) } : null;
+      const chave = "pp-bol:" + a.id + "_" + pid, assin = JSON.stringify([ap, pv]);
+      let antes = ""; try { antes = localStorage.getItem(chave) || ""; } catch (e) {}
+      if (antes === assin) continue;
+      try {
+        await db().collection("boletins").doc(a.id + "_" + pid).set({ ...ap, atualizadoEm: Date.now() });
+        if (pv) { const { liberaMs, ...resto } = pv; await db().collection("boletins").doc(a.id + "_" + pid + "_prova").set({ ...resto, liberaEm: TS(liberaMs), liberaMs, atualizadoEm: Date.now() }); }
+        try { localStorage.setItem(chave, assin); } catch (e) {}
+        gravou++;
+      } catch (e) { erro = e; break; }
+    }
+    P.boletimSemRegra = !!(erro && /permission|PERMISSION/.test(String(erro && (erro.code || erro.message))));
+    return { gravou, erro: erro ? String(erro.code || erro.message) : null };
+  }
   /* 📽️ MODO PROVA NO PROJETOR (28/11/2026, pedido do professor): a barra de sempre (professor, turma, prova e data) e, bem grandes,
      o horário final para entregar, o tempo que falta (cronômetro regressivo) e a hora agora; quantos já entregaram (só o número,
      sem nomes); o que fazer ao terminar (🏠 vai para casa / 🎮 pode ficar) e os avisos de 10 e 5 minutos (toque suave, a música
@@ -1763,6 +1795,7 @@
     const [cfgSnap, alunosTodos, provasSnap, progRc] = await Promise.all([cfgRef.get(), alunosDaTurma(t.id), db().collection("provas").where("turma", "==", t.id).get(),
       db().collection("progresso").where("turma", "==", t.id).where("mid", "==", "rc").get().catch(() => ({ docs: [] }))]);
     const cfg = cfgSnap.exists ? cfgSnap.data() : {};
+    const bolCfg = await db().collection("config").doc("boletim_" + t.id + "_" + P.periodoAtual()).get().then(x => x.exists ? x.data() : {}).catch(() => ({}));
     const agora = Date.now();
     const ligada = !!cfg.aberta && cfg.dia === hoje && !(cfg.ate && agora > cfg.ate + 3 * 60000);
     const tempoAcabou = !!cfg.aberta && cfg.dia === hoje && !ligada;
@@ -1851,6 +1884,12 @@
         ${ligada ? `<h3>📡 Ao vivo</h3><div class="tabela-wrap"><table class="pv-vivo"><thead><tr><th>Aluno</th><th>Andamento</th><th>Saídas da tela cheia</th><th>Alarmes de chute</th><th></th></tr></thead><tbody id="pv-vivo-c"><tr><td colspan="5">Carregando…</td></tr></tbody></table></div>
           <p class="ajuda">⏱️ +5 min e ⏸️ Pausar valem só para aquele aluno (tempo extra de quem precisa).</p>` : ""}
       </div>
+      <div class="painel pp-bolaluno"><h2>📒 Boletim dos alunos</h2>
+        <p>${bolCfg.liberarJa ? "🔓 <strong>Liberado agora:</strong> os alunos já veem a nota da prova, a correção comentada e a nota final." : bolCfg.segurar ? "✋ <strong>Segurado:</strong> os alunos veem só a parte da 📘 Apostila até você liberar." : `🕛 A nota da prova aparece para cada aluno <strong>à meia-noite do dia seguinte</strong> à prova dele${hist.prova ? ` (prova desta turma: ${dataBR(hist.prova)})` : ""}. Antes disso, ele vê só a parte da 📘 Apostila.`}</p>
+        <p class="row-btns"><button class="btn btn-sec" id="pv-bol-seg" type="button">${bolCfg.segurar ? "▶️ Voltar a liberar sozinho" : "✋ Segurar (não liberar ainda)"}</button>
+          <button class="btn ${bolCfg.liberarJa ? "btn-sec" : "btn-ok"}" id="pv-bol-lib" type="button">${bolCfg.liberarJa ? "↩️ Voltar a liberar no dia seguinte" : "🔓 Liberar agora"}</button>
+          <button class="btn btn-sec" id="pv-bol-pub" type="button">🔄 Atualizar o Boletim dos alunos</button></p>
+        <p class="ajuda">O Boletim se atualiza sozinho quando você abre o 📒 Diário e quando encerra a prova. As contas são as do 🧮 Boletim do Diário. Cada aluno vê só o seu (📒 Meu boletim, na página inicial dele).${P.boletimSemRegra ? " <strong>⚠️ Falta publicar a regra nova do Firebase</strong> (docs/firestore.rules): sem ela os alunos ainda não conseguem ver." : ""}</p></div>
       <div class="painel pp-gab" id="gab"><h2>Gabarito</h2>${gab}</div>
       <div class="painel"><h2>Notas (${fizeram} de ${alunos.length} fizeram)</h2>
         <div class="tabela-wrap"><table><thead><tr><th>Aluno</th><th>1ª tentativa</th><th>Recuperação</th><th>Nota final</th><th></th><th>📝 Atividade de recuperação (0 a 10)</th></tr></thead><tbody>${linhas}</tbody></table></div>
@@ -1918,7 +1957,13 @@
         toast(cfg.semRevRapida ? "🚂 Revisão rápida antes da prova: ligada." : "🚂 Revisão rápida antes da prova: desligada."); recarregar(); }; }
     { const tg = corpo.querySelector("#pv-cx-tg"); if (tg) tg.onclick = async () => { tg.disabled = true; await cfgRef.set({ ferramentas: !cfg.ferramentas }, { merge: true });
         toast(cfg.ferramentas ? "🧰 Caixa de ferramentas desligada na prova." : "🧰 Caixa de ferramentas ligada na prova."); recarregar(); }; }
-    if (off) off.onclick = async () => { off.disabled = true; await cfgRef.set({ aberta: false, encerradaEm: Date.now() }, { merge: true }); toast("Prova encerrada."); recarregar(); };
+    if (off) off.onclick = async () => { off.disabled = true; await cfgRef.set({ aberta: false, encerradaEm: Date.now() }, { merge: true }); toast("Prova encerrada. Preparando o 📒 Boletim…");
+      await telaDiario(u, t.id, null, true).catch(() => null); recarregar(); };   // 📒 publica o Boletim com as notas da prova
+    /* 📒 Boletim dos alunos: segurar / liberar antes (29/11/2026) */
+    { const bolRef = db().collection("config").doc("boletim_" + t.id + "_" + P.periodoAtual()), seg = corpo.querySelector("#pv-bol-seg"), lib = corpo.querySelector("#pv-bol-lib"), pub = corpo.querySelector("#pv-bol-pub");
+      if (seg) seg.onclick = async () => { seg.disabled = true; await bolRef.set({ segurar: !bolCfg.segurar, liberarJa: false }, { merge: true }); toast(bolCfg.segurar ? "📒 Boletim volta a liberar sozinho." : "✋ Nota da prova segurada: os alunos ainda não veem."); recarregar(); };
+      if (lib) lib.onclick = async () => { lib.disabled = true; await telaDiario(u, t.id, null, true).catch(() => null); await bolRef.set({ liberarJa: !bolCfg.liberarJa, segurar: false }, { merge: true }); toast(bolCfg.liberarJa ? "📒 Volta a liberar sozinho no dia seguinte à prova." : "🔓 Boletim liberado: os alunos já veem a nota da prova."); recarregar(); };
+      if (pub) pub.onclick = async () => { pub.disabled = true; const r = await telaDiario(u, t.id, null, true).catch(e => ({ erro: String(e) })); toast(r && r.erro ? "⚠️ Não deu para publicar: " + (P.boletimSemRegra ? "falta publicar a regra nova do Firebase." : r.erro) : "📒 Boletim atualizado (" + ((r && r.gravou) || 0) + " alunos mudaram)."); recarregar(); }; }
     corpo.querySelector("#pv-gab").onclick = e => { const g = corpo.querySelector("#gab"); g.classList.toggle("on"); e.target.textContent = g.classList.contains("on") ? "🙈 Esconder gabarito" : "👁️ Mostrar gabarito"; };
     corpo.querySelector("#pv-cp").onclick = async () => {
       const txt = `Notas da prova — ${nomeTurma(t.id)}\n` + alunos.map(a => { const r = res[a.id] || {}; const f = Math.max(r[1] ? r[1].nt : -1, r[2] ? r[2].nt : -1); return `${a.nome}: ${f >= 0 ? nota(f) : "não fez"}`; }).join("\n");
@@ -2377,18 +2422,18 @@
     const ac = qs.filter(q => d.respostas && d.respostas[q.id] != null && P.provaHash(d.aid, q.id, d.respostas[q.id]) === q.h).length;
     return P.prova.notaDe(ac, d.nq || qs.length);
   }
-  async function telaDiario(u, tid, aba) {
+  async function telaDiario(u, tid, aba, soCalcular) {   // soCalcular: só faz as contas (para publicar o 📒 Boletim), sem abrir a tela
     const turmas = turmasDeAula();
     tid = escolherTurma(tid, turmas);
     try { sessionStorage.setItem("painel:turma", tid); } catch (e) {}
     const t = turmas.find(x => x.id === tid) || turmas[0];
     aba = aba || "chamada";
     const ABAS = [["chamada", "✅ Chamada"], ["frequencia", "🗓️ Frequência"], ["boletim", "🧮 Boletim"], ["registro", "📝 Registro das aulas"], ["lembretes", "🟧 Meus recados"]];
-    const el = tela(topo(u, "diario") + `<div class="painel pp-barra"><label>Turma <select id="sel">${turmas.map(x => `<option value="${x.id}" ${x.id === t.id ? "selected" : ""}>${esc(rotuloTurma(x.id))}</option>`).join("")}</select></label>
+    const el = soCalcular ? null : tela(topo(u, "diario") + `<div class="painel pp-barra"><label>Turma <select id="sel">${turmas.map(x => `<option value="${x.id}" ${x.id === t.id ? "selected" : ""}>${esc(rotuloTurma(x.id))}</option>`).join("")}</select></label>
         <span class="pp-missoes">${ABAS.map(([k, r]) => `<a class="pp-mis ${k === aba ? "atual" : ""}" href="#/painel/diario/${t.id}/${k}">${r}</a>`).join("")}</span></div>
       <div id="corpo"><p class="painel">Carregando o diário…</p></div>`);
-    ligarSair(el);
-    el.querySelector("#sel").onchange = e => { location.hash = "#/painel/diario/" + e.target.value + "/" + aba; };
+    if (el) { ligarSair(el);
+      el.querySelector("#sel").onchange = e => { location.hash = "#/painel/diario/" + e.target.value + "/" + aba; }; }
     const hoje = N.hoje();
     const tRef = db().collection(DIARIO).doc(t.id), aulasCol = db().collection(DIARIO + "/" + t.id + "/aulas");
     const [tSnap, aulasSnap, alunosTodos, progTodos, provasSnap] = await Promise.all([tRef.get(), aulasCol.get(), alunosDaTurma(t.id), progressoDaTurma(t.id), db().collection("provas").where("turma", "==", t.id).get().catch(() => ({ docs: [] }))]);
@@ -2470,6 +2515,10 @@
       const sit = B == null && r == null ? { c: "wait", t: "Aguardando prova" } : final >= 5 ? { c: "ok", t: "Aprovado" } : r == null ? { c: "bad", t: "Fazer recuperação" } : { c: "bad", t: "Abaixo da média" };
       return { bas, basC, nAulas, ext, bonus, A, B, provaManual: man != null && man !== "", recManual, nota, r, final, sit, falta, recUsada: r != null && r > nota };
     };
+    // 📒 publica o Boletim de cada aluno (só muda o que mudou); a prova só aparece para o aluno a partir de liberaEm
+    const provaInfo = {}; provasBim.forEach(x => { const d = x.data(); if (d.tentativa === 1 || !provaInfo[d.alunoId]) provaInfo[d.alunoId] = { acertos: d.acertos, nq: d.nq || 10, dia: d.dia || "", aid: d.aid }; });
+    const pub = publicarBoletins(t, alunos, boletim, provaInfo, cron);
+    if (soCalcular) return pub;
     // dia da chamada: hoje se for dia de aula; senão, a última aula
     /* 🙂 COMO A TURMA SE SENTIU (autoavaliação de carinhas do modelo em espiral, 20/11/2026): resumo do dia no 📒 Diário,
        com quem disse "😟 não entendi" ou "😐 mais ou menos" e o que achou mais difícil, para o professor ajudar quem precisa. */

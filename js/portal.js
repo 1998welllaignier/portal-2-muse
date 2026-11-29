@@ -1385,6 +1385,7 @@
         <div class="grid-cards">${porDisc[did].map(a => `<a class="card-apostila" href="#/apostila/${a.id}">
           <span class="ca-un">${esc(a.unidade)}</span><strong>${esc(a.titulo)}</strong><span class="ca-modo">${esc(a.modo)}</span></a>`).join("")}</div>`; }).join("")}
       ${lista.length ? "" : `<p class="painel">Ainda não há apostilas para esta série.</p>`}
+      ${P.boletim && s.nuvem && !s.prof && (s.alunoIds || []).length === 1 ? `<a class="bol-cta" href="#/boletim"><span class="jogos5-ic">📒</span><span><b>Meu boletim</b><small>As suas notas do bimestre e a correção comentada da prova</small></span><span class="jogos5-ir">Ver →</span></a>` : ""}
       ${hoje ? `<p class="painel destaque hoje-destaque">📌 <strong>Missão de hoje</strong>, escolhida pelo professor: <a class="btn" href="#/abrir/${esc(hoje)}">abrir agora →</a></p>` : ""}
     </section>`);    if (P.agEh(s)) missaoAbertaAG(s, true).then(ab => { const x = document.getElementById("ag-faixa"); if (x) x.outerHTML = faixaAG(ab); }).catch(() => {});
   }
@@ -1430,6 +1431,7 @@
         ${(P.ilustracoes[aid] || {}).mascote ? `<div class="capa-masc">${P.ilustracoes[aid].mascote}</div>` : ""}
       </header>
       ${P.jogosEspera && !s.prof ? `<a class="jogos5-cta" id="cta-jogos" href="#/jogos"><span class="jogos5-ic">🎮</span><span><b>Sala de jogos</b><small>Todos os jogos do portal para você jogar e bater recordes!</small></span><span class="jogos5-ir">Jogar ▶</span></a>` : ""}
+      ${P.boletim && s.nuvem && !s.prof && (s.alunoIds || []).length === 1 ? `<a class="bol-cta" href="#/boletim"><span class="jogos5-ic">📒</span><span><b>Meu boletim</b><small>As suas notas do bimestre e a correção comentada da prova</small></span><span class="jogos5-ir">Ver →</span></a>` : ""}
       ${repo ? `<div class="painel repo-faixa" role="note"><h2>🏠 Reposição em casa</h2><p>O Prof. Welington Laignier liberou para você fazer <strong>de casa</strong>, na hora que quiser, até <strong>${new Date(repo.ate).toLocaleDateString("pt-BR")}</strong>: ${repo.mids.map(x => `<b>🔓 ${esc(rotMis(aid, x))}</b>`).join(", ")}.</p><p>⏱️ São até <strong>${Math.round((P.catalogo.casaMinutos || 120) / 60)} horas de estudo por dia</strong> (o tempo começa na primeira tarefa). Antes das tarefas, assista ao vídeo da missão. As missões com 🔒 são feitas na aula, junto com a turma.</p></div>` : ""}
       ${ehAG ? faixaAG(abAG) : ""}
       <div class="grid-missoes">${C.missoes.filter(mm => mm.id !== "rc" || P.recLiberada || s.prof || !s.nuvem).map(card).join("")}</div>
@@ -2367,6 +2369,7 @@
       if ((r === "apostilas" || r === "apostila" || r === "missao") && P.prova) { const d = await P.prova.destino(); if (d) { location.replace(d); return; } }
       if (r === "casa") return await telaCasa();
       if (r === "jogos") return await telaJogos5();
+      if (r === "boletim") { barra(); if (!P.boletim) return telaInicio(); return await P.boletim.tela(mount); }
       if (r === "espera") { barra(); if (!P.espera) return telaInicio(); return await P.espera.tela(mount, sess.get()); }
       // 🚦 enquanto a turma está na Sala de espera, quem abre a lista ou uma missão volta para lá (as tarefas ainda estão fechadas)
       if ((r === "apostilas" || r === "apostila" || r === "missao") && P.espera) { try { if (await P.espera.ativaPara(sess.get())) { location.replace("#/espera"); return; } } catch (e) {} }

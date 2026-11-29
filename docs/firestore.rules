@@ -82,6 +82,26 @@ service cloud.firestore {
       allow delete: if isProf();
     }
 
+    // 📒 Boletim do aluno (29/11/2026). O painel do professor publica, por aluno e bimestre:
+    //   boletins/<alunoId>_<bimestre>        → a parte da 📘 Apostila (o aluno vê sempre a sua);
+    //   boletins/<alunoId>_<bimestre>_prova  → a 📝 Prova, a recuperação e a nota final: o aluno só lê a sua
+    //   a partir de liberaEm (meia-noite do dia seguinte à prova), a não ser que o professor segure
+    //   (config/boletim_<turma>_<bimestre>.segurar) ou libere antes (.liberarJa).
+    function cfgBol(turma, pid) { return get(/databases/$(database)/documents/config/$('boletim_' + turma + '_' + pid)).data; }
+    function temCfgBol(turma, pid) { return exists(/databases/$(database)/documents/config/$('boletim_' + turma + '_' + pid)); }
+    match /boletins/{docId} {
+      allow write: if isProf();
+      allow read: if isProf()
+        || (temSessao() && (resource == null
+          || (resource.data.alunoId == sessao().alunoId
+            && (!('liberaEm' in resource.data)
+              || (temCfgBol(resource.data.turma, resource.data.pid)
+                    && cfgBol(resource.data.turma, resource.data.pid).get('liberarJa', false) == true)
+              || (request.time >= resource.data.liberaEm
+                    && !(temCfgBol(resource.data.turma, resource.data.pid)
+                         && cfgBol(resource.data.turma, resource.data.pid).get('segurar', false) == true))))));
+    }
+
     // Tudo o que é só do professor: registros de aula, lembretes, notas, boletins.
     match /prof/{document=**} {
       allow read, write: if isProf();
