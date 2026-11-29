@@ -6,7 +6,7 @@ playlist da série e do bimestre, ex.: "7º ano · 4º bimestre 2026") e o Claud
 e, no vídeo do estudo em casa, `catalogo.videoCasa`). Depois de ligado, o vídeo passa para "✅ No ar".
 
 ## 🎬 Prontos, esperando postar
-- **🚂 Trem da Revisão · 4º bim. 2026 (28/11/2026):** 10 das 13 estações subiram (Não listado, conteúdo para crianças, playlist da série) e estão ligadas em `P.videosRevisao`. **Faltam 6º M1, M2 e M3** (o YouTube bloqueou: limite diário de envios; esperar 24 h ou o professor fazer a verificação única do canal). Arquivos em `Downloads\\Trem-da-Revisao\\`.
+- **🚂 Trem da Revisão · 4º bim. 2026 (28/11/2026):** ✅ as 13 estações subiram (Não listado, conteúdo para crianças, playlist da série) e estão ligadas em `P.videosRevisao`. As do 6º M1, M2 e M3 entraram em 29/11 (o limite diário do YouTube tinha travado em 28/11).
 _(nenhum: em 18/11/2026 o professor revisou e aprovou todos; os privados viraram "Não listado")_
 
 ## ⏳ Esperando o áudio (MP3) do professor
