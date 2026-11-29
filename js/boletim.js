@@ -104,5 +104,5 @@
     }
     await carregar();
   }
-  P.boletim = { tela };
+  P.boletim = { tela, explicacoes: carregarExp, abrir };
 })();

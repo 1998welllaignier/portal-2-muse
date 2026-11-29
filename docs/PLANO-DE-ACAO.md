@@ -17,7 +17,7 @@
 3. ✅ (29/11, pronto e publicado; regra nova do Firebase **publicada pelo professor em 29/11 às 5h44**; o botão no lobby entra com a Etapa 1; as 216 explicações das questões estão prontas para ele revisar junto com o gabarito) 📒 **Boletim no lobby**: ano e bimestre; nota da prova com a correção comentada, tarefas e nota final; libera sozinho à meia-noite do dia da prova; botões de segurar e de liberar antes.
 
 **🟡 3º: pronto até dom 13/12 (aulas pós-prova de 14 a 17/12)**
-4. 🧾 **Correção comentada da prova em leitura guiada**, com o índice de acerto da turma em cada questão (sem nomes); curta. **Pedido do professor (29/11):** na tela de cada aluno que fez a prova, só para ele, aparece se ele acertou ou errou aquela questão ("✅ Você acertou esta!" / "❌ Você marcou X"); o projetor mostra só o combinado (pergunta, certa, porquê e % da turma, sem nomes).
+4. ✅ (29/11, virou a ⚔️ **Revanche da Prova**, ver o padrão de qualidade) 🧾 **Correção comentada da prova em leitura guiada**, com o índice de acerto da turma em cada questão (sem nomes); curta. **Pedido do professor (29/11):** na tela de cada aluno que fez a prova, só para ele, aparece se ele acertou ou errou aquela questão ("✅ Você acertou esta!" / "❌ Você marcou X"); o projetor mostra só o combinado (pergunta, certa, porquê e % da turma, sem nomes).
 
 **🟢 4º: depois das provas (14 a 18/12, a última semana, de festa)**
 5. 🎮 **Lobby multijogador, Etapa 1** (lobby vivo: figurinhas, toca aqui, comemoração, entrada em campo e meta da turma) e o histórico de pódios e de "vezes rei". A Etapa 0 já está no ar e não atrapalha nada parada; as Etapas 2 a 5 (os 21 jogos) ficam para janeiro e fevereiro.

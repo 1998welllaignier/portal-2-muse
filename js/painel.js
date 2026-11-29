@@ -583,7 +583,16 @@
       let juntas = [], revisaL = []; try { const sh = await db().collection("config").doc("hoje_" + t.id).get(); const hd = sh.exists ? sh.data() : {}; if (hd.dia === N.hoje()) { juntas = hd.junto || []; revisaL = hd.revisa || []; } } catch (e) {}
       if (midL === "rv" && !revisaL.length) revisaL = await revisaDaTurma(t);   // 🚂 Trem da Revisão: as estações = missões que a turma viu
       if (!P.palco) return toast("Aula ao vivo indisponível.");
-      P.palco.abrir({ t, alunos, getProg: () => prog, turmas: PART.turmasProg, turmasJuntas: juntas, aid: aidL, mid: midL, revisa: revisaL, nomeTurma: nomeTurma(t.id), roleta: rol, modo, jan: jan0 }, Object.assign({ momento: qual === "palco" ? "espera" : qual }, op || {})); }
+      // 🧾 correção comentada (29/11/2026): se a turma já fez a prova deste bimestre, leva o resultado de cada questão (só números)
+      let correcao = null; try { const sp = await db().collection("provas").where("turma", "==", t.id).get();
+        const docs = sp.docs.map(x => x.data()).filter(x => x.tentativa === 1 && P.aidDoPeriodo(x.aid));
+        if (docs.length) { const porAid = {}; docs.forEach(x => { (porAid[x.aid] = porAid[x.aid] || []).push(x); });
+          const aidC = Object.keys(porAid).sort((a, b) => porAid[b].length - porAid[a].length)[0];
+          await P.prova.carregar(aidC).catch(() => null); const Pv = (P.provas || {})[aidC];
+          if (Pv) { const stats = {}; porAid[aidC].forEach(x => (x.qs || Object.keys(x.respostas || {})).forEach(id => { const q = Pv.questoes.find(y => y.id === id); if (!q) return;
+              const st = stats[id] = stats[id] || { ac: 0, n: 0 }; st.n++; const r = (x.respostas || {})[id]; if (r != null && P.provaHash(aidC, id, r) === q.h) st.ac++; }));
+            correcao = { aid: aidC, stats, provas: porAid[aidC].length }; } } } catch (e) { console.warn("correção", e); }
+      P.palco.abrir({ t, alunos, correcao, getProg: () => prog, turmas: PART.turmasProg, turmasJuntas: juntas, aid: aidL, mid: midL, revisa: revisaL, nomeTurma: nomeTurma(t.id), roleta: rol, modo, jan: jan0 }, Object.assign({ momento: qual === "palco" ? "espera" : qual }, op || {})); }
     let vazio = 0; const iv = setInterval(() => { if (aberto()) { vazio = 0; return; } if (++vazio >= 3) { clearInterval(iv); try { u1(); } catch (e) {} } }, 5000);
   }
   P.aulaAoVivo = ferramentaLeitura;
