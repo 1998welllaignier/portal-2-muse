@@ -963,6 +963,22 @@
     } catch (e) {}
     if (!telaIv) { telaIv = setInterval(checarTela, 1500); ["fullscreenchange", "resize"].forEach(ev => addEventListener(ev, () => { contarSaida(); checarTela(); })); addEventListener("hashchange", checarTela); }
   }
+  /* 📝 28/11/2026 (pergunta do professor): quem já está dentro do portal (ex.: no 🚂 Trem da Revisão) vai SOZINHO para a
+     prova no momento em que o professor liga o Dia de prova, sem precisar sair e entrar de novo. */
+  let provaUnsub = null, provaTurma = null;
+  function ouvirProva(s) {
+    if (!s || !s.nuvem || s.prof || !P.nuvem || !P.nuvem.app || !P.docProva || provaTurma === s.turma) return;
+    if (provaUnsub) provaUnsub(); provaTurma = s.turma;
+    try {
+      provaUnsub = P.nuvem.app(0).db.collection("config").doc(P.docProva(s.turma)).onSnapshot(async sn => {
+        const d = sn.exists ? sn.data() : {};
+        if (!(d.aberta && d.dia === P.nuvem.hoje()) || /^#\/prova\//.test(location.hash) || !P.prova) return;
+        const s2 = sess.get(); if (!s2 || s2.turma !== s.turma) return;
+        const dst = await P.prova.destino(true);
+        if (dst && !/^#\/prova\//.test(location.hash)) { toast("📝 O professor ligou a prova. Boa prova!"); location.replace(dst); }
+      }, () => {});
+    } catch (e) {}
+  }
   /* 🔐 o código foi aberto em outro computador com a liberação do professor (ou depois que este ficou sem sinal): este sai */
   function sessaoDerrubada() {
     sess.del(); try { P.nuvem.sair(); } catch (e) {}
@@ -974,6 +990,7 @@
     try { if (P.nuvem && P.nuvem.sessaoVigiar) P.nuvem.sessaoVigiar(sess.get(), sessaoDerrubada); } catch (e) {}
     try { ouvirPodio(sess.get()); } catch (e) {}
     try { ouvirTela(sess.get()); } catch (e) {}
+    try { ouvirProva(sess.get()); } catch (e) {}
     try { P.sala && P.sala.ouvir(sess.get()); } catch (e) {}
     // 🖥️ anota uma vez por dia o tamanho da tela e o zoom deste computador (para otimizar as telas para os PCs reais da sala)
     try { const s = sess.get(), hj = P.nuvem && P.nuvem.hoje && P.nuvem.hoje(), k = "portalJK:monitor:" + hj;

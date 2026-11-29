@@ -87,10 +87,10 @@
   /* Chamado pelo portal antes de abrir as apostilas: se for dia de prova, devolve o endereço da prova */
   let ultimaChecagem = 0, ultimoDestino = null;
   P.prova = {
-    async destino() {
+    async destino(forcar) {
       const s = P.sess.get();
       if (!s || !s.nuvem || !N || !N.pronto || (s.alunoIds || []).length !== 1) return null;
-      if (Date.now() - ultimaChecagem < 20000) return ultimoDestino;
+      if (!forcar && Date.now() - ultimaChecagem < 20000) return ultimoDestino;
       ultimaChecagem = Date.now(); ultimoDestino = null;
       try {
         const e = await Promise.race([estado(s), new Promise(ok => setTimeout(() => ok(null), 4000))]);
