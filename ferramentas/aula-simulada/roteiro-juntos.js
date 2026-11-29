@@ -30,6 +30,7 @@ const espera = ms => new Promise(r => setTimeout(r, ms));
   await al[2].evaluate(p => window.__sala.enviar("toca", { para: p }), A[1]); await espera(4500);
   R.tocaUmaVez = (await evs(0)).filter(e => e.ac === "toca").length;
   // 5) professor desliga as interações: nada passa; liga de novo: volta a passar
+  await prof.evaluate(() => document.querySelectorAll(".es-gav").forEach(d => { d.open = true; })); await espera(300); // 🗄️ 29/11/2026: os controles ficam em gavetas
   R.botaoNoPainel = await prof.locator(".es-sala-liga").count();
   await prof.locator(".es-sala-liga").click(); await espera(3500);
   R.alunoSabeDesligado = await al[0].evaluate(() => window.__est && window.__est.liga === false);

@@ -1476,9 +1476,26 @@
       <header class="jogos5-topo"><h1>🎮 Sala de jogos</h1><p>Escolha um jogo, veja como se joga e tente bater o seu recorde. Bom divertimento, ${esc(((s.nomes || [])[0] || "").split(" ")[0])}!</p></header>
       <div class="painel jogos5-box"></div></section>`);
     const box = document.querySelector(".jogos5-box");
-    P.jogosEspera.abrir(box, { turma: s.turma, serie: s.serie, todos: true, ganhar: () => {}, recordes, eu: ids, nome: (s.nomes || []).map(n => (n || "").split(" ")[0]).join(" e "),
+    const opJogos = { turma: s.turma, serie: s.serie, todos: true, ganhar: () => {}, recordes, eu: ids, nome: (s.nomes || []).map(n => (n || "").split(" ")[0]).join(" e "),
       avatar: (s.avatares || [])[0] || null,
-      salvarRecorde: (id, v) => refs.forEach((r, i) => r.set({ alunoId: ids[i], turma: s.turma, recordes: { [id]: v } }, { merge: true }).catch(() => {})) });
+      salvarRecorde: (id, v) => refs.forEach((r, i) => r.set({ alunoId: ids[i], turma: s.turma, recordes: { [id]: v } }, { merge: true }).catch(() => {})) };
+    P.jogosEspera.abrir(box, opJogos);
+    /* 🎲 PRAÇA DAS MESAS para quem terminou o Básico (29/11/2026, Etapa 2 do lobby multijogador): só na hora da aula, aberta pelo 🏁 fim
+       da missão, e se o professor deixou (🎲 Praça das Mesas › 📍 Quem pode jogar). Os pontos das mesas entram no placar da aula. */
+    if (nuvem && P.praca && P.juntos && jogosLiberadoPeloFim(s) && await aulaAgora(s)) {
+      const c = P.juntos.cfgPraca(await P.nuvem.db().collection("config").doc("geral").get().then(x => x.exists && x.data().praca).catch(() => null));
+      if (c.liga && c.onde !== "espera" && box.isConnected) {
+        box.insertAdjacentHTML("beforebegin", `<button type="button" class="jogos5-cta jogos5-praca" id="cta-praca"><span class="jogos5-ic">🎲</span><span><b>Praça das Mesas</b><small>Jogue com os colegas que também terminaram o Básico. Vale pontos no placar!</small></span><span class="jogos5-ir">Sentar ▶</span></button><div class="jogos5-praca-box"></div>`);
+        const cta = document.getElementById("cta-praca"), pb = document.querySelector(".jogos5-praca-box"), hoje = P.nuvem.hoje();
+        const ganhar = n => refs.forEach((r, i) => r.get().then(x => { const d0 = x.exists ? x.data() : {};
+          return r.set(Object.assign({ tipo: "espera", alunoId: ids[i], turma: s.turma, dia: hoje, atualizado: Date.now() }, d0.dia === hoje ? { pontos: P.nuvem.FV ? P.nuvem.FV.increment(n) : (d0.pontos || 0) + n } : { pontos: n }), { merge: true }); }).catch(() => {}));
+        let fechar = null;
+        cta.onclick = () => { cta.hidden = true; box.hidden = true;
+          fechar = P.praca.abrir(pb, { turma: s.turma, ids, nomes: s.nomes || [], onde: "jogos", ganhar: n => { ganhar(n); toast(`⭐ +${n} no placar da aula!`); }, jogosOpts: opJogos,
+            sair: () => { fechar = null; pb.innerHTML = ""; cta.hidden = false; box.hidden = false; } }); };
+        addEventListener("hashchange", function sai() { removeEventListener("hashchange", sai); if (fechar) fechar(); });
+      }
+    }
   }
 
   // traz da nuvem o que o aluno já fez (espera no máximo 4 segundos)

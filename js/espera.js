@@ -297,6 +297,7 @@
             <button type="button" class="es-card c-jogos" data-op="jogos"><span class="es-card-ic">🎮</span><b>Jogos de aquecimento</b><small><i class="es-vale">+${PONTO} por acerto</i> sem limite!</small></button>
             <button type="button" class="es-card c-espiar" data-op="espiar"><span class="es-card-ic">👀</span><b>Espiar a missão</b><small>o que vamos aprender</small></button>
             <button type="button" class="es-card c-sabia" data-op="sabia"><span class="es-card-ic">💡</span><b>Você sabia?</b><small>curiosidades de informática</small></button>
+            <button type="button" class="es-card c-praca" data-op="praca" hidden><span class="es-card-ic">🎲</span><b>Praça das Mesas</b><small>jogue com os colegas · <i class="es-vale">vale pontos</i></small></button>
           </div>
         </div>
         <div class="es-bloco es-turma"><span class="es-selo roxo">Turma</span><span class="es-turma-n">esperando os colegas…</span><div class="es-colegas"></div>
@@ -360,11 +361,20 @@
             <div class="row-btns"><button type="button" class="btn" data-es="mais">💡 Outra curiosidade</button></div>`;
           palco.querySelector('[data-es="mais"]').onclick = () => { i++; if (i % ordem.length === 0) ordem = embaralha(FATOS); mostra(); }; };
         mostra();
+      } else if (op === "praca" && P.praca) {   // 🎲 Praça das Mesas (Etapa 2 do lobby multijogador, 29/11/2026)
+        const b = document.createElement("div"); palco.innerHTML = ""; palco.appendChild(b);
+        pararJogo = P.praca.abrir(b, { turma: tAula0, ids, nomes, onde: "espera", ganhar,
+          jogosOpts: P.jogosEspera ? { turma: s.turma, serie: s.serie, ganhar, recordes, eu: ids, nome: nomes.join(" e "), avatar: (P.sess.get() || {}).avatares ? P.sess.get().avatares[0] : null,
+            salvarRecorde: (id, v) => refs.forEach(r => r.set({ recordes: { [id]: v } }, { merge: true }).catch(() => {})) } : null,
+          sair: () => { pararJogo = null; palco.hidden = true; palco.innerHTML = ""; el.querySelectorAll(".es-card").forEach(x => x.classList.remove("on")); } });
       } else if (op === "espiar") espiar(palco, h);
       else if (op === "avatar") montarAvatar();
       palco.scrollIntoView({ behavior: "smooth", block: "nearest" });
     };
     el.querySelectorAll(".es-card").forEach(b => b.onclick = () => abrir(b.dataset.op));
+    // 🎲 o cartão da Praça das Mesas aparece quando o professor deixa (🎤 Aula › Sala de espera › 🎲 Praça das Mesas; padrão: ligada)
+    if (P.praca && P.juntos) N().app(0).db.collection("config").doc("geral").get().then(x => { const c = P.juntos.cfgPraca(x.exists && x.data().praca); const b = el.querySelector(".c-praca");
+      if (b && el.isConnected) b.hidden = !(c.liga && c.onde !== "jogos"); }).catch(() => {});
 
     // 🧑‍🎨 avatar sem pressa: abre o editor dentro do palco; tempo só até a largada
     async function montarAvatar() {
@@ -491,12 +501,61 @@
       const chave = d + JSON.stringify(quem); if (chave === salaPub) return; salaPub = chave;
       db.collection("config").doc("espera_" + t.id).set({ dia: d, quem, atualizado: Date.now() }).catch(e => { salaPub = ""; console.warn("sala", e); });
     };
+    /* 🗄️ CONTROLES EM GAVETAS (29/11/2026, pedido do professor: "abas de esconder, com um nome que diz o que tem dentro"):
+       cada gaveta abre ao clicar no título; a que ele abriu continua aberta quando o quadro se redesenha. */
+    const abertas = new Set();
+    const gav = (g, titulo, resumo, corpo) => `<details class="es-gav" data-g="${g}"${abertas.has(g) ? " open" : ""}><summary>${titulo} <small>${resumo}</small></summary><div class="es-gav-in">${corpo}</div></details>`;
+    const gavetasLobby = () => !carteiro ? "" : gav("interacoes", "🎉 Interações entre os alunos", salaLiga ? "ligadas · figurinhas, toca aqui e jogos com colegas" : "🔕 desligadas",
+        `<p class="ajuda">Desligue para pausar na hora tudo o que aparece na tela dos colegas (figurinhas, toca aqui, desafios e as mesas da praça).</p><button type="button" class="btn btn-sec btn-peq es-sala-liga" title="Figurinhas, toca aqui e jogos juntos entre os alunos">${salaLiga ? "🎉 Interações: ligadas" : "🔕 Interações: desligadas"}</button>`)
+      + gav("lobby", "🎮 Lobby vivo", geral.lobbyVivo ? `ligado · meta ${metaDe().join("/")} · ${DANCAS[dancaDe()].replace("🕺 Comemorar: ", "comemorar ")}` : "desligado",
+        `<p class="ajuda">Figurinhas, 🙌 toca aqui, ⚡ desafio relâmpago, 🕺 comemorar e 🎯 meta da turma na sala de espera.</p><p class="es-chips"><button type="button" class="btn btn-sec btn-peq es-lobby-vivo" title="Etapa 1 do lobby: figurinhas, toca aqui, comemorar, entrada em campo, desafio relâmpago e meta da turma">${geral.lobbyVivo ? "🎮 Lobby vivo: ligado" : "🎮 Lobby vivo: desligado"}</button>${geral.lobbyVivo ? `<button type="button" class="btn btn-sec btn-peq es-meta-tg" title="Pontos por aluno para cada medalha da meta da turma (mínimo de 120 no 1º degrau)">🎯 Meta: ${metaDe().join("/")} por aluno</button><button type="button" class="btn btn-sec btn-peq es-danca-tg" title="Quando o aluno pode fazer o boneco dançar na tela da turma (sempre no máximo 1 vez por minuto e 2 bonecos dançando por vez). Só na vitória = depois de vencer um desafio, trocar um toca aqui ou a turma bater uma medalha.">${DANCAS[dancaDe()]}</button>` : ""}</p>`);
+    // 🎲 Praça das Mesas: os controles (config/geral.praca; vale para todas as turmas) — ⭐ = o padrão já escolhido
+    const pracaCfg = () => P.juntos ? P.juntos.cfgPraca(geral.praca) : {};
+    const OPC = [
+      ["liga", "🎲 Praça das Mesas", [[true, "Ligada"], [false, "Desligada"]]],
+      ["onde", "📍 Quem pode jogar", [["ambos", "Sala de espera + quem terminou o Básico"], ["espera", "Só a sala de espera"], ["jogos", "Só quem terminou o Básico"]]],
+      ["tempo", "⏱️ Tempo de cada vez", [[15, "15 s"], [20, "20 s"], [30, "30 s"], [45, "45 s"]]],
+      ["pts", "⭐ Pontos (venceu · empate · jogou até o fim)", [["532", "5 · 3 · 2"], ["1053", "10 · 5 · 3"], ["0", "Só diversão (0)"]]],
+      ["dupla", "🔁 Mesma dupla", [["metade", "Cheio nas 3 primeiras, depois metade"], ["livre", "Sem limite"]]],
+      ["ppt", "✊ Pedra, papel e tesoura", [[3, "Melhor de 3"], [5, "Melhor de 5"]]],
+      ["proj", "🏆 Vitórias no projetor", [["todos", "Todos, do 1º ao último"], ["top3", "Só os 3 primeiros"], ["esconder", "Esconder"]]],
+      ["tutorial", "❓ Tutorial dos jogos", [["auto", "Abre sozinho na 1ª vez"], ["botao", "Só no botão ❓"]]]];
+    const gavetasPraca = () => { if (!carteiro || !P.juntos || !P.praca) return ""; const c = pracaCfg(), pd = P.juntos.CFG_PADRAO, M = P.praca.MESAS;
+      const linha = ([k, rot, ops]) => `<div class="es-pc-lin"><span>${rot}</span>${ops.map(([v, n]) => `<button type="button" class="es-pc-op${c[k] === v ? " on" : ""}" data-pc="${k}" data-v='${JSON.stringify(v)}'>${n}${pd[k] === v ? " ⭐" : ""}</button>`).join("")}</div>`;
+      const nAt = carteiro.mesas().filter(m => !m.fim).length;
+      return gav("praca", "🎲 Praça das Mesas", c.liga ? `ligada · ${({ ambos: "sala de espera + quem terminou o Básico", espera: "só a sala de espera", jogos: "só quem terminou o Básico" })[c.onde]} · ${c.tempo} s · pontos ${({ "532": "5·3·2", "1053": "10·5·3", "0": "só diversão" })[c.pts]}` : "desligada",
+          `<p class="ajuda">Jogos com os colegas (mesas de dupla). ⭐ = padrão. Tudo fica salvo e vale para todas as turmas.</p>${linha(OPC[0])}${linha(OPC[1])}
+          <div class="es-pc-lin"><span>🎲 Mesas abertas</span>${M.map(x => `<button type="button" class="es-pc-op${c.jogos[x.id] ? " on" : ""}" data-pj="${x.id}">${x.ic} ${esc(x.nome)}</button>`).join("")}</div>${OPC.slice(2).map(linha).join("")}`)
+        + gav("mesas", "📡 Mesas jogando agora", `<b class="es-mesas-n">${nAt}</b> · encerrar · fila · projetor`, `<div class="es-mesas-in"></div>`); };
+    const pintarMesas = () => { const b = box.querySelector(".es-mesas-in"); if (!b || !carteiro) return; const ms = carteiro.mesas(), at = ms.filter(m => !m.fim), M = (P.praca && P.praca.MESAS) || [];
+      const n = box.querySelector(".es-mesas-n"); if (n) n.textContent = at.length;
+      const k = JSON.stringify(at.map(m => [m.id, m.vez, m.rod, (m.tab || []).join("")])); if (b.dataset.k === k && b.innerHTML) return; b.dataset.k = k;
+      b.innerHTML = `<p class="es-chips"><button type="button" class="btn btn-sec btn-peq es-proj-praca">📽️ Abrir a praça no projetor</button>${at.length ? `<button type="button" class="btn btn-sec btn-peq es-enc-todas">⏹ Encerrar todas</button>` : ""}</p>
+        ${at.length ? `<div class="es-mesas-l">${at.map(m => `<div><b>${(M.find(x => x.id === m.jogo) || {}).ic || ""} ${esc(m.na)} × ${esc(m.nb)}</b><br><small>${esc((M.find(x => x.id === m.jogo) || {}).nome || "")} · ${m.jogo === "ppt" ? "rodada " + m.rod : "vez de " + esc(m.vez === m.a ? m.na : m.nb)}</small><br><button type="button" class="btn btn-sec btn-peq" data-enc="${esc(m.id)}">⏹ Encerrar</button></div>`).join("")}</div>` : `<p class="ajuda">Nenhuma mesa jogando agora.</p>`}
+        <p class="ajuda">⏹ Encerrar dá os pontos de "jogou até o fim" para os dois. 🏁 Na largada, as mesas da sala de espera acabam sozinhas. A praça só funciona com este painel aberto na aba Aula.</p>`;
+      b.querySelector(".es-proj-praca").onclick = () => window.open("#/painel/pracatela/" + t.id, "pracatela-" + t.id, "popup,width=1280,height=720");
+      const et = b.querySelector(".es-enc-todas"); if (et) et.onclick = () => { et.disabled = true; carteiro.encerrar().then(() => { P.toast && P.toast("⏹ Todas as mesas encerradas (+ pontos de participação)"); pintarMesas(); }); };
+      b.querySelectorAll("[data-enc]").forEach(x => x.onclick = () => { x.disabled = true; carteiro.encerrar(x.dataset.enc).then(() => pintarMesas()); }); };
+    const salvarPraca = async mud => { const c = Object.assign(pracaCfg(), mud); geral.praca = c;
+      await db.collection("config").doc("geral").set({ praca: c }, { merge: true }).catch(() => {}); if (carteiro) await carteiro.praca(c).catch(() => {}); desenhar(); };
+    const ligarGavetas = () => {
+      box.querySelectorAll(".es-gav").forEach(d => { if (abertas.has(d.dataset.g)) d.open = true; d.addEventListener("toggle", () => { if (d.open) abertas.add(d.dataset.g); else abertas.delete(d.dataset.g); if (d.open && d.dataset.g === "mesas") pintarMesas(); }); });
+      box.querySelectorAll("[data-pc]").forEach(b => b.onclick = () => { const k = b.dataset.pc, v = JSON.parse(b.dataset.v); b.disabled = true;
+        salvarPraca({ [k]: v }).then(() => P.toast && P.toast("🎲 Praça das Mesas: " + (OPC.find(o => o[0] === k) || [])[1] + " → " + b.textContent.replace(" ⭐", ""))); });
+      box.querySelectorAll("[data-pj]").forEach(b => b.onclick = () => { const c = pracaCfg(), j = Object.assign({}, c.jogos, { [b.dataset.pj]: !c.jogos[b.dataset.pj] }); b.disabled = true; salvarPraca({ jogos: j }); });
+      // os botões de sempre (agora dentro das gavetas)
+      const bl0 = box.querySelector(".es-sala-liga"); if (bl0 && !bl0.onclick) bl0.onclick = async () => { bl0.disabled = true; try { await carteiro.ligar(!salaLiga); salaLiga = !salaLiga; P.toast && P.toast(salaLiga ? "🎉 Interações ligadas" : "🔕 Interações desligadas: figurinhas e jogos juntos pausados"); } catch (e) { P.toast && P.toast("Não deu: " + (e.message || e)); } desenhar(); };
+      pintarMesas();
+    };
     const desenhar = () => {
       if (!box.isConnected) { desligar && desligar(); return; }
       const d = hoje(), iniHoje = h.dia === d && h.iniciadaDia === d;
-      if (!iniHoje || !h.espera) { box.hidden = true; return; }
+      if (carteiro) carteiro.praca(pracaCfg()).catch(e => console.warn("praça", e));
+      if (!iniHoje) { box.hidden = true; return; }
       box.hidden = false;
-      if (h.largadaEm) { box.className = "painel es-prof dada"; box.innerHTML = `<p>🏁 <b>Largada dada às ${fmt(h.largadaEm)}.</b> As tarefas estão abertas para a turma.</p>`; return; }
+      // 🎲 depois da largada (ou aula sem sala de espera): ficam só as gavetas da Praça das Mesas, para quem terminou o Básico
+      if (!h.espera) { box.className = "painel es-prof dada"; box.innerHTML = `<p>🎲 <b>Praça das Mesas · ${esc(rotulo)}</b></p>${gavetasPraca()}`; ligarGavetas(); return; }
+      if (h.largadaEm) { box.className = "painel es-prof dada"; box.innerHTML = `<p>🏁 <b>Largada dada às ${fmt(h.largadaEm)}.</b> As tarefas estão abertas para a turma.</p>${gavetasPraca()}`; ligarGavetas(); return; }
       const ent = new Set(prog.filter(p => p.tipo === "entrada" && p.dias && p.dias[d]).map(p => p.alunoId));
       const pe = {}; prog.forEach(p => { if (p.tipo === "espera" && p.dia === d) pe[p.alunoId] = Math.min(TETO, p.pontos || 0) + Math.min(BONUS_AVATAR, p.avatarBonus || 0); });
       const dentro = alunos.filter(a => ent.has(a.id)), fora = alunos.filter(a => !ent.has(a.id) && !a.casa);
@@ -508,16 +567,17 @@
         carteiro.danca(dancaDe()).catch(e => console.warn("danca", e));
         carteiro.meta({ degraus: mt.map(x => Math.max(x * n, Math.round(120 * x / mt[0]))), soma: dentro.reduce((a, al) => a + (pe[al.id] || 0), 0) }).catch(e => console.warn("meta", e)); }
       box.className = "painel es-prof";
-      box.innerHTML = `<div class="es-prof-topo"><h2>🚦 Sala de espera · ${esc(rotulo)}</h2><span class="es-prof-n"><b>${dentro.length}</b> de ${dentro.length + fora.length} já entraram</span>${carteiro ? `<button type="button" class="btn btn-sec btn-peq es-sala-liga" title="Figurinhas, toca aqui e jogos juntos entre os alunos">${salaLiga ? "🎉 Interações: ligadas" : "🔕 Interações: desligadas"}</button>` : ""}${carteiro ? `<button type="button" class="btn btn-sec btn-peq es-lobby-vivo" title="Etapa 1 do lobby: figurinhas, toca aqui, comemorar, entrada em campo, desafio relâmpago e meta da turma">${geral.lobbyVivo ? "🎮 Lobby vivo: ligado" : "🎮 Lobby vivo: desligado"}</button>${geral.lobbyVivo ? `<button type="button" class="btn btn-sec btn-peq es-meta-tg" title="Pontos por aluno para cada medalha da meta da turma (mínimo de 120 no 1º degrau)">🎯 Meta: ${metaDe().join("/")} por aluno</button><button type="button" class="btn btn-sec btn-peq es-danca-tg" title="Quando o aluno pode fazer o boneco dançar na tela da turma (sempre no máximo 1 vez por minuto e 2 bonecos dançando por vez). Só na vitória = depois de vencer um desafio, trocar um toca aqui ou a turma bater uma medalha.">${DANCAS[dancaDe()]}</button>` : ""}` : ""}</div>
+      box.innerHTML = `<div class="es-prof-topo"><h2>🚦 Sala de espera · ${esc(rotulo)}</h2><span class="es-prof-n"><b>${dentro.length}</b> de ${dentro.length + fora.length} já entraram</span></div>
         <div class="es-prof-listas">
           <div><p class="es-prof-t">✅ Já entraram (${dentro.length})</p><p class="es-chips">${dentro.length ? dentro.map(a => `<span class="es-chip ok">${nome(a)}${pe[a.id] ? ` <small>${pe[a.id]} pts</small>` : ""}</span>`).join("") : `<span class="ajuda">ninguém ainda</span>`}</p></div>
           <div><p class="es-prof-t">⏳ Ainda não entraram (${fora.length})</p><p class="es-chips">${fora.length ? fora.map(a => `<span class="es-chip">${nome(a)}</span>`).join("") : `<span class="ajuda">todo mundo entrou 🎉</span>`}</p></div></div>
         ${(() => { const JE = P.jogosEspera; if (!JE) return ""; const lib = JE.liberados(), prox = JE.proximos();
-          return `<details class="es-prof-jogos"><summary>🎮 Jogos da Sala de espera: <b>${lib.length}</b> liberados${prox[0] ? ` · próximo: ${esc(prox[0].ic + " " + prox[0].nome)} em ${prox[0].estreia.slice(8, 10)}/${prox[0].estreia.slice(5, 7)}/${prox[0].estreia.slice(0, 4)}` : ""}</summary>
+          return `${gavetasLobby()}<details class="es-prof-jogos es-gav" data-g="sozinho"><summary>🌳 Jogos de sozinho (Banquinho): <b>${lib.length}</b> liberados${prox[0] ? ` · próximo: ${esc(prox[0].ic + " " + prox[0].nome)} em ${prox[0].estreia.slice(8, 10)}/${prox[0].estreia.slice(5, 7)}/${prox[0].estreia.slice(0, 4)}` : ""}</summary>
             <p class="ajuda">Os jogos estreiam sozinhos, pelo calendário. Se quiser, solte um antes da hora:</p>
-            <p class="es-chips">${prox.map(j => `<button type="button" class="btn btn-sec btn-peq" data-lib="${esc(j.id)}" title="Estreia prevista: ${j.estreia.split("-").reverse().join("/")}">${esc(j.ic + " " + j.nome)} · ${j.estreia.slice(8, 10)}/${j.estreia.slice(5, 7)} → 🔓 liberar agora</button>`).join("") || "todos já estão liberados 🎉"}</p></details>`; })()}
+            <p class="es-chips">${prox.map(j => `<button type="button" class="btn btn-sec btn-peq" data-lib="${esc(j.id)}" title="Estreia prevista: ${j.estreia.split("-").reverse().join("/")}">${esc(j.ic + " " + j.nome)} · ${j.estreia.slice(8, 10)}/${j.estreia.slice(5, 7)} → 🔓 liberar agora</button>`).join("") || "todos já estão liberados 🎉"}</p></details>${gavetasPraca()}`; })()}
         <div class="es-prof-acao">${P.aulaAoVivo ? `<button type="button" class="btn btn-grande es-aovivo" data-m="video" ${vid ? "" : "disabled title=\"Esta missão ainda não tem vídeo\""}>🎬 Começar pelo vídeo</button><button type="button" class="btn btn-grande es-aovivo" data-m="leitura">📖 Começar pela leitura</button>` : ""}<button type="button" class="btn btn-grande btn-ok es-largada">🏁 Dar a largada</button>
           <p class="ajuda">🎬 e 📖 aparecem em todas as telas ao mesmo tempo; ao fechar, todos voltam para cá. A 🏁 largada abre as tarefas para todos juntos (cada um no seu ritmo). Quem chegar depois da largada entra direto na missão.</p></div>`;
+      ligarGavetas();
       box.querySelectorAll(".es-aovivo").forEach(b => b.onclick = () => P.aulaAoVivo(t, b.dataset.m));
       const bv = box.querySelector(".es-lobby-vivo"); if (bv) bv.onclick = async () => { bv.disabled = true; geral.lobbyVivo = !geral.lobbyVivo;
         await db.collection("config").doc("geral").set({ lobbyVivo: geral.lobbyVivo }, { merge: true }).catch(() => {}); P.toast && P.toast(geral.lobbyVivo ? "🎮 Lobby vivo ligado: vale para quem entrar ou recarregar a sala de espera" : "🎮 Lobby vivo desligado"); desenhar(); };
@@ -533,7 +593,7 @@
         catch (e) { b.disabled = false; P.toast && P.toast("Não foi possível liberar: " + (e.message || e)); } });
       box.querySelector(".es-largada").onclick = async ev => {
         const b = ev.currentTarget; b.disabled = true; b.textContent = "🏁 Valendo!";
-        try { await hRef.set({ largadaEm: Date.now() }, { merge: true });   // 23/11/2026 (pedido do professor): a largada NÃO abre mais o vídeo; o vídeo é antes, pela Aula ao vivo
+        try { await hRef.set({ largadaEm: Date.now() }, { merge: true }); if (carteiro) carteiro.largada().catch(() => {});   // 23/11/2026 (pedido do professor): a largada NÃO abre mais o vídeo; o vídeo é antes, pela Aula ao vivo
           if (P.palco && P.palco.aberto()) P.palco.aberto().fechar(true);
           P.toast && P.toast("🏁 Largada! A turma começou junta.");
         } catch (e) { b.disabled = false; b.textContent = "🏁 Dar a largada"; P.toast && P.toast("Não foi possível dar a largada: " + (e.message || e)); }
@@ -542,10 +602,12 @@
     (async () => {
       try { const pt = await ctx.participantes(); alunos = pt.alunos;
         const uP = ctx.ouvirProg(pt.turmasProg, p => { prog = p; desenhar(); publicarRecordes();
-          if (carteiro) { const nd = {}; alunos.forEach(a => { nd[a.id] = (a.nome || "").split(" ")[0]; }); carteiro.processar(prog, nd).catch(e => console.warn("sala", e)); } }, () => {});
+          if (carteiro) { const nd = {}, avs = {}; alunos.forEach(a => { nd[a.id] = (a.nome || "").split(" ")[0]; }); prog.forEach(p => { if (p.tipo === "avatar" && p.avatar) avs[p.alunoId] = p.avatar; });
+            carteiro.processar(prog, nd, avs).catch(e => console.warn("sala", e)); } }, () => {});
         if (carteiro) carteiro.ligada().then(v => { salaLiga = v; desenhar(); }).catch(() => {});
         const uH = hRef.onSnapshot(sn => { h = sn.exists ? sn.data() : {}; desenhar(); }, () => {});
-        desligar = () => { try { uP(); uH(); } catch (e) {} };
+        desligar = () => { try { uP(); uH(); } catch (e) {} try { carteiro && carteiro.parar(); } catch (e) {} clearInterval(ivMesas); };
+        const ivMesas = setInterval(() => { if (box.isConnected) pintarMesas(); }, 3000);
         const iv = setInterval(() => { if (!box.isConnected) { clearInterval(iv); desligar(); } }, 3000);
       } catch (e) { console.warn("espera painel", e); }
     })();
