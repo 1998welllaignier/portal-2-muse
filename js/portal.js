@@ -972,12 +972,26 @@
     try {
       provaUnsub = P.nuvem.app(0).db.collection("config").doc(P.docProva(s.turma)).onSnapshot(async sn => {
         const d = sn.exists ? sn.data() : {};
+        // 🏠 quem já terminou e está nos jogos (modo 🎮 pode ficar) sai quando o professor troca para 🏠 vai para casa
+        if (d.aberta && d.dia === P.nuvem.hoje() && d.fim !== "ficar" && !/^#\/prova\//.test(location.hash) && provaFeitaHoje(s)) return mandarParaCasa();
         if (!(d.aberta && d.dia === P.nuvem.hoje()) || /^#\/prova\//.test(location.hash) || !P.prova) return;
         const s2 = sess.get(); if (!s2 || s2.turma !== s.turma) return;
         const dst = await P.prova.destino(true);
         if (dst && !/^#\/prova\//.test(location.hash)) { toast("📝 O professor ligou a prova. Boa prova!"); location.replace(dst); }
       }, () => {});
     } catch (e) {}
+  }
+  function provaFeitaHoje(s) { try { const f = JSON.parse(localStorage.getItem("portalJK:provaFeita") || "null"); const s2 = sess.get();
+    return !!(f && s2 && f.turma === s.turma && f.dia === P.nuvem.hoje() && (s2.alunoIds || [])[0] === f.alunoId); } catch (e) { return false; } }
+  let casaDlg = null;
+  function mandarParaCasa() {
+    if (casaDlg) return;
+    casaDlg = h(`<dialog class="pp-dlg"><h2>🏠 Hora de ir para casa</h2><p>O professor pediu: quem já terminou a prova <b>deixa o computador como está</b> e pode ir para casa.</p>
+      <p class="ajuda" id="cs-cd">Saindo do portal em 15 segundos…</p><form method="dialog" class="row-btns"><button class="btn btn-grande" value="ok">Sair agora</button></form></dialog>`);
+    document.body.appendChild(casaDlg); casaDlg.showModal();
+    let t = 15; const fim = () => { clearInterval(iv); try { casaDlg.close(); casaDlg.remove(); } catch (e) {} casaDlg = null; sess.del(); try { P.nuvem.sair(); } catch (e) {} location.hash = "#/"; rota(); };
+    const iv = setInterval(() => { t--; const c = casaDlg && casaDlg.querySelector("#cs-cd"); if (c) c.textContent = `Saindo do portal em ${t} segundos…`; if (t <= 0) fim(); }, 1000);
+    casaDlg.addEventListener("close", () => { if (casaDlg) fim(); });
   }
   /* 🔐 o código foi aberto em outro computador com a liberação do professor (ou depois que este ficou sem sinal): este sai */
   function sessaoDerrubada() {

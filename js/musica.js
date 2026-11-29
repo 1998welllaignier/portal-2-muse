@@ -81,16 +81,31 @@
     ["8 bits 10 · Fase espacial",      { bpm: 124, ac: [[10, "M"], [7, "m"], [3, "M"], [5, "M"]], tom: 10, arp: "desce", arpOit: 24, arpTipo: "triangle", baixo: "pulso", kick: [0, 8, 11], caixa: [4, 12], chimbal: 2, lead: "sawtooth", eco: true, pad: true, melBarras: 5 }],
   ];
   OITOS.forEach(([nome, v], i) => { ESTILOS["oito" + (i + 1)] = { nome: "👾 " + nome, bpm: v.bpm, acordes: v.ac.map(([r, q]) => ac(r, q)), melo: pent(v.tom, v.menor), v, toca: "oitoV" }; });
+  /* ☕ 10 VERSÕES DE LO-FI (28/11/2026, para o 📝 Modo prova: música calma para a concentração). Originais, criadas na hora
+     pelo navegador: cada uma muda o andamento, o tom, os acordes, o "piano", o balanço, a bateria, o baixo e o chiado de disco. */
+  const LOFIS = [
+    ["Lo-fi 1 · Estudando à tarde",      { bpm: 74, ac: [[0, "maj7"], [9, "m7"], [2, "m7"], [7, "7"]], tom: 0, sw: 0.18, piano: "sine", strum: 0.03, sust: 2.4, comp: [10], kick: [0, 7, 10], caixa: [4, 12], hat: 2, baixo: [[0, 0], [8, 0]], melDe: 2, vinil: true }],
+    ["Lo-fi 2 · Chuva na janela",        { bpm: 68, ac: [[5, "maj7"], [4, "m7"], [2, "m7"], [7, "7"]], tom: 5, sw: 0.22, piano: "triangle", strum: 0.05, sust: 2.8, comp: [], kick: [0, 10], caixa: [8], hat: 4, baixo: [[0, 0]], bxDur: 2.2, melDe: 3, chuva: true }],
+    ["Lo-fi 3 · Biblioteca",             { bpm: 72, ac: [[2, "m7"], [7, "7"], [0, "maj7"], [9, "m7"]], tom: 2, menor: true, sw: 0.15, piano: "sine", strum: 0.02, sust: 2.2, comp: [6, 14], kick: [0, 8], caixa: [4, 12], hat: 2, baixo: [[0, 0], [6, 7], [8, 0]], melDe: 2 }],
+    ["Lo-fi 4 · Café da manhã",          { bpm: 80, ac: [[7, "maj7"], [4, "m7"], [9, "m7"], [2, "7"]], tom: 7, sw: 0.2, piano: "triangle", strum: 0.03, sust: 1.9, comp: [10], kick: [0, 3, 8], caixa: [4, 12], hat: 2, baixo: [[0, 0], [3, 0], [8, 7]], melDe: 2, vinil: true }],
+    ["Lo-fi 5 · Noite estrelada",        { bpm: 66, ac: [[9, "m7"], [5, "maj7"], [0, "maj7"], [7, "6"]], tom: 9, menor: true, sw: 0.12, piano: "sine", strum: 0.06, sust: 3.0, comp: [], kick: [0], caixa: [8], hat: 4, baixo: [[0, 0]], bxDur: 2.4, melDe: 2, pad: true }],
+    ["Lo-fi 6 · Ônibus da escola",       { bpm: 84, ac: [[4, "m7"], [9, "7"], [2, "maj7"], [7, "maj7"]], tom: 4, menor: true, sw: 0.2, piano: "triangle", strum: 0.02, sust: 1.6, comp: [6, 10], kick: [0, 7, 8], caixa: [4, 12], hat: 1, baixo: [[0, 0], [7, 0], [10, 7]], melDe: 3, vinil: true }],
+    ["Lo-fi 7 · Caderno e lápis",        { bpm: 76, ac: [[10, "maj7"], [7, "m7"], [0, "m7"], [5, "7"]], tom: 10, sw: 0.16, piano: "sine", strum: 0.04, sust: 2.3, comp: [12], kick: [0, 10], caixa: [4, 12], hat: 2, baixo: [[0, 0], [10, 7]], melDe: 2 }],
+    ["Lo-fi 8 · Pôr do sol",             { bpm: 70, ac: [[3, "maj7"], [8, "maj7"], [10, "6"], [0, "m7"]], tom: 3, sw: 0.24, piano: "triangle", strum: 0.05, sust: 2.6, comp: [], kick: [0, 6, 10], caixa: [8], hat: 2, baixo: [[0, 0], [6, 0]], melDe: 2, pad: true, chuva: true }],
+    ["Lo-fi 9 · Jardim tranquilo",       { bpm: 78, ac: [[5, "6"], [2, "m7"], [7, "m7"], [0, "7"]], tom: 5, sw: 0.14, piano: "sine", strum: 0.03, sust: 2.0, comp: [6], kick: [0, 7], caixa: [4, 12], hat: 2, baixo: [[0, 0], [8, 7], [14, 0]], melDe: 3, vinil: true }],
+    ["Lo-fi 10 · Foco total",            { bpm: 82, ac: [[11, "m7"], [7, "maj7"], [2, "maj7"], [9, "6"]], tom: 11, menor: true, sw: 0.18, piano: "triangle", strum: 0.02, sust: 1.8, comp: [10, 14], kick: [0, 8, 11], caixa: [4, 12], hat: 2, baixo: [[0, 0], [11, 0]], melDe: 2 }],
+  ];
+  LOFIS.forEach(([nome, v], i) => { ESTILOS["lofi" + (i + 1)] = { nome: "☕ " + nome, bpm: v.bpm, acordes: v.ac.map(([r, q]) => ac(r, q)), melo: pent(v.tom, v.menor), v, toca: "lofiV" }; });
   let estilo = ESTILOS[lerLS("portal:musica:estilo", "animada")] ? lerLS("portal:musica:estilo", "animada") : "animada";
   const E = () => ESTILOS[estilo];
   /* 🔀 MODOS (20/11/2026, pedido do professor): manual (sempre a mesma) · aleatório misto (alterna 1 pagode e 1 de 8 bits)
      · aleatório só pagodinho · aleatório só 8 bits. No aleatório, troca a cada X MINUTOS DE USO, escolhidos no painel (padrão 5; era 1 hora até 25/11/2026): o relógio só anda enquanto
      a música está ligada no painel (computador desligado ou portal fechado não conta). */
-  const GRUPO = { pagode: Object.keys(ESTILOS).filter(k => /^pagode\d+$/.test(k)), oito: Object.keys(ESTILOS).filter(k => /^oito\d+$/.test(k)) };
+  const GRUPO = { pagode: Object.keys(ESTILOS).filter(k => /^pagode\d+$/.test(k)), oito: Object.keys(ESTILOS).filter(k => /^oito\d+$/.test(k)), lofi: Object.keys(ESTILOS).filter(k => /^lofi\d+$/.test(k)) };
   /* 🔀 20/11/2026 (2º pedido): o aleatório também com os OUTROS estilos, e uma variante de cada estilo tocando EM DUPLA com
      cada um dos outros (todas as duplas possíveis), além de "todos os estilos" e "um estilo só". */
   const FAM = { pagode: { nome: "🥁 Pagodinho", L: [...GRUPO.pagode, "pagodinho"] }, oito: { nome: "👾 8 bits", L: [...GRUPO.oito, "oitobits"] },
-    animada: { nome: "🎉 Animada", L: ["animada"] }, lofi: { nome: "☕ Lo-fi", L: ["lofi"] }, tv: { nome: "📺 Programa de TV", L: ["tv"] } };
+    animada: { nome: "🎉 Animada", L: ["animada"] }, lofi: { nome: "☕ Lo-fi", L: [...GRUPO.lofi, "lofi"] }, tv: { nome: "📺 Programa de TV", L: ["tv"] } };
   const FK = Object.keys(FAM);
   const famDe = k => FK.find(f => FAM[f].L.includes(k));
   const MODOS = { nenhuma: "🔇 Nenhuma música (só os efeitos sonoros)", manual: "✋ Manual: sempre a que eu escolher", todos: "🔀 Aleatório: todos os estilos, um de cada vez" };
@@ -218,6 +233,19 @@
       if (v.pad && s === 0) A.n.forEach(m => toque(m, t, semi() * 15, 0.02, "sawtooth", false, 0.3));
       const nota = s % 2 ? null : motivo[s / 2]; if (nota && barra % 8 < v.melBarras) toque(nota, t, v.curto ? 0.08 : 0.15, 0.05, v.lead, v.eco);
     },
+    lofiV(s, t, A, barra) {        // as 10 versões de lo-fi (os detalhes vêm de E().v)
+      const v = E().v; t += s % 2 ? semi() * v.sw : 0;                                             // balanço (swing)
+      if (s === 0) { novoMotivo(8); A.n.forEach((m, k) => toque(m, t + k * v.strum, v.sust, 0.045, v.piano, false, 0.04)); }
+      if (v.comp.includes(s)) A.n.slice(1).forEach(m => toque(m, t, 0.9, 0.026, v.piano, false, 0.04));
+      if (v.kick.includes(s)) bumbo(t, 0.17, 105, 45);
+      if (v.caixa.includes(s)) ruido(t, 0.042, 0.12, 1800, "bandpass");                            // caixa abafada
+      if (s % v.hat === 0) ruido(t, 0.013, 0.03, 8000);
+      if (v.vinil && s % 4 === 1) ruido(t, 0.006, 0.02, 3500);                                     // chiado de disco
+      if (v.chuva && s % 2 === 0) ruido(t, 0.009, 0.25, 1200, "lowpass");                          // chuvinha
+      if (v.pad && s === 0) A.n.forEach(m => toque(m - 12, t, semi() * 15, 0.016, "triangle", false, 0.5));
+      v.baixo.forEach(([k, iv]) => { if (s === k) toque(A.b + iv, t, v.bxDur || 1.1, 0.12, "sine"); });
+      const nota = s % 2 ? null : motivo[s / 2]; if (nota && barra % 4 >= v.melDe) toque(nota, t, 0.5, 0.03, "sine", true, 0.03);
+    },
     lofi(s, t, A, barra) {         // piano elétrico macio, batida preguiçosa, poucas notas
       const sw = s % 2 ? semi() * 0.18 : 0; t += sw;                                               // balanço (swing)
       if (s === 0) { novoMotivo(8); A.n.forEach((m, k) => toque(m, t + k * 0.03, 2.4, 0.05, "sine", false, 0.04)); }
@@ -314,7 +342,7 @@
   let ui = null, aberto = false;
   /* 🎛️ Janela da música (20/11/2026, pedido do professor): abre compacta, com cada opção escondida (Volume, Modo, Música);
      clicando no título, ela abre (uma de cada vez). Cada título já mostra o que está escolhido. */
-  const OUTROS = () => Object.keys(ESTILOS).filter(k => !GRUPO.pagode.includes(k) && !GRUPO.oito.includes(k));
+  const OUTROS = () => Object.keys(ESTILOS).filter(k => !GRUPO.pagode.includes(k) && !GRUPO.oito.includes(k) && !GRUPO.lofi.includes(k));
   const opc = (tipo, k, txt) => `<button type="button" class="mus-op" data-${tipo}="${k}">${txt}</button>`;
   function pintar(forcar) {
     if (!ehProf()) { if (ui) { ui.remove(); ui = null; } return; }
@@ -339,6 +367,7 @@
           <details class="mus-sec" data-s="qual"><summary>🎵 Música: <b class="mus-r-qual"></b></summary>
             <div class="mus-lista"><p class="mus-gr">🥁 Pagodinho</p>${GRUPO.pagode.map(k => opc("e", k, ESTILOS[k].nome.replace(/^🥁 /, ""))).join("")}
               <p class="mus-gr">👾 Videogame 8 bits</p>${GRUPO.oito.map(k => opc("e", k, ESTILOS[k].nome.replace(/^👾 /, ""))).join("")}
+              <p class="mus-gr">☕ Lo-fi (calminhas, para a prova)</p>${GRUPO.lofi.map(k => opc("e", k, ESTILOS[k].nome.replace(/^☕ /, ""))).join("")}
               <p class="mus-gr">🎵 Outros estilos</p>${OUTROS().map(k => opc("e", k, ESTILOS[k].nome)).join("")}</div>
             <p class="mus-dica">Escolher uma música aqui deixa no modo ✋ Manual (ela não troca).</p></details>
           <p class="mus-pe">Ela abaixa sozinha durante vídeos, a roleta e as comemorações, e volta depois. Fica memorizado neste computador.</p></div>`;
@@ -376,8 +405,25 @@
     ui.querySelector("output").textContent = vol === AMB ? "ambiente" : vol + "%";
   }
   function trocarEstilo(k) { if (!ESTILOS[k]) return; estilo = k; gravarLS("portal:musica:estilo", k); passo = 0; motivo = []; if (ctx) prox = ctx.currentTime + 0.1; }
+  /* 📝 MODO PROVA (28/11/2026): a tela da prova no projetor já escolhe sozinha o aleatório só de ☕ lo-fi; as outras músicas
+     continuam no 🎵 (o professor troca quando quiser). Ao sair da tela da prova, volta a música que estava antes. */
+  const ANTES = "portal:musica:antesProva";
+  function entrarProva() {
+    if (!lerLS(ANTES, "")) gravarLS(ANTES, JSON.stringify({ ligada, modo, estilo }));
+    ligada = true; gravarLS("portal:musica", "1"); mudarModo("so:lofi");
+    if (!GRUPO.lofi.includes(estilo)) trocarEstilo(GRUPO.lofi[Math.floor(Math.random() * GRUPO.lofi.length)]);
+    iniciar(); aplicar(); pintar(true);
+  }
+  function sairProva() {
+    let a = null; try { a = JSON.parse(lerLS(ANTES, "") || "null"); } catch (e) {}
+    try { localStorage.removeItem(ANTES); } catch (e) {}
+    if (!a) return;
+    if (MODOS[a.modo]) { modo = a.modo; gravarLS("portal:musica:modo", a.modo); }
+    if (ESTILOS[a.estilo]) trocarEstilo(a.estilo);
+    ligada = !!a.ligada; gravarLS("portal:musica", ligada ? "1" : "0"); aplicar(); pintar(true);
+  }
   P.musica = {
-    mudarModo, get modo() { return modo; },
+    mudarModo, entrarProva, sairProva, get modo() { return modo; },
     estilos: Object.fromEntries(Object.entries(ESTILOS).map(([k, v]) => [k, v.nome])), trocarEstilo, renderizar, get estilo() { return estilo; },
     abafar(ms) { abafarAte = Math.max(abafarAte, Date.now() + (ms || 2000)); avisarCalar(ms || 2000); aplicar(); setTimeout(aplicar, (ms || 2000) + 60); },
     get ligada() { return ligada; }, AMB

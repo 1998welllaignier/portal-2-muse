@@ -10,7 +10,7 @@
 - Missões que cada turma viu (pelo Diário, 28/11): 6º C, 7º C e 9º A: M1, M2 · 9º B: M1 · 7º A, 7º B, 9º C: M1–M3 · 7º D: M1 · 8º A, 8º B: M1–M3 (o M3 de 04/11 sem registro; ficou incluído) · 8º C: M1 · 8º D: M1, M2 · 6º A, 6º B: M1–M4 · 9º D: M1, M2. O `missoes4` das turmas de segunda foi corrigido no catálogo em 28/11.
 
 **🔴 1º: pronto até sex 04/12 (antes da semana de provas)**
-1. 📝 **Modo prova**: projetor com barra de título, horário final, relógio, cronômetro regressivo, contador "X de Y entregaram" e música lo-fi automática (umas 10 faixas novas, de licença livre ou feitas por nós, com a troca de música liberada); modos de fim "vai para casa" / "pode ficar", trocáveis a qualquer hora; avisos de 10 e de 5 min; "+5 minutos" para a turma ou para um aluno; no modo "pode ficar", só atividades silenciosas e individuais. Detalhes em 💡 Ideias.
+1. ✅ (29/11, feito de madrugada; **falta o professor aprovar o visual pelos prints** e ouvir as 10 faixas lo-fi) 📝 **Modo prova**: projetor com barra de título, horário final, relógio, cronômetro regressivo, contador "X de Y entregaram" e música lo-fi automática (umas 10 faixas novas, de licença livre ou feitas por nós, com a troca de música liberada); modos de fim "vai para casa" / "pode ficar", trocáveis a qualquer hora; avisos de 10 e de 5 min; "+5 minutos" para a turma ou para um aluno; no modo "pode ficar", só atividades silenciosas e individuais. Detalhes em 💡 Ideias.
 2. 🧑‍🏫 **O professor revisa as questões das provas** (arquivo "Gabarito-Provas-4bim.md"; pendente desde 08/11). Lembrar ele.
 
 **🟠 2º: pronto até dom 06/12 (a 1ª prova é em 07/12 e a nota sai no dia seguinte)**

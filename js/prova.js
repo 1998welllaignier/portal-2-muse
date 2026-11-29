@@ -81,7 +81,8 @@
     let tentativa = null;
     if (!t1.exists) tentativa = 1;
     else if (rec) { const t2 = await db().collection("provas").doc(alunoId + "_" + aid + "_2").get(); if (!t2.exists) tentativa = 2; }
-    return { aberta, ate, aid, alunoId, tentativa, missoes: cfg.missoes || null, tres: (cfg.tres || []).includes(alunoId), feita: t1.exists ? t1.data() : null };
+    return { aberta, ate, aid, alunoId, tentativa, missoes: cfg.missoes || null, tres: (cfg.tres || []).includes(alunoId), feita: t1.exists ? t1.data() : null,
+      fim: cfg.fim === "ficar" ? "ficar" : "casa", mostrarNota: !!cfg.mostrarNota, avisos: !cfg.semAvisos };
   }
 
   /* Chamado pelo portal antes de abrir as apostilas: se for dia de prova, devolve o endereço da prova */
@@ -195,7 +196,9 @@
     };
   }
 
+  let mountP = null;
   async function telaProva(mount, aidPedido) {
+    mountP = mount;
     const s = P.sess.get();
     if (!s) { location.hash = "#/"; return; }
     if ((s.alunoIds || []).length !== 1) {
@@ -211,11 +214,7 @@
       return mount(`<section class="tela"><div class="painel prova-aviso"><h1>📝 A prova não está aberta agora</h1>
         <p>A prova só abre no dia marcado, quando o professor liberar.</p><p><a class="btn" href="#/apostilas">Voltar para as apostilas</a></p></div></section>`);
     }
-    if (!e.tentativa) {
-      return mount(`<section class="tela"><div class="painel prova-fim"><h1>✅ Você já fez a prova</h1>
-        <p>Sua prova já foi enviada${e.feita ? `: você acertou <strong>${e.feita.acertos} de ${e.feita.nq || 10}</strong>` : ""}.</p>
-        <p>Pode ir para casa! 🏠</p><button class="btn" id="pv-sair" type="button">Sair</button></div></section>`).querySelector("#pv-sair").onclick = sairAgora;
-    }
+    if (!e.tentativa) return telaFim(s, { jaFez: true, fim: e.fim, nota: e.mostrarNota && e.feita ? { acertos: e.feita.acertos, nq: e.feita.nq || 10 } : null });
     const aid = e.aid;
     if (aidPedido && aidPedido !== aid) { location.replace("#/prova/" + aid); return; }
     await carregar(aid);
@@ -250,7 +249,7 @@
       aoEnviar: () => enviar(false)
     });
     // relógio: conta até o horário-limite da turma (+ tempo extra que o professor der); quando zera, envia sozinho
-    let enviando = false, ivRel = null, extraMin = 0, pausado = false;
+    let enviando = false, ivRel = null, extraMin = 0, pausado = false; const avisos = {};
     const hm = ms => new Date(ms).toTimeString().slice(0, 5);
     const limite = () => e.ate ? e.ate + extraMin * 60000 : null;
     const tic = () => {
@@ -259,14 +258,16 @@
       const falta = L - Date.now(), min = Math.ceil(falta / 60000);
       if (falta <= 0) { clearInterval(ivRel); r.textContent = "⏰ O tempo acabou"; if (!enviando) enviar(true); return; }
       r.textContent = `⏰ Até ${hm(L)} · ${falta < 60000 ? "menos de 1 minuto" : "faltam " + min + " min"}${extraMin ? ` (+${extraMin} min)` : ""}`;
+      // 🔔 avisos de 10 e 5 minutos (modo prova, 28/11/2026; o professor desliga em 📝 Prova)
+      if (e.avisos) [10, 5].forEach(m => { const k = L + "|" + m; if (!avisos[k] && falta <= m * 60000 && falta > (m - 1) * 60000) { avisos[k] = 1; P.toast(`⏰ Faltam ${m} minutos para entregar. Confira as questões em branco!`); } });
       r.classList.toggle("acabando", min <= 5);
     };
-    tic(); ivRel = setInterval(tic, 5000);
+    tic(); ivRel = setInterval(tic, 1000);
     vivo({}); const ivVivo = setInterval(() => vivo({}), 30000);
     // ⏸️ pausar e ⏱️ tempo extra: o professor manda pela configuração da prova (só para este aluno)
     let unCfg = null;
     try { unCfg = db().collection("config").doc(P.docProva ? P.docProva(s.turma) : "prova_" + s.turma).onSnapshot(sn => {
-      const c = sn.exists ? sn.data() : {}; extraMin = +((c.extra || {})[e.alunoId] || 0);
+      const c = sn.exists ? sn.data() : {}; extraMin = +((c.extra || {})[e.alunoId] || 0); e.fim = c.fim === "ficar" ? "ficar" : "casa"; e.mostrarNota = !!c.mostrarNota; e.avisos = !c.semAvisos;
       // 🧰 26/11/2026: o professor decide, ao ligar a prova, se ela tem a caixa de ferramentas (calculadora, conversor, rascunho)
       P.caixaProva = !!c.ferramentas; if (P.caixa) P.caixa.atualizar();
       const p2 = !!((c.pausa || {})[e.alunoId]); if (p2 !== pausado) { pausado = p2; UI.pausar(pausado); vivo({ pausado }); } tic(); }, () => {}); } catch (x) {}
@@ -294,17 +295,36 @@
       vivo({ enviada: true, respondidas: Object.keys(resp).length }); limpar();
       try { if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); } catch (x) {}
       ultimaChecagem = 0;
-      const fim = mount(`<section class="tela"><div class="painel prova-fim"><h1>${tempo ? "⏰ O tempo acabou: prova enviada!" : "✅ Prova enviada!"}</h1>
-        ${tempo ? "<p>As respostas que você marcou foram enviadas. As questões em branco contam como erradas.</p>" : ""}<p class="prova-nota">Você acertou <strong>${acertos} de ${NQ}</strong>.</p>
-        <div class="prova-dez"><span class="pd-num">${fmt(Math.round(acertos / NQ * 100) / 10)}</span><span class="pd-de">de 10</span></div>
-        <div class="pd-barra" aria-hidden="true"><i style="width:${Math.round(acertos / NQ * 100)}%"></i></div>
-        <p class="pd-msg">${acertos / NQ >= 0.9 ? "🏆 Excelente!" : acertos / NQ >= 0.7 ? "🎉 Muito bem!" : acertos / NQ >= 0.5 ? "👍 Bom trabalho!" : "💪 Continue estudando: você consegue melhorar!"}</p>
-        <p>Sua nota já foi para o professor. <strong>Pode ir para casa!</strong> 🏠</p>
-        <p class="ajuda" id="pv-cd">Saindo do portal em 15 segundos…</p>
-        <button class="btn" id="pv-sair" type="button">Sair agora</button></div></section>`);
-      fim.querySelector("#pv-sair").onclick = sairAgora;
-      let t = 15; const iv = setInterval(() => { t--; const c = document.getElementById("pv-cd"); if (c) c.textContent = `Saindo do portal em ${t} segundos…`; if (t <= 0) { clearInterval(iv); sairAgora(); } }, 1000);
+      try { localStorage.setItem("portalJK:provaFeita", JSON.stringify({ alunoId: e.alunoId, turma: s.turma, dia: N.hoje() })); } catch (x) {}
+      telaFim(s, { tempo, fim: e.fim, nota: e.mostrarNota ? { acertos, nq: NQ } : null });
     }
+  }
+  /* ✅ FIM DA PROVA (modo prova, 28/11/2026): a nota só aparece se o professor ligar "📊 Mostrar a nota ao terminar" (o padrão
+     é ir para o 📒 Boletim no dia seguinte). O que fazer depois segue o professor, ao vivo: 🏠 vai para casa (sai sozinho em 15 s)
+     ou 🎮 pode ficar (Sala de jogos, individual e em silêncio). Se ele trocar o modo, esta tela muda na hora. */
+  function telaFim(s, o) {
+    let iv = null, un = null;
+    const pintar = () => {
+      clearInterval(iv);
+      const n = o.nota, pct = n ? Math.round(n.acertos / n.nq * 100) : 0;
+      const el = mountP(`<section class="tela"><div class="painel prova-fim"><h1>${o.jaFez ? "✅ Você já fez a prova" : o.tempo ? "⏰ O tempo acabou: prova enviada!" : "✅ Prova enviada!"}</h1>
+        ${o.tempo ? "<p>As respostas que você marcou foram enviadas. As questões em branco contam como erradas.</p>" : ""}
+        ${n ? `<p class="prova-nota">Você acertou <strong>${n.acertos} de ${n.nq}</strong>.</p><div class="prova-dez"><span class="pd-num">${fmt(Math.round(pct) / 10)}</span><span class="pd-de">de 10</span></div>
+          <div class="pd-barra" aria-hidden="true"><i style="width:${pct}%"></i></div>`
+          : `<p class="prova-nota">📒 Sua nota sai no <strong>Boletim</strong>, a partir de amanhã.</p>`}
+        ${o.fim === "ficar" ? `<p class="pv-fim-msg">🎮 Você finalizou a prova. <strong>O professor permite que você fique</strong> mais um pouco, desde que <strong>não atrapalhe os colegas</strong> que ainda estão fazendo a avaliação.</p>
+          <p><button class="btn btn-grande" id="pv-jogos" type="button">🎮 Ir para a Sala de jogos (em silêncio)</button></p>
+          <p><button class="btn btn-sec" id="pv-sair" type="button">Sair do portal</button></p>`
+          : `<p class="pv-fim-msg">🏠 Você finalizou a avaliação. <strong>Não precisa mexer em nada:</strong> deixe o computador como está e <strong>pode ir para casa</strong>.</p>
+          <p class="ajuda" id="pv-cd">Saindo do portal em 15 segundos…</p><button class="btn" id="pv-sair" type="button">Sair agora</button>`}</div></section>`);
+      el.querySelector("#pv-sair").onclick = () => { limpar(); sairAgora(); };
+      const jg = el.querySelector("#pv-jogos"); if (jg) jg.onclick = () => { limpar(); try { sessionStorage.setItem("jogos-liberados", s.turma + "|" + new Date().toDateString()); } catch (x) {} location.hash = "#/jogos"; };
+      if (o.fim !== "ficar") { let t = 15; iv = setInterval(() => { t--; const c = document.getElementById("pv-cd"); if (c) c.textContent = `Saindo do portal em ${t} segundos…`; if (t <= 0) { limpar(); sairAgora(); } }, 1000); }
+    };
+    const limpar = () => { clearInterval(iv); try { un && un(); } catch (x) {} un = null; };
+    try { un = db().collection("config").doc(P.docProva ? P.docProva(s.turma) : "prova_" + s.turma).onSnapshot(sn => { const c = sn.exists ? sn.data() : {}, f = c.fim === "ficar" ? "ficar" : "casa"; if (f !== o.fim) { o.fim = f; pintar(); } }, () => {}); } catch (x) {}
+    addEventListener("hashchange", limpar, { once: true });
+    pintar();
   }
   async function sairAgora() {
     try { await N.sair(); } catch (x) {}

@@ -329,6 +329,7 @@
       "Toque no cartão para abrir a ✅ Chamada daquele dia (a lista de quem veio fica lá). A 📝 Prova usa este mesmo histórico para marcar as missões já dadas."]],
     prova: ["A prova do bimestre, feita no portal.", [
       "<b>Antes de ligar</b>: confira as missões marcadas. O painel já marca as missões <b>dadas de verdade</b> (com a data de cada aula, mesmo fora da ordem) e deixa desmarcadas as que ainda não foram dadas. Você pode desmarcar ou marcar à vontade.",
+      "<b>📽️ Modo prova</b>: em 📝 Prova › 📽️ Abrir a tela da prova no projetor (horário final, cronômetro, relógio, quantos entregaram, sem nomes; música ☕ lo-fi automática, que dá para trocar no 🎵). Escolha 🏠 Vai para casa ou 🎮 Pode ficar (dá para trocar a qualquer hora), ⏱️ +5 minutos para a turma, avisos de 10 e 5 min e se mostra a nota ao terminar (padrão: não; vai para o Boletim). No 📡 Ao vivo: andamento de cada aluno, com ⏱️ +5 min e ⏸️ Pausar só para ele.",
       "<b>📆 Mudar o dia da prova</b>: em 📝 Prova, abra 📆 Mudar o dia da prova, escolha o novo dia (tem de ser dia de aula da turma) e salve. Marque “todas as outras turmas” para mudar a prova de todo mundo para a mesma semana, cada turma no seu dia. ↩️ Voltar ao calendário da rede desfaz. Aulas, Revisão e Panorama se ajustam sozinhos.",
       "<b>🎯 Dar outra missão no dia da prova</b>: em 🎤 Iniciar aula, troque a missão sugerida pela que quiser. A prova só abre quando você toca em Ligar, e quem já está no portal vai sozinho para a prova nessa hora.",
       "<b>🚂 Revisão rápida antes da prova</b>: turma que chega à prova sem ter tido a aula de 🔁 Revisão (ex.: feriado) ganha um aviso azul aqui. No dia: ▶️ Iniciar aula (já vem 🔁 Revisão) → leitura guiada → ➖ até 2 perguntas por estação → 🚂 Começar o Trem → no 🏁, sem dar a largada, volte aqui e ligue o Dia de prova. O botão do aviso liga/desliga isso para a turma.",
@@ -698,6 +699,63 @@
     inicio();
   }
   /* 🏆 Placar ao vivo (para o projetor): ranking que muda na hora; congela nos últimos 5 min; vira pódio ao finalizar */
+  /* 📽️ MODO PROVA NO PROJETOR (28/11/2026, pedido do professor): a barra de sempre (professor, turma, prova e data) e, bem grandes,
+     o horário final para entregar, o tempo que falta (cronômetro regressivo) e a hora agora; quantos já entregaram (só o número,
+     sem nomes); o que fazer ao terminar (🏠 vai para casa / 🎮 pode ficar) e os avisos de 10 e 5 minutos (toque suave, a música
+     abaixa). A música já vem no aleatório só de ☕ lo-fi (dá para trocar no 🎵). Tudo segue a 📝 Prova da turma ao vivo. */
+  async function telaProvaProjetor(u, tid) {
+    const turmas = turmasDeAula(), t = turmas.find(x => x.id === tid) || turmas.find(x => x.id === escolherTurma(null, turmas));
+    document.body.classList.add("modo-placar", "modo-provatela");
+    const lofiAuto = () => { try { return localStorage.getItem("pt-lofi") !== "0"; } catch (e) { return true; } };
+    if (lofiAuto() && P.musica && P.musica.entrarProva) P.musica.entrarProva();
+    const unsubs = [];
+    addEventListener("hashchange", function sai() { removeEventListener("hashchange", sai); document.body.classList.remove("modo-placar", "modo-provatela");
+      unsubs.forEach(f => { try { f(); } catch (e) {} }); clearInterval(iv); if (P.musica && P.musica.sairProva) P.musica.sairProva(); });
+    const DSEM = ["domingo", "segunda", "terça", "quarta", "quinta", "sexta", "sábado"], MESES = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"];
+    const d0 = new Date(N.hoje() + "T12:00:00"), dataHoje = `${DSEM[d0.getDay()]}, ${d0.getDate()} de ${MESES[d0.getMonth()]}`;
+    const bim = ((cat().periodos || []).find(x => x.id === P.periodoAtual()) || { nome: "bimestre" }).nome;
+    const el = mountFn(`<section class="tela painel-prof pt-tela">
+      <div class="pl-marca"><img src="img/icone-192.png?v=f2" alt="" width="64" height="64"><div class="pl-marca-txt"><b>📝 Prova do ${esc(bim)}</b><span>com o <strong>${esc(cat().professor)}</strong> · ${esc(nomeTurma(t.id))} · ${esc(dataHoje)}</span></div><button class="pt-mus" id="pt-mus" type="button" title="Liga ou desliga a escolha automática do lo-fi neste computador">${lofiAuto() ? "☕ Lo-fi automático: ligado" : "🎵 Lo-fi automático: desligado"}</button></div>
+      <div class="pt-espera" id="pt-espera" hidden><p class="pt-esp-ic">📝</p><p>A prova desta turma ainda não foi ligada.</p><p class="pt-esp-sub">Ligue em 📝 Prova, no painel: esta tela acompanha sozinha.</p></div>
+      <div class="pt-corpo" id="pt-corpo" hidden>
+        <div class="pt-grade">
+          <div class="pt-card pt-ate"><span class="pt-rot">⏰ Entregar até</span><b id="pt-ate">--:--</b></div>
+          <div class="pt-card pt-falta"><span class="pt-rot">⏳ Tempo restante</span><b id="pt-falta">--:--</b></div>
+          <div class="pt-card pt-agora"><span class="pt-rot">🕒 Agora são</span><b id="pt-agora">--:--</b></div>
+        </div>
+        <div class="pt-linha"><div class="pt-entregas" id="pt-entregas"></div><div class="pt-fim" id="pt-fim"></div></div>
+        <p class="pt-calma">🤫 Silêncio e atenção. Leia cada questão com calma.</p>
+      </div>
+      <div class="pt-aviso" id="pt-aviso" role="alert" hidden></div>
+    </section>`);
+    const q = sel => el.querySelector(sel);
+    q("#pt-mus").onclick = () => { const on = !lofiAuto(); try { localStorage.setItem("pt-lofi", on ? "1" : "0"); } catch (e) {} q("#pt-mus").textContent = on ? "☕ Lo-fi automático: ligado" : "🎵 Lo-fi automático: desligado";
+      if (P.musica) { if (on && P.musica.entrarProva) P.musica.entrarProva(); else if (!on && P.musica.sairProva) P.musica.sairProva(); } };
+    let cfg = {}, vivos = [];
+    const hmm = ms => new Date(ms).toLocaleTimeString("pt-BR", { timeZone: "America/Sao_Paulo", hour: "2-digit", minute: "2-digit" });
+    const dur = ms => { const s2 = Math.max(0, Math.ceil(ms / 1000)), h = Math.floor(s2 / 3600), m = Math.floor(s2 % 3600 / 60), ss2 = s2 % 60; return (h ? h + ":" + String(m).padStart(2, "0") : String(m)) + ":" + String(ss2).padStart(2, "0"); };
+    let avisou = {}, avisoTm = null;
+    const aviso = txt => { const a = q("#pt-aviso"); a.innerHTML = txt; a.hidden = false; clearTimeout(avisoTm); avisoTm = setTimeout(() => { a.hidden = true; }, 15000); try { P.sons && P.sons.avisoProva && P.sons.avisoProva(); } catch (e) {} };
+    const pintar = () => {
+      const hoje = N.hoje(), on = !!cfg.aberta && cfg.dia === hoje;
+      q("#pt-espera").hidden = on; q("#pt-corpo").hidden = !on;
+      q("#pt-agora").textContent = new Date().toLocaleTimeString("pt-BR", { timeZone: "America/Sao_Paulo" });
+      if (!on) return;
+      const ate = cfg.ate || null, falta = ate ? ate - Date.now() : null;
+      q("#pt-ate").textContent = ate ? hmm(ate) : "fim da aula";
+      const fb = q("#pt-falta"); fb.textContent = falta == null ? "—" : falta > 0 ? dur(falta) : "Acabou!";
+      fb.closest(".pt-card").classList.toggle("acabando", falta != null && falta <= 5 * 60000);
+      if (falta != null && !cfg.semAvisos) [10, 5].forEach(m => { const k = ate + "|" + m; if (!avisou[k] && falta <= m * 60000 && falta > (m - 1) * 60000) { avisou[k] = 1; aviso(`⏰ Faltam <b>${m} minutos</b> para entregar a prova.<small>Confira as questões em branco antes de enviar.</small>`); } });
+      if (falta != null && falta <= 0 && !avisou[ate + "|0"]) { avisou[ate + "|0"] = 1; aviso("⏰ <b>O tempo acabou!</b><small>As provas foram enviadas sozinhas com as respostas marcadas.</small>"); }
+      const hojeV = vivos.filter(v => v.dia === hoje), x = hojeV.filter(v => v.enviada).length;
+      q("#pt-entregas").innerHTML = `<span>✅ <b>${x}</b> de <b>${hojeV.length}</b> já entregaram</span>`;
+      q("#pt-fim").innerHTML = cfg.fim === "ficar" ? "<span>🎮 <b>Terminou?</b> Pode ficar nos jogos individuais, <b>em silêncio</b>, sem atrapalhar quem ainda está fazendo.</span>"
+        : "<span>🏠 <b>Terminou?</b> Deixe o computador como está e <b>pode ir para casa</b>.</span>";
+    };
+    unsubs.push(db().collection("config").doc(P.docProva(t.id)).onSnapshot(sn => { cfg = sn.exists ? sn.data() : {}; pintar(); }, () => {}));
+    unsubs.push(db().collection("progresso").where("turma", "==", t.id).where("tipo", "==", "provavivo").onSnapshot(sn => { vivos = sn.docs.map(d => d.data()); pintar(); }, () => {}));
+    const iv = setInterval(pintar, 1000); pintar();
+  }
   async function telaPlacar(u, tid) {
     const turmas = turmasDeAula(), t = turmas.find(x => x.id === tid) || turmas.find(x => x.id === escolherTurma(null, turmas));
     DUR = cat().duracaoAula || 75;
@@ -1775,10 +1833,24 @@
         ${hist.revJunto ? `<div class="pp-revjunto"><p>🚂 <strong>Esta turma chega à prova sem ter tido a aula de 🔁 Revisão</strong> (ex.: a revisão caiu num feriado). ${cfg.semRevRapida ? "No dia da prova, a aula começa direto na prova." : "No dia da prova, o 🎤 Iniciar aula já sugere a 🔁 Revisão: faça o 🚂 Trem rápido na leitura guiada (dá para diminuir as perguntas por estação) e depois ligue a prova aqui."}</p>
           <p class="row-btns"><button class="btn btn-sec" id="pv-rr" type="button">🚂 Revisão rápida antes da prova: <b>${cfg.semRevRapida ? "DESLIGADA" : "LIGADA"}</b></button></p></div>` : ""}
         <div class="pp-missoes-prova"><p><strong>A prova cobra só as missões marcadas</strong>. O painel já marcou as que foram dadas nas aulas (com a data de cada uma); confira antes de ligar. Pode desmarcar ou marcar à vontade.</p><div class="pp-mis-grade">${caixasM}</div></div>
-        <p class="ajuda">Ligado, o aluno digita o código e cai direto na prova. Um relógio mostra quanto falta até o horário-limite; quando o tempo acaba, a prova é enviada sozinha com as respostas marcadas. Ao terminar, o aluno vê a nota e o portal sai sozinho.</p>
+        <p class="ajuda">Ligado, o aluno digita o código e cai direto na prova. Um relógio mostra quanto falta até o horário-limite; quando o tempo acaba, a prova é enviada sozinha com as respostas marcadas. O que o aluno vê ao terminar se escolhe logo abaixo, em 📽️ Modo prova.</p>
         <div class="row-btns">${ligada ? `<button class="btn btn-sec" id="pv-cx-tg" type="button" title="Liga ou desliga a caixa de ferramentas na prova de quem está fazendo agora">🧰 Caixa de ferramentas: <b>${cfg.ferramentas ? "LIGADA" : "DESLIGADA"}</b></button><button class="btn" id="pv-off" type="button">⏹️ Encerrar a prova</button>` : `<label class="pv-cx-op" title="Calculadora, conversor de tamanhos e rascunho. O dicionário não aparece na prova, porque daria as respostas."><input type="checkbox" id="pv-cx" ${cfg.ferramentas ? "checked" : ""}> 🧰 Com caixa de ferramentas (🧮 calculadora, 📏 conversor e 📝 rascunho)</label><label>A prova termina às <input type="time" id="pv-ate" value="${hm(fimPadrao)}"></label><button class="btn btn-grande" id="pv-on" type="button">📝 Ligar o Dia de prova</button>`}
           <button class="btn btn-sec" id="pv-cp" type="button">📋 Copiar notas</button>
           <button class="btn btn-sec" id="pv-gab" type="button">👁️ Mostrar gabarito</button></div></div>
+      <div class="painel pp-modoprova"><h2>📽️ Modo prova</h2>
+        <p class="row-btns"><button class="btn btn-grande" id="pv-projetor" type="button">📽️ Abrir a tela da prova no projetor</button></p>
+        <p class="ajuda">Horário final, cronômetro, relógio e quantos já entregaram (sem nomes), em letras grandes. A música já vem no ☕ lo-fi (pode trocar no 🎵). Arraste a janela para o projetor e aperte F11.</p>
+        <p><strong>Quem terminar a prova:</strong> <span class="row-btns pv-fim-bts">
+          <button class="btn ${cfg.fim === "ficar" ? "btn-sec" : "btn-ok"}" data-fim="casa" type="button">🏠 Vai para casa${cfg.fim === "ficar" ? "" : " ✔"}</button>
+          <button class="btn ${cfg.fim === "ficar" ? "btn-ok" : "btn-sec"}" data-fim="ficar" type="button">🎮 Pode ficar (jogos individuais, em silêncio)${cfg.fim === "ficar" ? " ✔" : ""}</button></span></p>
+        <p class="ajuda">Dá para trocar a qualquer hora: a mensagem de quem já terminou muda na hora (no 🏠, quem está nos jogos sai do portal).</p>
+        <p class="row-btns">
+          ${ligada ? `<button class="btn btn-sec" id="pv-mais5" type="button">⏱️ +5 minutos para a turma toda</button>` : ""}
+          <button class="btn btn-sec" id="pv-avisos" type="button">🔔 Avisos de 10 e 5 minutos: <b>${cfg.semAvisos ? "DESLIGADOS" : "LIGADOS"}</b></button>
+          <button class="btn btn-sec" id="pv-nota" type="button">📊 Mostrar a nota ao terminar: <b>${cfg.mostrarNota ? "SIM" : "NÃO (vai para o Boletim)"}</b></button></p>
+        ${ligada ? `<h3>📡 Ao vivo</h3><div class="tabela-wrap"><table class="pv-vivo"><thead><tr><th>Aluno</th><th>Andamento</th><th>Saídas da tela cheia</th><th>Alarmes de chute</th><th></th></tr></thead><tbody id="pv-vivo-c"><tr><td colspan="5">Carregando…</td></tr></tbody></table></div>
+          <p class="ajuda">⏱️ +5 min e ⏸️ Pausar valem só para aquele aluno (tempo extra de quem precisa).</p>` : ""}
+      </div>
       <div class="painel pp-gab" id="gab"><h2>Gabarito</h2>${gab}</div>
       <div class="painel"><h2>Notas (${fizeram} de ${alunos.length} fizeram)</h2>
         <div class="tabela-wrap"><table><thead><tr><th>Aluno</th><th>1ª tentativa</th><th>Recuperação</th><th>Nota final</th><th></th><th>📝 Atividade de recuperação (0 a 10)</th></tr></thead><tbody>${linhas}</tbody></table></div>
@@ -1795,7 +1867,8 @@
       on.disabled = true;
       const ts = firebase.firestore.Timestamp ? firebase.firestore.Timestamp.fromMillis(fim.getTime()) : fim.getTime();
       const ferramentas = !!(corpo.querySelector("#pv-cx") || {}).checked;
-      await cfgRef.set({ aberta: true, dia: hoje, abertaEm: Date.now(), ate: fim.getTime(), ateTs: ts, ferramentas, recuperacao: [...rec], missoes, tres: [...tres], recAtv: [...recAtv], ...(cfg.recMissoes ? { recMissoes: cfg.recMissoes } : {}) });
+      await cfgRef.set({ aberta: true, dia: hoje, abertaEm: Date.now(), ate: fim.getTime(), ateTs: ts, ferramentas, recuperacao: [...rec], missoes, tres: [...tres], recAtv: [...recAtv], ...(cfg.recMissoes ? { recMissoes: cfg.recMissoes } : {}),
+        ...Object.fromEntries(["fim", "semAvisos", "mostrarNota", "semRevRapida"].filter(k => k in cfg).map(k => [k, cfg[k]])) });   // 📽️ as escolhas do modo prova continuam
       toast("Dia de prova ligado até as " + hm(fim.getTime())); recarregar(); };
     /* 📆 mudar o dia da prova (desta turma ou de todas, na mesma semana) */
     { const iso = x => x.getFullYear() + "-" + String(x.getMonth() + 1).padStart(2, "0") + "-" + String(x.getDate()).padStart(2, "0");
@@ -1816,6 +1889,31 @@
       if (rede) rede.onclick = async () => { const todas = corpo.querySelector("#pv-dia-todas").checked; rede.disabled = true;
         for (const x of todas ? turmasDeAula() : [t]) await gravarDia(x, "");
         limpar(); toast(todas ? "↩️ Todas as turmas voltaram ao calendário da rede." : "↩️ " + nomeTurma(t.id) + " voltou ao calendário da rede."); recarregar(); }; }
+    /* 📽️ Modo prova (28/11/2026): projetor, fim (casa/ficar), +5 min, avisos, nota e o ao vivo por aluno */
+    corpo.querySelector("#pv-projetor").onclick = () => window.open("#/painel/provatela/" + t.id, "provatela-" + t.id, "popup,width=1280,height=720");
+    corpo.querySelectorAll("[data-fim]").forEach(b => b.onclick = async () => { if ((cfg.fim || "casa") === b.dataset.fim) return; b.disabled = true; await cfgRef0.set({ fim: b.dataset.fim }, { merge: true });
+      toast(b.dataset.fim === "ficar" ? "🎮 Quem terminar pode ficar nos jogos individuais." : "🏠 Quem terminar vai para casa."); recarregar(); });
+    { const b = corpo.querySelector("#pv-avisos"); b.onclick = async () => { b.disabled = true; await cfgRef0.set({ semAvisos: !cfg.semAvisos }, { merge: true }); recarregar(); }; }
+    { const b = corpo.querySelector("#pv-nota"); b.onclick = async () => { b.disabled = true; await cfgRef0.set({ mostrarNota: !cfg.mostrarNota }, { merge: true }); recarregar(); }; }
+    { const b = corpo.querySelector("#pv-mais5"); if (b) b.onclick = async () => { b.disabled = true; const nv = (cfg.ate || Date.now()) + 5 * 60000, mx = Math.max(0, ...Object.values(cfg.extra || {}).map(Number)), ts = nv + mx * 60000;
+        await cfgRef.set({ ate: nv, ateTs: firebase.firestore.Timestamp ? firebase.firestore.Timestamp.fromMillis(ts) : ts }, { merge: true }); toast("⏱️ +5 minutos: agora vai até as " + hm(nv) + "."); recarregar(); }; }
+    { const tb = corpo.querySelector("#pv-vivo-c"); if (tb) {
+      const nomeDe = id => { const a = alunosTodos.find(x => x.id === id); return a ? a.nome : id; };
+      let extra = cfg.extra || {}, pausa = cfg.pausa || {}, vivos = [];
+      const desenhar = () => { const hv = vivos.filter(v => v.dia === hoje).sort((a, b) => nomeDe(a.alunoId).localeCompare(nomeDe(b.alunoId), "pt-BR"));
+        tb.innerHTML = hv.length ? hv.map(v => `<tr><td>${esc(nomeDe(v.alunoId))}</td>
+          <td>${v.enviada ? "✅ Entregou" : (pausa[v.alunoId] ? "⏸️ Pausado · " : "✍️ ") + `questão ${v.atual || 1} · ${v.respondidas || 0} de ${v.nq || 10} respondidas`}${extra[v.alunoId] ? ` <small>(+${extra[v.alunoId]} min)</small>` : ""}</td>
+          <td>${v.saidas ? "⚠️ " + v.saidas : "0"}</td><td>${v.alarmes ? "🚨 " + v.alarmes : "0"}</td>
+          <td>${v.enviada ? "" : `<button class="btn btn-sec btn-peq" data-x5="${esc(v.alunoId)}" type="button">⏱️ +5 min</button> <button class="btn btn-sec btn-peq" data-pz="${esc(v.alunoId)}" type="button">${pausa[v.alunoId] ? "▶️ Continuar" : "⏸️ Pausar"}</button>`}</td></tr>`).join("")
+          : `<tr><td colspan="5">Ninguém abriu a prova ainda.</td></tr>`;
+        tb.querySelectorAll("[data-x5]").forEach(b => b.onclick = async () => { const id = b.dataset.x5; extra = { ...extra, [id]: (+extra[id] || 0) + 5 }; await cfgRef0.set({ extra: { [id]: extra[id] } }, { merge: true });
+          // as regras do Firebase só aceitam o envio até ateTs (+3 min): o tempo extra de um aluno estica o ateTs (o relógio da turma, "ate", não muda)
+          if (cfg.ate) { const fimX = cfg.ate + Math.max(...Object.values(extra).map(Number)) * 60000; await db().collection("config").doc("prova_" + t.id).set({ ateTs: firebase.firestore.Timestamp ? firebase.firestore.Timestamp.fromMillis(fimX) : fimX }, { merge: true }).catch(() => {}); }
+          toast("⏱️ +5 min para " + nomeDe(id) + "."); desenhar(); });
+        tb.querySelectorAll("[data-pz]").forEach(b => b.onclick = async () => { const id = b.dataset.pz; pausa = { ...pausa, [id]: !pausa[id] }; await cfgRef0.set({ pausa: { [id]: pausa[id] } }, { merge: true }); desenhar(); }); };
+      const un = db().collection("progresso").where("turma", "==", t.id).where("tipo", "==", "provavivo").onSnapshot(sn => { vivos = sn.docs.map(d => d.data()); desenhar(); }, () => {});
+      addEventListener("hashchange", function sai() { removeEventListener("hashchange", sai); try { un(); } catch (e) {} });
+    } }
     { const rr = corpo.querySelector("#pv-rr"); if (rr) rr.onclick = async () => { rr.disabled = true; await cfgRef0.set({ semRevRapida: !cfg.semRevRapida }, { merge: true });
         toast(cfg.semRevRapida ? "🚂 Revisão rápida antes da prova: ligada." : "🚂 Revisão rápida antes da prova: desligada."); recarregar(); }; }
     { const tg = corpo.querySelector("#pv-cx-tg"); if (tg) tg.onclick = async () => { tg.disabled = true; await cfgRef.set({ ferramentas: !cfg.ferramentas }, { merge: true });
@@ -3178,6 +3276,7 @@
       await new Promise(ok => { const x = auth().onAuthStateChanged(() => { x(); ok(); }); });
       const u = await entrar();
       await config().catch(() => null); // 🗓️ já sabe qual bimestre está em uso antes de abrir qualquer aba
+      if (sub === "provatela") return await telaProvaProjetor(u, arg);   // 📽️ tela da prova no projetor: sem avisos nem perguntas por cima
       if (!ss.get("painel:pendencias")) { ss.set("painel:pendencias", "1"); setTimeout(() => perguntarInicio(u).finally(() => mostrarAvisos().finally(() => perguntarPendentes())), 900); }
       else setTimeout(() => { perguntarInicio(u); mostrarAvisos({ contar: true }).catch(() => {}); }, 900);
       setTimeout(() => ouvirCasa(), 3000);

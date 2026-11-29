@@ -77,6 +77,8 @@
     // 🤔 "pling-plong" de atenção quando entra um slide de PERGUNTA (28/11/2026, pedido do professor: o aluno desatento percebe que mudou)
     pergunta() { abafa(1600); if (!pronto()) return; const sq = (m, t, d, v) => nota(hz(m), t, d, v || 0.09, "square");
       sq(76, 0, 0.12, 0.1); sq(83, 0.13, 0.12, 0.1); sq(88, 0.26, 0.32, 0.09); nota(hz(52), 0.26, 0.32, 0.12, "triangle"); },
+    // 📝 aviso suave do modo prova (faltam 10 / 5 min): "ding… dong" macio, sem assustar quem está concentrado (28/11/2026)
+    avisoProva() { abafa(3200); if (!pronto()) return; nota(hz(81), 0, 1.2, 0.07, "sine"); nota(hz(76), 0.45, 1.6, 0.07, "sine"); nota(hz(69), 0.45, 1.6, 0.04, "triangle"); },
     sorteado() { abafa(5500); if (!pronto()) return; const d = tcharam(0); estalos(0.3, d); }
   };
   P.sons = S;
