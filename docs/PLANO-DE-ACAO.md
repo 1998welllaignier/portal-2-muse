@@ -20,7 +20,7 @@
 4. ✅ (29/11, virou a ⚔️ **Revanche da Prova**, ver o padrão de qualidade) 🧾 **Correção comentada da prova em leitura guiada**, com o índice de acerto da turma em cada questão (sem nomes); curta. **Pedido do professor (29/11):** na tela de cada aluno que fez a prova, só para ele, aparece se ele acertou ou errou aquela questão ("✅ Você acertou esta!" / "❌ Você marcou X"); o projetor mostra só o combinado (pergunta, certa, porquê e % da turma, sem nomes).
 
 **🟢 4º: depois das provas (14 a 18/12, a última semana, de festa)**
-5. 🎮 **Lobby multijogador, Etapa 1** (lobby vivo: figurinhas, toca aqui, comemoração, entrada em campo e meta da turma) e o histórico de pódios e de "vezes rei". A Etapa 0 já está no ar e não atrapalha nada parada; as Etapas 2 a 5 (os 21 jogos) ficam para janeiro e fevereiro.
+5. ✅ (29/11, construída e no ar DESLIGADA até o professor aprovar pelos prints) 🎮 **Lobby multijogador, Etapa 1** (lobby vivo: figurinhas, toca aqui, comemoração, entrada em campo e meta da turma) e o histórico de pódios e de "vezes rei". A Etapa 0 já está no ar e não atrapalha nada parada; as Etapas 2 a 5 (os 21 jogos) ficam para janeiro e fevereiro.
 
 **🔵 Férias (jan/fev 2027), para o ano novo começar com tudo**
 6. 🔐 Login dos alunos (código OU data de nascimento) + segurança do site (tentativas de login, gabaritos fora dos arquivos públicos, regras do Firestore, cópia de segurança).

@@ -540,6 +540,10 @@
     await publicarRei(t, rk);
     const ranking = rk.map(e => ({ ids: e.ids, nomes: e.nomes, pontos: e.pontos, pos: e.pos, avatares: e.avatares.map(a => a || null), trilha: !!e.trilha }));
     await db().collection("config").doc("podio_" + t.id).set({ dia: hoje, mid, finalizadaEm: Date.now(), ranking });
+    /* 🏆 histórico de pódios e de "vezes rei" (Etapa 1 do lobby, 29/11/2026): só o 1º, 2º e 3º com pontos (o que a turma já vê
+       no pódio), por dia; o lobby do aluno conta os seus. Finalizar de novo no mesmo dia só substitui o dia. */
+    try { const top = {}; rk.filter(e => e.pontos > 0 && e.pos <= 3).forEach(e => e.ids.forEach(id => { top[id] = e.pos; }));
+      await db().collection("config").doc("historico_" + t.id).set({ porDia: { [hoje]: top } }, { merge: true }); } catch (e) { console.warn("histórico", e); }
     let ate = Date.now() + 60000;
     if (t.aula && t.aula.ini) { const d = new Date(), [H, M] = t.aula.ini.split(":").map(Number); d.setHours(H, M + (cat().duracaoAula || 75) + (cat().toleranciaTarefas || 15), 0, 0); ate = Math.max(ate, d.getTime()); }
     await db().collection("config").doc("liberar_" + t.id).set({ fechadaAte: ate, ate: 0 }, { merge: true });

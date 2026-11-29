@@ -159,6 +159,84 @@
     return () => parar();
   }
 
+  /* ---------------- 🎮 lobby vivo (Etapa 1) ---------------- */
+  const VIVO = (() => {
+    const V = { on: false, prontos: false, J: null, el: null, ids: [], nomes: [], cb: null, desafio: null, metaVista: 0 };
+    const FIG_NOME = { "👏": "palmas", "🔥": "fogo", "😂": "risada", "⭐": "estrela", "🤝": "parceria", "🎉": "festa", "👋": "oi" };
+    V.feed = (html, cls) => { const f = V.el && V.el.querySelector(".es-feed"); if (!f) return; const p = document.createElement("p"); p.className = "es-feed-i " + (cls || ""); p.innerHTML = html; f.prepend(p);
+      [...f.children].slice(4).forEach(x => x.remove()); setTimeout(() => p.classList.add("sai"), 6000); setTimeout(() => p.remove(), 6800); };
+    const bolha = (id, txt) => { const c = V.el && V.el.querySelector(`.es-colegas [data-cid="${CSS.escape(id)}"], .es-colegas [data-eu="${CSS.escape(id)}"]`) || (V.ids.includes(id) ? V.el.querySelector(".es-avs") : null); if (!c) return;
+      const b = document.createElement("span"); b.className = "es-bolha"; b.textContent = txt; c.appendChild(b); setTimeout(() => b.remove(), 2200); };
+    const danca = id => { const c = V.ids.includes(id) ? V.el.querySelector(".es-avs") : V.el.querySelector(`.es-colegas [data-cid="${CSS.escape(id)}"]`); if (!c) return; c.classList.remove("es-danca"); void c.offsetWidth; c.classList.add("es-danca"); };
+    V.ligarColegas = () => { if (!V.on || !V.el) return; V.el.querySelectorAll(".es-colegas [data-cid]").forEach(b => { b.classList.add("toca"); b.setAttribute("role", "button"); b.tabIndex = 0;
+      b.onclick = () => menu(b); b.onkeydown = ev => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); menu(b); } }; }); };
+    function menu(b) {
+      V.el.querySelectorAll(".es-menu").forEach(x => x.remove());
+      const m = document.createElement("div"); m.className = "es-menu"; m.innerHTML = `<b>${esc(b.dataset.cn)}</b><button type="button" data-m="toca">🙌 Toca aqui <small>+1 para os dois</small></button><button type="button" data-m="desafio">⚡ Desafio relâmpago <small>20 segundos</small></button><button type="button" data-m="x" class="es-menu-x">✕</button>`;
+      b.after(m);
+      m.onclick = ev => { const k = ev.target.closest("button"); if (!k) return; m.remove();
+        if (k.dataset.m === "toca") { V.J.enviar("toca", { para: b.dataset.cid }); V.feed(`🙌 Você mandou um toca aqui para <b>${esc(b.dataset.cn)}</b>…`); }
+        if (k.dataset.m === "desafio") { if (V.desafio) return P.toast && P.toast("Termine o desafio de agora primeiro!"); V.J.enviar("convite", { para: b.dataset.cid, jogo: "relampago" }); V.feed(`⚡ Você desafiou <b>${esc(b.dataset.cn)}</b>! Esperando a resposta…`); } };
+    }
+    /* ⚡ desafio relâmpago 1×1: os dois clicam no alvo por 20 s, cada um na sua tela; quem acertar mais ganha +5 (empate: +3 cada) */
+    function jogarRelampago(rival, partida) {
+      if (V.desafio) return; const ar = V.el.querySelector(".es-palco"); if (!ar) return;
+      V.desafio = { rival, partida, meu: null, dele: null };
+      ar.hidden = false; ar.innerHTML = `<div class="es-rel"><h3>⚡ Desafio relâmpago contra <b>${esc(rival.n)}</b></h3><p class="es-rel-info">Clique no alvo o máximo de vezes em <b>20 segundos</b>!</p>
+        <p class="es-rel-placar">🎯 <b class="es-rel-n">0</b> <span class="es-rel-t">20 s</span></p><div class="es-jogo es-j-alvo es-rel-area"><button type="button" class="es-alvo" aria-label="alvo"></button></div></div>`;
+      ar.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      const area = ar.querySelector(".es-rel-area"), alvo = ar.querySelector(".es-alvo"), nEl = ar.querySelector(".es-rel-n"), tEl = ar.querySelector(".es-rel-t"); let n = 0, fim = Date.now() + 20000;
+      const mover = () => { const w = area.clientWidth - 70, hh = area.clientHeight - 70; alvo.style.left = Math.max(0, Math.floor(Math.random() * Math.max(1, w))) + "px"; alvo.style.top = Math.max(0, Math.floor(Math.random() * Math.max(1, hh))) + "px"; };
+      alvo.onclick = () => { if (Date.now() > fim) return; n++; nEl.textContent = n; mover(); }; requestAnimationFrame(mover);
+      const iv = setInterval(() => { const r = Math.max(0, Math.ceil((fim - Date.now()) / 1000)); tEl.textContent = r + " s"; if (r > 0 && ar.isConnected) return; clearInterval(iv);
+        V.desafio.meu = n; V.J.enviar("jogada", { para: rival.id, jogo: "relampago", dados: { partida, pts: n } }); ar.querySelector(".es-rel-info").textContent = "⏳ Tempo! Esperando o resultado de " + rival.n + "…"; alvo.disabled = true; resultado(); }, 250);
+    }
+    function resultado() { const D = V.desafio; if (!D || D.meu == null || D.dele == null) return; const ar = V.el.querySelector(".es-palco");
+      const ganhei = D.meu > D.dele, empate = D.meu === D.dele, pts = ganhei ? 5 : empate ? 3 : 0;
+      if (ar) ar.innerHTML = `<div class="es-rel fim"><p class="es-rel-ic">${ganhei ? "🏆" : empate ? "🤝" : "💪"}</p><h3>${ganhei ? "Você venceu o desafio!" : empate ? "Empate!" : `${esc(D.rival.n)} venceu desta vez!`}</h3>
+        <p>Você: <b>${D.meu}</b> × ${esc(D.rival.n)}: <b>${D.dele}</b></p><p>${pts ? `<b>+${pts} pontos</b> para você!` : "Bora treinar nos jogos e pedir revanche! 😉"}</p></div>`;
+      if (pts) V.cb.ganhar(pts, ar); V.desafio = null; }
+    function evento(e) {
+      const eu = V.ids.includes(e.de), paraMim = V.ids.includes(e.para), nome = esc(e.nome || "Alguém");
+      if (e.ac === "fig") { bolha(e.de, e.fig); if (!eu) V.feed(`${e.fig} <b>${nome}</b> mandou ${FIG_NOME[e.fig] || "uma figurinha"}`); }
+      else if (e.ac === "comemora") { danca(e.de); if (!eu) V.feed(`🕺 <b>${nome}</b> está comemorando!`); }
+      else if (e.ac === "toca") { const outro = paraMim ? nome : null;
+        if (eu || paraMim) { V.cb.ganhar(1, V.el.querySelector(".es-avs")); V.feed(paraMim ? `🙌 <b>${outro}</b> mandou um toca aqui para você! <b>+1</b>` : `🙌 Toca aqui confirmado! <b>+1</b>`, "ok"); }
+        else V.feed(`🙌 <b>${nome}</b> mandou um toca aqui para um colega`); bolha(e.de, "🙌"); if (e.para) bolha(e.para, "🙌"); }
+      else if (e.ac === "convite" && paraMim && e.jogo === "relampago") {
+        if (V.desafio) { V.J.enviar("recusa", { para: e.de, jogo: "relampago" }); return; }
+        V.el.querySelectorAll(".es-convite").forEach(x => x.remove());
+        const c = document.createElement("div"); c.className = "es-convite"; c.innerHTML = `<p>⚡ <b>${nome}</b> desafiou você para um desafio relâmpago (20 s clicando no alvo)!</p><div class="row-btns"><button type="button" class="btn btn-ok" data-r="sim">Aceitar ⚡</button><button type="button" class="btn btn-sec" data-r="nao">Agora não</button></div>`;
+        V.el.querySelector(".es-vivo").prepend(c);
+        c.onclick = ev => { const b = ev.target.closest("button"); if (!b) return; c.remove(); if (b.dataset.r === "sim") { const partida = e.id + "-" + Date.now().toString(36); V.J.enviar("aceita", { para: e.de, jogo: "relampago", dados: { partida } }); jogarRelampago({ id: e.de, n: e.nome || "colega" }, partida); } else V.J.enviar("recusa", { para: e.de, jogo: "relampago" }); };
+        setTimeout(() => c.remove(), 30000); }
+      else if (e.ac === "aceita" && paraMim && e.jogo === "relampago") jogarRelampago({ id: e.de, n: e.nome || "colega" }, (e.dados || {}).partida);
+      else if (e.ac === "recusa" && paraMim) V.feed(`🙂 <b>${nome}</b> não pode agora. Tente outro colega!`);
+      else if (e.ac === "jogada" && paraMim && V.desafio && (e.dados || {}).partida === V.desafio.partida) { V.desafio.dele = +(e.dados || {}).pts || 0; resultado(); }
+    }
+    function pintarMeta(m) { const box = V.el && V.el.querySelector(".es-meta"); if (!box) return; if (!m || !m.degraus) { box.hidden = true; return; } box.hidden = false;
+      const topo = m.degraus[m.degraus.length - 1], pct = Math.min(100, Math.round(100 * m.soma / topo));
+      box.querySelector(".es-meta-barra").innerHTML = `<i style="width:${pct}%"></i>${m.degraus.map((g, k) => `<b class="${m.soma >= g ? "ok" : ""}" style="left:${Math.round(100 * g / topo)}%">${["🥉", "🥈", "🥇"][k] || "⭐"}</b>`).join("")}`;
+      const prox = m.degraus.find(g => m.soma < g); box.querySelector(".es-meta-n").innerHTML = prox ? `A turma tem <b>${m.soma}</b> pontos · faltam <b>${prox - m.soma}</b> para a próxima medalha (+5 para todos!)` : `🏆 <b>A turma bateu todas as metas!</b>`;
+      const at = m.degraus.filter(g => m.soma >= g).length, ja = V.cb.premioMeta();
+      if (at > ja) { V.cb.setPremioMeta(at); V.cb.ganhar(5 * (at - ja), box); V.feed(`🎉 <b>A turma bateu a meta ${["🥉", "🥈", "🥇"][at - 1] || ""}!</b> +5 para todo mundo!`, "ok"); if (P.podio && P.podio.confete) try { P.podio.confete(); } catch (x) {} } }
+    V.liga = async (ids, nomes, turma, el, cb) => {
+      V.parar(); V.ids = ids; V.nomes = nomes; V.el = el; V.cb = cb; V.prontos = false;
+      const g = await N().app(0).db.collection("config").doc("geral").get().then(x => x.exists ? x.data() : {}).catch(() => ({}));
+      if (!g.lobbyVivo || !P.juntos || !el.isConnected) return;
+      V.on = true; el.querySelector(".es-vivo").hidden = false; el.classList.add("es-vivo-on");
+      const rc = el.querySelector(".es-reacoes"); let ult = 0;
+      rc.innerHTML = P.juntos.FIGS.map(f => `<button type="button" class="es-fig" data-f="${f}" title="Mandar ${FIG_NOME[f] || "figurinha"} para a turma">${f}</button>`).join("") + `<button type="button" class="es-fig es-comemora" data-c="1">🕺 Comemorar</button>`;
+      rc.onclick = ev => { const b = ev.target.closest("button"); if (!b) return; if (Date.now() - ult < P.juntos.ESPERA_FIG) { b.classList.add("espera"); setTimeout(() => b.classList.remove("espera"), 400); return; } ult = Date.now();
+        rc.classList.add("recarga"); setTimeout(() => rc.classList.remove("recarga"), P.juntos.ESPERA_FIG);
+        if (b.dataset.c) { V.J.enviar("comemora"); danca(ids[0]); } else { V.J.enviar("fig", { fig: b.dataset.f }); bolha(ids[0], b.dataset.f); } };
+      V.J = P.juntos.entrar({ turma, ids, nomes, onEvento: e => { try { evento(e); } catch (x) { console.warn("lobby", x); } }, onEstado: st => { el.classList.toggle("es-vivo-pausa", !st.liga); pintarMeta(st.meta); } });
+      V.ligarColegas();
+    };
+    V.parar = () => { try { V.J && V.J.sair(); } catch (e) {} V.J = null; V.on = false; V.desafio = null; };
+    return V;
+  })();
+
   /* ---------------- tela do aluno ---------------- */
   let vivo = null;   // { sair } da sala aberta
   async function tela(mount, s) {
@@ -171,9 +249,9 @@
     // pontos de hoje (cada aluno da sessão tem o seu documento; em dupla, os dois ganham juntos)
     const docs = await Promise.all(refs.map(r => r.get().then(x => x.exists ? x.data() : {}).catch(() => ({}))));
     const recordes = {}; docs.forEach(x => Object.entries(x.recordes || {}).forEach(([k, v]) => { recordes[k] = Math.max(recordes[k] || 0, v || 0); }));
-    let pontos = Math.max(0, ...docs.map(x => x.dia === d ? x.pontos || 0 : 0)), bonus = Math.max(0, ...docs.map(x => x.dia === d ? x.avatarBonus || 0 : 0));
+    let pontos = Math.max(0, ...docs.map(x => x.dia === d ? x.pontos || 0 : 0)), bonus = Math.max(0, ...docs.map(x => x.dia === d ? x.avatarBonus || 0 : 0)), metaPremio = Math.max(0, ...docs.map(x => x.dia === d ? x.metaPremio || 0 : 0));
     let gravarTm = null;
-    const gravar = () => { clearTimeout(gravarTm); gravarTm = setTimeout(() => refs.forEach((r, i) => r.set({ tipo: "espera", alunoId: ids[i], turma: s.turma, dia: d, pontos, avatarBonus: bonus, atualizado: Date.now() }, { merge: true }).catch(e => console.warn("espera", e))), 800); };
+    const gravar = () => { clearTimeout(gravarTm); gravarTm = setTimeout(() => refs.forEach((r, i) => r.set({ tipo: "espera", alunoId: ids[i], turma: s.turma, dia: d, pontos, avatarBonus: bonus, metaPremio, atualizado: Date.now() }, { merge: true }).catch(e => console.warn("espera", e))), 800); };
     /* 🏟️ LOBBY "ARENA CÉU" (28/11/2026, estilo A1 escolhido pelo professor): avatar no pedestal com raios, nome, botão de
        trocar o visual, pontos da sala de espera em destaque (quanto mais pontos, mais perto do pódio), dias no portal, jornada
        das missões, botões dizendo quanto vale cada um e a faixa dos colegas que já entraram (publicada pelo painel). */
@@ -185,6 +263,7 @@
         <aside class="es-eu">
           <div class="es-pedestal"><div class="es-raios" aria-hidden="true"></div><div class="es-avs${ids.length > 1 ? " dupla" : ""}"></div><div class="es-base" aria-hidden="true"></div></div>
           <div class="es-nome">${nomes.map(esc).join(" & ")}</div>
+          <div class="es-conq" hidden></div>
           <button type="button" class="es-card es-skin" data-op="avatar"><span class="es-card-ic">🎨</span><b>Trocar meu visual</b><small>${bonus ? "✅ bônus já ganho hoje" : `<i class="es-vale">+${BONUS_AVATAR} pontos</i> ao salvar`}</small></button>
         </aside>
         <div class="es-dir">
@@ -202,7 +281,13 @@
             <button type="button" class="es-card c-sabia" data-op="sabia"><span class="es-card-ic">💡</span><b>Você sabia?</b><small>curiosidades de informática</small></button>
           </div>
         </div>
-        <div class="es-bloco es-turma"><span class="es-selo roxo">Turma</span><span class="es-turma-n">esperando os colegas…</span><div class="es-colegas"></div></div>
+        <div class="es-bloco es-turma"><span class="es-selo roxo">Turma</span><span class="es-turma-n">esperando os colegas…</span><div class="es-colegas"></div>
+          <div class="es-vivo" hidden>
+            <div class="es-meta" hidden><span class="es-meta-t">🎯 Meta da turma</span><div class="es-meta-barra"><i></i></div><small class="es-meta-n"></small></div>
+            <div class="es-reacoes" role="group" aria-label="Figurinhas para a turma"></div>
+            <p class="es-vivo-dica">👆 Toque num colega para mandar um 🙌 <b>toca aqui</b> (+1 para os dois) ou um ⚡ <b>desafio relâmpago</b>.</p>
+            <div class="es-feed" aria-live="polite"></div>
+          </div></div>
       </div>
       <div class="painel es-palco" hidden></div>
       <p class="ajuda es-rodape">Quando o professor der a 🏁 largada, a missão abre para todos ao mesmo tempo.</p>
@@ -212,6 +297,10 @@
     pintarAvs(ids.map((_, i) => avsSess[i] || null));
     Promise.all(ids.map((id, i) => avsSess[i] ? avsSess[i] : N().app(i).db.collection("progresso").doc(id + "_avatar").get().then(x => (x.exists && x.data().avatar) || null).catch(() => null)))
       .then(avs => { if (el.isConnected && avs.some(Boolean)) pintarAvs(avs); });
+    // 🏆 conquistas de verdade (Etapa 1): pódios e vezes rei, pelo histórico que o painel grava ao finalizar cada aula
+    N().app(0).db.collection("config").doc("historico_" + s.turma).get().then(x => { const pd = (x.exists && x.data().porDia) || {}, c = el.querySelector(".es-conq"); if (!c) return;
+      let pod = 0, rei = 0; Object.values(pd).forEach(dia => { const pos = Math.min(...ids.map(id => dia[id] || 9)); if (pos <= 3) pod++; if (pos === 1) rei++; });
+      if (!pod) return; c.hidden = false; c.innerHTML = `🏆 <b>${pod}</b> ${pod === 1 ? "pódio" : "pódios"}${rei ? ` · 👑 <b>${rei}</b> ${rei === 1 ? "vez" : "vezes"} no 1º lugar` : ""}`; }).catch(() => {});
     // 🔢 números sobem do 0 até o valor ao entrar
     const contar = (node, alvo, ms) => { if (!node) return; const t0 = performance.now(), rm = matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
       if (rm || !alvo) { node.textContent = alvo; return; }
@@ -285,7 +374,7 @@
 
     // 🏁 largada (ou o professor iniciou sem sala de espera): fecha o avatar de quem não montou e vai para a missão
     async function sair(silencioso) {
-      if (largou) return; largou = true; vivo = null;
+      if (largou) return; largou = true; vivo = null; VIVO.parar();
       if (pararJogo) pararJogo(); clearInterval(iv); unsub && unsub(); unsubT && unsubT(); clearTimeout(gravarTm);
       if (pontos || bonus) refs.forEach((r, i) => r.set({ tipo: "espera", alunoId: ids[i], turma: s.turma, dia: d, pontos, avatarBonus: bonus, atualizado: Date.now() }, { merge: true }).catch(() => {}));
       if (silencioso === true) return;
@@ -309,8 +398,16 @@
     try { unsubT = N().app(0).db.collection("config").doc("espera_" + tAula0).onSnapshot(sn => { const x = sn.exists ? sn.data() : {};
       const q = x.dia === d ? (x.quem || []) : [], box = el.querySelector(".es-colegas"), nn = el.querySelector(".es-turma-n"); if (!box) return;
       nn.innerHTML = q.length ? `<b>${q.length}</b> ${q.length === 1 ? "pessoa já entrou" : "já entraram"}` : "esperando os colegas…";
-      box.innerHTML = q.map(c => `<span class="es-colega${vistos.has(c.n + "|" + c.k) ? "" : " novo"}" title="${esc(c.n)}">${P.avatar ? P.avatar.svg(c.av || P.avatar.PADRAO, 52, true) : ""}<small>${esc(c.n)}</small></span>`).join("");
+      const chegaram = q.filter(c => !vistos.has(c.n + "|" + c.k) && c.id !== ids[0]);
+      box.innerHTML = q.map(c => `<span ${c.id && !ids.includes(c.id) ? `data-cid="${esc(c.id)}" data-cn="${esc(c.n)}"` : c.id ? `data-eu="${esc(c.id)}"` : ""} class="es-colega${vistos.has(c.n + "|" + c.k) ? "" : " novo"}" title="${esc(c.n)}">${P.avatar ? P.avatar.svg(c.av || P.avatar.PADRAO, 52, true) : ""}<small>${esc(c.n)}</small></span>`).join("");
+      if (VIVO.on && VIVO.prontos) chegaram.slice(0, 3).forEach(c => VIVO.feed(`⚽ <b>${esc(c.n)}</b> entrou em campo!`, "entra"));
+      VIVO.prontos = true; VIVO.ligarColegas();
       q.forEach(c => vistos.add(c.n + "|" + c.k)); }, () => {}); } catch (e) {}
+    /* 🎮 LOBBY VIVO (Etapa 1 do lobby multijogador, 29/11/2026; plano em docs/LOBBY-MULTIJOGADOR.md): figurinhas, 🙌 toca aqui,
+       🕺 comemorar, ⚽ entrada em campo, ⚡ desafio relâmpago 1×1 e 🎯 meta da turma. Tudo passa pelo "carteiro" do painel
+       (js/juntos.js); nada de texto livre. Liga em config/geral.lobbyVivo (botão no quadro da Sala de espera do painel). */
+    VIVO.liga(ids, nomes, tAula0, el, { ganhar: (n, alvo) => { pontos += n; pintar(); gravar(); if (alvo) { const f = document.createElement("span"); f.className = "es-mais"; f.textContent = "+" + n; const r = alvo.getBoundingClientRect(); f.style.left = (r.left + r.width / 2) + "px"; f.style.top = r.top + "px"; document.body.appendChild(f); setTimeout(() => f.remove(), 900); } },
+      premioMeta: () => metaPremio, setPremioMeta: v => { metaPremio = v; gravar(); } });
     // ouve a missão de hoje da turma: quando o professor der a largada (ou iniciar sem sala de espera), a sala fecha sozinha
     let unsub = null;
     const tAula = (h && h._turma) || s.turma;   // 🏫 a turma em que o aluno assiste à aula (a dele ou a outra turma)
@@ -321,7 +418,7 @@
     // e, a cada 20 s, confere se ainda está na janela da aula (sem início, a sala não fica aberta para sempre)
     const iv = setInterval(async () => { if (!el.isConnected) { if (!largou) sair(true); return clearInterval(iv); }
       memo = { k: "", em: 0, v: null }; const v = await ativaPara(P.sess.get()); if (!v) sair(); }, 20000);
-    addEventListener("hashchange", function fora() { if (!/^#\/espera/.test(location.hash)) { removeEventListener("hashchange", fora); if (!largou) { largou = true; if (pararJogo) pararJogo(); clearInterval(iv); unsub && unsub(); unsubT && unsubT(); } } });
+    addEventListener("hashchange", function fora() { if (!/^#\/espera/.test(location.hash)) { removeEventListener("hashchange", fora); if (!largou) { largou = true; VIVO.parar(); if (pararJogo) pararJogo(); clearInterval(iv); unsub && unsub(); unsubT && unsubT(); } } });
   }
 
   async function espiar(palco, h) {
@@ -343,7 +440,9 @@
     const box = document.createElement("div"); box.className = "painel es-prof"; box.hidden = true; depoisDe.after(box);
     let h = {}, alunos = [], prog = [], desligar = null;
     const carteiro = P.juntos ? P.juntos.carteiro(t.id) : null;   // 🎮 sala ao vivo (Etapa 0): o painel confere e repassa as interações dos alunos
-    let salaLiga = true;
+    let salaLiga = true, geral = {};   // geral.lobbyVivo (🎮 Etapa 1) e geral.metaTurma ([40, 60, 80] pontos por aluno)
+    const METAS = [[30, 45, 60], [40, 60, 80], [60, 90, 120]], metaDe = () => (Array.isArray(geral.metaTurma) && geral.metaTurma.length === 3 ? geral.metaTurma : METAS[1]);
+    db.collection("config").doc("geral").get().then(x => { geral = x.exists ? x.data() : {}; desenhar(); }).catch(() => {});
     const fmt = ms => new Date(ms).toTimeString().slice(0, 5);
     const nome = a => esc((a.nome || "").split(" ").slice(0, 2).join(" "));
     /* 🏆 RECORDES DA TURMA E DA SÉRIE (20/11/2026, "pode fazer o recorde… como você julgar necessário"):
@@ -369,7 +468,7 @@
     let salaPub = "";
     const publicarSala = (dentro, d) => {
       const av = {}; prog.forEach(p => { if (p.tipo === "avatar" && p.avatar) av[p.alunoId] = p.avatar; });
-      const quem = dentro.slice(0, 40).map((a, k) => ({ n: (a.nome || "").split(" ")[0], k, av: av[a.id] || null }));
+      const quem = dentro.slice(0, 40).map((a, k) => ({ n: (a.nome || "").split(" ")[0], k, av: av[a.id] || null, id: a.id }));   // id: para o 🙌 toca aqui e o ⚡ desafio (Etapa 1)
       const chave = d + JSON.stringify(quem); if (chave === salaPub) return; salaPub = chave;
       db.collection("config").doc("espera_" + t.id).set({ dia: d, quem, atualizado: Date.now() }).catch(e => { salaPub = ""; console.warn("sala", e); });
     };
@@ -385,8 +484,11 @@
       const vid = (() => { const v = ((P.videosMissao || {})[ap.base || ap.id] || {})[h.mid]; const l = (Array.isArray(v) ? v : [v]).filter(x => x && /^[\w-]{11}$/.test(x.id || x)); return l.length ? (l[0].id || l[0]) : null; })();
       const mm = C.missoes.find(m => m.id === h.mid);
       publicarSala(dentro, d);
+      // 🎯 meta da turma: degraus = pontos por aluno × quem entrou (mínimo 120 no 1º); soma = pontos da sala de espera de quem entrou
+      if (carteiro && geral.lobbyVivo && dentro.length) { const mt = metaDe(), n = dentro.length;
+        carteiro.meta({ degraus: mt.map(x => Math.max(x * n, Math.round(120 * x / mt[0]))), soma: dentro.reduce((a, al) => a + (pe[al.id] || 0), 0) }).catch(e => console.warn("meta", e)); }
       box.className = "painel es-prof";
-      box.innerHTML = `<div class="es-prof-topo"><h2>🚦 Sala de espera · ${esc(rotulo)}</h2><span class="es-prof-n"><b>${dentro.length}</b> de ${dentro.length + fora.length} já entraram</span>${carteiro ? `<button type="button" class="btn btn-sec btn-peq es-sala-liga" title="Figurinhas, toca aqui e jogos juntos entre os alunos">${salaLiga ? "🎉 Interações: ligadas" : "🔕 Interações: desligadas"}</button>` : ""}</div>
+      box.innerHTML = `<div class="es-prof-topo"><h2>🚦 Sala de espera · ${esc(rotulo)}</h2><span class="es-prof-n"><b>${dentro.length}</b> de ${dentro.length + fora.length} já entraram</span>${carteiro ? `<button type="button" class="btn btn-sec btn-peq es-sala-liga" title="Figurinhas, toca aqui e jogos juntos entre os alunos">${salaLiga ? "🎉 Interações: ligadas" : "🔕 Interações: desligadas"}</button>` : ""}${carteiro ? `<button type="button" class="btn btn-sec btn-peq es-lobby-vivo" title="Etapa 1 do lobby: figurinhas, toca aqui, comemorar, entrada em campo, desafio relâmpago e meta da turma">${geral.lobbyVivo ? "🎮 Lobby vivo: ligado" : "🎮 Lobby vivo: desligado"}</button>${geral.lobbyVivo ? `<button type="button" class="btn btn-sec btn-peq es-meta-tg" title="Pontos por aluno para cada medalha da meta da turma (mínimo de 120 no 1º degrau)">🎯 Meta: ${metaDe().join("/")} por aluno</button>` : ""}` : ""}</div>
         <div class="es-prof-listas">
           <div><p class="es-prof-t">✅ Já entraram (${dentro.length})</p><p class="es-chips">${dentro.length ? dentro.map(a => `<span class="es-chip ok">${nome(a)}${pe[a.id] ? ` <small>${pe[a.id]} pts</small>` : ""}</span>`).join("") : `<span class="ajuda">ninguém ainda</span>`}</p></div>
           <div><p class="es-prof-t">⏳ Ainda não entraram (${fora.length})</p><p class="es-chips">${fora.length ? fora.map(a => `<span class="es-chip">${nome(a)}</span>`).join("") : `<span class="ajuda">todo mundo entrou 🎉</span>`}</p></div></div>
@@ -397,6 +499,10 @@
         <div class="es-prof-acao">${P.aulaAoVivo ? `<button type="button" class="btn btn-grande es-aovivo" data-m="video" ${vid ? "" : "disabled title=\"Esta missão ainda não tem vídeo\""}>🎬 Começar pelo vídeo</button><button type="button" class="btn btn-grande es-aovivo" data-m="leitura">📖 Começar pela leitura</button>` : ""}<button type="button" class="btn btn-grande btn-ok es-largada">🏁 Dar a largada</button>
           <p class="ajuda">🎬 e 📖 aparecem em todas as telas ao mesmo tempo; ao fechar, todos voltam para cá. A 🏁 largada abre as tarefas para todos juntos (cada um no seu ritmo). Quem chegar depois da largada entra direto na missão.</p></div>`;
       box.querySelectorAll(".es-aovivo").forEach(b => b.onclick = () => P.aulaAoVivo(t, b.dataset.m));
+      const bv = box.querySelector(".es-lobby-vivo"); if (bv) bv.onclick = async () => { bv.disabled = true; geral.lobbyVivo = !geral.lobbyVivo;
+        await db.collection("config").doc("geral").set({ lobbyVivo: geral.lobbyVivo }, { merge: true }).catch(() => {}); P.toast && P.toast(geral.lobbyVivo ? "🎮 Lobby vivo ligado: vale para quem entrar ou recarregar a sala de espera" : "🎮 Lobby vivo desligado"); desenhar(); };
+      const bm = box.querySelector(".es-meta-tg"); if (bm) bm.onclick = async () => { const i0 = METAS.findIndex(x => x.join() === metaDe().join()), nv = METAS[(i0 + 1) % METAS.length]; geral.metaTurma = nv;
+        await db.collection("config").doc("geral").set({ metaTurma: nv }, { merge: true }).catch(() => {}); P.toast && P.toast("🎯 Meta da turma: " + nv.join("/") + " pontos por aluno"); desenhar(); };
       const bl = box.querySelector(".es-sala-liga"); if (bl) bl.onclick = async () => { bl.disabled = true; try { await carteiro.ligar(!salaLiga); salaLiga = !salaLiga; P.toast && P.toast(salaLiga ? "🎉 Interações ligadas" : "🔕 Interações desligadas: figurinhas e jogos juntos pausados"); } catch (e) { P.toast && P.toast("Não deu: " + (e.message || e)); } desenhar(); };
       box.querySelectorAll("[data-lib]").forEach(b => b.onclick = async () => { b.disabled = true;
         try { const g = db.collection("config").doc("geral"), sn = await g.get(), at = (sn.exists && sn.data().jogosLiberados) || [];

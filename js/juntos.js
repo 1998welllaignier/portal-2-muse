@@ -84,8 +84,10 @@
       if (mudou) { estado.eventos = estado.eventos.slice(-MAX_EVENTOS); await publicar(); }
     }
     async function ligar(v) { await carregar(); estado.liga = !!v; await publicar(); }
+    // 🎯 meta da turma (Etapa 1): { degraus: [a, b, c], soma } — só números, calculados pelo painel com os pontos da sala de espera
+    async function meta(m) { await carregar(); if (JSON.stringify(estado.meta) === JSON.stringify(m)) return; estado.meta = m; await publicar(); }
     async function ligada() { await carregar(); return estado.liga; }
-    return { processar, ligar, ligada };
+    return { processar, ligar, ligada, meta };
   }
 
   P.juntos = { entrar, carteiro, FIGS, ESPERA_FIG };
