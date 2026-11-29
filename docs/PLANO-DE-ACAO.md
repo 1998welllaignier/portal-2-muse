@@ -2,7 +2,27 @@
 
 ## 📋 LISTA ÚNICA DE PENDÊNCIAS (reorganizada em 28/11/2026 pelo calendário) — LER PRIMEIRO em toda conversa nova do projeto
 **Calendário que manda na ordem:** última semana de aulas antes das provas de 30/11 a 03/12; **provas de 07 a 11/12** (cada turma no seu dia); Conselho de Classe em 14/12; formatura do 9º em 15/12; aulas até 18/12 (a aula pós-prova de cada turma cai entre 14 e 17/12).
-**📥 Ideias novas do professor chegam primeiro em docs/CAIXA-DE-IDEIAS.md** (para a conversa que anota não esbarrar na que trabalha): ler a caixa no começo de toda conversa.
+**📥 Ideias novas do professor chegam primeiro na caixa de ideias**, que desde 28/11 é o doc do Claude "📥 Caixa de ideias — Portal da Informática" (https://claude.ai/artifact/8rnfEq4s8TyrSrFecoFcHc; o `docs/CAIXA-DE-IDEIAS.md` fica parado até ele liberar o GitHub para a conversa de anotações): ler a caixa no começo de toda conversa; ao levar uma ideia para cá, trocar o status dela no doc para "✅ levada para o plano em [data]".
+
+## ⏭️ PRÓXIMO PASSO IMEDIATO (definido pelo professor em 29/11/2026, 20h36: "a ideia da caixa é o próximo passo; o resto entra na fila")
+**🎡 Roleta dupla (ou tripla) com desempate** (caixa de ideias nº 1, 2 e 3, de 29/11, 20h26–20h32), para turmas grandes, sobretudo os 6º anos:
+- No sorteio de quem lê (leitura guiada), **duas roletas giram ao mesmo tempo**, no projetor e na tela dos alunos, e sorteiam **duas pessoas diferentes** (*sorteio sem reposição*: a mesma pessoa nunca sai nas duas). Os dois sorteados fazem um **desempate na tela do próprio computador** e quem vence lê o trecho.
+- **3 desempates:** ✊ pedra, papel e tesoura (2 sorteados) · ✌️ par ou ímpar (2 sorteados) · ☝️ zerinho ou um (a roleta vira **tripla**, 3 sorteados, porque essa regra só funciona com 3 ou mais). Escolhas **escondidas e reveladas ao mesmo tempo** (*jogada simultânea com revelação simultânea*).
+- **Painel (chave de funcionalidade, *feature toggle*):** desligada = só a roleta tradicional (simples). Ligada, o professor escolhe: só par ou ímpar · só zerinho ou um (roleta tripla) · só pedra, papel e tesoura · os três em **rodízio** (*round-robin*) na ordem fixa 1, 2, 3, 1, 2, 3… Com padrão ⭐ já escolhido e em gaveta.
+- **Antes de construir:** confirmar com o professor (1) que a opção "só par ou ímpar" é isso mesmo (no ditado saiu "jogo da velha"); (2) o padrão da chave (sugestão: desligada até ele aprovar os prints); (3) o desenho das telas (projetor, tela dos sorteados, tela dos outros alunos), como sempre.
+- **Engrenagem que se reaproveita (Regra 0):** a escolha secreta com revelação ao mesmo tempo já existe no ✊ pedra, papel e tesoura da 🎲 Praça das Mesas, que está no ramo `lobby-etapa2` (o servidor no painel guarda as escolhas e só mostra quando todos escolheram). A conversa decide com o professor se traz esse pedaço para o `main` junto com a roleta ou se publica a Etapa 2 antes. A roleta já roda com o painel aberto na aula, então o "servidor" está sempre lá.
+- **Prazo (levantamento de urgência abaixo):** pronta e publicada até **dom 13/12** (aulas pós-prova de 14 a 17/12, quando volta a leitura guiada); se ficar pronta e aprovada até a noite de ter 01/12, já dá para usar em 02 e 03/12. Publicar fora do horário de aula, com a regressão completa.
+
+## 🗓️ LEVANTAMENTO DE URGÊNCIA (29/11/2026, pelo calendário acima)
+| Quando | O quê | Por quê nessa data |
+|---|---|---|
+| **ter 01 a qui 03/12** (última semana de aula antes das provas; 30/11 é feriado) | ⏭️ **Roleta dupla com desempate**: desenho aprovado e construção. 🧑‍🏫 **Lembrar o professor de revisar as questões das provas e as 216 explicações** (item 2, pendente desde 08/11) | A revisão das questões é o que mais corre: a 1ª prova é seg 07/12. A roleta só entra numa aula se estiver pronta até ter 01/12 à noite |
+| **até sex 04/12** | 🔴 Item 2 fechado (gabarito revisado e corrigido no portal) | Prazo do 🔴 1º; o boletim libera a nota no dia seguinte à prova |
+| **seg 07 a sex 11/12** (provas) | Só suporte e correções urgentes. **Nada de publicação que mexa na aula durante as provas** | Cada turma faz a prova no seu dia; risco zero |
+| **até dom 13/12** | ⏭️ Roleta dupla **publicada**, se ainda não estiver | As aulas pós-prova (14 a 17/12) usam a leitura guiada e a ⚔️ Revanche da Prova |
+| **seg 14 a sex 18/12** (semana de festa; Conselho 14/12, formatura 15/12) | 🎛️ **Controles de tudo no painel: os itens 🔴 da `docs/VARREDURA-CONTROLES.md`** (pontos dos jogos e do avatar, pontos do placar e da leitura, vinhetas, visto com domínio, tolerância da trava, rodízio de jogos), publicados à noite, com a regressão. **Decidir com o professor:** ligar o 🎮 lobby vivo (Etapa 1, aprovação pelos prints) e, se ele quiser, soltar a 🎲 Praça das Mesas como "presente de fim de ano" | Semana mais leve e de festa: dá para testar a sala de espera com os alunos sem prejudicar conteúdo |
+| **férias (jan/fev 2027)** | Itens 🟠 e 🟡 da varredura; Etapas 3 a 5 do lobby (e publicar a Etapa 2 junto, se não tiver saído antes); itens 6 a 10 da lista (login, editor de horários, vídeos de 2027, digitação, cartas, árbitro, Modo Helena, Agregados…) | O ano de 2027 começa com tudo pronto |
+
 **Regra:** toda funcionalidade nova nasce com o seu controle no painel (ligar, desligar e ajustar). As publicações que mexem na aula são feitas fora do horário de aula, com a regressão completa.
 
 **✅ 0º FEITO (28/11): 🚂 Trem da Revisão** (detalhes em ✅ Feito e em docs/PADRAO-DE-QUALIDADE.md). ✅ Os 3 vídeos que faltavam (6º M1, M2, M3) subiram e foram ligados em 29/11; as 13 estações têm vídeo.
