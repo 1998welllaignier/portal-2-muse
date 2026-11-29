@@ -14,7 +14,7 @@
 2. 🧑‍🏫 **O professor revisa as questões das provas** (arquivo "Gabarito-Provas-4bim.md"; pendente desde 08/11). Lembrar ele.
 
 **🟠 2º: pronto até dom 06/12 (a 1ª prova é em 07/12 e a nota sai no dia seguinte)**
-3. ✅ (29/11, pronto e publicado; ⚠️ **só funciona para os alunos depois que o professor publicar a regra nova do Firebase**, passo a passo em docs/PUBLICAR-REGRAS-FIREBASE.md; o botão no lobby entra com a Etapa 1; as 216 explicações das questões estão prontas para ele revisar junto com o gabarito) 📒 **Boletim no lobby**: ano e bimestre; nota da prova com a correção comentada, tarefas e nota final; libera sozinho à meia-noite do dia da prova; botões de segurar e de liberar antes.
+3. ✅ (29/11, pronto e publicado; regra nova do Firebase **publicada pelo professor em 29/11 às 5h44**; o botão no lobby entra com a Etapa 1; as 216 explicações das questões estão prontas para ele revisar junto com o gabarito) 📒 **Boletim no lobby**: ano e bimestre; nota da prova com a correção comentada, tarefas e nota final; libera sozinho à meia-noite do dia da prova; botões de segurar e de liberar antes.
 
 **🟡 3º: pronto até dom 13/12 (aulas pós-prova de 14 a 17/12)**
 4. 🧾 **Correção comentada da prova em leitura guiada**, com o índice de acerto da turma em cada questão (sem nomes); curta.
