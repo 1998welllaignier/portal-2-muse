@@ -936,6 +936,8 @@ body.modo-trilha { font-size: 21px; line-height: 1.65; }
 .pp-revjunto { background: #eff6ff; border: 1px solid #bfdbfe; border-left: 5px solid #2563eb; border-radius: 12px; padding: 10px 14px; margin: 10px 0; }
 .pp-revjunto p { margin: 4px 0; }
 .pp-manter { display: inline-flex; gap: 6px; align-items: flex-start; text-align: left; font-size: .95em; }
+.pp-mudar-prova { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 8px 14px; margin: 10px 0; }
+.pp-mudar-prova summary { cursor: pointer; font-weight: 700; }
 .pp-mis-ck { display: block; margin: 4px 0; font-weight: 700; cursor: pointer; } .pp-mis-ck input { width: 20px; height: 20px; vertical-align: middle; margin-right: 6px; }
 .pp-gab h4 { margin: 12px 0 4px; }
 /* ---------- 📒 Diário de Classe (painel) ---------- */

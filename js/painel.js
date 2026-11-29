@@ -329,6 +329,8 @@
       "Toque no cartão para abrir a ✅ Chamada daquele dia (a lista de quem veio fica lá). A 📝 Prova usa este mesmo histórico para marcar as missões já dadas."]],
     prova: ["A prova do bimestre, feita no portal.", [
       "<b>Antes de ligar</b>: confira as missões marcadas. O painel já marca as missões <b>dadas de verdade</b> (com a data de cada aula, mesmo fora da ordem) e deixa desmarcadas as que ainda não foram dadas. Você pode desmarcar ou marcar à vontade.",
+      "<b>📆 Mudar o dia da prova</b>: em 📝 Prova, abra 📆 Mudar o dia da prova, escolha o novo dia (tem de ser dia de aula da turma) e salve. Marque “todas as outras turmas” para mudar a prova de todo mundo para a mesma semana, cada turma no seu dia. ↩️ Voltar ao calendário da rede desfaz. Aulas, Revisão e Panorama se ajustam sozinhos.",
+      "<b>🎯 Dar outra missão no dia da prova</b>: em 🎤 Iniciar aula, troque a missão sugerida pela que quiser. A prova só abre quando você toca em Ligar, e quem já está no portal vai sozinho para a prova nessa hora.",
       "<b>🚂 Revisão rápida antes da prova</b>: turma que chega à prova sem ter tido a aula de 🔁 Revisão (ex.: feriado) ganha um aviso azul aqui. No dia: ▶️ Iniciar aula (já vem 🔁 Revisão) → leitura guiada → ➖ até 2 perguntas por estação → 🚂 Começar o Trem → no 🏁, sem dar a largada, volte aqui e ligue o Dia de prova. O botão do aviso liga/desliga isso para a turma.",
       "<b>📝 Ligar o Dia de prova</b>: o aluno digita o código e cai direto na prova. O relógio vai até o horário-limite; quando acaba, a prova é enviada sozinha.",
       "<b>3 alternativas</b>: toque no aluno 🧩 cujo PEI pede prova adaptada.",
@@ -1763,7 +1765,12 @@
     corpo.innerHTML = `<div class="painel"><h2>📝 Prova do bimestre · ${esc(nomeTurma(t.id))}</h2>
         <p>Situação: <span class="pp-prova-st ${ligada ? "on" : "off"}">${ligada ? `🟢 Dia de prova LIGADO · termina às ${cfg.ate ? hm(cfg.ate) : "fim do dia"}` : tempoAcabou ? "⏰ Tempo da prova acabou" : "⚪ Desligado"}</span></p>
         ${t.aula ? `<p class="ajuda">Aula da turma: ${["", "segunda", "terça", "quarta", "quinta", "sexta"][t.aula.dia]}, das ${t.aula.ini} às ${hm(new Date("2000-01-01T" + t.aula.ini + ":00").getTime() + (cat().duracaoAula || 75) * 60000)}.</p>` : ""}
-        ${hist.prova ? `<p class="pp-dia-prova">📆 <strong>Dia da prova desta turma</strong> (semana de Avaliação Bimestral do calendário da rede): <strong>${esc(semana(hist.prova))}, ${esc(dataBR(hist.prova))}</strong>${hist.linhas.some(l => l.trabalho) ? " · nenhuma missão dada: vira 📝 Trabalho avaliativo em aula" : ""}</p>` : ""}
+        ${hist.prova ? `<p class="pp-dia-prova">📆 <strong>Dia da prova desta turma</strong> (${hist.provaEscolhida ? "escolhido por você" : "semana de Avaliação Bimestral do calendário da rede"}): <strong>${esc(semana(hist.prova))}, ${esc(dataBR(hist.prova))}</strong>${hist.linhas.some(l => l.trabalho) ? " · nenhuma missão dada: vira 📝 Trabalho avaliativo em aula" : ""}</p>` : ""}
+        <details class="pp-mudar-prova"><summary>📆 Mudar o dia da prova desta turma</summary>
+          <p><label>Novo dia da prova: <input type="date" id="pv-dia" value="${esc(hist.prova || "")}"></label></p>
+          <p><label><input type="checkbox" id="pv-dia-todas"> Mudar também <strong>todas as outras turmas</strong> para a mesma semana (cada uma no seu dia de aula)</label></p>
+          <p class="row-btns"><button class="btn btn-ok" id="pv-dia-ok" type="button">💾 Salvar o dia da prova</button>${hist.provaEscolhida ? `<button class="btn btn-sec" id="pv-dia-rede" type="button">↩️ Voltar ao calendário da rede</button>` : ""}</p>
+          <p class="ajuda">O resto se ajusta sozinho: as aulas antes da prova, a 🔁 Revisão (última aula antes da prova) e a 🚂 revisão rápida no dia da prova, se a turma ficar sem aula de Revisão. A prova continua abrindo só quando você toca em Ligar.</p></details>
         ${aulasTxt}
         ${hist.revJunto ? `<div class="pp-revjunto"><p>🚂 <strong>Esta turma chega à prova sem ter tido a aula de 🔁 Revisão</strong> (ex.: a revisão caiu num feriado). ${cfg.semRevRapida ? "No dia da prova, a aula começa direto na prova." : "No dia da prova, o 🎤 Iniciar aula já sugere a 🔁 Revisão: faça o 🚂 Trem rápido na leitura guiada (dá para diminuir as perguntas por estação) e depois ligue a prova aqui."}</p>
           <p class="row-btns"><button class="btn btn-sec" id="pv-rr" type="button">🚂 Revisão rápida antes da prova: <b>${cfg.semRevRapida ? "DESLIGADA" : "LIGADA"}</b></button></p></div>` : ""}
@@ -1790,6 +1797,25 @@
       const ferramentas = !!(corpo.querySelector("#pv-cx") || {}).checked;
       await cfgRef.set({ aberta: true, dia: hoje, abertaEm: Date.now(), ate: fim.getTime(), ateTs: ts, ferramentas, recuperacao: [...rec], missoes, tres: [...tres], recAtv: [...recAtv], ...(cfg.recMissoes ? { recMissoes: cfg.recMissoes } : {}) });
       toast("Dia de prova ligado até as " + hm(fim.getTime())); recarregar(); };
+    /* 📆 mudar o dia da prova (desta turma ou de todas, na mesma semana) */
+    { const iso = x => x.getFullYear() + "-" + String(x.getMonth() + 1).padStart(2, "0") + "-" + String(x.getDate()).padStart(2, "0");
+      const gravarDia = async (tt, v) => db().collection(DIARIO).doc(tt.id).set({ provaDiaPor: { [P.periodoAtual()]: v } }, { merge: true });
+      const limpar = () => Object.keys(_sug).forEach(k => delete _sug[k]);
+      const ok = corpo.querySelector("#pv-dia-ok"), rede = corpo.querySelector("#pv-dia-rede");
+      if (ok) ok.onclick = async () => {
+        const v = corpo.querySelector("#pv-dia").value, todas = corpo.querySelector("#pv-dia-todas").checked;
+        if (!/^\d{4}-\d\d-\d\d$/.test(v)) { toast("Escolha o dia da prova."); return; }
+        const dt = new Date(v + "T12:00:00"); if (t.aula && dt.getDay() !== t.aula.dia) { toast("Esse dia não é dia de aula desta turma (" + ["", "segunda", "terça", "quarta", "quinta", "sexta"][t.aula.dia] + ")."); return; }
+        if ((cat().calendarioRede.semAula || []).includes(v)) { toast("Esse dia é feriado / sem aula no calendário."); return; }
+        ok.disabled = true; await gravarDia(t, v); let msg = "📆 Prova de " + nomeTurma(t.id) + " em " + dataBR(v) + ".";
+        if (todas) { const seg = new Date(dt); seg.setDate(dt.getDate() - (dt.getDay() + 6) % 7); const pulei = [];
+          for (const x of turmasDeAula().filter(x => x.id !== t.id && x.aula)) { const d = new Date(seg); d.setDate(seg.getDate() + x.aula.dia - 1); const dv = iso(d);
+            if ((cat().calendarioRede.semAula || []).includes(dv)) { pulei.push(nomeTurma(x.id)); continue; } await gravarDia(x, dv); }
+          msg = "📆 Prova de todas as turmas na semana de " + dataBR(iso(seg)) + "." + (pulei.length ? " Ficaram como estavam (feriado no dia delas): " + pulei.join(", ") + "." : ""); }
+        limpar(); toast(msg); recarregar(); };
+      if (rede) rede.onclick = async () => { const todas = corpo.querySelector("#pv-dia-todas").checked; rede.disabled = true;
+        for (const x of todas ? turmasDeAula() : [t]) await gravarDia(x, "");
+        limpar(); toast(todas ? "↩️ Todas as turmas voltaram ao calendário da rede." : "↩️ " + nomeTurma(t.id) + " voltou ao calendário da rede."); recarregar(); }; }
     { const rr = corpo.querySelector("#pv-rr"); if (rr) rr.onclick = async () => { rr.disabled = true; await cfgRef0.set({ semRevRapida: !cfg.semRevRapida }, { merge: true });
         toast(cfg.semRevRapida ? "🚂 Revisão rápida antes da prova: ligada." : "🚂 Revisão rápida antes da prova: desligada."); recarregar(); }; }
     { const tg = corpo.querySelector("#pv-cx-tg"); if (tg) tg.onclick = async () => { tg.disabled = true; await cfgRef.set({ ferramentas: !cfg.ferramentas }, { merge: true });
@@ -1847,17 +1873,20 @@
      futuras são vagas para as missões que faltam (ou revisão); depois dela, 2ª chamada / recuperação. Vale para o Panorama,
      a Prova e o Diário, por cima do cronograma antigo. */
   const ESPECIAL = /^\s*(📝\s*)?(Avalia|Prova|Segunda chamada|2ª chamada|Projeto final|Revis|Trabalho)/i;
-  function cronComRede(t, cron) {
+  /* 📆 Dia da prova escolhido pelo professor (28/11/2026): prof/diario/turmas/<turma>.provaDiaPor[bimestre] = "AAAA-MM-DD"
+     (vazio = segue o calendário da rede). Muda em 📝 Prova › 📆 Mudar o dia da prova. */
+  const provaDiaDe = T => { const v = ((T || {}).provaDiaPor || {})[P.periodoAtual()]; return /^\d{4}-\d\d-\d\d$/.test(v || "") ? v : ""; };
+  function cronComRede(t, cron, diaEscolhido) {
     const R = cat().calendarioRede; if (!R || !t.aula) return cron;
     const sem = new Set(R.semAula || []), [pi, pf] = R.provaBimestral;
     const datas = (ini, fim) => { const out = []; for (let d = new Date(ini + "T12:00:00"); ; d.setDate(d.getDate() + 1)) { const s = d.toISOString().slice(0, 10); if (s > fim) break; if (d.getDay() === t.aula.dia && !sem.has(s)) out.push(s); } return out; };
-    const prova = datas(pi, pf)[0]; if (!prova) return cron;
+    const prova = diaEscolhido || datas(pi, pf)[0]; if (!prova) return cron;
     const hoje = N.hoje();
-    const out = cron.filter(c => c.data < pi && !sem.has(c.data) && !ESPECIAL.test(c.encontro || ""));
+    const out = cron.filter(c => c.data < prova && !sem.has(c.data) && !ESPECIAL.test(c.encontro || ""));
     const tem = new Set(out.map(c => c.data));
-    if (hoje < pi) datas(hoje, pi).filter(d => d < pi && !tem.has(d)).forEach(d => out.push({ data: d, encontro: "Aula", vaga: true }));
-    out.push({ data: prova, encontro: "Avaliação bimestral", prova: true });
-    datas(pf, R.fimAulas || pf).filter(d => d > prova).forEach(d => out.push({ data: d, encontro: "2ª chamada / recuperação" }));
+    if (hoje < prova) datas(hoje, prova).filter(d => d < prova && !tem.has(d)).forEach(d => out.push({ data: d, encontro: "Aula", vaga: true }));
+    out.push({ data: prova, encontro: "Avaliação bimestral", prova: true, escolhida: !!diaEscolhido });
+    datas(prova, R.fimAulas > prova ? R.fimAulas : pf).filter(d => d > prova).forEach(d => out.push({ data: d, encontro: "2ª chamada / recuperação" }));
     return out.sort((a, b) => a.data < b.data ? -1 : 1);
   }
   const midDoTexto = s => { const m = /Miss[aã]o\s*(\d+)/i.exec(s || ""); return m ? "m" + m[1] : null; };
@@ -1881,7 +1910,7 @@
     const base = cat().apostilas.find(a => a.serie === t.serie.id && P.doPeriodo(a) && !a.oculta && !a.trilha);
     if (base) await P.carregarApostila(base.id).catch(() => null);
     const tituloM = m => { const C = base && P.conteudo[base.id]; const x = C && C.missoes.find(y => y.id === m); return x ? x.titulo : SIG(m); };
-    const cron = cronFiltro(cronComRede(t, (cronDoBim(T) || Object.entries(missoes4Bim(t)).map(([data, m]) => ({ data, encontro: tituloM(m), mid: m }))).slice().sort((a, b) => a.data < b.data ? -1 : 1)));
+    const cron = cronFiltro(cronComRede(t, (cronDoBim(T) || Object.entries(missoes4Bim(t)).map(([data, m]) => ({ data, encontro: tituloM(m), mid: m }))).slice().sort((a, b) => a.data < b.data ? -1 : 1), provaDiaDe(T)));
     const ehDiaDeAula = d => P.noPeriodo(d) && (!!aulas[d] || cron.some(c => c.data === d) || (t.aula && new Date(d + "T12:00:00").getDay() === t.aula.dia));
     const auto = T.auto !== false;
     const VEIO = {}, MIS = {};   // VEIO[d] = Set(alunos que abriram o portal); MIS[d][mid] = Set(alunos naquela missão)
@@ -1940,7 +1969,7 @@
        Liga/desliga por turma em 📝 Prova (config/prova_<turma>.semRevRapida). */
     if (lp && !lp.trabalho && temRv && Object.keys(dadas).some(m => /^m\d+$/.test(m)) && !linhas.some(l => l.d < lp.d && l.mid === "rv" && !l.ocorr)) {
       lp.revJunto = true; lp.encontro = lp.titulo = "🚂 Revisão rápida + 📝 Avaliação bimestral"; }
-    return { t, alunos, linhas, dadas, tituloM, base, semVaga, prova: lp ? lp.d : null, revJunto: !!(lp && lp.revJunto) };
+    return { t, alunos, linhas, dadas, tituloM, base, semVaga, prova: lp ? lp.d : null, revJunto: !!(lp && lp.revJunto), provaEscolhida: provaDiaDe(T) };
   }
   const ST_PAN = { dada: ["✅", "Aula dada"], prevista: ["⏩", "Próxima aula"], hoje: ["⏳", "Hoje"], semregistro: ["❔", "Sem registro"] };
   const FONTE_M = { registrada: "📌 escolhida no painel", portal: "⚡ pelo que os alunos abriram", cronograma: "previsto no cronograma (sem registro do que foi dado)" };
@@ -2275,7 +2304,7 @@
     const base = cat().apostilas.find(a => a.serie === t.serie.id && P.doPeriodo(a) && !a.oculta && !a.trilha);
     if (base) await P.carregarApostila(base.id).catch(() => null);
     const tituloM = m => { const C = base && P.conteudo[base.id]; const x = C && C.missoes.find(y => y.id === m); return x ? x.titulo : SIG(m); };
-    const cron = cronFiltro(cronComRede(t, (cronDoBim(T) || Object.entries(missoes4Bim(t)).map(([data, m]) => ({ data, encontro: tituloM(m) }))).slice().sort((a, b) => a.data < b.data ? -1 : 1)));
+    const cron = cronFiltro(cronComRede(t, (cronDoBim(T) || Object.entries(missoes4Bim(t)).map(([data, m]) => ({ data, encontro: tituloM(m) }))).slice().sort((a, b) => a.data < b.data ? -1 : 1), provaDiaDe(T)));
     const encontroDe = d => (aulas[d] && aulas[d].encontro) || (cron.find(c => c.data === d) || {}).encontro || "";
     // notas da prova feita no portal (maior entre a prova e a recuperação)
     const provasBim = provasSnap.docs.filter(x => P.aidDoPeriodo(x.data().aid));   // 📒 só as provas das apostilas deste bimestre

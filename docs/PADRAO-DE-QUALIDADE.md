@@ -909,3 +909,9 @@ O botão 🎮 Sala de jogos (o mesmo do 5º ano) aparece na lista de missões de
 - No login do painel, a caixa **💻 Manter conectado neste computador** (a escolha fica guardada em cada computador; vem desmarcada até ele marcar). Marcada, o login só sai quando ele clica em Sair. Nos computadores dos alunos, deixar desmarcada.
 - Continua valendo: quando um aluno entra (código ou Modo Explorador) no mesmo navegador, o painel do professor sai (segurança).
 
+## 📆 O professor manda no dia da prova (28/11/2026, pedido do professor: "todas as possibilidades na palma da mão")
+- Em 📝 Prova › **📆 Mudar o dia da prova desta turma**: escolhe o dia (só dia de aula da turma, fora de feriado) e salva; a opção **todas as outras turmas** põe a prova de todo mundo na mesma semana, cada turma no seu dia; **↩️ Voltar ao calendário da rede** desfaz. Fica em `prof/diario/turmas/<turma>.provaDiaPor[bimestre]`.
+- Tudo se reorganiza sozinho a partir do dia escolhido: aulas antes da prova, 🔁 Revisão na última aula, 🚂 revisão rápida no dia da prova se não sobrar aula de Revisão, Panorama e 2ª chamada.
+- No dia da prova ele pode dar qualquer missão (🎤 Iniciar aula › trocar a sugerida). A prova só abre quando ele toca em Ligar, em qualquer dia.
+- **Quem já está no portal vai sozinho para a prova** no instante em que ela é ligada (aviso "📝 O professor ligou a prova. Boa prova!").
+
