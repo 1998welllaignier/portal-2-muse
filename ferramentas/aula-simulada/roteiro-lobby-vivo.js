@@ -6,7 +6,7 @@ const pts = pg => pg.locator(".es-pts").innerText().then(Number).catch(() => -1)
 const feed = pg => pg.locator(".es-feed").innerText().catch(() => "");
 (async () => { const b = await chromium.launch({ executablePath: "/usr/bin/google-chrome" });
   await T.semear({ "config/historico_9A": { porDia: { "2026-11-20": { sim1: 1 }, "2026-11-23": { sim1: 2, sim2: 3 } } } });
-  const prof = await T.professor(b, "#/painel/aula/9A"); await prof.waitForTimeout(2500);
+  const prof = await T.professor(b, "#/painel/aula/9A"); await prof.waitForTimeout(2500); await prof.evaluate(() => document.querySelectorAll(".es-gav").forEach(d => { d.open = true; })); await prof.waitForTimeout(300);  // 🗄️ 29/11/2026: os controles ficam em gavetas
   const al0 = await T.aluno(b, 0); await al0.waitForTimeout(3500);
   conf(await al0.locator(".es-vivo:not([hidden])").count() === 0, "padrão: lobby vivo desligado (nada muda para o aluno)");
   conf(await prof.locator(".es-lobby-vivo").count() === 1, "painel: botão 🎮 Lobby vivo");
@@ -55,7 +55,7 @@ const feed = pg => pg.locator(".es-feed").innerText().catch(() => "");
   await prof.locator(".es-danca-tg").click(); await prof.waitForTimeout(3500);
   conf(/desligado/.test(await prof.locator(".es-danca-tg").innerText()) && await al2.locator(".es-comemora:not([hidden])").count() === 0, "desligado: o botão 🕺 some do aluno");
   await prof.locator(".es-danca-tg").click(); await prof.waitForTimeout(1500);
-  await prof.reload(); await prof.waitForTimeout(6000);
+  await prof.reload(); await prof.waitForTimeout(6000); await prof.evaluate(() => document.querySelectorAll(".es-gav").forEach(d => { d.open = true; })); await prof.waitForTimeout(300); 
   conf(/só na vitória/.test(await prof.locator(".es-danca-tg").innerText().catch(() => "")), "a escolha fica salva no painel (recarregou e continua)");
   conf(await al0.locator(".es-meta:not([hidden])").count() === 1 && /A turma tem/.test(await al0.locator(".es-meta-n").innerText()), "🎯 meta da turma aparece");
   await al0.locator(".es-turma").scrollIntoViewIfNeeded(); await al0.screenshot({ path: "/tmp/lobby-vivo.png", fullPage: true });

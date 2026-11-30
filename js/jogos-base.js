@@ -20,7 +20,7 @@
   const ESTREIA = {
     alvo: "2026-11-20", palavra: "2026-11-20", arquivo: "2026-11-20", tecla: "2026-11-20",
     "corta-virus": "2026-11-23", "corrida-cabo": "2026-11-23",
-    "voo-wifi": "2026-11-30", "chuva-letras": "2026-12-07",
+    "voo-wifi": "2026-11-30", "labirinto-antivirus": "2026-11-29", "chuva-letras": "2026-12-07",
     // ano letivo de 2027
     cobrinha: "2027-02-08", "acerta-bug": "2027-02-22", "senha-forte": "2027-03-08", "bloco-a-bloco": "2027-03-22",
     "golpe-ou-verdade": "2027-04-05", "combina-icones": "2027-04-19", "monte-pc": "2027-05-03", "quebra-spam": "2027-05-17",

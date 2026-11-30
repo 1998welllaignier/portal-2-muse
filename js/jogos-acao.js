@@ -308,4 +308,67 @@
           px = Math.max(0, Math.min(COLS - 1, px + m[0])); const ny = Math.max(0, Math.min(ROWS - 1, py + m[1])); if (ny < py) pts++; py = ny;
           if (py === 0) { fase++; pts += 10; api.ponto(); monta(); } }
       }; } });
+
+  /* ---------------- 🛡️ Labirinto Antivírus (29/11/2026, pedido do professor: "imitar o Pac-Man, só que sem imitar") ----------------
+     Nome, desenho e regras nossos: o Byte come os bits do labirinto e foge dos vírus; o 🛡️ antivírus deixa os vírus azuis por
+     alguns segundos, e aí o Byte pode apagá-los (ensina, brincando, para que serve um antivírus). Sozinho, com recorde. */
+  const LAB = ["###################", "#S.......#......S.#", "#.##.###.#.###.##.#", "#.................#", "#.##.#.#####.#.##.#", "#....#...#...#....#",
+    "####.###.#.###.####", "#........V........#", "#.##.#.##_##.#.##.#", "#..#.....B.....#..#", "##.#.#.#####.#.#.##", "#S...#...#...#...S#", "###################"];
+  J.registrar({ id: "labirinto-antivirus", nome: "Labirinto Antivírus", ic: "🛡️", cat: "acao", controle: "⌨️ Use as setas ⬆️ ⬇️ ⬅️ ➡️.",
+    como: ["🤖 Você é o Byte, dentro do labirinto.", "⌨️ Use as setas para andar e comer os bits (as bolinhas).", "👾 Fuja dos vírus: encostou, perde uma vida (são 3).", "🛡️ Pegou o antivírus? Os vírus ficam azuis: agora é você quem apaga eles!"],
+    demo(c, t, W, H, D) { D.fundo(c, W, H, "#0b1220", "#111827"); const C = 30, ox = 40, oy = 70;
+      for (let x = 0; x < 9; x++) { c.fillStyle = "#3a86ff"; c.fillRect(ox + x * C, oy - C, C - 3, C - 3); c.fillRect(ox + x * C, oy + C, C - 3, C - 3); }
+      const bx = ox + (t * 2 % 7) * C; for (let x = 0; x < 9; x++) if (ox + x * C > bx) { c.fillStyle = "#fde68a"; c.beginPath(); c.arc(ox + x * C + 13, oy + 13, 4, 0, 7); c.fill(); }
+      byteBoneco(c, bx + 13, oy + 13, 13, 1); virus(c, ox + 8 * C + 13, oy + 13, 10, t % 4 > 2 ? "#3b82f6" : "#ef4444"); D.tecla(c, 330, 150, "➡️", t % 1 < .3, 40); },
+    criar(api) { const { W, H, D } = api; const C = 30, RW = LAB[0].length, RH = LAB.length, ox = Math.round((W - RW * C) / 2), oy = 54;
+      let mapa, bits, pts = 0, vidas = 3, fase = 1, fim = false, medo = 0, pausa = 1.2, msg = "", msgT = 0, comidos = 0;
+      const parede = (x, y) => y < 0 || y >= RH || x < 0 || x >= RW || mapa[y][x] === "#";
+      const byte = { x: 0, y: 0, dx: 0, dy: 0, qx: 0, qy: 0, k: 0 }; let virs = [], inicioB, inicioV;
+      const monta = () => { mapa = LAB.map(l => l.split("")); bits = 0;
+        mapa.forEach((l, y) => l.forEach((ch, x) => { if (ch === "B") inicioB = [x, y]; if (ch === "V") inicioV = [x, y]; if (ch === "." || ch === "S") bits++; }));
+        posicionar(); };
+      const posicionar = () => { Object.assign(byte, { x: inicioB[0], y: inicioB[1], dx: 0, dy: 0, qx: 0, qy: 0, k: 0 });
+        const n = Math.min(4, 2 + fase); virs = Array.from({ length: n }, (_, i) => ({ x: inicioV[0] + [0, -1, 1, 0][i], y: inicioV[1], dx: [1, -1, 1, -1][i], dy: 0, k: 0, cor: ["#ef4444", "#f97316", "#a855f7", "#16a34a"][i], fora: 2 + i * 3 })); };
+      monta();
+      const vel = () => 5.2 + fase * .3, velV = () => (medo > 0 ? 2.6 : 3.2 + fase * .4);
+      const anda = (o, v, dt, escolher) => { o.k += v * dt; while (o.k >= 1) { o.k -= 1; o.x += o.dx; o.y += o.dy; escolher(o); if (!o.dx && !o.dy) { o.k = 0; break; } } };
+      const escolheByte = o => { if ((o.qx || o.qy) && !parede(o.x + o.qx, o.y + o.qy)) { o.dx = o.qx; o.dy = o.qy; }
+        if (parede(o.x + o.dx, o.y + o.dy)) { o.dx = 0; o.dy = 0; }
+        const ch = mapa[o.y][o.x]; if (ch === "." || ch === "S") { mapa[o.y][o.x] = " "; bits--; comidos++; pts += ch === "S" ? 5 : 1; if (comidos % 15 === 0) api.ponto();
+          if (ch === "S") { medo = Math.max(4, 8 - fase); msg = "🛡️ Antivírus ligado! Apague os vírus!"; msgT = 2; } }
+        if (!bits) { fase++; pts += 20; api.ponto(); msg = `🎉 Labirinto limpo! Fase ${fase}`; msgT = 2.5; monta(); pausa = 1.5; } };
+      const escolheVirus = o => { const livre = ([a, b]) => !parede(o.x + a, o.y + b) && mapa[o.y + b][o.x + a] !== "_", opc = [[1, 0], [-1, 0], [0, 1], [0, -1]].filter(([a, b]) => !(a === -o.dx && b === -o.dy) && livre([a, b]));
+        if (!opc.length) { o.dx = -o.dx; o.dy = -o.dy; return; }
+        const dist = ([a, b]) => Math.abs(o.x + a - byte.x) + Math.abs(o.y + b - byte.y);
+        opc.sort((p, q) => dist(p) - dist(q)); const cacar = medo > 0 ? opc[opc.length - 1] : Math.random() < .55 ? opc[0] : opc[R(opc.length)];
+        [o.dx, o.dy] = cacar; };
+      const pos = o => [ox + (o.x + o.dx * o.k) * C + C / 2, oy + (o.y + o.dy * o.k) * C + C / 2];
+      return {
+        update(dt) { if (fim) return; msgT = Math.max(0, msgT - dt); if (pausa > 0) { pausa -= dt; return; } medo = Math.max(0, medo - dt);
+          if (!byte.dx && !byte.dy) escolheByte(byte);
+          anda(byte, vel(), dt, escolheByte);
+          virs.forEach(v => { if (v.fora > 0) { v.fora -= dt; return; } anda(v, velV(v), dt, escolheVirus);
+            const [ax, ay] = pos(byte), [bx, by] = pos(v);
+            if (Math.hypot(ax - bx, ay - by) < C * .7) {
+              if (medo > 0) { pts += 25; api.ponto(); msg = "💥 Vírus apagado! +25"; msgT = 1.2; Object.assign(v, { x: inicioV[0], y: inicioV[1], k: 0, fora: 2 }); }
+              else { vidas--; if (vidas <= 0) { fim = true; api.fim(pts); return; } msg = `💔 Um vírus pegou o Byte! Restam ${vidas}`; msgT = 2; posicionar(); pausa = 1.5; } } }); },
+        draw(c) { c.fillStyle = "#0b1220"; c.fillRect(0, 0, W, H);
+          mapa.forEach((l, y) => l.forEach((ch, x) => { const X = ox + x * C, Y = oy + y * C;
+            if (ch === "#") { c.fillStyle = "#3a86ff"; D.rr(c, X + 2, Y + 2, C - 4, C - 4, 7); c.fill(); c.strokeStyle = "#93c5fd"; c.lineWidth = 2; c.stroke(); }
+            else if (ch === "_") { c.fillStyle = "#f472b6"; c.fillRect(X + 3, Y + C / 2 - 2, C - 6, 4); }
+            else if (ch === ".") { c.fillStyle = "#fde68a"; c.beginPath(); c.arc(X + C / 2, Y + C / 2, 3.5, 0, 7); c.fill(); }
+            else if (ch === "S") D.emoji(c, X + C / 2, Y + C / 2 + 1, "🛡️", 20 + Math.sin(performance.now() / 200) * 2); }));
+          virs.forEach(v => { const [x, y] = pos(v); virus(c, x, y, 10, medo > 0 ? (medo < 1.5 && Math.floor(medo * 6) % 2 ? "#e2e8f0" : "#3b82f6") : v.cor); });
+          const [bx, by] = pos(byte); byteBoneco(c, bx, by, 12, byte.dx || 1);
+          hudTxt(c, D, W, `⭐ ${pts} · fase ${fase}`, `${"❤️".repeat(Math.max(0, vidas))}${medo > 0 ? " · 🛡️ " + Math.ceil(medo) + " s" : ""}`);
+          if (msgT > 0) { c.fillStyle = "rgba(15,23,42,.85)"; D.rr(c, W / 2 - 230, H / 2 - 24, 460, 48, 14); c.fill(); D.texto(c, W / 2, H / 2, msg, "#fde68a", 20); } },
+        tecla(k, desce) { if (!desce || fim) return false; const m = { ArrowUp: [0, -1], ArrowDown: [0, 1], ArrowLeft: [-1, 0], ArrowRight: [1, 0] }[k]; if (!m) return false;
+          [byte.qx, byte.qy] = m; if (!byte.dx && !byte.dy) escolheByte(byte); else if (m[0] === -byte.dx && m[1] === -byte.dy) { byte.x += byte.dx; byte.y += byte.dy; byte.k = Math.max(0, 1 - byte.k); byte.dx = m[0]; byte.dy = m[1]; } }
+      }; } });
+  // 🤖 o Byte do labirinto (cabeça de robô com antena), virado para o lado em que anda
+  function byteBoneco(c, x, y, r, lado) { c.save(); c.translate(x, y); c.fillStyle = "#e2e8f0"; c.strokeStyle = "#0f172a"; c.lineWidth = 2.5;
+    c.beginPath(); c.moveTo(0, -r); c.lineTo(0, -r - 6); c.stroke(); c.fillStyle = "#facc15"; c.beginPath(); c.arc(0, -r - 7, 3, 0, 7); c.fill(); c.stroke();
+    c.fillStyle = "#e2e8f0"; c.beginPath(); c.moveTo(-r + 4, -r); c.arcTo(r, -r, r, r, 5); c.arcTo(r, r, -r, r, 5); c.arcTo(-r, r, -r, -r, 5); c.arcTo(-r, -r, r, -r, 5); c.closePath(); c.fill(); c.stroke();
+    c.fillStyle = "#0ea5e9"; const ex = lado < 0 ? -3 : 3; c.beginPath(); c.arc(-4 + ex, -2, 2.8, 0, 7); c.arc(4 + ex, -2, 2.8, 0, 7); c.fill();
+    c.strokeStyle = "#0f172a"; c.lineWidth = 2; c.beginPath(); c.arc(ex, 3, 4, .2, Math.PI - .2); c.stroke(); c.restore(); }
 })();

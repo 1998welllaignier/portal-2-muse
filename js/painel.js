@@ -303,7 +303,9 @@
       "<b>📌 Missão de hoje</b>: escolha a missão na lista do quadro amarelo (qualquer uma, não precisa abrir antes). Quando o aluno digitar o código, ele cai direto nela. Ao escolher, ela já vem 🔒 travada: as tarefas das outras missões ficam fechadas para os alunos (desmarque se quiser liberar). A escolha fica anotada no 📒 Diário, na aula do dia. Vale só para hoje; para tirar, escolha “nenhuma”.",
       "<b>🔒 Travar só nela</b> (opcional): as tarefas das outras missões fecham hoje. Os textos continuam abertos. Quem você liberou individualmente (falta, reposição) continua podendo fazer as outras.",
       "<b>🚨 Se precisar</b> (dentro do quadro da Missão de hoje): libera a turma toda agora, fecha antes da hora ou volta ao normal.",
-      "<b>🧩 Apoios</b>: o que fazer com cada aluno atípico da turma. Só você vê."]],
+      "<b>🧩 Apoios</b>: o que fazer com cada aluno atípico da turma. Só você vê.",
+      "<b>🗄️ Controles da sala de espera em gavetas</b> (no quadro 🚦 Sala de espera): cada gaveta tem um nome que diz o que tem dentro e abre ao tocar no título: 🎉 Interações (pausa tudo o que aparece na tela dos colegas), 🎮 Lobby vivo (meta e comemorar), 🌳 Jogos de sozinho, 🎲 Praça das Mesas e 📡 Mesas jogando agora. A gaveta que você abriu continua aberta. ⭐ marca o padrão.",
+      "<b>🎲 Praça das Mesas</b> (jogos com os colegas): o aluno toca em 🎲 na sala de espera (ou, depois do Básico, na 🎮 Sala de jogos) e escolhe uma mesa: ⭕ Jogo da velha, 🔴 Lig 4 ou ✊ Pedra, papel e tesoura. Chama um colega livre ou senta e espera. Na gaveta 🎲 você escolhe: ligada ou desligada, quem pode jogar (sala de espera, quem terminou o Básico ou os dois), quais mesas abrem, o tempo de cada vez (passou o tempo, perde a vez; 3 vezes seguidas, sai da mesa), os pontos (venceu · empate · jogou até o fim), a regra da mesma dupla (depois de 3 partidas juntos, metade dos pontos), melhor de 3 ou de 5, as vitórias no projetor e o tutorial. Em 📡 Mesas jogando agora: ver quem joga, ⏹ encerrar uma ou todas (+ pontos de participação) e 📽️ abrir a praça no projetor. Na 🏁 largada, as mesas da sala de espera acabam sozinhas. A praça só funciona com este painel aberto nesta aba."]],
     "": ["A lista de alunos de cada turma, com códigos e progresso.", [
       "<b>Toque no nome do aluno</b> para: gerar novo código, corrigir o nome, mudar de turma, marcar 🧩 (tem PEI), escrever os 📝 Apoios, usar a 👣 Trilha Passo a Passo, marcar 🧪 aluno de teste, liberar as tarefas fora do horário só para ele e marcar que ele frequenta a aula de outra turma.",
       "<b>🎒 Agregados</b> (turma livre, sem horário): para quem não é seu aluno oficial (o antigo 5º ano e alunos do 6º ao 9º de fora das turmas). Cada aluno faz as missões <b>da série dele</b>, na hora que quiser, <b>uma por vez</b> (a que começou fica aberta até terminar o 🟢 Básico; as outras ficam 🔒), e a 🎮 Sala de jogos fica sempre aberta. Ao <b>➕ Adicionar aluno</b> ou <b>🔀 Mudar de turma</b> para os Agregados, o painel pergunta a série; para trocar depois, use <b>🎓 Mudar a série</b> no ⚙️. Os Agregados não aparecem nas telas de aula (Aula, Placar, Diário, Prova).",
@@ -748,6 +750,15 @@
      o horário final para entregar, o tempo que falta (cronômetro regressivo) e a hora agora; quantos já entregaram (só o número,
      sem nomes); o que fazer ao terminar (🏠 vai para casa / 🎮 pode ficar) e os avisos de 10 e 5 minutos (toque suave, a música
      abaixa). A música já vem no aleatório só de ☕ lo-fi (dá para trocar no 🎵). Tudo segue a 📝 Prova da turma ao vivo. */
+  /* 🎲 PRAÇA DAS MESAS NO PROJETOR (29/11/2026, Etapa 2 do lobby multijogador): as mesas jogando ao vivo, as vitórias de hoje
+     (do 1º ao último, só os 3 primeiros ou escondido, conforme o painel) e o mural. Só lê config/juntos_<turma>; não manda em nada. */
+  function telaPracaProjetor(tid) {
+    const turmas = turmasDeAula(), t = turmas.find(x => x.id === tid) || turmas.find(x => x.id === escolherTurma(null, turmas));
+    document.body.classList.add("modo-placar", "modo-pracatela");
+    const box = mountFn(`<section class="tela-praca-proj"></section>`) || document.querySelector(".tela-praca-proj");
+    const parar = P.praca ? P.praca.projetor(box, t.id, nomeTurma(t.id)) : () => {};
+    addEventListener("hashchange", function sai() { removeEventListener("hashchange", sai); document.body.classList.remove("modo-placar", "modo-pracatela"); parar(); });
+  }
   async function telaProvaProjetor(u, tid) {
     const turmas = turmasDeAula(), t = turmas.find(x => x.id === tid) || turmas.find(x => x.id === escolherTurma(null, turmas));
     document.body.classList.add("modo-placar", "modo-provatela");
@@ -3339,6 +3350,7 @@
       const u = await entrar();
       await config().catch(() => null); // 🗓️ já sabe qual bimestre está em uso antes de abrir qualquer aba
       if (sub === "provatela") return await telaProvaProjetor(u, arg);   // 📽️ tela da prova no projetor: sem avisos nem perguntas por cima
+      if (sub === "pracatela") return telaPracaProjetor(arg);   // 🎲 Praça das Mesas no projetor (29/11/2026)
       if (!ss.get("painel:pendencias")) { ss.set("painel:pendencias", "1"); setTimeout(() => perguntarInicio(u).finally(() => mostrarAvisos().finally(() => perguntarPendentes())), 900); }
       else setTimeout(() => { perguntarInicio(u); mostrarAvisos({ contar: true }).catch(() => {}); }, 900);
       setTimeout(() => ouvirCasa(), 3000);
