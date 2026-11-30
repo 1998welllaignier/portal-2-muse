@@ -1039,6 +1039,13 @@
     "V: em 1996 Kasparov venceu por 4 a 2; na revanche de 1997, o Deep Blue ganhou por 3½ a 2½ (Sala 7).",
     "F: a IA pode alucinar, ou seja, inventar uma resposta que parece certa e é falsa. Por isso, confira (Sala 9).",
     "V: é a regra do detetive. Se não passar nessas perguntas, não compartilhe (Sala 9)."] } };
+  // 🏛️ Aula especial "Quem inventou a IA?" (6º ano · as peças perdidas), 30/11/2026
+  E["informatica-6ano-ia"] = { vf: { ae: [
+    "F: a IA foi inventada por uma turma, em mais de 180 anos, de 1843 até hoje (Portas 1 a 9).",
+    "V: programa é uma lista de ordens em sequência, como uma receita: primeiro isso, depois aquilo (Porta 1).",
+    "V: a máquina de 1958 aprendia com exemplos: errou, tenta de novo; acertou, guarda (Porta 5).",
+    "V: em 1997, o supercomputador Deep Blue venceu o campeão Garry Kasparov (Porta 7).",
+    "F: a IA também erra. Por isso, quem confere é você (Porta 9)."] } };
   at("informatica-8ano-4bim-trilha", { "m4-basico-4": "A frase lembra a regra da missão: ler (ou pelo menos procurar o mais importante) antes de aceitar.", "m1-basico-5": "Do menor para o maior é a ordem crescente: 1, 2, 3, 4.", "m2-basico-4": "O caminho tem 3 desenhos: o celular manda, o roteador (Wi-Fi) leva, a nuvem guarda.", "m3-basico-4": "Digitar MEUS DADOS lembra que nome, endereço e telefone são meus e eu protejo." });
   at("informatica-6ano-4bim-trilha", { "m4-basico-4": "0 E 1: os dois únicos valores de um bit.", "m1-basico-4": "Ctrl + S salva. O arquivo se chama EU: é o nome que ele digitou na hora de salvar.", "m3-basico-4": "Verde é a cor da natureza: o cartaz lembra de cuidar do planeta (lixo eletrônico no lugar certo)." });
   at("informatica-7ano-4bim-trilha", { "m4-basico-2": "3 + 2 = 5 minutos pela Padaria; a rua direta é 9.", "m1-basico-4": "O portal usa https, por isso aparece o cadeado 🔒: os dados viajam protegidos.", "m3-basico-4": "A frase lembra a regra mais importante contra golpe: o código que chega no celular não se passa para ninguém." });

@@ -232,6 +232,9 @@ PORTAL.catalogo = {
       titulo: "Aula especial — Quem inventou a IA? 🏛️", modo: "individual", expedicao: true },
     /* ⭐ Aula especial "Quem inventou a IA?" · 8º · modelo 🧭 Aula Expedição (30/11/2026, ramo aula-especial-ia-8e6): fato ou fake */
     { id: "informatica-8ano-ia", serie: "8", disciplina: "informatica", unidade: "⭐ Aula especial", periodo: "sempre", especial: true,
+      titulo: "Aula especial — Quem inventou a IA? 🏛️", modo: "individual", expedicao: true },
+    /* ⭐ Aula especial "Quem inventou a IA?" · 6º · modelo 🧭 Aula Expedição (30/11/2026, ramo aula-especial-ia-8e6): as peças perdidas */
+    { id: "informatica-6ano-ia", serie: "6", disciplina: "informatica", unidade: "⭐ Aula especial", periodo: "sempre", especial: true,
       titulo: "Aula especial — Quem inventou a IA? 🏛️", modo: "individual", expedicao: true }
   ],
 
