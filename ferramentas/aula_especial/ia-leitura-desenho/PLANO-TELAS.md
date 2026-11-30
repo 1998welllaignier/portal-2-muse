@@ -3,6 +3,11 @@
 > Só o desenho (29/11/2026). Nada foi construído no portal. Ramo `aula-especial-ia-leitura` (saiu de `origin/aula-especial-ia`), só arquivos novos nesta pasta.
 > Prints: `prints/T1.png` … `prints/T12.png` (gerados por `prints.py` a partir de `telas.html`). Personagens tirados das MESMAS funções de desenho do vídeo (`pecas.py` → `pecas/`), para o Cronobô e os pioneiros ficarem iguais no vídeo e na leitura.
 
+## 📅 Decisão do professor (30/11, 00h02): OPÇÃO 2, a aula de IA é a avaliação do 4º bimestre (sem prova)
+- 9º A (seg 07/12, 13h30) e 9º B (seg 07/12, 15h) → tudo **pronto e aprovado até dom 06/12**; depois 9º C (ter 08/12) e 9º D (qui 10/12).
+- **Rede de segurança:** se o pacote do 9º não estiver aprovado até **sex 04/12 à noite**, o 9º faz a prova do portal.
+- Nota: interações 50% + Desafio final 50%, convertida para 0 a 10 pela 📝 Aula avaliativa da 03 (uma conta só). 6º, 7º e 8º no mesmo modelo, feitos pela 03.
+
 ## 🧭 Modelo "Aula Expedição" (aprovado pelo professor em 29/11/2026, 23h58)
 Modelo com nome, para replicar quando o assunto pedir (não é obrigatório para toda aula especial). O mundo muda a cada aula (aqui, o 🏛️ museu); a engrenagem é a mesma: **estações** (🎬 trecho do vídeo → 📖 leitura → 👆 interação → 🃏 figurinha → 🗺️ mapa "você está aqui"), com 🎣 pergunta disparadora antes × depois. Nomes técnicos: aula imersiva, aprendizagem por estações.
 - **Dois modos, mesmo conteúdo** (chave no painel, por turma):
