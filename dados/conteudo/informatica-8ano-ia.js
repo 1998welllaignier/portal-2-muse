@@ -5,7 +5,7 @@ PORTAL.registrarConteudo("informatica-8ano-ia", {
  "comoUsar": [
   {
    "t": "p",
-   "h": "Esta é uma <strong>aula especial</strong> no formato <strong>🧭 Aula Expedição</strong>: uma investigação no <strong>🏛️ Museu da Inteligência Artificial</strong>, junto com o robô <strong>Cronobô</strong>. Uma postagem viral diz que a IA foi inventada por <strong>um único gênio, numa única noite</strong>. Fato ou fake? O museu tem <strong>9 salas</strong>, uma para cada época, e cada sala guarda uma <strong>prova</strong>. Primeiro a turma assiste ao vídeo e faz a leitura guiada. Depois, você investiga as salas sozinho: em cada uma, lê a plaquinha, resolve um desafio e ganha a figurinha de quem ajudou a construir a IA."
+   "h": "Esta é uma <strong>aula especial</strong> no formato <strong>🧭 Aula Expedição</strong>: uma investigação no <strong>🏛️ Museu da Inteligência Artificial</strong>, junto com o robô <strong>Cronobô</strong>. Uma postagem viral diz que a IA foi inventada por <strong>um único gênio, numa única noite</strong>. Fato ou fake? O museu tem <strong>9 salas</strong>, uma para cada época, e cada sala guarda uma <strong>prova</strong>. Primeiro a turma assiste ao vídeo e faz a leitura guiada. Depois, você investiga as salas sozinho: em cada uma, lê a plaquinha, cumpre a missão da sala e ganha a figurinha de quem ajudou a construir a IA."
   },
   {
    "t": "tabela",
@@ -24,7 +24,7 @@ PORTAL.registrarConteudo("informatica-8ano-ia", {
     ],
     [
      "🏛️ As 9 salas",
-     "Plaquinha, desafio e figurinha em cada uma"
+     "Plaquinha, missão da sala e figurinha em cada uma"
     ],
     [
      "🤖 Simulador",
