@@ -1002,3 +1002,6 @@ O botão 🎮 Sala de jogos (o mesmo do 5º ano) aparece na lista de missões de
 ## 🎬 Vídeo: movimentos nunca travam (30/11/2026, pedido do professor)
 - **Todo vídeo** (novo ou refeito) nasce com a sincronia fina: legenda na palavra exata e movimentos suaves no ritmo da voz (motor do `modelo-v4.html` + `sync_cenas.py`, automático no `finalizar.py`). O professor aprovou: "ficou muito bom mesmo".
 - Ao mexer no tempo de um vídeo (sincronia, voz nova, cortes), a legenda segue a voz, mas os movimentos **nunca param** nas pausas: só desaceleram, suaves. Antes de entregar, contar os congelamentos (freezedetect) e comparar com a versão anterior. Detalhes e a ordem "primeiro a voz, depois a montagem" em `docs/PADRAO-VIDEOS-2D.md` (Regras do professor sobre vídeos).
+
+## 🇺🇸 Vídeos: termo em inglês → português → explicação (30/11/2026, pedido do professor)
+- Quando um termo nasceu em inglês, a narração fala primeiro o termo em inglês (pronúncia de inglês), depois em português, depois a explicação, com o termo escrito em destaque na tela. Detalhes em `docs/PADRAO-VIDEOS-2D.md`.
