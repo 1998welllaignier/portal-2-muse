@@ -980,12 +980,13 @@ O botão 🎮 Sala de jogos (o mesmo do 5º ano) aparece na lista de missões de
 
 - **"Liga tudo" (29/11/2026, 23h40, decisão do professor depois dos prints):** sem nada salvo no painel, nascem **ligados** o 🎙️ Duelo do Microfone, a 🎲 Praça das Mesas e o 🎮 lobby vivo (Etapa 1). Ele desliga cada um no painel quando quiser (gaveta da roleta, gaveta 🎲 e gaveta 🎮 da sala de espera). Nos roteiros de teste antigos, o duelo e o lobby vivo ficam desligados por padrão (`turma.js`); `roteiro-padroes-ligados.js` confere os padrões do portal.
 
-## 🧭 Modelo "Aula Expedição" (29/11/2026, ideia e aprovação do professor)
-- Modelo com nome para aulas (sobretudo especiais) montadas **inteiras em volta de uma jornada**: o mundo nasce do assunto (1º uso: 🏛️ Museu da IA, aula "Quem inventou a IA?" do 9º) e a engrenagem se repete: **estações** (🎬 trecho do vídeo → 📖 leitura → 👆 interação diferente em cada estação → 🃏 figurinha → 🗺️ mapa "você está aqui"), 🎣 pergunta disparadora antes × depois e um 🏆 Desafio final individual. Não é obrigatório: usar quando o assunto pedir. Nomes técnicos: aula imersiva, aprendizagem por estações.
-- **Um vídeo só, tocado em capítulos** (início e fim de cada trecho); nada de subir um vídeo por estação.
-- **Dois modos com o mesmo conteúdo** (chave por turma no painel): 🎤 **Ao vivo** (ritmo do professor, *teacher-paced*; padrão) e 🎒 **Por conta própria** (ritmo do aluno, *self-paced*; sem roleta, cada um no seu tempo; o vídeo passa inteiro no projetor e cada estação tem "rever o trecho" sem som e com legenda). Com 3 alunos online ou menos, o painel **sugere** o 🎒.
-- **Nota (se for aula avaliativa):** só o que é individual e igual nos dois modos: interações das estações (50%) + Desafio final (50%). Ler em voz alta, votos e rapidez valem só para o placar. Quem chega atrasado termina as estações perdidas no 🎒. Respostas guardadas por aluno.
-- O texto de leitura das estações **é** o "💡 Para começar" da apostila (um texto só).
+## 🧭 Apostila em estações ("Aula Expedição") · revisado em 30/11/2026, 13h40, pelo professor
+- **A aula segue o formato PADRÃO de sempre** (nada fora do padrão): 🚦 sala de espera / lobby com jogos → 🎬 vídeo em sincronia (inteiro; vídeo especial pode ser mais longo) → 📖 **leitura guiada curta** (para esquentar e interagir: roleta, perguntas relâmpago) → 🏁 largada → **apostila interativa** que cada aluno faz sozinho, no seu ritmo → terminou, volta aos jogos.
+- "Aula Expedição" é só um **estilo de apostila**: em vez de missão comum, as atividades são **estações** de uma jornada (1º uso: 🏛️ Museu da IA, 9º ano), cada uma com plaquinha própria → interação com correção automática → figurinha; mapa "você está aqui" e o gancho antes × depois. Tipo de atividade `expedicao` (`js/expedicao.js`), sem mexer na Aula ao vivo.
+- O 💡 **Para começar** é um texto **curto** (~200 palavras), feito para a leitura guiada, que conversa sobre o vídeo sem repetir as plaquinhas; as plaquinhas ficam dentro das estações.
+- Simuladores com correção automática continuam sendo parte fiel do trabalho também nessas apostilas.
+- Quando a aula vale nota, a **única diferença** de uma aula comum é o professor marcar no seletor que ela é **aula avaliativa** (a 📝 Aula avaliativa converte a pontuação em nota).
+- O que foi desenhado e **não será feito** (guardado só como ideia): o modo 🎤 com as estações no projetor (roleta dentro de cada sala, quem acertou no telão), vídeo em capítulos e a chave de dois modos no painel.
 
 ## 🎬 Vídeo: movimentos nunca travam (30/11/2026, pedido do professor)
 - **Todo vídeo** (novo ou refeito) nasce com a sincronia fina: legenda na palavra exata e movimentos suaves no ritmo da voz (motor do `modelo-v4.html` + `sync_cenas.py`, automático no `finalizar.py`). O professor aprovou: "ficou muito bom mesmo".
