@@ -149,7 +149,7 @@ s = open(ARQ, encoding="utf-8").read()
 cab, js = s[:s.index("{")], s[s.index("{"):s.rindex("}") + 1]
 d = json.loads(js)
 d["figuras"] = [f for f in d["figuras"] if f.get("ancora") != fig["ancora"]]
-d["figuras"].insert(0, fig)
+d["figuras"].insert(sum(1 for f in d["figuras"] if f.get("ancora") == ""), fig)   # depois da 🎬 cena de abertura (âncora vazia), que fica sempre no topo
 # a 1ª figura (3 grandes ideias) herdou a descrição do 9º: corrige a descrição para o 7º
 for f in d["figuras"]:
     if f["ancora"].startswith("Dá para lembrar"):
