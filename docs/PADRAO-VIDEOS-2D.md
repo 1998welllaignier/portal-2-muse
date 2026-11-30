@@ -142,6 +142,8 @@ Antes de todo vídeo de missão: o Prof. Welington em pixel art (o do jogo Byte)
 - A placa do "MISSÃO CUMPRIDA!" foi para `rr(70, 92, 860, 112)`, com o texto em (500, 148), longe do selo.
 
 ## 📌 Regras do professor sobre vídeos (trazidas da memória do Claude em 28/11/2026, para a memória ficar mais leve)
+
+- **📁 Entrega no computador do professor (30/11/2026):** tudo o que vai para a pasta Downloads dele vai **numa pasta nova, só daquela entrega**, com nome bem claro: `SUBIR <dd-mm> - <o que é> (<título>)`, por exemplo `SUBIR 30-11 - Video aula IA 7o ano (Quem inventou a IA)`. Nunca misturar arquivo novo com coisa antiga numa pasta que já existe.
 Estas regras valem em toda conversa. A memória do Claude passou a apontar para esta seção.
 - Os slides foram substituídos por vídeos narrados das missões, um por missão, no padrão 2D (18/11/2026). Eles são projetados na sala (os PCs dos alunos não têm som) e ficam no painel do professor; quem estuda em casa assiste no portal.
 - Vinheta de abertura e de encerramento em todos os vídeos, com música baixinha; a de entrada é a de 10 s em pixel art com o professor, no estilo do jogo Byte (ferramentas/video2d/vinheta), desde 25/11/2026.
