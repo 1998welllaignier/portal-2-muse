@@ -3,6 +3,13 @@
 > Só o desenho (29/11/2026). Nada foi construído no portal. Ramo `aula-especial-ia-leitura` (saiu de `origin/aula-especial-ia`), só arquivos novos nesta pasta.
 > Prints: `prints/T1.png` … `prints/T12.png` (gerados por `prints.py` a partir de `telas.html`). Personagens tirados das MESMAS funções de desenho do vídeo (`pecas.py` → `pecas/`), para o Cronobô e os pioneiros ficarem iguais no vídeo e na leitura.
 
+## ✅ Decisão do professor (29/11/2026, 23h42): vídeo e visita JUNTOS, como o 🚂 Trem
+Cada sala é uma **estação**: 🎬 o trecho do vídeo daquela época → 📖 plaquinha (mais curta, 2 ou 3 frases que completam o vídeo, sem repetir a narração) → 👆 interação → 🃏 figurinha → 🗺️ mapa.
+Abertura do vídeo antes da Sala 1; final do vídeo (virada, "Onde eu uso", amanhecer) antes do voto de novo e do "Quem é o Cronobô?".
+**Um vídeo só no YouTube**, tocado em capítulos (início e fim de cada trecho); a Aula ao vivo para sozinha no fim do trecho. Os tempos vêm da 🏭 Produção 2.0 quando o vídeo fechar.
+Trechos (pelas cenas do roteiro): abertura 1–3 · S1 4–5 · S2 6 · S3 7–9 · S4 10–11 · S5 12 · S6 13–14 · S7 15 · S8 16–17 · S9 18 · S10 19 e 21 · final 20, 22, 23 (conferir com as 24 cenas do vídeo final).
+Motor feito uma vez só (`js/museu.js`, novo) e conteúdo por série em dados (o 9º é o piloto; 6º a 8º só acrescentam dados).
+
 ## 1. O caminho da leitura (engrenagem que já existe: palco, roleta, Modo Helena, pergunta, pincel)
 🚦 Sala de espera → 🎣 **voto do gancho** "Uma máquina pode pensar?" (T1/T1b) → 🗺️ **mapa** com "📍 você está aqui" (T2) →
 em cada uma das 10 salas: 📖 **plaquinha** lida pelo sorteado da 🎡 roleta (T3) → 👆 **interação da sala** (cada sala uma diferente; T4–T7) → 🃏 **figurinha** do pioneiro (T8) → 🗺️ mapa de novo (sala acesa, peça no peito, relógio andando) →
