@@ -290,12 +290,22 @@ function render(t) {
   let i = INI.findIndex((s, k) => t >= s && t < INI[k + 1]); if (i < 0) i = CENAS.length - 1;
   const tl = t - INI[i], D = DUR[i], cena = CENAS[i];
   // as animações foram pensadas no tempo estimado; com a voz real, o tempo da cena estica ou encolhe junto
-  const esc = est(cena.fala) / D, tt = tl * esc;
-  g.save(); cena.draw(tt, D); g.restore();
+  const esc = est(cena.fala) / D; let tt = tl * esc, kLeg = tl / Math.max(.1, D - .9);
+  // 🎯 sincronia fina (sync_cenas.py, 29/11/2026): legenda e efeitos seguem a palavra que a voz está falando de verdade
+  const SY = window.SYNC && window.SYNC[i];
+  if (SY && SY.length) { const nF = cena.fala.split(/\s+/).length, tF = SY[SY.length - 1][0], wF = SY[SY.length - 1][1], E = est(cena.fala);
+    const palavra = x => { if (x <= SY[0][0]) return null; if (x >= tF) return wF; for (let k = 0; k < SY.length - 1; k++) if (x >= SY[k][0] && x < SY[k + 1][0]) { const [t1, w1] = SY[k], [t2, w2] = SY[k + 1]; return w1 + (w2 - w1) * (x - t1) / Math.max(1e-3, t2 - t1); } return wF; };
+    const relogio = x => { const w = palavra(x); if (w === null) return .35 * x / Math.max(.05, SY[0][0]); if (x >= tF) return wF / 2.55 + .35 + (E - wF / 2.55 - .35) * cl((x - tF) / Math.max(.1, D - tF)); return w / 2.55 + .35; };
+    // 🎬 sem engasgo (30/11/2026): nas pausas da voz o relógio da cena parava e os movimentos travavam. Agora os efeitos usam a média
+    // do relógio sincronizado numa janela de 3 s (anda sempre, suave, e continua perto da fala); só a legenda segue a palavra exata.
+    let soma = 0; const N = 24; for (let k = 0; k <= N; k++) soma += relogio(Math.min(D, Math.max(0, tl - 1.5 + 3 * k / N))); tt = soma / (N + 1);
+    if (tl < 1.5) { const a = tl / 1.5; tt = (1 - a) * relogio(tl) + a * tt; }   // no começo da cena, entra suave a partir do relógio exato
+    const w = palavra(tl); kLeg = w === null ? 0 : (w + .3) / nF / 1.08; }
+  g.save(); cena.draw(tt, SY && SY.length ? est(cena.fala) : D); g.restore();   // com SYNC, o D da cena fica no mesmo relógio do tt (o estimado)
   g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.textAlign = "left";
   if (cena.chip) chip(cena.chip, 0, tt);
   selo(t);
-  if (i > 0 && i < CENAS.length - 1) legenda(cena.legenda || cena.fala, tl / Math.max(.1, D - .9));
+  if (i > 0 && i < CENAS.length - 1) legenda(cena.legenda || cena.fala, kLeg);
   // transição suave
   const tr = cl(1 - tl / .25); if (i > 0 && tr > 0) { g.fillStyle = `rgba(13,22,49,${tr})`; g.fillRect(0, 0, W, H); }
 }

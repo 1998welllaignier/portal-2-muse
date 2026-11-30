@@ -51,7 +51,7 @@ function frame(t) {
   // plaquinha com o nome (embaixo do professor)
   if (t > 1.6) { const k = cl((t - 1.6) / .2); caixa(X - 70, 612, 330 * k, 48, "#FFD23F"); if (k >= 1) ptxt("PROF. WELINGTON", X + 95, 646, 16, "#10173A", null, true); }
   // balão de fala, escrito letra por letra
-  if (t > 2.6) { const s = "BEM-VINDO À MISSÃO!", n = Math.floor(cl((t - 2.6) / 1.3) * s.length); caixa(X + 200, 250, 470, 80, "#fff"); g.fillStyle = "#10173A"; g.fillRect(X + 205, 336, 24, 18); g.fillRect(X + 190, 354, 18, 14);
+  if (t > 2.6) { const s = /^AULA/.test(MISSAO) ? "BEM-VINDO À AULA!" : "BEM-VINDO À MISSÃO!", n = Math.floor(cl((t - 2.6) / 1.3) * s.length); caixa(X + 200, 250, 470, 80, "#fff"); g.fillStyle = "#10173A"; g.fillRect(X + 205, 336, 24, 18); g.fillRect(X + 190, 354, 18, 14);
     ptxt(s.slice(0, n), X + 222, 304, 20, "#10173A"); }
   // missão e título digitados, como na tela de fase do jogo
   if (t > 3.6) { ptxt(MISSAO, 900, 385, 28, "#FFD23F", "#10173A", true); const n = Math.floor(cl((t - 3.9) / 1.1) * [...TITULO].length); const tam = Math.min(40, Math.floor(560 / Math.max(1, [...TITULO].length)));

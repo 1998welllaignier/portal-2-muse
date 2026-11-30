@@ -9,7 +9,8 @@ Para cada cena (parágrafo de falas.txt):
     Palavra a mais, a menos ou trocada → gera de novo (até 3 tentativas); se continuar, PARA e avisa;
  4) confere os SEGUNDOS: duração de cada cena e velocidade (palavras por segundo) dentro da faixa normal;
  5) registra o CUSTO de cada chamada (tokens de texto e de áudio) em vozes/custos.csv e para se passar do limite.
-Depois: junta as cenas (voz.mp3 + cortes.json) e, com --montar, chama finalizar.py --usar-cortes."""
+Depois: junta as cenas (voz.mp3 + cortes.json) e, com --montar, chama finalizar.py --usar-cortes.
+🎙️ Regra (29/11/2026): PRIMEIRO a voz, DEPOIS a montagem — o crivo verde muda o texto e a legenda; montar/conferir/subir só depois daqui."""
 import sys, os, re, json, time, hashlib, subprocess, unicodedata, difflib, csv, datetime
 import numpy as np
 AQUI = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, AQUI)
@@ -68,7 +69,8 @@ def tokens(s):
             out.append(str(v)); i = j
         else: out.append(p[i]); i += 1
     out = [sem_acento(x) for x in out]
-    return [LETRA.get(x, x) for x in out]
+    return [ROMANO.get(x, LETRA.get(x, x)) for x in out]
+ROMANO = {"xvi": "16", "xvii": "17", "xviii": "18", "xix": "19", "xx": "20", "xxi": "21", "xxii": "22"}   # o Whisper escreve "século XXI" em romano (29/11/2026)
 LETRA = {"a": "a", "be": "b", "ce": "c", "de": "d", "efe": "f", "ge": "g", "aga": "h", "jota": "j", "ca": "k", "ele": "l", "eme": "m", "ene": "n", "pe": "p", "que": "q", "erre": "r", "esse": "s", "te": "t", "ve": "v", "dablio": "w", "xis": "x", "ipsilon": "y", "ze": "z"}
 IGNORAR = {"e", "o", "a", "as", "os", "ao", "aos", "de", "da", "do", "das", "dos", "no", "na", "em", "um", "uma", "1"}   # o Whisper costuma comer/acrescentar estes; não contam como erro sozinhos
 def diferencas(texto, ouvido):

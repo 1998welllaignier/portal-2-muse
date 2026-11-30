@@ -58,7 +58,7 @@ EMBRULHA = r"""
   // 🚂 partes da Revisão (28/11/2026): a abertura do trem conta como abertura() e a partida do trem como o cartão final do professor
   [["aberturaTrem", "abertura"], ["fimTrem", "fimCartao"]].forEach(([n, k]) => { const f = window[n]; if (typeof f === "function") window[n] = function () { window.__ch[k] = 1; return f.apply(this, arguments); }; });
   ["camera", "palavra", "etiqueta", "seta", "setaCurva", "balao", "cumprida", "fimCartao", "abertura"].forEach(n => { const f = window[n]; if (typeof f === "function") { const f2 = window[n]; window[n] = function () { window.__ch[n] = 1; return f2.apply(this, arguments); }; } });
-  ["boneco", "robozinho", "pessoa"].forEach(n => { const f = window[n]; if (typeof f === "function") window[n] = function () { window.__np++; return f.apply(this, arguments); }; });
+  ["boneco", "robozinho", "pessoa", "cronobo", "pioneiro"].forEach(n => { const f = window[n]; if (typeof f === "function") window[n] = function () { window.__np++; return f.apply(this, arguments); }; });
   const r = window.render; window.render = function (t) { window.__ops = []; window.__tag = []; window.__np = 0; window.__ch = {}; return r(t); }; return true; })()
 """
 
@@ -85,6 +85,7 @@ def checar_quadro(ops, cena, t):
             if p["k"] != "s" or p["t"] != "cena" or p["a"] < .3: continue
             sb = p["b"]; sh = sb[3] - sb[1]
             if not (sb[0] <= cx <= sb[2] and sb[1] <= cy <= sb[3]): continue
+            if sb[0] <= b[0] and sb[2] >= b[2] and sb[1] <= b[1] and sb[3] >= b[3]: break  # fundo que cobre o texto inteiro (mesmo alto, como uma tela): o que está atrás dele não conta (29/11/2026)
             if area(sb) > .35 * W * H or sh > 3.6 * th or sh < .6 * th: continue
             if (sb[2] - sb[0]) < 1.2 * th: continue  # bolinha/ícone, não é fundo de texto
             sobra = max(sb[0] - b[0], b[2] - sb[2])
@@ -100,7 +101,7 @@ def checar_quadro(ops, cena, t):
     return out
 
 NUMS = r"\b(dois|duas|três|quatro|cinco|seis|sete|oito|nove|dez|onze|doze|treze|quinze|vinte|trinta|quarenta|cinquenta|sessenta|setenta|oitenta|noventa|cem|cento|mil|zero)\b"
-NOMES = ["Bia", "Léo", "Ana", "Bit", "Duda", "Caio", "Byte", "robô", "robozinho"]
+NOMES = ["Bia", "Léo", "Ana", "Bit", "Duda", "Caio", "Byte", "robô", "robozinho", "Cronobô"]
 
 def dicionario():
     base = os.path.expanduser("~/dic/pt_BR")
@@ -128,6 +129,8 @@ async def verificar(pg, pasta, dic, extra_ok):
     rel = []; nome = os.path.basename(pasta.rstrip("/"))
     await pg.goto("file://" + os.path.abspath(f"{pasta}/video.html")); await pg.wait_for_function("window.pronto===true")
     await pg.evaluate(EMBRULHA)
+    # 🎯 vídeo já narrado com sincronia fina (window.SYNC): confere com as durações reais da voz (29/11/2026)
+    if os.path.exists(f"{pasta}/voz/durs.json") and await pg.evaluate("!!(window.SYNC && window.SYNC.length)"): await pg.evaluate(f"definirDuracoes({open(f'{pasta}/voz/durs.json').read()})")
     info = await pg.evaluate("""(()=>{const a=[0];DUR.forEach(d=>a.push(a[a.length-1]+d));return {ini:a, cenas:CENAS.map(c=>({chip:c.chip||'', fala:c.fala||'', leg:c.legenda||'', sfx:(c.sfx||[]).length, src:c.draw.toString()}))}})()""")
     ini, cenas = info["ini"], info["cenas"]; n = len(cenas); extra = "extra" in nome
     rev = nome.startswith("rev-")   # 🚂 regra própria das partes da Revisão (aprovada pelo professor em 28/11/2026): parte curta, sem "Missão cumprida"; o resto do padrão vale igual
@@ -164,7 +167,7 @@ async def verificar(pg, pasta, dic, extra_ok):
     # 🎮 vinheta de entrada (10 s): a ferramenta existe e o título da aba tem "Missão N" e um título para ela digitar
     if not os.path.exists(f"{AQUI}/vinheta/gerar_vinheta.py"): rel.append(("ERRO", "ferramenta da vinheta de entrada não encontrada"))
     tit_ = await pg.title()
-    if not re.search(r"Missão \d", tit_) or len([x for x in tit_.split("·") if x.strip()]) < 2: rel.append(("ERRO", f"título da aba sem “Missão N · título” (a vinheta precisa dele): “{tit_}”"))
+    if not re.search(r"Missão \d|Aula especial", tit_) or len([x for x in tit_.split("·") if x.strip()]) < 2: rel.append(("ERRO", f"título da aba sem “Missão N · título” (a vinheta precisa dele): “{tit_}”"))
     # ---------- visual, quadro a quadro ----------
     vistos = set(); parado = []; borda = {}; com_pers = set(); usa = {}
     for i in range(n):

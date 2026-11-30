@@ -66,6 +66,8 @@ for m in mids: partes += [x[int(prev * sr):int(m * sr)], np.zeros((int(PA * sr),
 partes.append(x[int(prev * sr):]); wavfile.write(f"{pasta}/voz/voz_pausas.wav", sr, np.concatenate(partes))
 b = [0] + mids + [E2]; d = [round(b[i + 1] - b[i] + (PA / 2 if i > 0 else 0) + (PA / 2 if i < len(b) - 2 else 2.2), 3) for i in range(len(b) - 1)]
 json.dump(d, open(f"{pasta}/voz/durs.json", "w"))
+# 🎯 sincronia fina dentro de cada cena (29/11/2026): só nos vídeos cujo render() já entende window.SYNC
+if "window.SYNC && window.SYNC[i]" in open(f"{pasta}/video.html", encoding="utf-8").read(): print(run(f"python3 {os.path.dirname(os.path.abspath(__file__))}/sync_cenas.py {pasta} {PA}").stdout.strip().split("\n")[-1])
 chk = subprocess.run(f"python3 {os.path.dirname(os.path.abspath(__file__))}/verificar_legenda.py {pasta} {pasta}/voz/durs.json", shell=True, capture_output=True, text=True).stdout.strip(); print(chk)
 if not chk.startswith("OK"): sys.exit(2)
 cwd = os.getcwd(); os.chdir(pasta)
@@ -80,6 +82,10 @@ if "--sem-vinheta" not in sys.argv:
     mis = next((x for x in partes if x.lower().startswith("missão")), "Missão").upper()
     if any("extra" in x.lower() for x in partes): mis += " · EXTRA"
     titulo = partes[-1].upper() if len(partes) > 1 else tit.upper()
+    # ⭐ aula especial (29/11/2026): "Aula especial · <título> · 9º ano" → AULA ESPECIAL · <TÍTULO> · 9º ANO (sem ano letivo nem bimestre)
+    if partes[0].lower().startswith("aula especial"):
+        mis = "AULA ESPECIAL"; titulo = partes[1].upper()
+        selo = next((x for x in partes[2:] if re.search(r"\d+º ano", x, re.I)), selo.split("·")[0].strip())
     tmpv = saida + ".vinheta.mp4"; sem = saida + ".sem-vinheta.mp4"; os.replace(saida, sem)
     subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "vinheta", "gerar_vinheta.py"), mis, titulo, selo.upper(), tmpv, sem, saida], check=True)
     os.remove(tmpv); print("com vinheta:", mis, "|", titulo, "| (sem vinheta guardado em", sem + ")")

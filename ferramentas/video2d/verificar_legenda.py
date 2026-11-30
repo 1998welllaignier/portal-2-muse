@@ -24,6 +24,8 @@ JS = r"""
   };
   const wrap = (nome, modo) => { const f = window[nome]; window[nome] = function () { const a = window.__modo; window.__modo = modo; try { return f.apply(this, arguments); } finally { window.__modo = a; } }; };
   wrap('selo', 'fixo'); wrap('chip', 'fixo'); wrap('legenda', 'leg');
+  // 🧱 fundos decorativos que se repetem (ex.: mural de fotos), declarados no vídeo em window.FUNDOS = ["nomeDaFunção"]: a legenda pode passar por cima (29/11/2026)
+  (window.FUNDOS || []).forEach(n => { if (typeof window[n] === 'function') wrap(n, 'fixo'); });
 })();
 """
 async def m(pasta, durs):
