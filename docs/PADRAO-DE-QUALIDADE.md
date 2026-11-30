@@ -996,6 +996,7 @@ O botão 🎮 Sala de jogos (o mesmo do 5º ano) aparece na lista de missões de
 - "Aula Expedição" é só um **estilo de apostila**: em vez de missão comum, as atividades são **estações** de uma jornada (1º uso: 🏛️ Museu da IA, 9º ano), cada uma com plaquinha própria → interação com correção automática → figurinha; mapa "você está aqui" e o gancho antes × depois. Tipo de atividade `expedicao` (`js/expedicao.js`), sem mexer na Aula ao vivo.
 - O 💡 **Para começar** é um texto **curto** (~200 palavras), feito para a leitura guiada, que conversa sobre o vídeo sem repetir as plaquinhas; as plaquinhas ficam dentro das estações.
 - Simuladores com correção automática continuam sendo parte fiel do trabalho também nessas apostilas.
+- **Aula especial "Quem inventou a IA?" (30/11/2026, decisão do professor):** o mundo é o **mesmo em todas as séries** (🏛️ Museu da IA e o Cronobô), porque o conteúdo é o mesmo; muda só a história e a linguagem de cada idade. A última etapa (as perguntas individuais, uma por sala) se chama **🏆 Grande final do museu** (antes "Desafio final"; trocado para não confundir com o 🟡 Desafio das missões).
 - Quando a aula vale nota, a **única diferença** de uma aula comum é o professor marcar no seletor que ela é **aula avaliativa** (a 📝 Aula avaliativa converte a pontuação em nota).
 - O que foi desenhado e **não será feito** (guardado só como ideia): o modo 🎤 com as estações no projetor (roleta dentro de cada sala, quem acertou no telão), vídeo em capítulos e a chave de dois modos no painel.
 
