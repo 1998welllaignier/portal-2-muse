@@ -5,7 +5,7 @@ PORTAL.registrarConteudo("informatica-9ano-ia", {
  "comoUsar": [
   {
    "t": "p",
-   "h": "Esta é uma <strong>aula especial</strong> no formato <strong>🧭 Aula Expedição</strong>: uma visita ao <strong>🏛️ Museu da Inteligência Artificial</strong>, junto com o robô <strong>Cronobô</strong>. O museu tem <strong>10 salas</strong>, uma para cada época. Em cada sala você vai ver um pedaço do vídeo, ler a plaquinha, fazer um desafio e ganhar a figurinha de quem ajudou a inventar a IA."
+   "h": "Esta é uma <strong>aula especial</strong> no formato <strong>🧭 Aula Expedição</strong>: uma visita ao <strong>🏛️ Museu da Inteligência Artificial</strong>, junto com o robô <strong>Cronobô</strong>. O museu tem <strong>10 salas</strong>, uma para cada época. Primeiro a turma assiste ao vídeo e faz a leitura guiada. Depois, você visita as salas sozinho: em cada uma, lê a plaquinha, faz um desafio e ganha a figurinha de quem ajudou a inventar a IA."
   },
   {
    "t": "tabela",
@@ -14,6 +14,10 @@ PORTAL.registrarConteudo("informatica-9ano-ia", {
     "O que você vai fazer"
    ],
    "linhas": [
+    [
+     "🎬📖 Juntos",
+     "Vídeo e leitura guiada com a turma"
+    ],
     [
      "🎣 Antes",
      "Responder: uma máquina pode pensar?"
@@ -34,7 +38,7 @@ PORTAL.registrarConteudo("informatica-9ano-ia", {
   },
   {
    "t": "p",
-   "h": "🔎 <strong>Todas as respostas estão nas plaquinhas.</strong> Errou? Leia a plaquinha da sala de novo com calma."
+   "h": "🔎 <strong>Todas as respostas estão nas plaquinhas das salas.</strong> Errou? Toque em “📖 Reler a plaquinha” e leia com calma."
   }
  ],
  "missoes": [
@@ -46,43 +50,15 @@ PORTAL.registrarConteudo("informatica-9ano-ia", {
    "comecar": [
     {
      "t": "p",
-     "h": "<strong>🏛️ Sala 1 · Londres, 1843 · Sala das Engrenagens.</strong> A Máquina Analítica de Charles Babbage <strong>nunca foi construída inteira</strong>: só um pedaço de teste, que hoje está no Science Museum, um museu de Londres. Para dizer à máquina o que fazer, a ideia era usar <strong>cartões perfurados</strong>: cada fileira de furos era uma ordem. Ada Lovelace escreveu notas com uma lista de passos para a máquina seguir; por isso ela é lembrada pelo primeiro <strong>programa</strong> de computador publicado. E avisou: a máquina não cria nada sozinha, <strong>só faz o que a gente manda</strong>."
+     "h": "Você acabou de ver o Cronobô atravessar quase 200 anos de história numa noite só. E a pergunta do bilhete continua no ar: <strong>uma máquina pode pensar?</strong> Antes de responder, repare numa coisa que o vídeo mostrou: a <strong>inteligência artificial</strong> não tem um inventor só. Ela foi montada <strong>peça por peça</strong>, por muita gente, em vários países e épocas, como o peito do Cronobô."
     },
     {
      "t": "p",
-     "h": "<strong>🏛️ Sala 2 · 1943 · Sala do Neurônio.</strong> Warren McCulloch e Walter Pitts descreveram um <strong>neurônio artificial</strong> com matemática. Ele recebe sinais de entrada, e cada sinal vale <strong>1</strong> (ligado) ou <strong>0</strong> (desligado). O neurônio <strong>soma</strong> os sinais. Se a soma <strong>chegar ao limite</strong>, a lâmpada acende (1). Se não chegar, fica apagada (0). É tudo ou nada."
+     "h": "Dá para resumir essa história em três grandes ideias. Primeiro, a máquina <strong>segue ordens</strong>: é o <strong>programa</strong>, como o da Ada Lovelace, em 1843. Depois, a máquina <strong>aprende com exemplos</strong>: o Perceptron, em 1958, e as <strong>redes neurais</strong> que, com milhões de imagens, aprenderam a reconhecer o que veem. Por fim, a máquina <strong>presta atenção</strong> nas palavras da frase e consegue conversar com a gente."
     },
     {
      "t": "p",
-     "h": "<strong>🏛️ Sala 3 · 1950 · Sala do Jogo da Imitação.</strong> No jogo da imitação de Alan Turing, um juiz conversa <strong>por escrito</strong> com dois participantes escondidos: uma pessoa e uma máquina. No exemplo do artigo dele, o juiz pede a conta <strong>34 957 + 70 764</strong>. A resposta vem depois de uns <strong>30 segundos</strong> e está <strong>errada</strong>: 105 621 (o certo é 105 721). Muita gente entende isso como um truque: uma máquina que <strong>demora e erra</strong> parece mais com gente."
-    },
-    {
-     "t": "p",
-     "h": "<strong>🏛️ Sala 4 · 1956 · Sala do Batismo.</strong> O nome <em>Artificial Intelligence</em> (<strong>inteligência artificial</strong>, a <strong>IA</strong>) apareceu num convite escrito em <strong>1955</strong> por John McCarthy e mais três colegas. O encontro aconteceu no verão de <strong>1956</strong>, na Faculdade de Dartmouth, nos Estados Unidos, e é considerado o nascimento da área."
-    },
-    {
-     "t": "p",
-     "h": "<strong>🏛️ Sala 5 · 1958 · Sala do Perceptron.</strong> O Perceptron de Frank Rosenblatt <strong>aprendia com exemplos</strong>, em vez de receber todas as regras prontas. Ele dava um palpite. Errou? Os <strong>pesos</strong> eram ajustados. Acertou? Tudo ficava como estava. O peso é o quanto cada sinal conta, como o botão de volume de cada um. Aprender com exemplos assim se chama <strong>aprendizado de máquina</strong>."
-    },
-    {
-     "t": "p",
-     "h": "<strong>🏛️ Sala 6 · 1974 a 1990 · Sala do Inverno.</strong> Duas vezes faltou dinheiro e interesse para a pesquisa: mais ou menos de 1974 a 1980 e de novo no fim dos anos 1980. São os <strong>invernos da IA</strong>. Mesmo assim, teve gente que não parou. Em 1972, Karen Spärck Jones mostrou que, numa busca, a <strong>palavra rara vale mais</strong> que as palavras comuns, como \"a\", \"de\" e \"o\". E Geoffrey Hinton, Yann LeCun e Yoshua Bengio continuaram estudando as redes neurais quando quase ninguém acreditava nelas."
-    },
-    {
-     "t": "p",
-     "h": "<strong>🏛️ Sala 7 · Nova York, 1997 · Sala do Xadrez.</strong> Em 1996, o campeão mundial Garry Kasparov venceu o <strong>Deep Blue</strong>, um <strong>supercomputador</strong> da IBM, por 4 a 2. Na revanche, em maio de 1997, em Nova York, a máquina ganhou: 3½ a 2½. O Deep Blue era formado por <strong>dois armários pretos</strong> cheios de processadores e analisava cerca de <strong>200 milhões de posições por segundo</strong>. Mas só sabia jogar xadrez."
-    },
-    {
-     "t": "p",
-     "h": "<strong>🏛️ Sala 8 · 2009 a 2012 · Sala dos Dados.</strong> A equipe da professora Fei-Fei Li juntou milhões de imagens, cada uma com uma <strong>etiqueta</strong> dizendo o que aparece nela (gato, carro, banana…). Era o <strong>ImageNet</strong>, pronto em <strong>2009</strong>. Com esses exemplos, em 2012 uma rede neural do laboratório de Hinton deu um salto em reconhecer imagens. Redes com muitas camadas, uma depois da outra, são o <strong>aprendizado profundo</strong>. Em 2018, Hinton, LeCun e Bengio ganharam o Prêmio Turing, chamado de \"Nobel da computação\"."
-    },
-    {
-     "t": "p",
-     "h": "<strong>🏛️ Sala 9 · 2017 · Sala da Atenção.</strong> Em 2017, pesquisadores do Google apresentaram o <strong>Transformer</strong>. Nele, cada palavra presta <strong>atenção</strong> nas outras da frase para descobrir o sentido. \"Banco\" junto de \"praça\" é o banco de sentar. \"Banco\" junto de \"dinheiro\" é o banco onde se guarda dinheiro."
-    },
-    {
-     "t": "p",
-     "h": "<strong>🏛️ Sala 10 · De 2022 até hoje · Sala de Agora.</strong> No fim de 2022, chegaram ao público os <strong>assistentes de IA</strong> que conversam com a gente; um deles juntou 1 milhão de usuários em 5 dias. Mas a IA pode errar: às vezes ela <strong>inventa</strong> uma resposta que parece certa. Isso se chama <strong>alucinação</strong>. A regra de ouro: a IA ajuda, mas <strong>quem confere é você</strong>, numa <strong>fonte confiável</strong>."
+     "h": "Mas cuidado: a IA de hoje acerta muito e também <strong>erra</strong>. Às vezes ela inventa uma resposta que parece certa e é falsa: é a <strong>alucinação</strong>. Por isso, a regra de ouro vale para toda a visita: a IA ajuda, mas <strong>quem confere é você</strong>, numa <strong>fonte confiável</strong>. Agora é com você: visite as 10 salas do museu, junte as figurinhas e descubra quem é o Cronobô."
     }
    ],
    "termos": [

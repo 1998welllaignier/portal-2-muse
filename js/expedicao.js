@@ -130,6 +130,7 @@
   }
   // plaquinha: o parágrafo do 💡 Para começar que começa com o rótulo da estação (um texto só para a apostila e a visita)
   function plaquinha(at) {
+    if (at.texto) return `<p>${at.texto}</p>`;   // plaquinha própria da estação (padrão desde 30/11: o Para começar é a leitura guiada curta)
     const C = P.conteudo && P.conteudo[at.mundo || aidAtual()]; const m = C && (C.missoes || []).find(x => x.id === (at.missao || "ae"));
     const blocos = (m && m.comecar) || []; const alvo = at.placa;
     const b = blocos.find(x => x && typeof x.h === "string" && x.h.replace(/<[^>]+>/g, "").includes(alvo));

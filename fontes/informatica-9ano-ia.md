@@ -2,38 +2,25 @@
 Prof. Welington · @Welington Laignier
 
 ## 📘 Como usar esta aula especial
-Esta é uma **aula especial** no formato **🧭 Aula Expedição**: uma visita ao **🏛️ Museu da Inteligência Artificial**, junto com o robô **Cronobô**. O museu tem **10 salas**, uma para cada época. Em cada sala você vai ver um pedaço do vídeo, ler a plaquinha, fazer um desafio e ganhar a figurinha de quem ajudou a inventar a IA.
+Esta é uma **aula especial** no formato **🧭 Aula Expedição**: uma visita ao **🏛️ Museu da Inteligência Artificial**, junto com o robô **Cronobô**. O museu tem **10 salas**, uma para cada época. Primeiro a turma assiste ao vídeo e faz a leitura guiada. Depois, você visita as salas sozinho: em cada uma, lê a plaquinha, faz um desafio e ganha a figurinha de quem ajudou a inventar a IA.
 | Parte | O que você vai fazer |
+| 🎬📖 Juntos | Vídeo e leitura guiada com a turma |
 | 🎣 Antes | Responder: uma máquina pode pensar? |
 | 🏛️ As 10 salas | Vídeo, plaquinha, desafio e figurinha em cada uma |
 | 🎣 Depois | Responder de novo e descobrir quem é o Cronobô |
 | 🏆 Desafio final | 10 perguntas, uma de cada sala |
 
-🔎 **Todas as respostas estão nas plaquinhas.** Errou? Leia a plaquinha da sala de novo com calma.
+🔎 **Todas as respostas estão nas plaquinhas das salas.** Errou? Toque em “📖 Reler a plaquinha” e leia com calma.
 
 ## ⭐ Aula especial – Quem inventou a inteligência artificial?
 **Objetivo:** conhecer as pessoas e as ideias que construíram a inteligência artificial, entender que ela foi feita por muita gente ao longo de quase 200 anos e aprender a conferir o que uma IA responde.
 📅 **Data da aula:** ........ / ........
 ### 💡 Para começar
-**🏛️ Sala 1 · Londres, 1843 · Sala das Engrenagens.** A Máquina Analítica de Charles Babbage **nunca foi construída inteira**: só um pedaço de teste, que hoje está no Science Museum, um museu de Londres. Para dizer à máquina o que fazer, a ideia era usar **cartões perfurados**: cada fileira de furos era uma ordem. Ada Lovelace escreveu notas com uma lista de passos para a máquina seguir; por isso ela é lembrada pelo primeiro **programa** de computador publicado. E avisou: a máquina não cria nada sozinha, **só faz o que a gente manda**.
+Você acabou de ver o Cronobô atravessar quase 200 anos de história numa noite só. E a pergunta do bilhete continua no ar: **uma máquina pode pensar?** Antes de responder, repare numa coisa que o vídeo mostrou: a **inteligência artificial** não tem um inventor só. Ela foi montada **peça por peça**, por muita gente, em vários países e épocas, como o peito do Cronobô.
 
-**🏛️ Sala 2 · 1943 · Sala do Neurônio.** Warren McCulloch e Walter Pitts descreveram um **neurônio artificial** com matemática. Ele recebe sinais de entrada, e cada sinal vale **1** (ligado) ou **0** (desligado). O neurônio **soma** os sinais. Se a soma **chegar ao limite**, a lâmpada acende (1). Se não chegar, fica apagada (0). É tudo ou nada.
+Dá para resumir essa história em três grandes ideias. Primeiro, a máquina **segue ordens**: é o **programa**, como o da Ada Lovelace, em 1843. Depois, a máquina **aprende com exemplos**: o Perceptron, em 1958, e as **redes neurais** que, com milhões de imagens, aprenderam a reconhecer o que veem. Por fim, a máquina **presta atenção** nas palavras da frase e consegue conversar com a gente.
 
-**🏛️ Sala 3 · 1950 · Sala do Jogo da Imitação.** No jogo da imitação de Alan Turing, um juiz conversa **por escrito** com dois participantes escondidos: uma pessoa e uma máquina. No exemplo do artigo dele, o juiz pede a conta **34 957 + 70 764**. A resposta vem depois de uns **30 segundos** e está **errada**: 105 621 (o certo é 105 721). Muita gente entende isso como um truque: uma máquina que **demora e erra** parece mais com gente.
-
-**🏛️ Sala 4 · 1956 · Sala do Batismo.** O nome *Artificial Intelligence* (**inteligência artificial**, a **IA**) apareceu num convite escrito em **1955** por John McCarthy e mais três colegas. O encontro aconteceu no verão de **1956**, na Faculdade de Dartmouth, nos Estados Unidos, e é considerado o nascimento da área.
-
-**🏛️ Sala 5 · 1958 · Sala do Perceptron.** O Perceptron de Frank Rosenblatt **aprendia com exemplos**, em vez de receber todas as regras prontas. Ele dava um palpite. Errou? Os **pesos** eram ajustados. Acertou? Tudo ficava como estava. O peso é o quanto cada sinal conta, como o botão de volume de cada um. Aprender com exemplos assim se chama **aprendizado de máquina**.
-
-**🏛️ Sala 6 · 1974 a 1990 · Sala do Inverno.** Duas vezes faltou dinheiro e interesse para a pesquisa: mais ou menos de 1974 a 1980 e de novo no fim dos anos 1980. São os **invernos da IA**. Mesmo assim, teve gente que não parou. Em 1972, Karen Spärck Jones mostrou que, numa busca, a **palavra rara vale mais** que as palavras comuns, como "a", "de" e "o". E Geoffrey Hinton, Yann LeCun e Yoshua Bengio continuaram estudando as redes neurais quando quase ninguém acreditava nelas.
-
-**🏛️ Sala 7 · Nova York, 1997 · Sala do Xadrez.** Em 1996, o campeão mundial Garry Kasparov venceu o **Deep Blue**, um **supercomputador** da IBM, por 4 a 2. Na revanche, em maio de 1997, em Nova York, a máquina ganhou: 3½ a 2½. O Deep Blue era formado por **dois armários pretos** cheios de processadores e analisava cerca de **200 milhões de posições por segundo**. Mas só sabia jogar xadrez.
-
-**🏛️ Sala 8 · 2009 a 2012 · Sala dos Dados.** A equipe da professora Fei-Fei Li juntou milhões de imagens, cada uma com uma **etiqueta** dizendo o que aparece nela (gato, carro, banana…). Era o **ImageNet**, pronto em **2009**. Com esses exemplos, em 2012 uma rede neural do laboratório de Hinton deu um salto em reconhecer imagens. Redes com muitas camadas, uma depois da outra, são o **aprendizado profundo**. Em 2018, Hinton, LeCun e Bengio ganharam o Prêmio Turing, chamado de "Nobel da computação".
-
-**🏛️ Sala 9 · 2017 · Sala da Atenção.** Em 2017, pesquisadores do Google apresentaram o **Transformer**. Nele, cada palavra presta **atenção** nas outras da frase para descobrir o sentido. "Banco" junto de "praça" é o banco de sentar. "Banco" junto de "dinheiro" é o banco onde se guarda dinheiro.
-
-**🏛️ Sala 10 · De 2022 até hoje · Sala de Agora.** No fim de 2022, chegaram ao público os **assistentes de IA** que conversam com a gente; um deles juntou 1 milhão de usuários em 5 dias. Mas a IA pode errar: às vezes ela **inventa** uma resposta que parece certa. Isso se chama **alucinação**. A regra de ouro: a IA ajuda, mas **quem confere é você**, numa **fonte confiável**.
+Mas cuidado: a IA de hoje acerta muito e também **erra**. Às vezes ela inventa uma resposta que parece certa e é falsa: é a **alucinação**. Por isso, a regra de ouro vale para toda a visita: a IA ajuda, mas **quem confere é você**, numa **fonte confiável**. Agora é com você: visite as 10 salas do museu, junte as figurinhas e descubra quem é o Cronobô.
 ### 📖 O que significa?
 - **Inteligência artificial (IA)**: área da computação que cria máquinas e programas capazes de fazer tarefas que parecem exigir inteligência, como conversar, reconhecer imagens ou jogar. Em inglês, *Artificial Intelligence* (AI).
 - **Programa**: lista de ordens que a máquina segue, passo a passo, sem pensar.
