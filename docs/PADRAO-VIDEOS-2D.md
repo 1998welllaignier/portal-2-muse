@@ -154,6 +154,7 @@ Aviso = vídeo curto em que o **Prof. Welington em desenho** (o mesmo do pixel d
 - 🏝️ Cada série é uma ilha: o aviso nunca compara com outras turmas ou séries.
 - Não tem "Onde eu uso isso?", abertura de Oscar, cartão final nem "Missão cumprida". As regras visuais (legenda que não cobre nada, texto dentro do fundo, nada cortado, movimento sem travar) e a ortografia valem igual.
 - O `verificador.py` reconhece sozinho a pasta `aviso-*` e aplica estas regras (`avisos_regras()`).
+- **🔁 Fluxo de um aviso novo (combinado com o professor em 30/11/2026):** (1) ele explica o recado e para quais séries; (2) o Claude escreve o roteiro e ele aprova; (3) o Claude monta o vídeo, passa no verificador, sobe no YouTube (Não listado, para crianças) e entrega numa pasta nova do Downloads; (4) o Claude deixa configurado no painel (🎤 Aula › 🚦 Sala de espera › **📢 Aviso da semana**: códigos dos vídeos, texto da faixa do lobby e data final). Na aula é automático: a faixa aparece no lobby, o 🎬 Começar pelo vídeo toca o aviso e depois o vídeo da aula, e tudo some sozinho depois da data final. O professor pode ajustar sozinho na mesma gaveta.
 
 ## 📌 Regras do professor sobre vídeos (trazidas da memória do Claude em 28/11/2026, para a memória ficar mais leve)
 
