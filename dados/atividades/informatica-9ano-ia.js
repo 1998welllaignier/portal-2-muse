@@ -26,13 +26,13 @@
   };
   Object.keys(FIG).forEach(k => FIG[k].id = k);
   P.expedicao["informatica-9ano-ia"] = {
-    nome: "🏛️ Museu da IA", videoId: null,   // ⏳ id do YouTube: vem da 🏭 Produção 2.0
+    nome: "🏛️ Museu da IA", videoId: "XHfPyHCTfO4",   // vídeo do 9º (🏭 Produção 2.0, 30/11; também em js/historia.js › P.videosMissao)
     salas: [["⚙️", "1843", "Engrenagens"], ["⚡", "1943", "Neurônio"], ["💬", "1950", "Jogo da Imitação"], ["🏷️", "1956", "Batismo"], ["🔁", "1958", "Perceptron"],
       ["❄️", "1974–1990", "Inverno"], ["♞", "1997", "Xadrez"], ["🖼️", "2009–2012", "Dados"], ["🔦", "2017", "Atenção"], ["📱", "2022 →", "Agora"]].map(([ic, ano, nome]) => ({ ic, ano, nome })),
     pecas: PECAS,
     figurinhas: Object.keys(FIG).map(k => FIG[k])
   };
-  // ⏳ capítulos do vídeo (segundos): PROVISÓRIOS. Trechos pelas cenas do roteiro: abertura 1–3 · S1 4–5 · S2 6 · S3 7–9 · S4 10–11 · S5 12 · S6 13–14 · S7 15 · S8 16–17 · S9 18 · S10 19 e 21 · final 20, 22, 23
+  // capítulos: NÃO usados no formato padrão (30/11: o vídeo passa inteiro antes da leitura). Se um dia houver, preencher ini/fim (segundos). Trechos pelas cenas do roteiro: abertura 1–3 · S1 4–5 · S2 6 · S3 7–9 · S4 10–11 · S5 12 · S6 13–14 · S7 15 · S8 16–17 · S9 18 · S10 19 e 21 · final 20, 22, 23
   const V = n => ({ ini: null, fim: null, cenas: ["4–5", "6", "7–9", "10–11", "12", "13–14", "15", "16–17", "18", "19, 21"][n - 1] });
   const E = (n, o) => Object.assign({ tipo: "expedicao", k: "estacao", mundo: "informatica-9ano-ia", sala: n, fig: "f" + n, figurinha: FIG["f" + n], video: V(n) }, o);
 

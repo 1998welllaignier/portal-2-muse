@@ -241,8 +241,11 @@
     render(c, at, ctx) {
       const st = ctx.st, W = mundo(at); st.passo = st.passo || 0;
       if (ctx.esconderVerificar) ctx.esconderVerificar();
-      const PASSOS = at.k === "estacao" ? ["🎬 Vídeo", "📖 Plaquinha", "👆 Desafio", "🃏 Figurinha"] : [];
-      const casca = corpo => `<div class="exp">${topo(at, W, visitadas(at))}${PASSOS.length ? `<div class="exp-passos">${PASSOS.map((p, i) => `<b class="${st.status || i < st.passo ? "ok" : i === st.passo ? "on" : ""}">${p}</b>`).join("")}</div>` : ""}<div class="exp-corpo">${corpo}</div></div>`;
+      // 🎬 só aparece quando a estação tem trecho com tempo marcado; no formato padrão (30/11) o vídeo passa inteiro antes, na Aula ao vivo
+      const temTrecho = !!(at.video && at.video.ini != null);
+      const PASSOS = at.k === "estacao" ? (temTrecho ? ["🎬 Vídeo"] : []).concat(["📖 Plaquinha", "👆 Desafio", "🃏 Figurinha"]) : [];
+      const OFF = temTrecho ? 0 : 1;   // passos internos: 0 vídeo · 1 plaquinha · 2 desafio · 3 figurinha
+      const casca = corpo => `<div class="exp">${topo(at, W, visitadas(at))}${PASSOS.length ? `<div class="exp-passos">${PASSOS.map((p, i) => `<b class="${st.status || i + OFF < st.passo ? "ok" : i + OFF === st.passo ? "on" : ""}">${p}</b>`).join("")}</div>` : ""}<div class="exp-corpo">${corpo}</div></div>`;
       const ir = n => { st.passo = n; ctx.salvar(); draw(); const t = c.querySelector(".exp"); if (t && t.scrollIntoView) t.scrollIntoView({ block: "nearest" }); };
       const errou = m => ctx.errou(m);
       const draw = () => {
@@ -266,6 +269,7 @@
         /* 🏛️ estação */
         const F = at.figurinha || {};
         if (st.status && st.passo < 3) st.passo = 3;
+        if (!temTrecho && st.passo === 0) st.passo = 1;
         if (st.passo === 0) {   // 🎬 vídeo
           const v = at.video || {}, id = v.id || W.videoId;
           c.innerHTML = casca(`<div class="exp-int-tit">🎬 ${esc(at.titulo)}</div>
@@ -281,8 +285,8 @@
             <div class="exp-cred">${md((at.vitrine && at.vitrine.cred) || "")}</div>${F.img ? `<img class="exp-pioneiro" src="${IMG + F.img}" alt="${esc(F.nome)} (ilustração)">` : ""}</div>
             <div><div class="exp-placa"><span class="ano">${esc(at.titulo)}</span>${plaquinha(at)}</div>
             ${at.onde ? `<div class="exp-onde">🌎 <b>Onde eu uso isso?</b> ${md(at.onde)}</div>` : ""}</div></div>
-            <div class="exp-acoes"><button type="button" class="exp-bt cinza exp-volta">◀ Vídeo</button><button type="button" class="exp-bt verde exp-seg">📖 Li a plaquinha ▶</button></div>`);
-          c.querySelector(".exp-volta").onclick = () => ir(0); c.querySelector(".exp-seg").onclick = () => ir(2); return; }
+            <div class="exp-acoes">${temTrecho ? `<button type="button" class="exp-bt cinza exp-volta">◀ Vídeo</button>` : ""}<button type="button" class="exp-bt verde exp-seg">📖 Li a plaquinha ▶</button></div>`);
+          const vt = c.querySelector(".exp-volta"); if (vt) vt.onclick = () => ir(0); c.querySelector(".exp-seg").onclick = () => ir(2); return; }
         if (st.passo === 2) {   // 👆 interação
           c.innerHTML = casca(`<div class="exp-int"></div><div class="exp-acoes"><button type="button" class="exp-bt cinza exp-volta">📖 Reler a plaquinha</button></div>`);
           c.querySelector(".exp-volta").onclick = () => ir(1);

@@ -34,9 +34,7 @@ const falhas = []; const ok = (c, m) => { if (!c) { falhas.push(m); console.log(
   const total = await p.locator(".exp").count(); ok(total === 12, `12 cartões da expedição no Básico (achou ${total})`);
   for (let s = 0; s < 10; s++) {
     const e = exp(s); await e.scrollIntoViewIfNeeded();
-    if (s === 0 || s === 6) await foto(`sala${s + 1}-video`);
-    await e.locator(".exp-seg").click(); await p.waitForTimeout(250);
-    const placa = await e.locator(".exp-placa").innerText(); ok(placa.length > 120 && !/não encontrada/.test(placa), `sala ${s + 1}: plaquinha veio da apostila`);
+        const placa = await e.locator(".exp-placa").innerText(); ok(placa.length > 120 && !/não encontrada/.test(placa), `sala ${s + 1}: plaquinha veio da apostila`);
     await e.scrollIntoViewIfNeeded(); await foto(`sala${s + 1}-plaquinha`);
     await e.locator(".exp-seg").click(); await p.waitForTimeout(250); await e.scrollIntoViewIfNeeded();
     await foto(`sala${s + 1}-desafio`);
