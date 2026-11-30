@@ -593,6 +593,17 @@ Questões **contextualizadas** (situação curta: 1–2 frases no 6º, 2–3 no 
 - O desenho das **três etapas** (entrada → processamento → saída + armazenamento) foi **redesenhado à mão** em linha clara (`linha_clara.eps()`), com objetos de verdade.
 - Para repintar um arquivo já gerado sem regerar: `python3 ferramentas/ilustracoes_2027/repintar.py <aid>`.
 
+## 📏 Tamanho da leitura guiada: curta, normal ou grande (30/11/2026, regra do professor)
+O tamanho é o do **💡 Para começar** (é ele que vira a leitura guiada). Cada trecho tem cerca de 60 palavras (uma tela). Os tempos são estimativas (leitura em voz alta + comentário + pergunta relâmpago).
+| Tamanho | Palavras no Para começar | Trechos | Tempo | Quando usar |
+|---|---|---|---|---|
+| 🟢 Curta | 150 a 250 | 3 ou 4 | 5 a 8 min | Vídeo longo (aula especial), revisão ou dia de avaliação: só para esquentar e interagir |
+| 🟡 Normal | 250 a 450 | 5 a 7 | 10 a 15 min | A maioria das aulas (padrão) |
+| 🔴 Grande | 450 a 650 | 8 a 10 | 15 a 20 min | Assunto novo e denso, com vídeo curto |
+- Acima de 650 palavras, dividir em duas missões.
+- Ao criar uma apostila, escolher o tamanho pela soma com o vídeo, deixando tempo para a apostila interativa (aula real de 1h15). Escrever no guia do professor qual foi o tamanho escolhido.
+- Na leitura curta, o texto **conversa sobre o vídeo** sem repetir o que as atividades já trazem.
+
 ## 👆 Palavra difícil na leitura guiada abre com o clique do PROFESSOR, para todos (20/11/2026)
 - Na leitura guiada, o professor clica na palavra pontilhada (na prévia, no modo 3 telas, ou na própria tela, no modo 2 telas) e **a mesma janela (imagem + significado) aparece em todas as telas ao mesmo tempo**: alunos, telão e a do professor, como numa apresentação. Só o professor tem o botão "✕ Fechar para todos"; ao mudar de trecho ela fecha sozinha.
 - Durante a leitura guiada o aluno **não abre** a palavra sozinho (a palavra continua destacada). Fora da leitura guiada (estudo normal), cada aluno toca e abre a sua, como sempre.
