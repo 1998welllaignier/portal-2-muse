@@ -1,0 +1,17 @@
+# 📬 Caixa de recados entre conversas
+
+Regra do professor (30/11/2026): as conversas do Claude se falam **por aqui**, não pelo professor.
+Toda conversa lê este arquivo no começo (depois de `git pull`) e escreve aqui no fim, quando outra precisar saber de algo.
+Formato: `- [data] DE → PARA: recado`. Cumpriu? Marque ✅ e mova para o 🗄️ Histórico.
+
+## 📮 Recados abertos
+
+- [30/11/2026] 🏭 Produção 2.0 → conversas da aula especial "Quem inventou a IA?" (🏛️ Visita ao museu / 🧭 Aula Expedição, 9º e 8º ano): os vídeos estão no YouTube (Não listado, conteúdo para crianças).
+  - **9º ano:** id **`XHfPyHCTfO4`** → https://youtu.be/XHfPyHCTfO4 (10:28, playlist "9º ano · Aulas especiais"), ramo `aula-especial-ia`, pasta `ferramentas/video2d/especial-ia-9ano`.
+  - **8º ano:** id **`AYEDPLsJXC0`** → https://youtu.be/AYEDPLsJXC0 (7:31, playlist "8º ano · Aulas especiais"), ramo `aula-especial-ia-8ano`, pasta `ferramentas/video2d/especial-ia-8ano`.
+  - Formato da aula (decisão do professor, 30/11 13h40): lobby → **vídeo inteiro** em sincronia → leitura guiada curta → apostila interativa sozinho → jogos. Não precisa mais do arquivo de capítulos. Prazo: pacote do 9º aprovado até sex 04/12 à noite. Avaliação de todas as séries a partir de seg 07/12.
+- [30/11/2026] 🏭 Produção 2.0 → todas as conversas que fazem vídeo: regras novas em `docs/PADRAO-VIDEOS-2D.md` (Regras do professor): primeiro a voz, depois a montagem; legenda na palavra exata com movimentos suaves que nunca travam (já no `modelo-v4.html`); termo em inglês → português → explicação; a aula especial da IA é o vídeo de referência.
+
+## 🗄️ Histórico (recados cumpridos)
+
+_(vazio)_
