@@ -921,6 +921,8 @@ O botão 🎮 Sala de jogos (o mesmo do 5º ano) aparece na lista de missões de
 
 
 ## 🎛️ Toda funcionalidade tem controle no painel (regra do professor, 28/11/2026)
+
+> 📆 **Remarcar qualquer aula, a qualquer momento, pelo painel (30/11/2026, metodologia do professor: "ter o controle de tudo").** O professor remarca **qualquer aula de qualquer turma** (aula comum, aula especial, aula avaliativa, prova, revisão) **para qualquer dia e horário**, inclusive dia que não é o dia de aula da turma (ex.: sexta-feira), **sozinho, pelo painel**, sem pedir a nenhuma conversa. A aula remarcada abre no dia novo com tudo o que teria no dia original (nota valendo, avaliativa, sem revisão rápida quando for o caso), aparece no calendário e no lobby da turma, e ele pode desfazer a remarcação. Toda aula ou atividade nova já nasce remarcável.
 - Tudo o que for implementado nasce com um lugar no painel do professor para **ligar, desligar, ajustar e mudar manualmente** (modos, tempos, músicas, metas, liberações). Assim ele não precisa pedir ao Claude cada ajuste.
 - Os padrões vêm prontos e escolhidos ("padrão inteligente"), mas o professor sempre pode mudar.
 
