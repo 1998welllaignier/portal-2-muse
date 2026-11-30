@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>📝 Aula avaliativa — desenho das telas</title>
+<style>
+:root{--bg:#f6f5f1;--papel:#fff;--tinta:#1d2233;--suave:#5b6275;--linha:#d9dbe3;--cor:#2f7de1;--ok:#157a3f;--ok-bg:#e5f5ea;--aviso-bg:#fff6e0;--raio:14px;--sombra:0 1px 2px rgba(20,25,45,.06),0 6px 18px rgba(20,25,45,.07);--fonte:"Segoe UI",system-ui,Roboto,Arial,sans-serif;--av:#7a3ff2;--av2:#efe7ff}
+*{box-sizing:border-box}body{margin:0;font-family:var(--fonte);color:var(--tinta);background:#888}
+.f{width:1280px;height:720px;background:var(--bg);position:relative;overflow:hidden;margin:0 0 20px}
+.etq{position:absolute;right:10px;bottom:8px;background:#000c;color:#fff;font-size:13px;padding:3px 9px;border-radius:6px}
+.top{display:flex;align-items:center;gap:14px;background:#1d2233;color:#fff;padding:8px 18px;min-height:58px}
+.brand{font-weight:800;line-height:1.1}.brand small{display:block;color:#ffe08a;font-weight:600;font-size:12px}
+.tbi{margin-left:auto;background:#ffffff1a;padding:6px 12px;border-radius:10px;font-size:15px}
+.faixa{display:flex;align-items:center;gap:12px;background:var(--av);color:#fff;padding:8px 18px;font-size:16px}
+.faixa b{font-size:17px}.faixa .rel{margin-left:auto;background:#fff;color:var(--av);border-radius:20px;padding:3px 12px;font-weight:800}
+.main{padding:18px 28px}
+.card{background:var(--papel);border-radius:var(--raio);box-shadow:var(--sombra);padding:18px 22px}
+h2{margin:0 0 10px}h3{margin:0 0 8px}p{margin:6px 0}
+.btn{display:inline-block;background:var(--cor);color:#fff;border-radius:10px;padding:10px 18px;font-weight:700;border:0}
+.btn.sec{background:#e8eaf0;color:var(--tinta)}.btn.av{background:var(--av)}
+.mask{position:absolute;inset:0;background:#141a2d88;display:flex;align-items:center;justify-content:center}
+.dlg{background:#fff;border-radius:18px;box-shadow:0 10px 40px #0005;padding:26px 30px;width:640px}
+.chk{display:flex;gap:10px;align-items:flex-start;margin:9px 0;font-size:16px}.chk i{font-style:normal;width:20px;height:20px;border:2px solid #667;border-radius:5px;flex:none;margin-top:2px;display:flex;align-items:center;justify-content:center;font-size:14px}
+.chk i.on{background:var(--cor);border-color:var(--cor);color:#fff}
+.novo{outline:3px dashed var(--av);outline-offset:6px;border-radius:10px;background:var(--av2);padding:8px 10px}
+.tag{display:inline-block;background:var(--av);color:#fff;font-size:12px;font-weight:700;border-radius:6px;padding:1px 7px;margin-left:6px;vertical-align:2px}
+.sel{border:1px solid var(--linha);border-radius:8px;padding:6px 10px;background:#fff;display:inline-block;min-width:330px}
+.big{font-size:22px}.mini{font-size:13px;color:var(--suave)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.pill{display:inline-block;border:2px solid var(--linha);border-radius:20px;padding:5px 12px;margin:3px 4px 3px 0;font-size:15px;background:#fff}
+.pill.on{border-color:var(--av);background:var(--av2);font-weight:700}
+.gav{border:1px solid var(--linha);border-radius:12px;background:#fff;margin:8px 0}.gav>h4{margin:0;padding:10px 14px;font-size:16px;display:flex;gap:8px}.gav>h4 span{margin-left:auto;font-weight:400;color:var(--suave);font-size:14px}
+.gav .in{padding:4px 14px 12px;border-top:1px solid var(--linha);font-size:15px}
+.nota{font-size:84px;font-weight:900;color:var(--av);line-height:1}
+.tab{width:100%;border-collapse:collapse;font-size:16px}.tab td{padding:6px 8px;border-bottom:1px solid var(--linha)}.tab td:last-child{text-align:right;font-weight:700}
+.proj{background:#101526;color:#fff;height:100%}
+.av-sel{display:flex;gap:10px;margin:6px 0}
+</style></head><body>
+
+<!-- 1. INICIAR AULA -->
+<section class="f" id="t1"><div class="top"><div class="brand">Painel do professor<small>Prof. Welington Laignier</small></div><div class="tbi">📅 seg 07/12 · 13:30</div></div>
+<div class="mask"><div class="dlg">
+<h2>▶️ Iniciar a aula</h2>
+<p>Turma <span class="sel">9º ano A · seg 13:30</span></p>
+<p>📌 Missão de hoje <span class="sel">⭐ Aula especial · Quem inventou a IA?</span></p>
+<div class="chk"><i class="on">✓</i>🔒 Travar nela (as outras missões ficam fechadas)</div>
+<div class="chk"><i class="on">✓</i>🚦 Sala de espera até a 🏁 largada</div>
+<div class="chk"><i class="on">✓</i>🖥️ Exigir tela cheia dos alunos</div>
+<div class="novo"><div class="chk" style="margin:0"><i class="on">✓</i><div><b>📝 Esta aula é a AVALIAÇÃO do 4º bimestre</b><span class="tag">NOVO</span><br><span class="mini">A pontuação das atividades com correção automática vira a nota de 0 a 10 (vale 5,0 no boletim, no lugar da prova). Já vem marcado porque esta turma está em <b>“📝 Aula avaliativa”</b> e hoje é o dia da avaliação dela.</span></div></div></div>
+<p style="margin-top:16px"><span class="btn">▶️ Iniciar a aula</span> <span class="btn sec">Cancelar</span></p>
+</div></div><span class="etq">Tela 1 · Painel: ▶️ Iniciar aula com a nova opção</span></section>
+
+<!-- 2. AVISO DE INICIO NO ALUNO -->
+<section class="f" id="t2"><div class="top"><div class="brand">Portal da Informática<small>Prof. Welington Laignier</small></div><div class="tbi">9º A · Ana</div></div>
+<div class="mask"><div class="dlg" style="width:700px;text-align:center">
+<div style="font-size:64px">📝</div>
+<h2 style="font-size:30px">Hoje a aula vale a sua NOTA!</h2>
+<p class="big">Esta aula é a <b>avaliação do 4º bimestre</b>. Ela vale no lugar da prova.</p>
+<div class="card" style="text-align:left;margin:14px 0;background:var(--av2);box-shadow:none">
+<p>✅ <b>Contam para a nota:</b> as atividades da apostila que o portal corrige sozinho (as estações e o 🏆 Desafio final).</p>
+<p>🎯 <b>Acertar de primeira vale mais.</b> Errou? Leia de novo com calma e tente outra vez: ainda conta, só um pouquinho menos.</p>
+<p>🙅 <b>Não contam:</b> ler em voz alta, a roleta, os votos e quem termina primeiro. Não precisa correr!</p>
+<p>⏰ A aula termina às <b>14:45</b>. O que não for feito até lá conta como não feito.</p>
+</div>
+<span class="btn av" style="font-size:20px">👍 Entendi, vamos lá!</span>
+</div></div><span class="etq">Tela 2 · Aluno: aviso no início (aparece uma vez, na largada)</span></section>
+
+<!-- 3. FAIXA FIXA + LEMBRETE -->
+<section class="f" id="t3"><div class="top"><div class="brand">Portal da Informática<small>Prof. Welington Laignier</small></div><div class="tbi">🏛️ Museu da IA · Sala 4 de 10</div></div>
+<div class="faixa">📝 <b>Aula avaliativa</b> · vale a nota do bimestre · faça com calma e atenção<span class="rel">⏰ termina às 14:45</span></div>
+<div class="main"><div class="card" style="height:470px;position:relative">
+<h3>🏛️ Sala 4 · O computador que venceu o campeão de xadrez</h3>
+<p class="mini">(a estação continua igual: plaquinha → interação → figurinha)</p>
+<div style="border:2px dashed var(--linha);border-radius:12px;height:300px;display:flex;align-items:center;justify-content:center;color:var(--suave)">[ atividade da estação ]</div>
+<div style="position:absolute;right:20px;bottom:20px;width:430px;background:#fff6e0;border:2px solid #f2a900;border-radius:14px;padding:12px 16px;box-shadow:var(--sombra)">
+<b>⏳ Faltam 15 minutos!</b><br>Ainda faltam <b>3 salas</b> e o 🏆 Desafio final. Confira se não deixou nada para trás. <span class="mini">(some sozinho em 10 s)</span></div>
+</div></div><span class="etq">Tela 3 · Aluno: faixa fixa roxa a aula toda + lembrete aos 15 min do fim</span></section>
+
+<!-- 4. FIM DA AULA NO ALUNO: duas versões -->
+<section class="f" id="t4"><div class="top"><div class="brand">Portal da Informática<small>Prof. Welington Laignier</small></div><div class="tbi">9º A · Ana</div></div>
+<div class="main grid2" style="margin-top:20px">
+<div class="card" style="text-align:center;height:560px">
+<p class="mini">Chave “mostrar a nota no fim” <b>DESLIGADA</b> ⭐ padrão</p>
+<div style="font-size:60px">🏁</div><h2>Avaliação entregue!</h2>
+<p class="big">Você terminou a aula avaliativa. 👏</p>
+<p>📒 A sua nota aparece no <b>Meu boletim</b> a partir de <b>amanhã</b> (meia-noite), com a explicação de como ela foi calculada.</p>
+<p style="margin-top:22px"><span class="btn">🎮 Sala de jogos</span></p>
+</div>
+<div class="card" style="text-align:center;height:560px">
+<p class="mini">Chave “mostrar a nota no fim” <b>LIGADA</b></p>
+<div style="font-size:44px">🏁</div><h2>Avaliação entregue!</h2>
+<div class="nota">8,6</div><p class="mini">de 10</p>
+<table class="tab" style="margin-top:10px">
+<tr><td>🏛️ Estações (10 salas) · 50%</td><td>4,4 de 5</td></tr>
+<tr><td>🏆 Desafio final · 50%</td><td>4,2 de 5</td></tr>
+<tr><td>Acertou de primeira</td><td>14 de 18</td></tr>
+</table>
+<p class="mini" style="margin-top:8px">No boletim vale 4,3 de 5,0 (metade da nota de 0 a 10).</p>
+</div></div><span class="etq">Tela 4 · Aluno: fim da aula (as duas versões da chave)</span></section>
+
+<!-- 5. PROJETOR -->
+<section class="f" id="t5"><div class="proj">
+<div style="display:flex;align-items:center;gap:16px;padding:16px 26px;background:#1d2233"><b style="font-size:24px">📝 Aula avaliativa · 4º bimestre</b><span style="opacity:.8">com o <b>Prof. Welington Laignier</b> · 9º ano A · segunda, 7 de dezembro</span></div>
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px;padding:30px 26px">
+<div style="background:#ffffff12;border-radius:18px;padding:22px;text-align:center"><div style="opacity:.8">⏰ Termina às</div><div style="font-size:74px;font-weight:900">14:45</div></div>
+<div style="background:#7a3ff2;border-radius:18px;padding:22px;text-align:center"><div style="opacity:.9">⏳ Tempo restante</div><div style="font-size:74px;font-weight:900">38:12</div></div>
+<div style="background:#ffffff12;border-radius:18px;padding:22px;text-align:center"><div style="opacity:.8">🕒 Agora são</div><div style="font-size:74px;font-weight:900">14:06</div></div></div>
+<div style="padding:0 26px;font-size:26px;display:flex;gap:30px"><div>🏁 <b>6 de 17</b> já terminaram</div><div>🏛️ A turma está, em média, na <b>Sala 6</b></div></div>
+<p style="padding:24px 26px;font-size:24px;opacity:.85">🤫 Cada um no seu ritmo. Quem termina não precisa correr: acertar de primeira vale mais!</p>
+</div><span class="etq">Tela 5 · Projetor durante a apostila (mesma engrenagem do 📽️ Modo prova; só números, sem nomes)</span></section>
+
+<!-- 6. PAINEL: COMO AVALIAR -->
+<section class="f" id="t6"><div class="top"><div class="brand">Painel do professor<small>Prof. Welington Laignier</small></div><div class="tbi">📝 Avaliação</div></div>
+<div class="main"><div class="card" style="height:600px">
+<h2>🧭 Como avaliar este bimestre? <span class="mini">(4º bimestre de 2026)</span></h2>
+<p class="mini">Por turma. ⭐ Padrão: “Decidir depois” (vale a 📝 prova). Dá para mudar até a hora da aula. Lembrete no painel 7 dias antes e na véspera.</p>
+<table class="tab" style="margin-top:8px">
+<tr><td><b>9º A</b> · seg 07/12</td><td style="text-align:left;font-weight:400"><span class="pill">📝 Prova</span><span class="pill on">📝 Aula avaliativa</span><span class="pill">📘 Só tarefas</span><span class="pill">⭐ Decidir depois</span></td></tr>
+<tr><td><b>9º B</b> · seg 07/12</td><td style="text-align:left;font-weight:400"><span class="pill">📝 Prova</span><span class="pill on">📝 Aula avaliativa</span><span class="pill">📘 Só tarefas</span><span class="pill">⭐ Decidir depois</span></td></tr>
+<tr><td><b>6º C</b> · seg 07/12</td><td style="text-align:left;font-weight:400"><span class="pill">📝 Prova</span><span class="pill">📝 Aula avaliativa</span><span class="pill">📘 Só tarefas</span><span class="pill on">⭐ Decidir depois</span></td></tr>
+<tr><td><b>7º C</b> · seg 07/12</td><td style="text-align:left;font-weight:400"><span class="pill">📝 Prova</span><span class="pill">📝 Aula avaliativa</span><span class="pill">📘 Só tarefas</span><span class="pill on">⭐ Decidir depois</span></td></tr>
+<tr><td colspan="2" class="mini" style="text-align:left;font-weight:400">… as outras 11 turmas · <b>✔ Aplicar a mesma escolha a toda a série</b></td></tr>
+</table>
+<div class="gav"><h4>📝 Regras da aula avaliativa<span>⭐ estações 50% + Desafio 50% · nota escondida até o boletim</span></h4>
+<div class="in">
+<p><b>Peso</b> (aula com 🏆 Desafio final): estações <span class="pill on">50%</span> Desafio <span class="pill on">50%</span> <span class="mini">(➖/➕ de 10 em 10)</span></p>
+<p><b>Mostrar a nota no fim da aula:</b> <span class="pill on">⭐ Não (boletim à meia-noite)</span><span class="pill">Sim</span></p>
+<p><b>Avisos:</b> <span class="pill on">⭐ início</span><span class="pill on">⭐ faixa fixa</span><span class="pill on">⭐ 15 min</span><span class="pill on">⭐ fim</span> · textos editáveis ✏️</p>
+<p><b>Quem faltou:</b> <span class="pill on">❓ a decidir com o professor</span></p>
+</div></div>
+</div></div><span class="etq">Tela 6 · Painel, aba 📝 Prova (vira “📝 Avaliação”): escolha por turma + gaveta das regras</span></section>
+
+<!-- 7. BOLETIM -->
+<section class="f" id="t7"><div class="top"><div class="brand">📒 Meu boletim<small>Prof. Welington Laignier</small></div><div class="tbi">2026 · 4º bimestre</div></div>
+<div class="main grid2">
+<div class="card"><h3>📘 Apostila</h3><table class="tab"><tr><td>Básico (vistos)</td><td>3,0 de 4,0</td></tr><tr><td>Desafios e Turbos</td><td>+0,5</td></tr></table></div>
+<div class="card"><h3>📝 Aula avaliativa <span class="mini">(no lugar da prova)</span></h3>
+<p class="mini">⭐ Aula especial “Quem inventou a IA?” · 07/12</p>
+<table class="tab"><tr><td>🏛️ Estações (50%)</td><td>4,4 de 5</td></tr><tr><td>🏆 Desafio final (50%)</td><td>4,2 de 5</td></tr><tr><td><b>Nota de 0 a 10</b></td><td>8,6</td></tr><tr><td><b>No boletim (até 5,0)</b></td><td>4,3</td></tr></table>
+<p class="mini">💡 Como foi calculada: cada atividade certa de primeira vale 100%; cada tentativa errada antes de acertar tira um pouco (até ficar em 25%); atividade não feita vale 0.</p></div>
+<div class="card" style="grid-column:1/3;text-align:center"><span class="big">Nota final do bimestre: <b style="color:var(--ok)">7,8</b> · ✅ Aprovado(a)</span></div>
+</div><span class="etq">Tela 7 · Aluno: 📒 Meu boletim com a aula avaliativa no lugar da prova</span></section>
+
+<!-- 8. REVANCHE -->
+<section class="f" id="t8"><div class="top"><div class="brand">Painel do professor<small>Prof. Welington Laignier</small></div><div class="tbi">📅 seg 14/12 · 13:30</div></div>
+<div class="mask"><div class="dlg" style="width:620px">
+<h2>⚔️ Quer ativar a Revanche?</h2>
+<p>É a <b>1ª aula do 9º A depois da avaliação</b> (07/12).</p>
+<p>A Revanche passa, no projetor, as questões que a turma mais errou, para cada um responder de novo (15 a 20 min), e depois segue a aula do dia.</p>
+<p class="mini">Na aula avaliativa, os “rounds” são as atividades das estações que a turma mais errou.</p>
+<p style="margin-top:14px"><span class="btn">⚔️ Sim, começar pela Revanche</span> <span class="btn sec">Não, só a aula do dia</span></p>
+<p class="mini">Pergunta só nesta aula. Depois, o botão fica na gaveta 📝 Avaliação.</p>
+</div></div><span class="etq">Tela 8 · Painel: pergunta automática da ⚔️ Revanche (1ª aula depois da avaliação)</span></section>
+</body></html>
