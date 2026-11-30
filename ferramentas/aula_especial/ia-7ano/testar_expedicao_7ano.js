@@ -67,6 +67,10 @@ const falhas = []; const ok = (c, m) => { if (!c) { falhas.push(m); console.log(
   await vai("basico"); const bar2 = await p.locator(".xp-cab").first().innerText().catch(() => ""); console.log("barra depois de recarregar:", bar2.replace(/\s+/g, " "));
   ok(new RegExp(xp[0].total + " / 1000").test(bar2.replace(/\s+/g, " ")), "a barra do aluno mostra o mesmo XP do placar");
   console.log("XP:", JSON.stringify(xp[0]), "| barra:", xp[1].replace(/\s+/g, " ")); ok(xp[0].tarefas > 300, `XP das estações conta no placar (${xp[0].tarefas})`);
+  const nt = await p.evaluate(aid => { const A = PORTAL.avaliativa, G = A.atividades(aid, "ae"); return { lista: G.lista.map(x => x.id), final: G.final.map(x => x.id), nota: A.nota(aid, "ae", PORTAL.getProg(aid).atv) }; }, AID);
+  console.log("📝 aula avaliativa:", JSON.stringify(nt));
+  ok(nt.final.length === 1 && nt.lista.length === 11, "📝 nota: 9 salas + simulador (50%) e o Grande final (50%); voto e revelação fora");
+  ok(nt.nota && nt.nota.n10 > 0 && nt.nota.n10 < 10, `📝 nota parcial coerente (salas com 1 erro cada, simulador e final sem fazer): ${nt.nota && nt.nota.n10}`);
   ok(!erros.length, "sem erro de JavaScript" + (erros.length ? ": " + erros.join(" | ") : ""));
   await b.close(); console.log(falhas.length ? `\n❌ ${falhas.length} falha(s)` : "\n✅ tudo certo"); process.exit(falhas.length ? 1 : 0);
 })();

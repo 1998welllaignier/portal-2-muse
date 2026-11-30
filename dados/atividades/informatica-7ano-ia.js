@@ -28,7 +28,7 @@
   };
   Object.keys(FIG).forEach(k => FIG[k].id = k);
   P.expedicao[MUNDO] = {
-    nome: "🏛️ Museu da IA", videoId: null,   // ⏳ vídeo do 7º: a 🏭 Produção 2.0 manda o id (recado); também em js/historia.js › P.videosMissao
+    nome: "🏛️ Museu da IA", videoId: "DUOZJmZGvpg",   // vídeo do 7º (🏭 Produção 2.0, 30/11, 5:39); também em js/historia.js › P.videosMissao
     salas: [["⚙️", "1843", "Engrenagens"], ["⚡", "1943", "Neurônio"], ["💬", "1950", "Jogo da Imitação"], ["🏷️", "1956", "O nome"], ["🔁", "1958", "Exemplos"],
       ["❄️", "inverno", "Inverno"], ["♞", "1997", "Xadrez"], ["🖼️", "2009–2012", "Fotos e camadas"], ["📱", "2022 →", "Agora"]].map(([ic, ano, nome]) => ({ ic, ano, nome })),
     pecas: PECAS,
