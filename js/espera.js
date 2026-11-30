@@ -18,6 +18,23 @@
   const P = window.PORTAL = window.PORTAL || {};
   const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const N = () => P.nuvem;
+  /* 📢 AVISO DA SEMANA (30/11/2026, decisão do professor via recado da 🏭 Produção 2.0): "esta é a última semana de aulas de
+     Informática". Faixa fixa no lobby (tela dos alunos e projetor) até o professor tocar o vídeo do aviso, que passa logo
+     depois do lobby e antes do vídeo da aula. Controle no painel (🎤 Aula › 🚦 Sala de espera › 📢 Aviso da semana), salvo em
+     config/geral.aviso; o padrão vale até a data "ate" (sex 04/12/2026) e depois some sozinho. Quando o aviso toca, config/hoje_<turma>.avisoEm = hora. */
+  const AVISO_PADRAO = { liga: true, ate: "2026-12-04", video: true,
+    faixa: "📢 Esta é a última semana de aulas de Informática. Depois dela, as aulas voltam só no ano que vem.",
+    faixa9: "📢 Esta é a nossa última semana de aulas de Informática. Obrigado por tudo, 9º ano!",
+    vid: "GWDywagN63s", vid9: "O5RX99b9-G4" };
+  P.avisoSemana = {
+    PADRAO: AVISO_PADRAO,
+    cfg: c => Object.assign({}, AVISO_PADRAO, c || {}),
+    // vale hoje? (ligado, dentro do prazo); "tocado" = o vídeo do aviso já passou hoje nesta turma (a faixa some)
+    vale: c => { c = P.avisoSemana.cfg(c); return !!(c.liga && (!c.ate || P.nuvem.hoje() <= c.ate)); },
+    tocado: h => !!(h && h.dia === P.nuvem.hoje() && h.avisoEm),
+    texto: (c, serie) => { c = P.avisoSemana.cfg(c); return String(serie) === "9" && c.faixa9 ? c.faixa9 : c.faixa; },
+    vid: (c, serie) => { c = P.avisoSemana.cfg(c); const v = String(serie) === "9" && c.vid9 ? c.vid9 : c.vid; return /^[\w-]{11}$/.test(v || "") ? v : ""; }
+  };
   const hoje = () => N().hoje();
   const TETO = Infinity, PONTO = 5, BONUS_AVATAR = 10;   // ♾️ sem teto desde 28/11/2026
   const sorteio = n => Math.floor(Math.random() * n);
@@ -285,6 +302,7 @@
           <button type="button" class="es-card es-skin" data-op="avatar"><span class="es-card-ic">🎨</span><b>Trocar meu visual</b><small>${bonus ? "✅ bônus já ganho hoje" : `<i class="es-vale">+${BONUS_AVATAR} pontos</i> ao salvar`}</small></button>
         </aside>
         <div class="es-dir">
+          <p class="es-aviso-semana" role="status" hidden></p>
           <div class="es-topo"><h1 class="es-titulo">🏟️ Sala de espera · ${esc(rot)}</h1>
             <p class="es-sub">🎉 Parabéns, você${ids.length > 1 ? "s entraram" : " entrou"}! Aguarde todos entrarem: a aula já vai começar.</p></div>
           <div class="es-placar" title="Pontos de aquecimento: entram no placar da aula">
@@ -439,10 +457,14 @@
     // ouve a missão de hoje da turma: quando o professor der a largada (ou iniciar sem sala de espera), a sala fecha sozinha
     let unsub = null;
     const tAula = (h && h._turma) || s.turma;   // 🏫 a turma em que o aluno assiste à aula (a dele ou a outra turma)
+    // 📢 faixa do aviso da semana: aparece até o professor tocar o vídeo do aviso
+    let avisoCfg = null; const faixaAv = el.querySelector(".es-aviso-semana");
+    const pintarAviso = () => { if (!faixaAv) return; const ok = avisoCfg && P.avisoSemana.vale(avisoCfg) && !P.avisoSemana.tocado(h); faixaAv.hidden = !ok; if (ok) faixaAv.textContent = P.avisoSemana.texto(avisoCfg, s.serie); };
+    N().app(0).db.collection("config").doc("geral").get().then(x => { avisoCfg = P.avisoSemana.cfg(x.exists ? x.data().aviso : null); pintarAviso(); }).catch(() => {});
     try { unsub = N().app(0).db.collection("config").doc("hoje_" + tAula).onSnapshot(sn => { const x = sn.exists ? sn.data() : {};
       const iniHoje = x.dia === d && x.iniciadaDia === d;
       if (iniHoje && !valendo(x)) return sair();
-      if (iniHoje) { h = Object.assign(x, { _turma: tAula }); st.textContent = "🚦 Aula iniciada: esperando o professor dar a 🏁 largada…"; } }, () => {}); } catch (e) {}
+      if (iniHoje) { h = Object.assign(x, { _turma: tAula }); st.textContent = "🚦 Aula iniciada: esperando o professor dar a 🏁 largada…"; pintarAviso(); } }, () => {}); } catch (e) {}
     // e, a cada 20 s, confere se ainda está na janela da aula (sem início, a sala não fica aberta para sempre)
     const iv = setInterval(async () => { if (!el.isConnected) { if (!largou) sair(true); return clearInterval(iv); }
       memo = { k: "", em: 0, v: null }; const v = await ativaPara(P.sess.get()); if (!v) sair(); }, 20000);
@@ -536,12 +558,30 @@
       b.querySelector(".es-proj-praca").onclick = () => window.open("#/painel/pracatela/" + t.id, "pracatela-" + t.id, "popup,width=1280,height=720");
       const et = b.querySelector(".es-enc-todas"); if (et) et.onclick = () => { et.disabled = true; carteiro.encerrar().then(() => { P.toast && P.toast("⏹ Todas as mesas encerradas (+ pontos de participação)"); pintarMesas(); }); };
       b.querySelectorAll("[data-enc]").forEach(x => x.onclick = () => { x.disabled = true; carteiro.encerrar(x.dataset.enc).then(() => pintarMesas()); }); };
+    // 📢 gaveta do aviso da semana (faixa no lobby + vídeo do aviso antes do vídeo da aula)
+    const gavetaAviso = () => { if (!P.avisoSemana) return ""; const c = P.avisoSemana.cfg(geral.aviso), vale = P.avisoSemana.vale(c), tocou = P.avisoSemana.tocado(h), pd = P.avisoSemana.PADRAO;
+      const op = (k, v, n) => `<button type="button" class="es-pc-op${c[k] === v ? " on" : ""}" data-av="${k}" data-v='${JSON.stringify(v)}'>${n}${pd[k] === v ? " ⭐" : ""}</button>`;
+      return gav("aviso", "📢 Aviso da semana", !c.liga ? "desligado" : !vale ? `encerrado (valia até ${c.ate.split("-").reverse().join("/")})` : tocou ? `✅ o vídeo do aviso já passou hoje (${fmt(h.avisoEm)}); a faixa saiu do lobby` : `faixa no lobby até tocar o aviso · vale até ${c.ate.split("-").reverse().join("/")}`,
+        `<p class="ajuda">A faixa aparece no lobby (tela dos alunos e projetor) até você tocar o vídeo do aviso. Com "vídeo antes" ligado, o 🎬 Começar pelo vídeo passa primeiro o aviso e, quando ele acaba, o vídeo da aula começa sozinho. ⭐ = padrão.</p>
+        <div class="es-pc-lin"><span>📢 Aviso</span>${op("liga", true, "Ligado")}${op("liga", false, "Desligado")}</div>
+        <div class="es-pc-lin"><span>🎬 Vídeo do aviso antes do vídeo da aula</span>${op("video", true, "Sim")}${op("video", false, "Não")}</div>
+        <div class="es-pc-lin"><span>🗓️ Vale até</span><input type="date" class="es-av-in" data-k="ate" value="${esc(c.ate)}"></div>
+        <div class="es-pc-lin"><span>✏️ Texto da faixa</span><input type="text" class="es-av-in es-av-txt" data-k="faixa" value="${esc(c.faixa)}" maxlength="160"></div>
+        <div class="es-pc-lin"><span>✏️ Texto do 9º ano</span><input type="text" class="es-av-in es-av-txt" data-k="faixa9" value="${esc(c.faixa9)}" maxlength="160"></div>
+        <div class="es-pc-lin"><span>🎬 Vídeo (6º ao 8º) · 9º ano</span><input type="text" class="es-av-in" data-k="vid" value="${esc(c.vid)}" maxlength="11" size="12"><input type="text" class="es-av-in" data-k="vid9" value="${esc(c.vid9)}" maxlength="11" size="12"><small>código do YouTube (11 letras)</small></div>
+        <p class="es-chips"><button type="button" class="btn btn-sec btn-peq es-av-salvar">💾 Salvar textos, data e vídeos</button>${tocou ? `<button type="button" class="btn btn-sec btn-peq es-av-volta">↩ Mostrar a faixa de novo nesta turma</button>` : ""}</p>`); };
+    const salvarAviso = async mud => { const c = Object.assign(P.avisoSemana.cfg(geral.aviso), mud); geral.aviso = c; await db.collection("config").doc("geral").set({ aviso: c }, { merge: true }).catch(() => {}); desenhar(); };
     const salvarPraca = async mud => { const c = Object.assign(pracaCfg(), mud); geral.praca = c;
       await db.collection("config").doc("geral").set({ praca: c }, { merge: true }).catch(() => {}); if (carteiro) await carteiro.praca(c).catch(() => {}); desenhar(); };
     const ligarGavetas = () => {
       box.querySelectorAll(".es-gav").forEach(d => { if (abertas.has(d.dataset.g)) d.open = true; d.addEventListener("toggle", () => { if (d.open) abertas.add(d.dataset.g); else abertas.delete(d.dataset.g); if (d.open && d.dataset.g === "mesas") pintarMesas(); }); });
       box.querySelectorAll("[data-pc]").forEach(b => b.onclick = () => { const k = b.dataset.pc, v = JSON.parse(b.dataset.v); b.disabled = true;
         salvarPraca({ [k]: v }).then(() => P.toast && P.toast("🎲 Praça das Mesas: " + (OPC.find(o => o[0] === k) || [])[1] + " → " + b.textContent.replace(" ⭐", ""))); });
+      box.querySelectorAll("[data-av]").forEach(b => b.onclick = () => { b.disabled = true; salvarAviso({ [b.dataset.av]: JSON.parse(b.dataset.v) }).then(() => P.toast && P.toast("📢 Aviso da semana: salvo")); });
+      const avS = box.querySelector(".es-av-salvar"); if (avS) avS.onclick = () => { const m = {}; box.querySelectorAll(".es-av-in").forEach(i => { m[i.dataset.k] = i.value.trim(); });
+        if ((m.vid && !/^[\w-]{11}$/.test(m.vid)) || (m.vid9 && !/^[\w-]{11}$/.test(m.vid9))) return P.toast && P.toast("O código do vídeo do YouTube tem 11 letras (ex.: GWDywagN63s).");
+        avS.disabled = true; salvarAviso(m).then(() => P.toast && P.toast("📢 Aviso da semana: textos salvos")); };
+      const avV = box.querySelector(".es-av-volta"); if (avV) avV.onclick = () => { avV.disabled = true; hRef.set({ avisoEm: 0 }, { merge: true }).catch(() => {}); };
       box.querySelectorAll("[data-pj]").forEach(b => b.onclick = () => { const c = pracaCfg(), j = Object.assign({}, c.jogos, { [b.dataset.pj]: !c.jogos[b.dataset.pj] }); b.disabled = true; salvarPraca({ jogos: j }); });
       // os botões de sempre (agora dentro das gavetas)
       const bl0 = box.querySelector(".es-sala-liga"); if (bl0 && !bl0.onclick) bl0.onclick = async () => { bl0.disabled = true; try { await carteiro.ligar(!salaLiga); salaLiga = !salaLiga; P.toast && P.toast(salaLiga ? "🎉 Interações ligadas" : "🔕 Interações desligadas: figurinhas e jogos juntos pausados"); } catch (e) { P.toast && P.toast("Não deu: " + (e.message || e)); } desenhar(); };
@@ -572,7 +612,7 @@
           <div><p class="es-prof-t">✅ Já entraram (${dentro.length})</p><p class="es-chips">${dentro.length ? dentro.map(a => `<span class="es-chip ok">${nome(a)}${pe[a.id] ? ` <small>${pe[a.id]} pts</small>` : ""}</span>`).join("") : `<span class="ajuda">ninguém ainda</span>`}</p></div>
           <div><p class="es-prof-t">⏳ Ainda não entraram (${fora.length})</p><p class="es-chips">${fora.length ? fora.map(a => `<span class="es-chip">${nome(a)}</span>`).join("") : `<span class="ajuda">todo mundo entrou 🎉</span>`}</p></div></div>
         ${(() => { const JE = P.jogosEspera; if (!JE) return ""; const lib = JE.liberados(), prox = JE.proximos();
-          return `${gavetasLobby()}<details class="es-prof-jogos es-gav" data-g="sozinho"><summary>🌳 Jogos de sozinho (Banquinho): <b>${lib.length}</b> liberados${prox[0] ? ` · próximo: ${esc(prox[0].ic + " " + prox[0].nome)} em ${prox[0].estreia.slice(8, 10)}/${prox[0].estreia.slice(5, 7)}/${prox[0].estreia.slice(0, 4)}` : ""}</summary>
+          return `${gavetaAviso()}${gavetasLobby()}<details class="es-prof-jogos es-gav" data-g="sozinho"><summary>🌳 Jogos de sozinho (Banquinho): <b>${lib.length}</b> liberados${prox[0] ? ` · próximo: ${esc(prox[0].ic + " " + prox[0].nome)} em ${prox[0].estreia.slice(8, 10)}/${prox[0].estreia.slice(5, 7)}/${prox[0].estreia.slice(0, 4)}` : ""}</summary>
             <p class="ajuda">Os jogos estreiam sozinhos, pelo calendário. Se quiser, solte um antes da hora:</p>
             <p class="es-chips">${prox.map(j => `<button type="button" class="btn btn-sec btn-peq" data-lib="${esc(j.id)}" title="Estreia prevista: ${j.estreia.split("-").reverse().join("/")}">${esc(j.ic + " " + j.nome)} · ${j.estreia.slice(8, 10)}/${j.estreia.slice(5, 7)} → 🔓 liberar agora</button>`).join("") || "todos já estão liberados 🎉"}</p></details>${gavetasPraca()}`; })()}
         <div class="es-prof-acao">${P.aulaAoVivo ? `<button type="button" class="btn btn-grande es-aovivo" data-m="video" ${vid ? "" : "disabled title=\"Esta missão ainda não tem vídeo\""}>🎬 Começar pelo vídeo</button><button type="button" class="btn btn-grande es-aovivo" data-m="leitura">📖 Começar pela leitura</button>` : ""}<button type="button" class="btn btn-grande btn-ok es-largada">🏁 Dar a largada</button>

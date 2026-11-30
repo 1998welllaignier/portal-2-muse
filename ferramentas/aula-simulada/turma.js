@@ -13,7 +13,8 @@ function semente(extra) {
   s["config/hoje_9A"] = { dia: d, iniciadaDia: d, espera: true, largadaEm: 0, aid: "informatica-9ano-4bim", mid: "m3", titulo: "Missão 3", travar: true, fixo: true };
   Object.assign(s, extra || {});
   // 29/11/2026: no portal, 🎙️ duelo e 🎮 lobby vivo nascem LIGADOS; nos roteiros antigos ficam desligados (cada roteiro novo liga o que testa)
-  if (s["config/geral"]) s["config/geral"] = Object.assign({ duelo: { liga: false }, lobbyVivo: false }, s["config/geral"]);
+  // 30/11/2026: o 📢 aviso da semana nasce ligado (até 04/12); nos roteiros antigos fica desligado (o roteiro-aviso.js liga)
+  if (s["config/geral"]) s["config/geral"] = Object.assign({ duelo: { liga: false }, lobbyVivo: false, aviso: { liga: false } }, s["config/geral"]);
   // 👦👧 27/11/2026: todo aluno simulado já respondeu menino/menina (senão a pergunta obrigatória aparece e trava os roteiros antigos).
   // Quem quiser testar a pergunta apaga com { "progresso/<id>_avatar": null } ou põe o próprio doc.
   Object.keys(s).filter(k => /^alunos\//.test(k) && s[k]).forEach((k, i) => { const id = k.slice(7), kav = "progresso/" + id + "_avatar";

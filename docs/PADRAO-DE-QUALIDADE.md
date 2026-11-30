@@ -1026,3 +1026,9 @@ O botão 🎮 Sala de jogos (o mesmo do 5º ano) aparece na lista de missões de
 - **⚔️ Revanche:** na 1ª aula depois da prova, o ▶️ Iniciar aula pergunta sozinho se quer começar pela Revanche (uma vez por bimestre; `revanchePerguntada`).
 - Não mexe em `js/nuvem.js` nem nas regras do Firebase (o painel calcula a nota a partir do progresso que o aluno já envia). Teste: `ferramentas/aula-simulada/roteiro-aula-avaliativa.js`.
 
+## 📢 Aviso da semana no lobby (30/11/2026, decisão do professor, via recado da 🏭 Produção 2.0)
+- **Faixa fixa e bem visível** no lobby (tela dos alunos e projetor), com texto próprio para o 9º ano, até o professor tocar o **vídeo do aviso**.
+- O **vídeo do aviso passa logo depois do lobby e antes do vídeo da aula**, em sincronia: o 🎬 Começar pelo vídeo toca o aviso e, quando ele acaba, o vídeo da aula começa sozinho. Quando o aviso toca, a faixa some (`config/hoje_<turma>.avisoEm`).
+- Controle em gaveta (🎤 Aula › 🚦 Sala de espera › 📢 Aviso da semana): ligado ⭐, vídeo antes sim ⭐, "vale até" (depois some sozinho), textos editáveis e os códigos dos vídeos. Serve para outros avisos no futuro (é só trocar texto, vídeo e data).
+- Código: `P.avisoSemana` em `js/espera.js` (faixa e gaveta) e `js/palco.js` (aviso antes do vídeo). Teste: `roteiro-aviso.js`.
+

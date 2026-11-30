@@ -3642,3 +3642,8 @@ button.jogos5-cta{width:100%;font:inherit;cursor:pointer;text-align:left;margin-
 .pp-av-gav summary small { color: var(--suave); margin-left: 6px; }
 .pp-av-tab { border-collapse: collapse; } .pp-av-tab td { padding: 4px 12px 4px 0; border-bottom: 1px solid var(--linha); }
 .bol-av { width: 100%; border-collapse: collapse; margin: 8px 0; } .bol-av td { padding: 5px 6px; border-bottom: 1px solid var(--linha); } .bol-av td:last-child { text-align: right; }
+/* 📢 aviso da semana (30/11/2026): faixa fixa no lobby e no projetor até tocar o vídeo do aviso */
+.es-aviso-semana,.pc-aviso-semana{margin:0 0 12px;padding:10px 16px;background:#facc15;color:#1d1d3a;border:4px solid #1d1d3a;border-radius:16px;box-shadow:5px 5px 0 #1d1d3a;font-weight:800;font-size:1.15rem;text-align:center;line-height:1.35}
+.pc-aviso-semana{font-size:1.6rem;margin:0 auto 18px;max-width:1100px}
+.es-av-in{font:inherit;padding:3px 8px;border:2px solid #94a3b8;border-radius:8px}
+.es-av-txt{flex:1;min-width:280px}
