@@ -2,11 +2,11 @@
 Prof. Welington · @Welington Laignier
 
 ## 📘 Como usar esta aula especial
-Esta é uma **aula especial** no formato **🧭 Aula Expedição**: uma visita ao **🏛️ Museu da Inteligência Artificial**, junto com o robô **Cronobô**. Um raio derrubou a linha do tempo do museu, e no meio das placas verdadeiras apareceram **placas falsas**, os **mitos**. O museu tem **9 salas**, uma para cada época. Primeiro a turma assiste ao vídeo e faz a leitura guiada. Depois, você visita as salas sozinho: em cada uma, lê a plaquinha, faz um desafio e ganha a figurinha de quem ajudou a inventar a IA.
+Esta é uma **aula especial** no formato **🧭 Aula Expedição**: uma visita ao **🏛️ Museu da Inteligência Artificial**, junto com o robô **Cronobô**. Um raio derrubou a linha do tempo do museu, e no meio das placas verdadeiras apareceram **placas falsas**, os **mitos**. O museu tem **9 salas**, uma para cada época. Primeiro a turma assiste ao vídeo e faz a leitura guiada. Depois, você visita as salas sozinho: em cada uma, lê a plaquinha, cumpre a missão da sala e ganha a figurinha de quem ajudou a inventar a IA.
 | Parte | O que você vai fazer |
 | 🎬📖 Juntos | Vídeo e leitura guiada com a turma |
 | 🎣 Antes | Responder: quem inventou a IA? |
-| 🏛️ As 9 salas | Plaquinha, desafio e figurinha em cada uma |
+| 🏛️ As 9 salas | Plaquinha, missão da sala e figurinha em cada uma |
 | 🤖 Simulador | Conferir a resposta de um assistente de IA numa fonte confiável |
 | 🎣 Depois | Responder de novo e descobrir quem é o Cronobô |
 | 🏆 Grande final do museu | 9 perguntas, uma de cada sala |
