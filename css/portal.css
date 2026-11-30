@@ -3632,3 +3632,13 @@ button.jogos5-cta{width:100%;font:inherit;cursor:pointer;text-align:left;margin-
 .rl-duelo .du-palco.prof .du-faixa{bottom:6px;font-size:1.5rem;padding:8px 22px}
 .rl-cobre.rl-duelo{z-index:10090;align-items:flex-start;padding-top:8px}.rl-duelo .rl-caixa{max-height:98vh}
 .rl-duelo .du-palco.prof .du-tit p{font-size:1rem}.rl-duelo .du-palco.prof .du-ringue{margin-top:8px}
+
+/* 📝 Aula avaliativa (30/11/2026): 🧭 Como avaliar este bimestre? (painel, aba 📝 Prova) e o boletim */
+.pp-avaliar { border: 2px solid #7a3ff2; background: #f7f2ff; border-radius: var(--raio); padding: 12px 16px; margin: 10px 0 14px; }
+.pp-avaliar h3 { margin: 0 0 6px; }
+.pp-av-lembra { background: var(--aviso-bg); border-left: 4px solid #f2a900; padding: 6px 10px; border-radius: 8px; }
+.pp-av-todas, .pp-av-gav { background: #fff; border: 1px solid var(--linha); border-radius: 10px; padding: 6px 12px; margin: 8px 0; }
+.pp-av-todas summary, .pp-av-gav summary { cursor: pointer; padding: 4px 0; }
+.pp-av-gav summary small { color: var(--suave); margin-left: 6px; }
+.pp-av-tab { border-collapse: collapse; } .pp-av-tab td { padding: 4px 12px 4px 0; border-bottom: 1px solid var(--linha); }
+.bol-av { width: 100%; border-collapse: collapse; margin: 8px 0; } .bol-av td { padding: 5px 6px; border-bottom: 1px solid var(--linha); } .bol-av td:last-child { text-align: right; }

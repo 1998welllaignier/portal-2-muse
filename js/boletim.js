@@ -71,8 +71,17 @@
         const ok = pv.final >= 5, sitT = pv.sit && pv.sit.t ? pv.sit.t : ok ? "Aprovado" : "Abaixo da média";
         finalHtml = `<div class="painel bol-final ${ok ? "ok" : "bad"}"><p class="bol-grande">${fmt(pv.final)} <small>de 10</small></p>
           <div><b>Nota final do ${esc(bimNome)}</b><br><span class="bol-sit">${ok ? "✅" : "⚠️"} ${esc(sitT)} <small>(a média é 5,0)</small></span>
-          <p class="ajuda">Nota final = 📘 Apostila + 📝 Prova${pv.recUsada ? " · valeu a nota da 📝 recuperação, que foi maior" : ""}</p></div></div>`;
-        provaHtml = `<div class="painel bol-parte"><h2>📝 Prova</h2><p class="bol-n">${fmt(pv.B)} <small>de 5,0</small></p><div class="bol-barra"><i style="width:${Math.min(100, (pv.B || 0) / 5 * 100)}%"></i></div>
+          <p class="ajuda">${pv.tarefas ? "Nota final = 📘 Apostila × 2 (neste bimestre não teve prova)" : `Nota final = 📘 Apostila + ${pv.av ? "📝 Aula avaliativa" : "📝 Prova"}`}${pv.recUsada ? " · valeu a nota da 📝 recuperação, que foi maior" : ""}</p></div></div>`;
+        // 📝 AULA AVALIATIVA (30/11/2026): no lugar da prova, com a explicação de como a nota foi calculada
+        const fmt1 = n => (Math.round(n * 10) / 10).toFixed(1).replace(".", ",");
+        if (pv.tarefas) provaHtml = `<div class="painel bol-parte"><h2>📘 Só tarefas</h2><p>Neste bimestre não teve prova: a nota é a da 📘 Apostila, dobrada.</p>${pv.r != null ? `<p>📝 Recuperação: <b>${fmt(pv.r)}</b> de 10${pv.recUsada ? " (valeu esta nota)" : ""}</p>` : ""}</div>`;
+        else if (pv.av) provaHtml = `<div class="painel bol-parte"><h2>📝 Aula avaliativa <small>(no lugar da prova)</small></h2><p class="ajuda">${esc(pv.av.titulo || "")}${pv.av.dia ? ` · ${esc(dataBR(pv.av.dia))}` : ""}${pv.av.casa ? " · feita em casa" : ""}</p>
+          <p class="bol-n">${fmt(pv.B)} <small>de 5,0</small></p><div class="bol-barra"><i style="width:${Math.min(100, (pv.B || 0) / 5 * 100)}%"></i></div>
+          <table class="bol-av">${(pv.av.partes || []).map(x => `<tr><td>${esc(x.rot)} (${x.pct}%)</td><td><b>${fmt1(x.val)}</b> de ${fmt1(x.max)}</td></tr>`).join("")}<tr><td><b>Nota de 0 a 10</b></td><td><b>${fmt1(pv.av.n10)}</b></td></tr><tr><td>Acertou de primeira</td><td>${pv.av.primeira} de ${pv.av.total}</td></tr></table>
+          <p class="ajuda">💡 Como foi calculada: cada atividade certa de primeira vale 100%; cada tentativa errada antes de acertar tira um pouco (até ficar em 25%); atividade não feita vale 0. No boletim vale a metade da nota de 0 a 10.</p>
+          ${pv.r != null ? `<p>📝 Recuperação: <b>${fmt(pv.r)}</b> de 10${pv.recUsada ? " (valeu esta nota)" : ""}</p>` : ""}
+          ${(pv.faltaProva || []).length ? `<p class="bol-falta">Falta: ${esc(pv.faltaProva.join(" · "))}.</p>` : ""}</div>`;
+        else provaHtml = `<div class="painel bol-parte"><h2>📝 Prova</h2><p class="bol-n">${fmt(pv.B)} <small>de 5,0</small></p><div class="bol-barra"><i style="width:${Math.min(100, (pv.B || 0) / 5 * 100)}%"></i></div>
           ${pv.acertos != null ? `<p>Você acertou <b>${pv.acertos} de ${pv.nq || 10}</b> questões.</p>` : pv.provaManual ? `<p>Prova feita em papel.</p>` : ""}
           ${pv.r != null ? `<p>📝 Recuperação: <b>${fmt(pv.r)}</b> de 10${pv.recUsada ? " (valeu esta nota)" : ""}</p>` : ""}
           ${(pv.faltaProva || []).length ? `<p class="bol-falta">Falta: ${esc(pv.faltaProva.join(" · "))}.</p>` : ""}</div>`;

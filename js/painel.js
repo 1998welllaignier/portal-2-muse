@@ -329,7 +329,11 @@
       "<b>Próximas aulas se ajustam sozinhas</b>: mostram a próxima missão que ainda falta dar (se a turma repetiu a M1, a próxima vira M2). Se faltar aula para todas, aparece ⚠️ Não cabe no calendário.",
       "<b>A missão de cada aula</b> vem, nesta ordem: 📌 a Missão de hoje escolhida no painel; ⚡ a missão que a maioria dos alunos abriu no portal naquele dia; 📅 o cronograma (só quando não há outra informação).",
       "Toque no cartão para abrir a ✅ Chamada daquele dia (a lista de quem veio fica lá). A 📝 Prova usa este mesmo histórico para marcar as missões já dadas."]],
-    prova: ["A prova do bimestre, feita no portal.", [
+    prova: ["A avaliação do bimestre: a prova feita no portal ou a 📝 aula avaliativa.", [
+      "<b>🧭 Como avaliar este bimestre?</b> (no topo desta aba, por turma): 📝 Prova · 📝 Aula avaliativa · 📘 Só tarefas · ⭐ Decidir depois (vale a prova). Dá para mudar até a hora da aula e aplicar a mesma escolha à série toda. Faltando 7 dias ou menos para a avaliação e ainda em “Decidir depois”, aparece um lembrete.",
+      "<b>📝 Aula avaliativa</b>: no dia da avaliação, o ▶️ Iniciar aula já vem com a caixinha “📝 Esta aula é a AVALIAÇÃO do bimestre” marcada (dá para marcar em qualquer aula). O aluno vê um aviso no início, uma faixa roxa fixa, um lembrete 15 min antes do fim e “Avaliação entregue” quando termina o Básico. A nota (0 a 10) vem das atividades com correção automática do 🟢 Básico (certa de primeira = 100%; cada erro tira um pouco, até 25%; não feita = 0); com 🏆 Grande final, ele vale o peso escolhido (⭐ 50%). No boletim vale a metade (até 5,0), no lugar da prova. Ler em voz alta, roleta, votos e rapidez não contam. 📽️ Abrir a tela da aula avaliativa no projetor: horário do fim, tempo restante e quantos terminaram (sem nomes).",
+      "<b>📝 Regras da aula avaliativa</b> (gaveta): peso do 🏆 Grande final, mostrar a nota no fim da aula (⭐ não: sai no 📒 Boletim à meia-noite), os 4 avisos e quem faltou (⭐ faz a prova do portal na 2ª chamada, ou 🏠 refaz a mesma aula em casa).",
+      "<b>⚔️ Revanche</b>: na 1ª aula depois da prova, ao ▶️ Iniciar, o painel pergunta sozinho se quer começar pela Revanche (uma vez por bimestre).",
       "<b>Antes de ligar</b>: confira as missões marcadas. O painel já marca as missões <b>dadas de verdade</b> (com a data de cada aula, mesmo fora da ordem) e deixa desmarcadas as que ainda não foram dadas. Você pode desmarcar ou marcar à vontade.",
       "<b>📽️ Modo prova</b>: em 📝 Prova › 📽️ Abrir a tela da prova no projetor (horário final, cronômetro, relógio, quantos entregaram, sem nomes; música ☕ lo-fi automática, que dá para trocar no 🎵). Escolha 🏠 Vai para casa ou 🎮 Pode ficar (dá para trocar a qualquer hora), ⏱️ +5 minutos para a turma, avisos de 10 e 5 min e se mostra a nota ao terminar (padrão: não; vai para o Boletim). No 📡 Ao vivo: andamento de cada aluno, com ⏱️ +5 min e ⏸️ Pausar só para ele.",
       "<b>📆 Mudar o dia da prova</b>: em 📝 Prova, abra 📆 Mudar o dia da prova, escolha o novo dia (tem de ser dia de aula da turma) e salve. Marque “todas as outras turmas” para mudar a prova de todo mundo para a mesma semana, cada turma no seu dia. ↩️ Voltar ao calendário da rede desfaz. Aulas, Revisão e Panorama se ajustam sozinhos.",
@@ -747,9 +751,10 @@
         A: b.A, basC: b.basC, bas: Math.min(b.bas, b.nAulas || b.bas), nAulas: b.nAulas, bonus: b.bonus, ext: b.ext,
         faltaApostila: b.falta.filter(f => /^Básico/.test(f)), provaEm: pi ? pi.dia : lpData, liberaEm: undefined };
       delete ap.liberaEm;
-      const pv = (b.B != null || b.r != null) ? { alunoId: a.id, turma: t.id, pid, B: b.B, provaManual: b.provaManual, acertos: pi && !b.provaManual ? pi.acertos : null, nq: pi ? pi.nq : 10,
+      const pv = (b.B != null || b.r != null || b.tarefas) ? { alunoId: a.id, turma: t.id, pid, B: b.B, provaManual: b.provaManual, acertos: pi && !b.provaManual && !b.avUsada ? pi.acertos : null, nq: pi ? pi.nq : 10,
+        av: b.av ? { n10: b.av.n10, partes: b.av.partes, primeira: b.av.primeira, total: b.av.total, dia: b.av.dia, titulo: b.av.titulo, casa: !!b.av.casa } : null, tarefas: !!b.tarefas,
         aid: pi ? pi.aid : null, r: b.r, recUsada: b.recUsada, nota: b.nota, final: b.final, sit: b.sit, faltaProva: b.falta.filter(f => !/^Básico/.test(f)),
-        liberaMs: diaSeguinte(pi && pi.dia ? pi.dia : lpData && lpData <= N.hoje() ? lpData : N.hoje()) } : null;
+        liberaMs: diaSeguinte(b.av && b.av.dia ? b.av.dia : pi && pi.dia ? pi.dia : lpData && lpData <= N.hoje() ? lpData : N.hoje()) } : null;
       const chave = "pp-bol:" + a.id + "_" + pid, assin = JSON.stringify([ap, pv]);
       let antes = ""; try { antes = localStorage.getItem(chave) || ""; } catch (e) {}
       if (antes === assin) continue;
@@ -775,6 +780,14 @@
     const box = mountFn(`<section class="tela-praca-proj"></section>`) || document.querySelector(".tela-praca-proj");
     const parar = P.praca ? P.praca.projetor(box, t.id, nomeTurma(t.id)) : () => {};
     addEventListener("hashchange", function sai() { removeEventListener("hashchange", sai); document.body.classList.remove("modo-placar", "modo-pracatela"); parar(); });
+  }
+  /* 📝 AULA AVALIATIVA NO PROJETOR (30/11/2026): termina às, tempo restante, agora são e quantos já terminaram (só números) */
+  function telaAvalProjetor(tid) {
+    const turmas = turmasDeAula(), t = turmas.find(x => x.id === tid) || turmas.find(x => x.id === escolherTurma(null, turmas));
+    document.body.classList.add("modo-placar", "modo-avaltela");
+    const box = mountFn(`<section class="tela-aval-proj"></section>`) || document.querySelector(".tela-aval-proj");
+    const parar = P.avaliativa ? P.avaliativa.projetor(box, t.id, nomeTurma(t.id), cat().professor) : () => {};
+    addEventListener("hashchange", function sai() { removeEventListener("hashchange", sai); document.body.classList.remove("modo-placar", "modo-avaltela"); parar(); });
   }
   async function telaProvaProjetor(u, tid) {
     const turmas = turmasDeAula(), t = turmas.find(x => x.id === tid) || turmas.find(x => x.id === escolherTurma(null, turmas));
@@ -1136,6 +1149,7 @@
         <div class="pp-ini-dupla" id="ini-dupla" hidden></div>
         <p><label class="pp-auto"><input type="checkbox" id="ini-espera" checked> 🚦 Sala de espera: as tarefas só abrem quando você der a 🏁 largada (quem chega cedo joga o aquecimento, monta o avatar e ganha pontos)</label></p>
         <p><label class="pp-auto"><input type="checkbox" id="ini-tela"> 🖥️ Exigir tela cheia dos alunos (fora da tela cheia, a apostila trava)</label></p>
+        <div class="pp-ini-av" id="ini-av"></div>
         <p class="ajuda">Antes de você iniciar, os alunos já podem entrar e ler os textos, mas as tarefas ficam fechadas.</p>
         <p class="erro" id="ini-e" hidden></p>
         <div class="row-btns"><button type="button" class="btn btn-grande" id="ini-ok">▶️ Iniciar a aula</button><button class="btn btn-sec" value="x">Cancelar</button></div>`;
@@ -1153,7 +1167,19 @@
         const casa = ctx.alunos.filter(a => a.emCasa);
         const cx = c.querySelector("#ini-casa");
         await montarDupla(t).catch(e => console.warn("aula dupla", e));
+        await montarAv(t).catch(e => console.warn("aula avaliativa", e));
         if (casa.length) { cx.innerHTML = `🏠 Esta turma tem <strong>${casa.length} aluno${casa.length > 1 ? "s" : ""} que estuda${casa.length > 1 ? "m" : ""} em casa</strong>: ${casa.map(a => esc(a.nome)).join(", ")}. Para ${casa.length > 1 ? "eles" : "ele"} as tarefas ficam sempre abertas.`; cx.hidden = false; }
+      };
+      /* 📝 AULA AVALIATIVA (30/11/2026): a caixinha "esta aula é a avaliação do bimestre". Já vem marcada quando a turma está
+         em "📝 Aula avaliativa" (📝 Prova › 🧭 Como avaliar este bimestre?) e hoje é o dia da avaliação dela. */
+      let avCtx = null;
+      const montarAv = async t => {
+        const bx = c.querySelector("#ini-av"); bx.innerHTML = ""; avCtx = null;
+        const T = await db().collection(DIARIO).doc(t.id).get().then(x => x.exists ? x.data() : {}).catch(() => ({}));
+        const modo = modoAvaliar(T), dia = diaAvaliacao(t, T), hj = N.hoje(), marcado = modo === "aula" && dia === hj;
+        avCtx = { T, modo, dia };
+        bx.innerHTML = `<p><label class="pp-auto"><input type="checkbox" id="ini-av-ck" ${marcado ? "checked" : ""}> 📝 <b>Esta aula é a AVALIAÇÃO do bimestre</b></label></p>
+          <p class="ajuda">${marcado ? `Já veio marcada porque esta turma está em <b>“📝 Aula avaliativa”</b> e hoje é o dia da avaliação dela. ` : modo === "aula" ? `Esta turma está em <b>“📝 Aula avaliativa”</b>${dia ? `; o dia da avaliação dela é ${esc(dataBR(dia))}` : ""}. ` : `Marque só se esta aula valer a nota do bimestre, no lugar da prova (escolha de cada turma em 📝 Prova › 🧭 Como avaliar este bimestre?). `}A pontuação das atividades com correção automática do 🟢 Básico vira a nota de 0 a 10 (vale até 5,0 no boletim). Precisa de uma 📌 missão escolhida.</p>`;
       };
       // 👥 AULA DUPLA (17/11/2026): turmas com aula no mesmo dia e horário podem ser iniciadas juntas
       //    (cada uma com a sua missão e o seu diário) ou separadas. Desliga em Configurações › "Nunca juntar turmas".
@@ -1210,7 +1236,10 @@
           const v = esp ? "ae" : selM.value, tela = !!c.querySelector("#ini-tela").checked, espera = !!c.querySelector("#ini-espera").checked;
           const juntas = dupla && (c.querySelector('input[name="ini-dp"]:checked') || {}).value === "juntas" ? dupla.livres : [];
           const grupo = [t.id, ...juntas.map(x => x.id)];
+          const avCk = c.querySelector("#ini-av-ck"), ehAv = !!(avCk && avCk.checked);
+          if (ehAv && !v) throw new Error("para a aula avaliativa, escolha a 📌 missão de hoje (a nota vem das atividades dela)");
           await gravarInicio(t, ap, C, ctx.alunos, v, esp, trav.checked, tela, grupo.length > 1 ? grupo : [], espera);
+          await gravarAvaliativa(t, ehAv ? { aid: esp || ap.base || ap.id, mid: v, titulo: esp ? "⭐ Aula especial" : rotMis(C, v) } : null);
           for (const x of juntas) {
             const cx = dupla.ctx[x.id]; if (!cx) continue;
             const vx = (c.querySelector(`[data-dpm="${x.id}"]`) || {}).value || "";
@@ -1220,6 +1249,7 @@
           const outras = juntas.length ? " + " + juntas.map(x => nomeTurma(x.id)).join(" + ") : "";
           dlg.close(); toast("▶️ Aula iniciada: " + nomeTurma(t.id) + outras + (v ? " · " + (esp ? "⭐ Aula especial" : rotMis(C, v)) + (trav.checked ? " 🔒" : "") : " · os alunos escolhem a missão") + (espera ? " · 🚦 Sala de espera: dê a 🏁 largada quando a turma estiver pronta" : ""));
           location.hash = "#/painel/aula/" + t.id + (v ? "/" + v : "");
+          if (!ehAv) perguntarRevanche(t, avCtx).catch(e => console.warn("revanche", e));
         } catch (err) { const e = c.querySelector("#ini-e"); e.textContent = "Não foi possível iniciar: " + (err.message || err); e.hidden = false; b.disabled = false; b.textContent = "▶️ Iniciar a aula"; }
       };
     };
@@ -1895,7 +1925,8 @@
     const caixasM = `<div class="pp-mis-col"><h4>✅ Já dadas (${jaM.length})</h4>${jaM.map(ck).join("") || `<p class="ajuda">Nenhuma missão dada ainda.</p>`}</div>
       <div class="pp-mis-col nao"><h4>⏳ Ainda não dadas (${naoM.length})</h4>${naoM.map(ck).join("") || `<p class="ajuda">Todas já foram dadas. 🎉</p>`}</div>`;
     const corpo = el.querySelector("#corpo");
-    corpo.innerHTML = `<div class="painel"><h2>📝 Prova do bimestre · ${esc(nomeTurma(t.id))}</h2>
+    const avHtml = await caixaComoAvaliar(t).catch(e => { console.warn("como avaliar", e); return ""; });
+    corpo.innerHTML = `<div class="painel"><h2>📝 Prova do bimestre · ${esc(nomeTurma(t.id))}</h2>${avHtml}
         <p>Situação: <span class="pp-prova-st ${ligada ? "on" : "off"}">${ligada ? `🟢 Dia de prova LIGADO · termina às ${cfg.ate ? hm(cfg.ate) : "fim do dia"}` : tempoAcabou ? "⏰ Tempo da prova acabou" : "⚪ Desligado"}</span></p>
         ${t.aula ? `<p class="ajuda">Aula da turma: ${["", "segunda", "terça", "quarta", "quinta", "sexta"][t.aula.dia]}, das ${t.aula.ini} às ${hm(new Date("2000-01-01T" + t.aula.ini + ":00").getTime() + (cat().duracaoAula || 75) * 60000)}.</p>` : ""}
         ${hist.prova ? `<p class="pp-dia-prova">📆 <strong>Dia da prova desta turma</strong> (${hist.provaEscolhida ? "escolhido por você" : "semana de Avaliação Bimestral do calendário da rede"}): <strong>${esc(semana(hist.prova))}, ${esc(dataBR(hist.prova))}</strong>${hist.linhas.some(l => l.trabalho) ? " · nenhuma missão dada: vira 📝 Trabalho avaliativo em aula" : ""}</p>` : ""}
@@ -1938,6 +1969,7 @@
         <p class="ajuda">A prova tem até 10 questões, só das missões marcadas, e vale até 5,0 (nota proporcional aos acertos). 🧩 <strong>3 alternativas</strong>: para o aluno cujo PEI pede, a prova mostra só 3 opções em cada questão. Na nota final vale a maior entre a prova e a recuperação. A recuperação abre só para quem você liberar, quando o Dia de prova estiver ligado.</p>
         <p class="ajuda">📝 <strong>Atividade de recuperação</strong>: é uma missão do portal, só com as missões marcadas acima, sem dica nem resolução. Abre a qualquer hora (na aula ou em casa) só para quem você liberar. Vale de 0 a 10 (certa de primeira = ponto inteiro; cada erro tira um pouco) e a nota entra sozinha no 🧮 Boletim, no lugar da recuperação, quando for maior que a nota do aluno. Se você digitar outra nota no Boletim, vale a sua.</p></div>`;
     const recarregar = () => telaProvaPainel(u, t.id);
+    ligarComoAvaliar(corpo, t, recarregar);
     const on = corpo.querySelector("#pv-on"), off = corpo.querySelector("#pv-off");
     if (on) on.onclick = async () => {
       const v = (corpo.querySelector("#pv-ate").value || hm(fimPadrao)).split(":").map(Number);
@@ -2061,6 +2093,82 @@
   /* 📆 Dia da prova escolhido pelo professor (28/11/2026): prof/diario/turmas/<turma>.provaDiaPor[bimestre] = "AAAA-MM-DD"
      (vazio = segue o calendário da rede). Muda em 📝 Prova › 📆 Mudar o dia da prova. */
   const provaDiaDe = T => { const v = ((T || {}).provaDiaPor || {})[P.periodoAtual()]; return /^\d{4}-\d\d-\d\d$/.test(v || "") ? v : ""; };
+  /* 🧭 Como avaliar este bimestre? (30/11/2026): prof/diario/turmas/<turma>.avaliarPor[bimestre] = "prova" | "aula" | "tarefas";
+     vazio = ⭐ Decidir depois (vale a prova). diaAvaliacao = o dia da prova/avaliação da turma (escolhido ou o da rede). */
+  const modoAvaliar = T => { const v = ((T || {}).avaliarPor || {})[P.periodoAtual()]; return ["prova", "aula", "tarefas"].includes(v) ? v : ""; };
+  const diaAvaliacao = (t, T) => (cronComRede(t, [], provaDiaDe(T)).find(c => c.prova) || {}).data || "";
+  /* 📝 grava (ou apaga) a aula avaliativa de hoje: config/hoje_<turma>.avaliativa (o aluno lê) e o registro da aula no Diário */
+  async function gravarAvaliativa(t, x) {
+    const hoje = N.hoje(); let av = null;
+    if (x) {
+      const g = await config().catch(() => ({})), R = P.avaliativa ? P.avaliativa.regras(g) : {};
+      const dur = (cat().duracaoAula || 75) * 60000, agora = Date.now(), d = new Date(); let fimMs = agora + dur;
+      if (t.aula && t.aula.ini && d.getDay() === t.aula.dia) { const [H, M] = t.aula.ini.split(":").map(Number), ini = new Date(d); ini.setHours(H, M, 0, 0);
+        if (agora > ini.getTime() - 30 * 60000 && agora < ini.getTime() + dur) fimMs = ini.getTime() + dur; }
+      av = { dia: hoje, aid: x.aid, mid: x.mid, titulo: x.titulo || "", pid: P.periodoAtual(), fimMs, pesoFinal: R.pesoFinal,
+        regras: { mostrarNota: !!R.mostrarNota, avisoIni: R.avisoIni !== false, faixa: R.faixa !== false, aviso15: R.aviso15 !== false, avisoFim: R.avisoFim !== false }, em: agora };
+    }
+    await db().collection("config").doc("hoje_" + t.id).set({ avaliativa: av }, { merge: true });
+    await db().collection(DIARIO + "/" + t.id + "/aulas").doc(hoje).set({ data: hoje, avaliativa: av }, { merge: true }).catch(e => console.warn("diário: aula avaliativa", e));
+  }
+  /* 🧭 COMO AVALIAR ESTE BIMESTRE? (30/11/2026): por turma, na aba 📝 Prova. + gaveta 📝 Regras da aula avaliativa
+     (config/geral.avaliativa; ⭐ = padrão) e o botão da tela do projetor. */
+  const MODOS_AV = [["prova", "📝 Prova"], ["aula", "📝 Aula avaliativa"], ["tarefas", "📘 Só tarefas"], ["", "⭐ Decidir depois"]];
+  const rotModoAv = m => (MODOS_AV.find(x => x[0] === m) || MODOS_AV[3])[1];
+  async function caixaComoAvaliar(t) {
+    const [T, g] = await Promise.all([db().collection(DIARIO).doc(t.id).get().then(x => x.exists ? x.data() : {}), config()]);
+    const modo = modoAvaliar(T), dia = diaAvaliacao(t, T), hoje = N.hoje(), R = P.avaliativa ? P.avaliativa.regras(g) : {};
+    const bim = ((cat().periodos || []).find(x => x.id === P.periodoAtual()) || { nome: "bimestre" }).nome;
+    const diaTxt = dia ? `${semana(dia)}, ${dataBR(dia)}` : "o dia da avaliação";
+    const falt = R.faltou === "casa" ? "refaz a mesma aula em casa (🏠🔓 reposição), valendo nota" : "faz a 📝 prova do portal na 2ª chamada";
+    const expl = { "": `⭐ <b>Decidir depois:</b> por enquanto vale a 📝 prova (que já está pronta). Dá para mudar até a hora da aula.`,
+      prova: `A turma faz a 📝 <b>prova do portal</b> em ${esc(diaTxt)}.`,
+      aula: `Em ${esc(diaTxt)}, a aula vira a <b>avaliação</b>: no ▶️ Iniciar aula, a caixinha “📝 Esta aula é a AVALIAÇÃO do bimestre” já vem marcada. A nota (0 a 10) vem das atividades com correção automática do 🟢 Básico da missão do dia e vale até 5,0 no boletim, no lugar da prova. Quem faltar ${falt}.`,
+      tarefas: `<b>Sem prova:</b> a nota do bimestre é só a da 📘 Apostila, dobrada (Básico até 4,0 + bônus até 1,0, vezes 2 = até 10).` }[modo];
+    const dd = dia ? Math.round((new Date(dia + "T12:00:00") - new Date(hoje + "T12:00:00")) / 864e5) : null;
+    const lembra = !modo && dd != null && dd >= 0 && dd <= 7 ? `<p class="pp-av-lembra">⏰ <b>${dd === 0 ? "A avaliação desta turma é HOJE" : dd === 1 ? "A avaliação desta turma é AMANHÃ" : `Faltam ${dd} dias para a avaliação desta turma`}</b> (${esc(dataBR(dia))}) e ainda está em “Decidir depois”: se nada mudar, vale a prova.</p>` : "";
+    const sel = (k, v, r) => `<button type="button" class="btn btn-peq ${v ? "btn-ok" : "btn-sec"}" data-avr="${k}">${v ? "✔ " : ""}${r}</button>`;
+    return `<div class="pp-avaliar"><h3>🧭 Como avaliar este bimestre? <small>(${esc(bim)} · ${esc(nomeTurma(t.id))})</small></h3>
+      <p class="pp-av-ops">${MODOS_AV.map(([k, r]) => `<button type="button" class="btn btn-peq ${modo === k ? "btn-ok" : "btn-sec"}" data-avm="${k}">${modo === k ? "✔ " : ""}${r}</button>`).join(" ")}</p>
+      <p class="ajuda">${expl}</p>${lembra}
+      <p class="row-btns"><button type="button" class="btn btn-sec btn-peq" id="av-serie">✔ Aplicar “${esc(rotModoAv(modo))}” a todas as turmas do ${esc(t.serie.nome || t.serie.id + "º ano")}</button>${modo === "aula" ? `<button type="button" class="btn btn-peq" id="av-proj">📽️ Abrir a tela da aula avaliativa no projetor</button>` : ""}</p>
+      <details class="pp-av-todas" id="av-todas-d"><summary>🗂️ Ver a escolha de todas as turmas</summary><div id="av-todas">Carregando…</div></details>
+      <details class="pp-av-gav"><summary>📝 <b>Regras da aula avaliativa</b> <small>${R.pesoFinal}% Grande final · nota ${R.mostrarNota ? "na hora" : "só no boletim"} · quem faltou: ${R.faltou === "casa" ? "em casa" : "prova"}</small></summary>
+        <p><b>Peso do 🏆 Grande final</b> (só nas apostilas que têm um, como a aula de IA): <button type="button" class="btn btn-sec btn-peq" data-avp="-10">➖</button> <b>${R.pesoFinal}%</b> <button type="button" class="btn btn-sec btn-peq" data-avp="10">➕</button> <small>(as outras atividades valem ${100 - R.pesoFinal}%; ⭐ 50%)</small></p>
+        <p><b>Mostrar a nota no fim da aula:</b> ${sel("mostrarNota:0", !R.mostrarNota, "⭐ Não (boletim à meia-noite)")} ${sel("mostrarNota:1", R.mostrarNota, "Sim, na hora")}</p>
+        <p><b>Avisos para o aluno:</b> ${sel("avisoIni", R.avisoIni, "👋 no início")} ${sel("faixa", R.faixa, "🟪 faixa fixa")} ${sel("aviso15", R.aviso15, "⏳ 15 min antes do fim")} ${sel("avisoFim", R.avisoFim, "⏰ no fim")} <small>(⭐ todos ligados; toque para ligar/desligar)</small></p>
+        <p><b>Quem faltou à aula avaliativa:</b> ${sel("faltou:prova", R.faltou !== "casa", "⭐ faz a prova do portal (2ª chamada)")} ${sel("faltou:casa", R.faltou === "casa", "🏠 refaz a mesma aula em casa")}</p>
+        <p class="ajuda">Valem para a próxima aula avaliativa que você iniciar (a que já começou continua com as regras do início). Não contam para a nota: ler em voz alta, roleta, votos e rapidez.</p>
+      </details></div>`;
+  }
+  function ligarComoAvaliar(corpo, t, recarregar) {
+    const bx = corpo.querySelector(".pp-avaliar"); if (!bx) return;
+    const pid = P.periodoAtual(), gravar = (tid, m) => db().collection(DIARIO).doc(tid).set({ avaliarPor: { [pid]: m || null } }, { merge: true });
+    bx.querySelectorAll("[data-avm]").forEach(b => b.onclick = async () => { b.disabled = true; await gravar(t.id, b.dataset.avm); toast("🧭 " + nomeTurma(t.id) + ": " + rotModoAv(b.dataset.avm)); recarregar(); });
+    const sr = bx.querySelector("#av-serie"); if (sr) sr.onclick = async () => {
+      const T = await db().collection(DIARIO).doc(t.id).get().then(x => x.exists ? x.data() : {}), m = modoAvaliar(T), outras = turmasDeAula().filter(x => x.serie.id === t.serie.id && x.id !== t.id);
+      if (!await P.confirmar(`Aplicar “${rotModoAv(m)}” também a ${outras.map(x => nomeTurma(x.id)).join(", ")}?`)) return;
+      for (const x of outras) await gravar(x.id, m); toast("🧭 Pronto: " + rotModoAv(m) + " em todo o " + (t.serie.nome || t.serie.id + "º ano")); recarregar(); };
+    const pj = bx.querySelector("#av-proj"); if (pj) pj.onclick = () => window.open("#/painel/avaltela/" + t.id, "avaltela-" + t.id, "popup,width=1280,height=720");
+    const td = bx.querySelector("#av-todas-d"); if (td) td.addEventListener("toggle", async () => { if (!td.open) return; const alvo = bx.querySelector("#av-todas");
+      const ts = turmasDeAula(), Ts = await Promise.all(ts.map(x => db().collection(DIARIO).doc(x.id).get().then(d => d.exists ? d.data() : {}).catch(() => ({}))));
+      alvo.innerHTML = `<table class="pp-av-tab"><tbody>${ts.map((x, i) => { const d = diaAvaliacao(x, Ts[i]); return `<tr><td><b>${esc(nomeTurma(x.id))}</b></td><td>${d ? esc(semana(d) + ", " + dataBR(d)) : "–"}</td><td>${esc(rotModoAv(modoAvaliar(Ts[i])))}</td></tr>`; }).join("")}</tbody></table><p class="ajuda">Para mudar outra turma, troque a turma no topo desta aba.</p>`; });
+    const salvarR = async patch => { await db().collection("config").doc("geral").set({ avaliativa: patch }, { merge: true }); recarregar(); };
+    bx.querySelectorAll("[data-avp]").forEach(b => b.onclick = async () => { const g = await config(), R = P.avaliativa.regras(g); await salvarR({ pesoFinal: Math.max(0, Math.min(100, R.pesoFinal + +b.dataset.avp)) }); });
+    bx.querySelectorAll("[data-avr]").forEach(b => b.onclick = async () => { const [k, v] = b.dataset.avr.split(":"), g = await config(), R = P.avaliativa.regras(g);
+      await salvarR({ [k]: k === "faltou" ? v : v != null ? v === "1" : !R[k] }); });
+  }
+  /* ⚔️ Revanche (30/11/2026): na 1ª aula depois da prova, o painel pergunta sozinho se quer começar pela Revanche (uma vez por bimestre) */
+  async function perguntarRevanche(t, avCtx) {
+    const pid = P.periodoAtual(), hoje = N.hoje(), T = (avCtx && avCtx.T) || {}, dia = (avCtx && avCtx.dia) || diaAvaliacao(t, T);
+    if (!dia || dia >= hoje || ((T.revanchePerguntada || {})[pid])) return;
+    const pv = await db().collection("provas").where("turma", "==", t.id).get().catch(() => ({ docs: [] }));
+    if (!pv.docs.some(x => P.aidDoPeriodo(x.data().aid))) return;   // a turma não fez a prova do portal neste bimestre
+    await db().collection(DIARIO).doc(t.id).set({ revanchePerguntada: { [pid]: hoje } }, { merge: true });
+    await new Promise(r => setTimeout(r, 900));
+    const sim = await P.confirmar(`⚔️ Quer ativar a Revanche? É a 1ª aula do ${nomeTurma(t.id)} depois da prova (${dataBR(dia)}). A Revanche passa no projetor as questões que a turma mais errou, para cada um responder de novo (15 a 20 min), e depois segue a aula do dia.`, "⚔️ Sim, começar pela Revanche", "Não, só a aula do dia");
+    if (sim) P.aviso("⚔️ Combinado! Na 🎤 Aula ao vivo, na sala de espera, toque em “⚔️ Começar a Revanche da Prova”. (Esta pergunta aparece só nesta aula; depois, o botão continua lá sempre que a turma já tiver feito a prova.)");
+  }
   function cronComRede(t, cron, diaEscolhido) {
     const R = cat().calendarioRede; if (!R || !t.aula) return cron;
     const sem = new Set(R.semAula || []), [pi, pf] = R.provaBimestral;
@@ -2496,6 +2604,31 @@
     const aidsProva = [...new Set(provasBim.map(x => x.data().aid))];
     await Promise.all(aidsProva.map(x => P.prova.carregar(x).catch(() => null)));
     const provaPortal = {}; provasBim.forEach(x => { const d = x.data(); const n = notaProvaDoc(d); provaPortal[d.alunoId] = Math.max(provaPortal[d.alunoId] ?? -1, n); });
+    /* 📝 AULA AVALIATIVA (30/11/2026): a nota (0 a 10) de cada aluno sai do progresso da missão da aula avaliativa
+       (aulas/<dia>.avaliativa), pela conta do js/avaliativa.js; no boletim vale a metade (até 5,0), no lugar da prova.
+       Depois do dia, a nota de quem estava na aula fica guardada (congelada) no registro da aula. Quem faltou: 2ª chamada
+       pela prova do portal (⭐) ou, com "🏠 refaz em casa" nas regras, a mesma missão feita depois. */
+    const modoAv = modoAvaliar(T), avPortal = {}, avInfo = {};
+    if (P.avaliativa) {
+      const RAv = P.avaliativa.regras(await config().catch(() => ({})));
+      for (const [d, a] of Object.entries(aulas)) {
+        const av = a && a.avaliativa; if (!av || !av.aid || !av.mid) continue;
+        const aidsAv = new Set([av.aid, ...cat().apostilas.filter(x => x.base === av.aid).map(x => x.id)]);
+        await Promise.all([...aidsAv].map(x => P.carregarApostila(x).catch(() => null)));
+        const congelado = av.notas || null, novas = {};
+        alunos.forEach(al => {
+          let r = congelado && congelado[al.id];
+          if (!r) {
+            const docs = progTodos.filter(p => p.alunoId === al.id && aidsAv.has(p.aid) && p.mid === av.mid), naAula = docs.filter(p => p.dias && p.dias[d]);
+            const usar = naAula.length ? naAula : RAv.faltou === "casa" ? docs : [];
+            let best = null; usar.forEach(p => { const n = P.avaliativa.notaDoProgresso(p, av.pesoFinal); if (n && (!best || n.n10 > best.n10)) best = n; });
+            if (best) { r = { n10: best.n10, partes: best.partes, primeira: best.primeira, total: best.total, casa: !naAula.length }; if (naAula.length) novas[al.id] = r; }
+          }
+          if (r) { const b5 = Math.round(r.n10 * 5) / 10; if (avPortal[al.id] == null || b5 > avPortal[al.id]) { avPortal[al.id] = b5; avInfo[al.id] = { ...r, dia: d, titulo: av.titulo || "" }; } }
+        });
+        if (d < hoje && Object.keys(novas).length) db().collection(DIARIO + "/" + t.id + "/aulas").doc(d).set({ avaliativa: { notas: { ...(congelado || {}), ...novas } } }, { merge: true }).catch(() => {});
+      }
+    }
     // ⚡ automático do portal
     const ehDiaDeAula = d => P.noPeriodo(d) && (!!aulas[d] || cron.some(c => c.data === d) || (t.aula && new Date(d + "T12:00:00").getDay() === t.aula.dia));
     const AUTO = {}; const ad = d => AUTO[d] = AUTO[d] || { p: {}, c: {}, x: {} };
@@ -2546,16 +2679,19 @@
          (M1, M2, M3, M4 e a 🔁 Revisão, quando a turma teve). Ex.: 5 aulas → 0,8 por visto; 3 aulas → 1,33. */
       const nAulas = diasComChamada().filter(ehAulaMissao).length;
       const basC = Math.round(100 * (nAulas ? Math.min(4, 4 * Math.min(bas, nAulas) / nAulas) : Math.min(4, bas))) / 100, bonus = Math.min(1, ext * 0.25), A = basC + bonus;
-      const man = notas.prova[id], B = man != null && man !== "" ? +man : provaPortal[id] != null ? provaPortal[id] : null;
-      const nota = A + (B || 0); const rv = notas.rec[id], recManual = !(rv == null || rv === ""), r = recManual ? +rv : recPortal[id] != null ? recPortal[id] : null;
+      const man = notas.prova[id], temP = provaPortal[id] != null, temAv = avPortal[id] != null;
+      const B = man != null && man !== "" ? +man : temP || temAv ? Math.max(temP ? provaPortal[id] : -1, temAv ? avPortal[id] : -1) : null;
+      const avUsada = !(man != null && man !== "") && temAv && avPortal[id] >= (temP ? provaPortal[id] : -1), tarefas = modoAv === "tarefas";
+      // 📘 Só tarefas: a Apostila dobrada (até 10)
+      const nota = tarefas ? Math.min(10, Math.round(200 * A) / 100) : A + (B || 0); const rv = notas.rec[id], recManual = !(rv == null || rv === ""), r = recManual ? +rv : recPortal[id] != null ? recPortal[id] : null;
       const final = r != null && r > nota ? r : nota;
       const encs = diasComChamada().filter(ehAulaMissao);
       const deficit = Math.max(0, encs.length - bas), falta = [];
       if (deficit) falta.push(`Básico de ${deficit} aula${deficit > 1 ? "s" : ""}`);
-      if (B == null && cron.some(c => /^Avalia/.test(c.encontro) && c.data <= hoje)) falta.push("fazer a prova (2ª chamada)");
+      if (!tarefas && B == null && cron.some(c => /^Avalia/.test(c.encontro) && c.data <= hoje)) falta.push("fazer a prova (2ª chamada)");
       if (B != null && final < 5 && r == null) falta.push("recuperação");
-      const sit = B == null && r == null ? { c: "wait", t: "Aguardando prova" } : final >= 5 ? { c: "ok", t: "Aprovado" } : r == null ? { c: "bad", t: "Fazer recuperação" } : { c: "bad", t: "Abaixo da média" };
-      return { bas, basC, nAulas, ext, bonus, A, B, provaManual: man != null && man !== "", recManual, nota, r, final, sit, falta, recUsada: r != null && r > nota };
+      const sit = !tarefas && B == null && r == null ? { c: "wait", t: modoAv === "aula" ? "Aguardando a aula avaliativa" : "Aguardando prova" } : final >= 5 ? { c: "ok", t: "Aprovado" } : r == null ? { c: "bad", t: "Fazer recuperação" } : { c: "bad", t: "Abaixo da média" };
+      return { bas, basC, nAulas, ext, bonus, A, B, provaManual: man != null && man !== "", recManual, nota, r, final, sit, falta, recUsada: r != null && r > nota, avUsada, av: avUsada ? avInfo[id] : null, tarefas };
     };
     // 📒 publica o Boletim de cada aluno (só muda o que mudou); a prova só aparece para o aluno a partir de liberaEm
     const provaInfo = {}; provasBim.forEach(x => { const d = x.data(); if (d.tentativa === 1 || !provaInfo[d.alunoId]) provaInfo[d.alunoId] = { acertos: d.acertos, nq: d.nq || 10, dia: d.dia || "", aid: d.aid }; });
@@ -3368,7 +3504,8 @@
       const u = await entrar();
       await config().catch(() => null); // 🗓️ já sabe qual bimestre está em uso antes de abrir qualquer aba
       if (sub === "provatela") return await telaProvaProjetor(u, arg);   // 📽️ tela da prova no projetor: sem avisos nem perguntas por cima
-      if (sub === "pracatela") return telaPracaProjetor(arg);   // 🎲 Praça das Mesas no projetor (29/11/2026)
+      if (sub === "pracatela") return telaPracaProjetor(arg);
+      if (sub === "avaltela") return telaAvalProjetor(arg);   // 📝 tela da aula avaliativa no projetor (30/11/2026)   // 🎲 Praça das Mesas no projetor (29/11/2026)
       if (!ss.get("painel:pendencias")) { ss.set("painel:pendencias", "1"); setTimeout(() => perguntarInicio(u).finally(() => mostrarAvisos().finally(() => perguntarPendentes())), 900); }
       else setTimeout(() => { perguntarInicio(u); mostrarAvisos({ contar: true }).catch(() => {}); }, 900);
       setTimeout(() => ouvirCasa(), 3000);

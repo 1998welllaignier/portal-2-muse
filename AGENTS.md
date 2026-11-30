@@ -91,6 +91,7 @@ Em tudo o que for criado (portal, ícones, nomes de app, vídeos, capas, materia
 | Modo Explorador (telas e painel) | `js/explorador.js` |
 | Visual | `css/portal.css` |
 | Padrão de qualidade dos vídeos (2D com bonequinhos, aprovado em 09/11/2026) | `docs/PADRAO-VIDEOS-2D.md` + modelo em `ferramentas/video2d/` |
+| 📝 Aula avaliativa (qualquer aula vira a avaliação; 🧭 Como avaliar por turma; nota 0–10 → até 5,0 no lugar da prova) | `js/avaliativa.js` (conta da nota, telas do aluno, projetor `#/painel/avaltela/<turma>`) + Iniciar aula, aba 📝 Prova e Diário em `js/painel.js` + `js/boletim.js` · teste `ferramentas/aula-simulada/roteiro-aula-avaliativa.js` |
 | 🎙️ Duelo do Microfone (roleta dupla/tripla com desempate; controles em `config/geral.duelo`) | `js/duelo.js` + roleta do `js/painel.js` · teste `ferramentas/aula-simulada/roteiro-duelo.js` |
 | 🎤 Aula ao vivo (sala de espera → vídeo/leitura guiada → largada; 1 ou 2 telas; um registro só `config/palco_<turma>`) | `js/palco.js` · teste obrigatório na turma simulada `ferramentas/aula-simulada/` (LEIA-ME lá) |
 | 🤖 Jogo Byte: a Aventura (Sala de espera, fases salvas no código do aluno) e tema manual 🎮 Byte 8 bits | `js/jogo-byte.js` · `js/pixel-byte.js` (desenhos) · `js/temas.js` (tema `byte`) · teste `ferramentas/aula-simulada/roteiro-byte.js` |
