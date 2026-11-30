@@ -12,7 +12,7 @@ PORTAL.registrarRoteiro("informatica-9ano-ia", {
   ],
   ae: {
     tempoProprio: true,
-    datas: "📝 Aula avaliativa do 4º bimestre · ter 01/12: 9º C (9h) · qui 03/12: 9º D (9h) · seg 07/12: 9º A (13h30) e 9º B (15h) · BNCC: EF09CO07, EF09CO08, EF09CO10 e Competência geral 5 (cultura digital) · leitura guiada 🟢 curta (3 trechos, ~200 palavras)",
+    datas: "📝 Aula avaliativa do 4º bimestre · ter 01/12: 9º C (9h) · qui 03/12: 9º D (9h) · 9º A e 9º B: sex 04/12 ou seg 07/12 (a definir pelo professor) · BNCC: EF09CO07, EF09CO08, EF09CO10 e Competência geral 5 (cultura digital) · leitura guiada 🟢 curta (3 trechos, ~200 palavras)",
     tempo: [
       { min: 5, icone: "🚦", t: "Sala de espera (lobby): chegada, avatar, jogos" },
       { min: 11, icone: "🎬", t: "Vídeo inteiro do 9º (Cronobô atravessa o Museu da IA)" },
