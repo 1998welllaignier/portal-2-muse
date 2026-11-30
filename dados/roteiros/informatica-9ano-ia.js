@@ -6,6 +6,7 @@ PORTAL.registrarRoteiro("informatica-9ano-ia", {
     "🔊 Caixinha de som ligada (o vídeo tem som só no projetor)",
     "🖥️ Computadores ligados pelo Veyon, com o portal aberto",
     "▶️ Iniciar aula: escolha a missão ⭐ Aula especial – Quem inventou a IA? (no calendário da turma aparece a 🔁 Revisão: troque) e MARQUE a caixinha 📝 “Esta aula é a AVALIAÇÃO do bimestre”",
+    "📢 Vídeo do aviso da última semana do 9º (0:44, youtu.be/O5RX99b9-G4): passa logo depois do lobby e antes do vídeo da aula (a faixa “Obrigado por tudo, 9º ano!” do lobby some quando ele toca)",
     "🎬 Vídeo do 9º (🏛️ Museu da IA, 10 min 28 s) pronto na 🎤 Aula ao vivo",
     "📽️ Tela da aula avaliativa no projetor (📝 Prova › 📽️ Abrir a tela da aula avaliativa) para depois da largada",
     "🎮 Jogos da recreação definidos (para quem entregar)"
@@ -15,7 +16,8 @@ PORTAL.registrarRoteiro("informatica-9ano-ia", {
     datas: "📝 Aula avaliativa do 4º bimestre · ter 01/12: 9º C (9h) · qui 03/12: 9º D (9h) · 9º A e 9º B: sex 04/12 ou seg 07/12 (a definir pelo professor) · BNCC: EF09CO07, EF09CO08, EF09CO10 e Competência geral 5 (cultura digital) · leitura guiada 🟢 curta (3 trechos, ~200 palavras)",
     tempo: [
       { min: 5, icone: "🚦", t: "Sala de espera (lobby): chegada, avatar, jogos" },
-      { min: 11, icone: "🎬", t: "Vídeo inteiro do 9º (Cronobô atravessa o Museu da IA)" },
+      { min: 1, icone: "📢", t: "Vídeo do aviso da última semana (0:44)" },
+      { min: 10, icone: "🎬", t: "Vídeo inteiro do 9º (Cronobô atravessa o Museu da IA)" },
       { min: 6, icone: "📖", t: "Leitura guiada curta (3 trechos) + roleta" },
       { min: 2, icone: "📝", t: "Aviso da avaliação + 🏁 largada" },
       { min: 41, icone: "🏛️", t: "Apostila sozinho: voto, 10 salas, 🤖 simulador, voto de novo, quem é o Cronobô e 🏆 Grande final do museu" },
@@ -26,7 +28,7 @@ PORTAL.registrarRoteiro("informatica-9ano-ia", {
       { acao: "Diga com calma o que conta: as 10 salas, o 🤖 simulador e o 🏆 Grande final do museu (o portal corrige sozinho). Os dois votos, a revelação do Cronobô, ler em voz alta, a roleta e quem termina primeiro NÃO contam." },
       { fala: "Acertar de primeira vale mais. Errou? Toque em “📖 Reler a plaquinha”, leia com calma e tente de novo. Todas as respostas estão nas plaquinhas. Ninguém precisa correr." },
       { fala: "Antes do vídeo, uma pergunta para vocês guardarem: uma máquina pode pensar? No fim da visita, vocês votam de novo." },
-      { acao: "Passe o vídeo inteiro na 🎤 Aula ao vivo. Depois, a leitura guiada curta do 💡 Para começar, com a roleta." }
+      { acao: "Primeiro o 📢 vídeo do aviso da última semana (0:44); depois o vídeo inteiro da aula na 🎤 Aula ao vivo; por fim, a leitura guiada curta do 💡 Para começar, com a roleta." }
     ],
     siglas: "IA = inteligência artificial (em inglês, Artificial Intelligence, AI). Machine learning = aprendizado de máquina (aprender com exemplos); deep learning = aprendizado profundo (redes neurais com muitas camadas). Transformer = o tipo de rede neural de 2017 em que cada palavra presta atenção nas outras. CAPTCHA = o “Não sou um robô” dos sites. Alucinação = quando a IA inventa uma resposta que parece certa e é falsa.",
     onde: {
