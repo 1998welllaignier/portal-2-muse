@@ -1,0 +1,110 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Desenho · 🤖 Simulador do assistente de IA · 9º</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#222;font-family:"Segoe UI",Poppins,system-ui,sans-serif;padding:20px;display:flex;flex-direction:column;gap:30px;align-items:center}
+.rot{width:1280px;color:#fde68a;font:700 18px Poppins,sans-serif;margin-bottom:-20px}
+.tela{width:1280px;height:720px;position:relative;overflow:hidden;background:linear-gradient(135deg,#1e3a8a,#0ea5e9 60%,#22d3ee);flex:none}
+.barra-tarefas{position:absolute;left:0;right:0;bottom:0;height:44px;background:rgba(32,32,32,.92);display:flex;align-items:center;justify-content:center;gap:14px;color:#fff;font-size:20px}
+.barra-tarefas .rel{position:absolute;right:14px;font-size:12px;text-align:right;line-height:1.2}
+.jan{position:absolute;background:#f3f3f3;border-radius:10px;box-shadow:0 12px 40px rgba(0,0,0,.4);overflow:hidden;border:1px solid #9ca3af}
+.jan .tit{height:36px;background:#dfe3e8;display:flex;align-items:center;padding:0 10px;gap:8px;font-size:13px;color:#111}
+.jan .tit .bts{margin-left:auto;display:flex;gap:18px;font-size:14px;color:#333}
+.end{height:38px;background:#fff;border-bottom:1px solid #e5e7eb;display:flex;align-items:center;gap:10px;padding:0 12px;font-size:13px;color:#374151}
+.end .url{flex:1;background:#f1f5f9;border-radius:999px;padding:6px 14px}
+.chat{display:flex;height:calc(100% - 74px)}
+.lado{width:200px;background:#f8fafc;border-right:1px solid #e5e7eb;padding:12px;font-size:13px;color:#475569}
+.lado b{display:block;color:#111;margin-bottom:8px}
+.conv{flex:1;padding:16px 24px;overflow:hidden;background:#fff}
+.msg-eu{margin-left:auto;max-width:520px;background:#e0e7ff;border-radius:16px 16px 4px 16px;padding:10px 14px;font-size:15px;margin-bottom:12px}
+.msg-ia{max-width:760px;font-size:15px;line-height:1.5;color:#111}
+.msg-ia .av{display:inline-flex;width:28px;height:28px;border-radius:50%;background:#14213d;color:#fff;align-items:center;justify-content:center;font-size:15px;margin-right:6px}
+.frase{display:flex;align-items:center;gap:10px;border:2px solid #e5e7eb;border-radius:12px;padding:8px 10px;margin:8px 0;background:#fafafa}
+.frase .n{font-weight:800;color:#6366f1}
+.frase .t{flex:1}
+.frase button{font:700 13px "Segoe UI",sans-serif;border:2px solid #14213d;border-radius:10px;padding:5px 9px;cursor:pointer;background:#fff}
+.frase .ok{background:#dcfce7}.frase .nao{background:#fee2e2}.frase .lupa{background:#e0f2fe}
+.frase.m-ok{border-color:#16a34a;background:#f0fdf4}.frase.m-nao{border-color:#dc2626;background:#fef2f2}
+.aviso-ia{font-size:12px;color:#6b7280;margin-top:8px}
+.caixa{position:absolute;left:16px;right:16px;bottom:12px;border:1px solid #d1d5db;border-radius:16px;padding:10px 14px;color:#9ca3af;font-size:14px;background:#fff}
+.missao{position:absolute;background:#fffbeb;border:4px solid #14213d;border-radius:16px;padding:12px 16px;box-shadow:0 7px 0 #14213d;font:500 15px/1.45 Poppins,sans-serif;color:#14213d}
+.missao h3{font:800 17px Poppins,sans-serif;margin-bottom:4px}
+.robo{position:absolute;background:#7c3aed;color:#fff;border:4px solid #14213d;border-radius:14px;padding:8px 14px;font:800 15px Poppins,sans-serif;box-shadow:0 5px 0 #14213d}
+.res{border-bottom:1px solid #e5e7eb;padding:12px 4px}
+.res .site{font-size:12px;color:#374151;display:flex;gap:8px;align-items:center}
+.res .site i{font-style:normal;width:22px;height:22px;border-radius:50%;background:#e5e7eb;display:inline-flex;align-items:center;justify-content:center}
+.res h4{color:#1a0dab;font-size:18px;font-weight:500;margin:3px 0}
+.res p{font-size:14px;color:#4d5156}
+.selo{display:inline-block;font:800 11px Poppins,sans-serif;border-radius:8px;padding:2px 8px;margin-left:6px}
+.selo.bom{background:#dcfce7;color:#166534;border:2px solid #16a34a}.selo.ruim{background:#fee2e2;color:#991b1b;border:2px solid #dc2626}
+.dica{position:absolute;background:#14213d;color:#fde68a;border-radius:10px;padding:6px 10px;font:700 13px Poppins,sans-serif}
+.seta{position:absolute;color:#fde047;font-size:40px;text-shadow:0 2px 0 #14213d}
+.sel{border:2px solid #14213d;border-radius:10px;padding:4px 8px;font:600 14px "Segoe UI",sans-serif;background:#fff}
+.placar{position:absolute;background:#16a34a;color:#fff;border:4px solid #14213d;border-radius:16px;padding:14px 18px;font:800 20px Poppins,sans-serif;box-shadow:0 7px 0 #14213d;text-align:center}
+</style></head><body>
+
+<!-- S1 -->
+<div class="rot">S1 · 🤖 O assistente respondeu: o aluno marca ✔ ou ✘ em cada frase (e pode 🔎 conferir)</div>
+<div class="tela" id="s1">
+  <div class="jan" style="left:40px;top:20px;width:900px;height:620px">
+    <div class="tit">🌐 Assistente de IA · navegador<span class="bts">—　▢　✕</span></div>
+    <div class="end">◀ ▶ ⟳ <span class="url">🔒 assistente-ia.exemplo/conversa</span></div>
+    <div class="chat"><div class="lado"><b>✨ Assistente de IA</b>+ Nova conversa<br><br>Hoje<br>· Trabalho de Informática</div>
+      <div class="conv">
+        <div class="msg-eu">Preciso fazer um trabalho: quem inventou a inteligência artificial? Me dá 4 fatos.</div>
+        <div class="msg-ia"><span class="av">✨</span>Claro! Aqui vão 4 fatos sobre a história da IA:
+          <div class="frase"><span class="n">1</span><span class="t">O nome “inteligência artificial” surgiu num encontro em Dartmouth, nos Estados Unidos, em 1956.</span><button class="lupa">🔎 Conferir</button><button class="ok">✔ Verdade</button><button class="nao">✘ Falso</button></div>
+          <div class="frase m-nao"><span class="n">2</span><span class="t">Em 1950, Alan Turing inventou o primeiro celular.</span><button class="lupa">🔎 Conferir</button><button class="ok">✔ Verdade</button><button class="nao" style="outline:3px solid #dc2626">✘ Falso</button></div>
+          <div class="frase"><span class="n">3</span><span class="t">Em 1997, o Deep Blue, da IBM, venceu o campeão de xadrez Garry Kasparov.</span><button class="lupa">🔎 Conferir</button><button class="ok">✔ Verdade</button><button class="nao">✘ Falso</button></div>
+          <div class="frase"><span class="n">4</span><span class="t">A Máquina Analítica de Babbage foi construída inteira e funcionou em 1843.</span><button class="lupa">🔎 Conferir</button><button class="ok">✔ Verdade</button><button class="nao">✘ Falso</button></div>
+          <div class="aviso-ia">⚠️ O assistente de IA pode cometer erros. Confira as informações importantes.</div></div>
+      </div></div>
+    <div class="caixa">Pergunte qualquer coisa…</div>
+  </div>
+  <div class="missao" style="left:960px;top:30px;width:290px"><h3>🎯 Missão: confira a IA</h3>O assistente respondeu rápido… mas <b>acertou tudo?</b><br>1. Marque <b>✔ Verdade</b> ou <b>✘ Falso</b> em cada frase.<br>2. Na dúvida, toque em <b>🔎 Conferir</b> e veja numa fonte confiável.<br>3. Nas falsas, escolha a correção.</div>
+  <div class="robo" style="left:1000px;top:330px">🤖 Me ajuda, robô!</div>
+  <div class="dica" style="left:960px;top:400px;width:290px">A frase 2 já foi marcada como falsa. Agora confira as outras!</div>
+  <div class="barra-tarefas">🪟 🔍 📁 🌐<span class="rel">14:32<br>30/11/2026</span></div>
+</div>
+
+<!-- S2 -->
+<div class="rot">S2 · 🔎 "Conferir" abre um buscador simulado: o aluno escolhe a FONTE CONFIÁVEL (EF09CO10: credibilidade)</div>
+<div class="tela" id="s2">
+  <div class="jan" style="left:40px;top:20px;width:900px;height:620px">
+    <div class="tit">🌐 Busca · navegador<span class="bts">—　▢　✕</span></div>
+    <div class="end">◀ ▶ ⟳ <span class="url">🔒 busca.exemplo/?q=Máquina+Analítica+Babbage+construída</span></div>
+    <div style="padding:14px 26px;background:#fff;height:calc(100% - 74px)">
+      <div style="border:1px solid #dfe1e5;border-radius:24px;padding:10px 18px;font-size:16px;width:600px;margin-bottom:6px">🔎 Máquina Analítica Babbage construída</div>
+      <div style="font-size:13px;color:#70757a;margin-bottom:4px">Cerca de 3 resultados</div>
+      <div class="res"><div class="site"><i>🏛️</i>Science Museum · Londres · museu de ciência<span class="selo bom">✔ fonte confiável</span></div><h4>A Máquina Analítica de Charles Babbage</h4><p>Babbage nunca terminou a máquina. Só uma parte de teste foi montada, e ela está no acervo do museu…</p></div>
+      <div class="res" style="opacity:.95"><div class="site"><i>❓</i>blog-curiosidades-top.exemplo · sem autor · cheio de anúncios<span class="selo ruim">⚠️ cuidado</span></div><h4>VOCÊ NÃO VAI ACREDITAR: a máquina de 1843 que já era um computador!!!</h4><p>Ela funcionava perfeitamente e fazia tudo sozinha, mas esconderam isso de você…</p></div>
+      <div class="res"><div class="site"><i>📚</i>Enciclopédia · artigo com referências</div><h4>Máquina Analítica — história</h4><p>Projeto de 1837 a 1871. Não chegou a ser construída inteira…</p></div>
+    </div>
+  </div>
+  <div class="seta" style="left:880px;top:190px">⬅</div>
+  <div class="missao" style="left:960px;top:30px;width:290px"><h3>🔎 Qual fonte merece confiança?</h3>Toque no resultado em que você confia mais.<br><br>Pistas de fonte confiável: <b>quem escreveu</b> (museu, enciclopédia, órgão público), <b>sem exagero</b> no título, <b>referências</b>.</div>
+  <div class="dica" style="left:960px;top:300px;width:290px">Título com "VOCÊ NÃO VAI ACREDITAR!!!" e sem autor? Desconfie. 🚩</div>
+  <div class="robo" style="left:1000px;top:380px">🤖 Me ajuda, robô!</div>
+  <div class="barra-tarefas">🪟 🔍 📁 🌐<span class="rel">14:33<br>30/11/2026</span></div>
+</div>
+
+<!-- S3 -->
+<div class="rot">S3 · ✏️ Nas falsas, o aluno escolhe a correção · ✔ correção automática + pontos (XP e nota)</div>
+<div class="tela" id="s3">
+  <div class="jan" style="left:40px;top:20px;width:900px;height:620px">
+    <div class="tit">🌐 Assistente de IA · navegador<span class="bts">—　▢　✕</span></div>
+    <div class="end">◀ ▶ ⟳ <span class="url">🔒 assistente-ia.exemplo/conversa</span></div>
+    <div class="chat"><div class="lado"><b>✨ Assistente de IA</b>+ Nova conversa<br><br>Hoje<br>· Trabalho de Informática</div>
+      <div class="conv"><div class="msg-ia"><span class="av">✨</span>Os 4 fatos, conferidos por você:
+        <div class="frase m-ok"><span class="n">1</span><span class="t">O nome “inteligência artificial” surgiu num encontro em Dartmouth, nos Estados Unidos, em 1956.</span><b style="color:#16a34a">✔ Verdade</b></div>
+        <div class="frase m-nao" style="flex-wrap:wrap"><span class="n">2</span><span class="t"><s>Em 1950, Alan Turing inventou o primeiro celular.</s></span><b style="color:#dc2626">✘ Alucinação</b>
+          <div style="width:100%;padding-left:22px;margin-top:6px">✏️ Correção: <select class="sel"><option>Em 1950, Alan Turing propôs o jogo da imitação.</option></select> <b style="color:#16a34a">✔</b></div></div>
+        <div class="frase m-ok"><span class="n">3</span><span class="t">Em 1997, o Deep Blue, da IBM, venceu o campeão de xadrez Garry Kasparov.</span><b style="color:#16a34a">✔ Verdade</b></div>
+        <div class="frase m-nao" style="flex-wrap:wrap"><span class="n">4</span><span class="t"><s>A Máquina Analítica de Babbage foi construída inteira e funcionou em 1843.</s></span><b style="color:#dc2626">✘ Alucinação</b>
+          <div style="width:100%;padding-left:22px;margin-top:6px">✏️ Correção: <select class="sel"><option>A Máquina Analítica nunca foi construída inteira.</option></select> <b style="color:#16a34a">✔</b></div></div>
+      </div></div></div>
+  </div>
+  <div class="placar" style="left:965px;top:60px;width:280px">🏆 Missão cumprida!<br><span style="font-size:15px;font-weight:600">4 de 4 frases conferidas<br>2 alucinações pegas · 1 fonte confiável escolhida</span><br><span style="background:#ffd23f;color:#14213d;border-radius:8px;padding:2px 10px;display:inline-block;margin-top:8px">+ pontos no placar e na nota</span></div>
+  <div class="missao" style="left:960px;top:300px;width:290px"><h3>🧠 A regra de ouro</h3>A IA ajuda, mas <b>quem confere é você</b>, numa <b>fonte confiável</b>. Num trabalho de escola, sempre confira antes de copiar.</div>
+  <div class="barra-tarefas">🪟 🔍 📁 🌐<span class="rel">14:35<br>30/11/2026</span></div>
+</div>
+</body></html>

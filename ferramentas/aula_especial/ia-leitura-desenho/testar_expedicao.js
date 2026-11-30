@@ -21,6 +21,8 @@ const falhas = []; const ok = (c, m) => { if (!c) { falhas.push(m); console.log(
   const ver = async sel => { const el = p.locator(sel).first(); await el.scrollIntoViewIfNeeded().catch(() => {}); return el; };
   const tirarLeitura = async () => { await p.evaluate(() => document.querySelectorAll(".atv-ler-ok").forEach(b => b.click())); await p.waitForTimeout(200); };
 
+  // 📖 Para começar (texto curto da leitura guiada)
+  await vai("comecar"); await tirarLeitura(); await foto("para-comecar"); await p.evaluate(() => window.scrollBy(0, 560)); await p.waitForTimeout(300); await foto("para-comecar-2");
   // 🎣 voto
   await vai("pratica"); await tirarLeitura();
   await (await ver(".exp-voto button")).scrollIntoViewIfNeeded(); await foto("voto-antes");
