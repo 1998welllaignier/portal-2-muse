@@ -223,7 +223,10 @@ PORTAL.catalogo = {
       titulo: "Aula especial — Meu papel de parede", modo: "individual" },
     /* ⭐ Aula especial (vale em qualquer bimestre: periodo "sempre"; especial: true não vira a apostila da turma no painel) */
     { id: "informatica-9ano-papel-de-parede", serie: "9", disciplina: "informatica", unidade: "⭐ Aula especial", periodo: "sempre", especial: true,
-      titulo: "Aula especial — Meu papel de parede", modo: "individual" }
+      titulo: "Aula especial — Meu papel de parede", modo: "individual" },
+    /* ⭐ Aula especial "Quem inventou a IA?" · 9º · modelo 🧭 Aula Expedição (30/11/2026, ramo aula-especial-ia-leitura) */
+    { id: "informatica-9ano-ia", serie: "9", disciplina: "informatica", unidade: "⭐ Aula especial", periodo: "sempre", especial: true,
+      titulo: "Aula especial — Quem inventou a IA? 🏛️", modo: "individual", expedicao: true }
   ],
 
   /* Orientações curtas que aparecem na área do professor */

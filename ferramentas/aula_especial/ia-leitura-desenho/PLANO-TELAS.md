@@ -3,6 +3,15 @@
 > Só o desenho (29/11/2026). Nada foi construído no portal. Ramo `aula-especial-ia-leitura` (saiu de `origin/aula-especial-ia`), só arquivos novos nesta pasta.
 > Prints: `prints/T1.png` … `prints/T12.png` (gerados por `prints.py` a partir de `telas.html`). Personagens tirados das MESMAS funções de desenho do vídeo (`pecas.py` → `pecas/`), para o Cronobô e os pioneiros ficarem iguais no vídeo e na leitura.
 
+## 🔨 O que já está construído (30/11/2026, madrugada; ramo `aula-especial-ia-leitura`, NADA publicado)
+- `fontes/informatica-9ano-ia.md` → `dados/conteudo/informatica-9ano-ia.js`: apostila do 9º; o 💡 Para começar são as 10 plaquinhas ("🏛️ Sala N · …"), 13 palavras explicadas, "Onde eu uso isso?" por sala, 5 Perguntas rápidas e resumo.
+- `js/expedicao.js` (NOVO, tipo de atividade `expedicao`): o modo 🎒 Por conta própria. Cada estação: 🎬 vídeo (rever sem som, com legenda) → 📖 plaquinha **lida da própria apostila** (um texto só) → 👆 interação → 🃏 figurinha + álbum; mapa "você está aqui", peças do Cronobô e relógio do museu em cada estação. Interações: descobrir, lâmpada, escolher (portas, linha do tempo, palavras, cartas, frases), ensinar, etiquetar. Gancho (voto antes e depois, mostrando o voto de antes) e revelação "Quem é o Cronobô?". Estilo dentro do próprio arquivo (não mexe no css/portal.css).
+- `dados/atividades/informatica-9ano-ia.js`: o mundo (salas, peças, 10 figurinhas), Mão na massa = voto do gancho; Básico = 10 estações + voto de novo + revelação + 🏆 Desafio final (10 perguntas, uma por sala). Tempos do vídeo **provisórios** (`ini/fim: null`) e id do YouTube `null` até a 🏭 Produção 2.0.
+- `img/especial-ia/pioneiros/*.webp`: personagens do vídeo (mesmas funções de desenho).
+- Catálogo (`informatica-9ano-ia`, `especial: true`, `expedicao: true`) e `index.html` (uma linha: `js/expedicao.js`).
+- Teste: `node ferramentas/aula_especial/ia-leitura-desenho/testar_expedicao.js` (percorre tudo como aluno, com erros de propósito; prints em `prints-teste/`): ✅ tudo certo. Verificador do portal: 379 missões, 0 erros. Autonomia: 0 tarefas dependendo do professor.
+- **Falta:** 🎤 modo Ao vivo (ligar em `js/palco.js`/`js/painel.js`, precisa da vez no plano), chave do modo e sugestão 🎒 no painel, tempos do vídeo, fotos reais (baixar), XP do placar das estações (conferir com o 🏆 Placar ao vivo), a página 💡 Para começar aparecer antes da visita no 🎒 (decidir), respostas para o ✅ Resposta do professor (`dados/explicacoes-prof.js`).
+
 ## 📅 Decisão do professor (30/11, 00h02): OPÇÃO 2, a aula de IA é a avaliação do 4º bimestre (sem prova)
 - 9º A (seg 07/12, 13h30) e 9º B (seg 07/12, 15h) → tudo **pronto e aprovado até dom 06/12**; depois 9º C (ter 08/12) e 9º D (qui 10/12).
 - **Rede de segurança:** se o pacote do 9º não estiver aprovado até **sex 04/12 à noite**, o 9º faz a prova do portal.

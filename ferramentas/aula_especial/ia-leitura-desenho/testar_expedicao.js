@@ -1,0 +1,68 @@
+/* 🧪 Teste da 🧭 Aula Expedição (9º, "Quem inventou a IA?") no modo 🎒 Por conta própria.
+   Abre o portal de verdade (file://, sem servidor), entra como aluno de teste do 9º e percorre:
+   voto do gancho → 10 estações (vídeo → plaquinha → interação, com um erro de propósito → figurinha) → voto de novo → revelação → Desafio final.
+   Tira prints em prints-teste/. Uso: node ferramentas/aula_especial/ia-leitura-desenho/testar_expedicao.js */
+const { chromium } = require("playwright");
+const fs = require("fs"), path = require("path");
+const RAIZ = path.join(__dirname, "../../.."), OUT = path.join(__dirname, "prints-teste"), AID = "informatica-9ano-ia";
+const BASE = process.env.PORTAL_URL || "file://" + path.join(RAIZ, "index.html");
+fs.mkdirSync(OUT, { recursive: true });
+const falhas = []; const ok = (c, m) => { if (!c) { falhas.push(m); console.log("❌ " + m); } else console.log("✔ " + m); };
+(async () => {
+  const b = await chromium.launch({ executablePath: "/usr/bin/google-chrome", args: ["--no-sandbox"] });
+  const p = await b.newPage({ viewport: { width: 1366, height: 900 } });
+  await p.route(/gstatic|youtube|ytimg|firestore|googleapis/, r => r.abort());
+  const erros = []; p.on("pageerror", e => erros.push(e.message));
+  await p.goto(BASE); await p.waitForFunction(() => window.PORTAL && PORTAL.montarMissao, null, { timeout: 20000 });
+  await p.evaluate(() => { sessionStorage.setItem("portalJK:sessao", JSON.stringify({ serie: "9", turma: "9A", modo: "sozinho", nuvem: false, alunoIds: ["teste"], nomes: ["Aluno Teste"], apelidos: ["Teste"], avatares: [{ tipo: "f" }], entrou: 1 })); localStorage.clear(); });
+  let n = 0; const foto = async nome => { n++; await p.screenshot({ path: path.join(OUT, `${String(n).padStart(2, "0")}-${nome}.png`), fullPage: false }); };
+  const vai = async pid => { await p.goto(`${BASE}?v=${Date.now()}#/missao/${AID}/ae/${pid}`); await p.waitForTimeout(1500); await p.evaluate(() => document.querySelectorAll(".modal, [role=dialog]").forEach(x => { const bt = x.querySelector("button"); if (bt && !x.closest(".exp-modal")) bt.click(); })); };
+  const exp = i => p.locator(".exp").nth(i);
+  const ver = async sel => { const el = p.locator(sel).first(); await el.scrollIntoViewIfNeeded().catch(() => {}); return el; };
+  const tirarLeitura = async () => { await p.evaluate(() => document.querySelectorAll(".atv-ler-ok").forEach(b => b.click())); await p.waitForTimeout(200); };
+
+  // 🎣 voto
+  await vai("pratica"); await tirarLeitura();
+  await (await ver(".exp-voto button")).scrollIntoViewIfNeeded(); await foto("voto-antes");
+  await p.locator(".exp-voto button").nth(2).click(); await p.waitForTimeout(400);
+  ok(await p.locator(".atv.concluida, .concluida").count() > 0, "voto do gancho concluído");
+
+  // 🏛️ Básico: estações
+  await vai("basico"); await tirarLeitura();
+  const total = await p.locator(".exp").count(); ok(total === 12, `12 cartões da expedição no Básico (achou ${total})`);
+  for (let s = 0; s < 10; s++) {
+    const e = exp(s); await e.scrollIntoViewIfNeeded();
+    if (s === 0 || s === 6) await foto(`sala${s + 1}-video`);
+    await e.locator(".exp-seg").click(); await p.waitForTimeout(250);
+    const placa = await e.locator(".exp-placa").innerText(); ok(placa.length > 120 && !/não encontrada/.test(placa), `sala ${s + 1}: plaquinha veio da apostila`);
+    await e.scrollIntoViewIfNeeded(); await foto(`sala${s + 1}-plaquinha`);
+    await e.locator(".exp-seg").click(); await p.waitForTimeout(250); await e.scrollIntoViewIfNeeded();
+    await foto(`sala${s + 1}-desafio`);
+    const tipo = await p.evaluate(([aid, s]) => PORTAL.atividades[aid].ae.basico[s].int, [AID, s]);
+    if (tipo.tipo === "descobrir") { for (let k = 0; k < tipo.itens.length; k++) { await e.locator(".exp-hot .q").nth(k).click(); await p.waitForTimeout(200); if (k === 1) await foto(`sala${s + 1}-vocesabia`); await p.locator(".exp-modal button").click(); await p.waitForTimeout(200); } }
+    if (tipo.tipo === "lampada") { await e.locator(".exp-ok").click(); await p.waitForTimeout(300); ok(await p.locator(".fb-erro").count() > 0, "sala 2: conferir com a lâmpada apagada dá erro");
+      await e.locator(".exp-ent button").nth(0).click(); await e.locator(".exp-ent button").nth(1).click(); await foto(`sala${s + 1}-lampada-acesa`); await e.locator(".exp-ok").click(); await p.waitForTimeout(300);
+      await e.locator(".exp-ent button").nth(1).click(); await e.locator(".exp-ent button").nth(2).click(); await e.locator(".exp-ok").click(); await p.waitForTimeout(300); }
+    if (tipo.tipo === "escolher") { if (tipo.layout === "linha") { await e.locator(".exp-vaga").nth(0).click(); await p.waitForTimeout(300); await foto(`sala${s + 1}-erro`); await p.waitForTimeout(1000); await e.locator(`.exp-vaga`).nth(2).click(); }
+      else { const certo = tipo.opcoes.findIndex(o => o.ok), errado = tipo.opcoes.findIndex(o => !o.ok);
+        await e.locator(".exp-op").nth(errado).click(); await p.waitForTimeout(300); if (s === 2) await foto(`sala${s + 1}-erro`); await p.waitForTimeout(1000); await e.locator(".exp-op").nth(certo).click(); }
+      await p.waitForTimeout(1200); }
+    if (tipo.tipo === "ensinar") { for (let k = 0; k < tipo.cartoes.length; k++) { const c = tipo.cartoes[k]; await e.locator(".exp-cartao").nth(k).locator(c.palpite === c.nome ? ".s" : ".n").click(); await p.waitForTimeout(200); } }
+    if (tipo.tipo === "etiquetar") { for (let k = 0; k < tipo.itens.length; k++) await e.locator("select").nth(k).selectOption(tipo.itens[k].r); await e.locator(".exp-ok").click(); await p.waitForTimeout(1000); }
+    await p.waitForTimeout(500); await e.scrollIntoViewIfNeeded();
+    const figOk = await e.locator(".exp-card").count(); ok(figOk === 1, `sala ${s + 1}: figurinha apareceu`);
+    if (s === 0 || s === 9) await foto(`sala${s + 1}-figurinha`);
+  }
+  // 🎣 voto de novo + ❓ revelação
+  await exp(10).scrollIntoViewIfNeeded(); await exp(10).locator(".exp-voto button").nth(0).click(); await p.waitForTimeout(300);
+  await exp(11).scrollIntoViewIfNeeded(); for (let k = 0; k < 8; k++) { await exp(11).locator(".exp-rev button").nth(k).click(); await p.waitForTimeout(120); }
+  await p.waitForTimeout(400); await exp(11).scrollIntoViewIfNeeded(); await foto("revelacao");
+  ok(await exp(11).locator(".exp-fim").count() === 1, "revelação: o fecho apareceu");
+  ok((await exp(11).locator(".exp-mapa span.ok").count()) === 10, "mapa: as 10 salas aparecem visitadas no fim");
+  // 🏆 desafio final
+  const df = p.locator(".atv").filter({ hasText: "Desafio final" }).first(); await df.scrollIntoViewIfNeeded(); await foto("desafio-final");
+  const st = await p.evaluate(aid => { const pr = PORTAL.getProg(aid); return Object.entries(pr.atv).map(([k, v]) => [k, v.status]); }, AID);
+  ok(st.filter(([k, v]) => v).length >= 13, `progresso salvo: ${st.filter(([k, v]) => v).length} atividades concluídas`);
+  ok(!erros.length, "sem erro de JavaScript" + (erros.length ? ": " + erros.join(" | ") : ""));
+  await b.close(); console.log(falhas.length ? `\n❌ ${falhas.length} falha(s)` : "\n✅ tudo certo"); process.exit(falhas.length ? 1 : 0);
+})();
