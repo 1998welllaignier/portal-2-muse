@@ -986,3 +986,6 @@ O botão 🎮 Sala de jogos (o mesmo do 5º ano) aparece na lista de missões de
 - **Dois modos com o mesmo conteúdo** (chave por turma no painel): 🎤 **Ao vivo** (ritmo do professor, *teacher-paced*; padrão) e 🎒 **Por conta própria** (ritmo do aluno, *self-paced*; sem roleta, cada um no seu tempo; o vídeo passa inteiro no projetor e cada estação tem "rever o trecho" sem som e com legenda). Com 3 alunos online ou menos, o painel **sugere** o 🎒.
 - **Nota (se for aula avaliativa):** só o que é individual e igual nos dois modos: interações das estações (50%) + Desafio final (50%). Ler em voz alta, votos e rapidez valem só para o placar. Quem chega atrasado termina as estações perdidas no 🎒. Respostas guardadas por aluno.
 - O texto de leitura das estações **é** o "💡 Para começar" da apostila (um texto só).
+
+## 🎬 Vídeo: movimentos nunca travam (30/11/2026, pedido do professor)
+- Ao mexer no tempo de um vídeo (sincronia, voz nova, cortes), a legenda segue a voz, mas os movimentos **nunca param** nas pausas: só desaceleram, suaves. Antes de entregar, contar os congelamentos (freezedetect) e comparar com a versão anterior. Detalhes e a ordem "primeiro a voz, depois a montagem" em `docs/PADRAO-VIDEOS-2D.md` (Regras do professor sobre vídeos).
