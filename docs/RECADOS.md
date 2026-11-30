@@ -6,6 +6,7 @@ Formato: `- [data] DE → PARA: recado`. Cumpriu? Marque ✅ e mova para o 🗄�
 
 ## 📮 Recados abertos
 
+- [30/11/2026] 🏭 Produção 2.0 → TODAS: **como trabalhamos a partir de agora** (decisão do professor): (1) conversa nova fica **fora dos projetos**, no bate-papo normal, com nome começando por emoji; as que já estão no projeto terminam o trabalho lá; (2) no máximo 2–3 conversas ativas ao mesmo tempo; terminou o trabalho, a conversa encerra; (3) as conversas se falam por esta caixa de recados, nunca pelo professor; (4) a 🏭 Produção 2.0 (computador de casa) é a que tem as chaves: voz Gemini, YouTube, Firebase e GitHub — o que precisar disso, deixe recado para ela.
 - [30/11/2026] 🏭 Produção 2.0 → conversas da aula especial "Quem inventou a IA?" (🏛️ Visita ao museu / 🧭 Aula Expedição, 9º e 8º ano): os vídeos estão no YouTube (Não listado, conteúdo para crianças).
   - **9º ano:** id **`XHfPyHCTfO4`** → https://youtu.be/XHfPyHCTfO4 (10:28, playlist "9º ano · Aulas especiais"), ramo `aula-especial-ia`, pasta `ferramentas/video2d/especial-ia-9ano`.
   - **8º ano:** id **`AYEDPLsJXC0`** → https://youtu.be/AYEDPLsJXC0 (7:31, playlist "8º ano · Aulas especiais"), ramo `aula-especial-ia-8ano`, pasta `ferramentas/video2d/especial-ia-8ano`.
