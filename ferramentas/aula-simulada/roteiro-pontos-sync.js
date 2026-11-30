@@ -21,6 +21,8 @@ const { chromium } = require("playwright"); const T = require("./turma.js");
   const tudo = await T.loja(); R.nuvemAna = (tudo["progresso/sim1_" + aid + "_" + mid] || {}).xp; R.nuvemBruno = (tudo["progresso/sim2_" + aid + "_" + mid] || {}).xp;
   R.labNaNuvem = !!JSON.parse((tudo["progresso/sim1_" + aid + "_" + mid] || {}).atv || "{}")[mid + "-lab"];
   const placar = await T.professor(b, "#/painel/placar/9A"); await placar.waitForTimeout(5000);
+  // 30/11/2026: depois do horário da aula o placar abre direto no 🏆 Pódio final (tempo esgotado) e as linhas somem; o teste volta ao placar para ler os números (antes falhava conforme a hora em que rodava)
+  if (await placar.locator("#pl-volta").isVisible().catch(() => false)) { await placar.locator("#pl-volta").click(); await placar.waitForTimeout(800); }
   const pts = await placar.evaluate(() => Object.fromEntries([...document.querySelectorAll(".pl-lin")].map(l => [l.querySelector(".pl-nome").textContent.trim().split(" ")[0], +l.querySelector(".pl-pts").textContent.replace(/\D/g, "")])));
   R.placarAna = pts.Ana; R.placarBruno = pts.Bruno;
   await al[0].waitForTimeout(3000);
