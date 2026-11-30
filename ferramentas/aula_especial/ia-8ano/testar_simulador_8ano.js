@@ -1,0 +1,32 @@
+// 🤖 testa o simulador da postagem viral (sim_pc) da aula especial do 8º, com erros de propósito, e tira prints
+const { chromium } = require("playwright"); const path = require("path"), fs = require("fs");
+const BASE = "file://" + path.resolve(__dirname, "../../../index.html"), AID = "informatica-8ano-ia";
+const OUT = path.join(__dirname, "prints-simulador"); fs.mkdirSync(OUT, { recursive: true });
+const falhas = []; const ok = (c, m) => { console.log((c ? "✅ " : "❌ ") + m); if (!c) falhas.push(m); };
+(async () => {
+  const b = await chromium.launch({ executablePath: "/usr/bin/google-chrome" }); const p = await b.newPage({ viewport: { width: 1280, height: 860 } });
+  const erros = []; p.on("pageerror", e => erros.push(e.message));
+  await p.goto(BASE); await p.evaluate(() => { sessionStorage.setItem("portalJK:sessao", JSON.stringify({ serie: "8", turma: "8C", modo: "sozinho", nuvem: false, alunoIds: ["teste"], nomes: ["Aluno Teste"], apelidos: ["Teste"], avatares: [{ tipo: "f" }], entrou: 1 })); localStorage.clear(); });
+  await p.goto(`${BASE}?v=${Date.now()}#/missao/${AID}/ae/basico`); await p.waitForTimeout(1500);
+  await p.evaluate(() => document.querySelectorAll(".atv-ler-ok").forEach(x => x.click()));
+  let n = 0; const foto = async nome => { n++; await p.screenshot({ path: path.join(OUT, `${String(n).padStart(2, "0")}-${nome}.png`) }); };
+  const A = p.locator(".atv").filter({ hasText: "Simulador: cheque" }).first(); await A.scrollIntoViewIfNeeded(); await p.waitForTimeout(400);
+  const bitTxt = async () => (await A.locator(".sp-guia, .sp-cartao").first().innerText().catch(() => "")).replace(/\s+/g, " ").slice(0, 160);
+  await foto("capa"); await A.locator(".sp-iniciar button").click(); await p.waitForTimeout(600); await foto("inicio"); console.log("Bit:", await bitTxt());
+  const k = s => A.locator(`[data-k="${s}"]`).first();
+  const ck = async ev => { await A.locator(`.sp-pag [data-ev="${ev}"]`).first().check(); await p.waitForTimeout(350); };
+  await ck("q1-museu"); await foto("erro-q1"); console.log("Bit:", await bitTxt()); await A.locator('.sp-pag [data-ev="q1-museu"]').uncheck(); await p.waitForTimeout(500);
+  await ck("q1-perfil"); await ck("q2-nenhuma"); await foto("caderno");
+  await k("web:novaaba").click(); await p.waitForTimeout(300);
+  const busca = k("web:busca"); await busca.fill("história da inteligência artificial"); await busca.press("Enter"); await p.waitForTimeout(400); await foto("busca");
+  await A.locator('[data-link^="segredos"]').first().click(); await p.waitForTimeout(400); await foto("erro-blog"); console.log("Bit:", await bitTxt());
+  await p.waitForTimeout(600); await A.locator('[data-k="web:voltar"], [data-a="voltar"]').first().click().catch(() => {}); await p.waitForTimeout(400);
+  await A.locator('[data-link^="museudacomputacao"]').first().click(); await p.waitForTimeout(400); await foto("museu");
+  await k("aba:0").click(); await p.waitForTimeout(400);
+  for (const ev of ["q3-nao", "v-fake", "d-nao"]) await ck(ev);
+  await p.waitForTimeout(800); await A.scrollIntoViewIfNeeded(); await foto("fim");
+  const st = await p.evaluate(aid => { const at = PORTAL.atividades[aid].ae.basico; const i = at.findIndex(a => a.tipo === "sim_pc"); return [i, (PORTAL.getProg(aid).atv[`ae-basico-${i + 1}`] || {}).status]; }, AID);
+  ok(st[1], `simulador concluído (atividade ae-basico-${st[0] + 1}: ${st[1]})`);
+  ok(!erros.length, "sem erro de JavaScript" + (erros.length ? ": " + erros.join(" | ") : ""));
+  await b.close(); console.log(falhas.length ? "❌" : "✅ tudo certo"); process.exit(falhas.length ? 1 : 0);
+})();
