@@ -2,11 +2,11 @@
 Prof. Welington · @Welington Laignier
 
 ## 📘 Como usar esta aula especial
-Esta é uma **aula especial** no formato **🧭 Aula Expedição**: uma visita ao **🏛️ Museu da Inteligência Artificial**, junto com o robô **Cronobô**. O museu tem **10 salas**, uma para cada época. Primeiro a turma assiste ao vídeo e faz a leitura guiada. Depois, você visita as salas sozinho: em cada uma, lê a plaquinha, faz um desafio e ganha a figurinha de quem ajudou a inventar a IA.
+Esta é uma **aula especial** no formato **🧭 Aula Expedição**: uma visita ao **🏛️ Museu da Inteligência Artificial**, junto com o robô **Cronobô**. O museu tem **10 salas**, uma para cada época. Primeiro a turma assiste ao vídeo e faz a leitura guiada. Depois, você visita as salas sozinho: em cada uma, lê a plaquinha, cumpre a missão da sala e ganha a figurinha de quem ajudou a inventar a IA.
 | Parte | O que você vai fazer |
 | 🎬📖 Juntos | Vídeo e leitura guiada com a turma |
 | 🎣 Antes | Responder: uma máquina pode pensar? |
-| 🏛️ As 10 salas | Plaquinha, desafio e figurinha em cada uma |
+| 🏛️ As 10 salas | Plaquinha, missão da sala e figurinha em cada uma |
 | 🤖 Simulador | Conferir a resposta de um assistente de IA numa fonte confiável |
 | 🎣 Depois | Responder de novo e descobrir quem é o Cronobô |
 | 🏆 Grande final do museu | 10 perguntas, uma de cada sala |
@@ -48,7 +48,7 @@ Mas cuidado: a IA de hoje acerta muito e também **erra**. Às vezes ela inventa
 - **Sala 9:** o **tradutor** e o **corretor** do teclado entendem a palavra pelo resto da frase.
 - **Sala 10:** sempre que usar um assistente de IA para um trabalho, **confira** a resposta numa fonte confiável.
 ### 🎯 Missão
-Visitar as 10 salas do museu com o Cronobô, fazer o desafio de cada sala, juntar as 10 figurinhas e responder à Grande final do museu.
+Visitar as 10 salas do museu com o Cronobô, cumprir a missão de cada sala, juntar as 10 figurinhas e responder à Grande final do museu.
 ### ✅ Perguntas rápidas
 1. ( ) A Máquina Analítica de Babbage foi construída inteira e funcionou em 1843.
 2. ( ) O neurônio artificial de McCulloch e Pitts acende quando a soma dos sinais chega ao limite.

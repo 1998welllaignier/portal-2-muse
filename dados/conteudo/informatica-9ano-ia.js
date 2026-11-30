@@ -5,7 +5,7 @@ PORTAL.registrarConteudo("informatica-9ano-ia", {
  "comoUsar": [
   {
    "t": "p",
-   "h": "Esta é uma <strong>aula especial</strong> no formato <strong>🧭 Aula Expedição</strong>: uma visita ao <strong>🏛️ Museu da Inteligência Artificial</strong>, junto com o robô <strong>Cronobô</strong>. O museu tem <strong>10 salas</strong>, uma para cada época. Primeiro a turma assiste ao vídeo e faz a leitura guiada. Depois, você visita as salas sozinho: em cada uma, lê a plaquinha, faz um desafio e ganha a figurinha de quem ajudou a inventar a IA."
+   "h": "Esta é uma <strong>aula especial</strong> no formato <strong>🧭 Aula Expedição</strong>: uma visita ao <strong>🏛️ Museu da Inteligência Artificial</strong>, junto com o robô <strong>Cronobô</strong>. O museu tem <strong>10 salas</strong>, uma para cada época. Primeiro a turma assiste ao vídeo e faz a leitura guiada. Depois, você visita as salas sozinho: em cada uma, lê a plaquinha, cumpre a missão da sala e ganha a figurinha de quem ajudou a inventar a IA."
   },
   {
    "t": "tabela",
@@ -24,7 +24,7 @@ PORTAL.registrarConteudo("informatica-9ano-ia", {
     ],
     [
      "🏛️ As 10 salas",
-     "Plaquinha, desafio e figurinha em cada uma"
+     "Plaquinha, missão da sala e figurinha em cada uma"
     ],
     [
      "🤖 Simulador",

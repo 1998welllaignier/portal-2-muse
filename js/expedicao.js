@@ -257,8 +257,8 @@
       if (ctx.esconderVerificar) ctx.esconderVerificar();
       // 🎬 só aparece quando a estação tem trecho com tempo marcado; no formato padrão (30/11) o vídeo passa inteiro antes, na Aula ao vivo
       const temTrecho = !!(at.video && at.video.ini != null);
-      const PASSOS = at.k === "estacao" ? (temTrecho ? ["🎬 Vídeo"] : []).concat(["📖 Plaquinha", "👆 Desafio", "🃏 Figurinha"]) : [];
-      const OFF = temTrecho ? 0 : 1;   // passos internos: 0 vídeo · 1 plaquinha · 2 desafio · 3 figurinha
+      const PASSOS = at.k === "estacao" ? (temTrecho ? ["🎬 Vídeo"] : []).concat(["📖 Plaquinha", "👆 Missão da sala", "🃏 Figurinha"]) : [];
+      const OFF = temTrecho ? 0 : 1;   // passos internos: 0 vídeo · 1 plaquinha · 2 missão da sala (até 30/11 se chamava “Desafio”; trocado para não confundir com o 🟡 Desafio das missões) · 3 figurinha
       const casca = corpo => `<div class="exp">${topo(at, W, visitadas(at))}${PASSOS.length ? `<div class="exp-passos">${PASSOS.map((p, i) => `<b class="${st.status || i + OFF < st.passo ? "ok" : i + OFF === st.passo ? "on" : ""}">${p}</b>`).join("")}</div>` : ""}<div class="exp-corpo">${corpo}</div></div>`;
       const ir = n => { st.passo = n; ctx.salvar(); draw(); const t = c.querySelector(".exp"); if (t && t.scrollIntoView) t.scrollIntoView({ block: "nearest" }); };
       const errou = m => ctx.errou(m);
