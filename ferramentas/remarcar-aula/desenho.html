@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<title>📆 Remarcar aula — desenho para aprovação (30/11/2026)</title>
+<style>
+  body{margin:0;background:#e2e8f0;font-family:Inter,"Segoe UI",Arial,sans-serif;color:#1c1f22}
+  .tela{width:1280px;margin:0 auto 40px;background:#f6f4ef;border:3px solid #1c1f22;border-radius:18px;overflow:hidden}
+  .rot{width:1280px;margin:30px auto 10px;font-size:26px;font-weight:900}
+  .rot small{display:block;font-size:17px;font-weight:600;color:#475569;margin-top:4px}
+  .barra{background:#374151;color:#fff;padding:14px 22px;display:flex;gap:18px;align-items:center;font-weight:800}
+  .barra .marca{font-size:20px}.barra .marca small{display:block;color:#fde047;font-size:13px}
+  .abas{display:flex;gap:6px;padding:12px 22px 0;background:#e5e7eb}
+  .abas b{padding:10px 16px;border-radius:12px 12px 0 0;background:#d1d5db;font-size:15px}
+  .abas b.on{background:#f6f4ef}
+  .cx{padding:22px}
+  .card{background:#fff;border:2px solid #cbd5e1;border-radius:16px;padding:16px 18px;margin-bottom:16px}
+  .card h3{margin:0 0 6px;font-size:20px}
+  .ajuda{color:#475569;font-size:14px;margin:4px 0}
+  .btn{display:inline-block;border:3px solid #1c1f22;border-radius:12px;padding:9px 16px;font-weight:800;font-size:15px;background:#fff;box-shadow:3px 3px 0 #1c1f22}
+  .btn.ok{background:#22c55e;color:#fff}.btn.az{background:#3b82f6;color:#fff}.btn.am{background:#fde047}.btn.sec{background:#f1f5f9}
+  .dlg{width:720px;margin:10px auto;background:#fff;border:4px solid #1c1f22;border-radius:20px;padding:22px 26px;box-shadow:8px 8px 0 rgba(0,0,0,.25)}
+  .dlg h2{margin:0 0 12px;font-size:26px}
+  .campo{margin:12px 0}.campo label{display:block;font-weight:800;margin-bottom:5px}
+  .sel{border:2px solid #94a3b8;border-radius:10px;padding:9px 12px;background:#f8fafc;font-size:16px;display:flex;justify-content:space-between}
+  .linha{display:flex;gap:14px}.linha .campo{flex:1}
+  .leva{background:#f0fdf4;border:2px solid #16a34a;border-radius:14px;padding:10px 14px;margin:14px 0}
+  .leva p{margin:4px 0;font-size:15px}
+  .aviso{background:#fffbeb;border:2px solid #d97706;border-radius:14px;padding:10px 14px;font-size:15px;margin:10px 0}
+  .tambem{background:#eff6ff;border:2px solid #3b82f6;border-radius:14px;padding:10px 14px;font-size:15px}
+  .tambem span{display:inline-block;margin:4px 10px 0 0}
+  table{border-collapse:collapse;width:100%;font-size:15px}
+  th,td{border-bottom:1px solid #e2e8f0;padding:9px 8px;text-align:left}
+  th{background:#f1f5f9}
+  .tag{display:inline-block;border-radius:999px;padding:2px 10px;font-size:13px;font-weight:800;margin-left:4px}
+  .t-av{background:#ede9fe;color:#5b21b6}.t-re{background:#dbeafe;color:#1d4ed8}.t-fer{background:#fee2e2;color:#991b1b}
+  .seta{font-weight:900;color:#2563eb}
+  .aluno{background:#1e1b4b;color:#fff;padding:24px;min-height:420px}
+  .faixa{background:#fde047;color:#1c1f22;border:4px solid #1c1f22;border-radius:16px;padding:14px 18px;font-weight:900;font-size:22px;box-shadow:5px 5px 0 #000;margin-bottom:22px}
+  .faixa small{display:block;font-size:16px;font-weight:700;margin-top:4px}
+  .lobby{background:#312e81;border:3px solid #a5b4fc;border-radius:18px;padding:22px;text-align:center}
+  .lobby h2{margin:0;font-size:30px}.lobby p{font-size:18px;color:#c7d2fe}
+  .ini{width:760px}
+  .badge{background:#dbeafe;border:2px solid #2563eb;border-radius:12px;padding:8px 12px;font-weight:800;color:#1e3a8a;margin-bottom:10px}
+  .ck{font-size:15px;margin:6px 0}
+  .num{display:inline-flex;width:30px;height:30px;border-radius:50%;background:#7c3aed;color:#fff;align-items:center;justify-content:center;font-weight:900;margin-right:8px}
+</style></head><body>
+
+<!-- ============ 1. O botão e a janela ============ -->
+<div class="rot"><span class="num">1</span>Painel › 🎤 Aula: o botão “📆 Remarcar aula” e a janela
+<small>Exemplo real desta semana: o 6º C perdeu a segunda (feriado) e vai fazer a aula de IA na sexta.</small></div>
+<div class="tela">
+  <div class="barra"><div class="marca">💻 Portal da Informática<small>Professor Welington Laignier</small></div><span style="margin-left:auto">Painel do professor</span></div>
+  <div class="abas"><b>🏫 Turmas</b><b class="on">🎤 Aula</b><b>📒 Diário</b><b>📝 Prova</b><b>⚙️ Configurações</b></div>
+  <div class="cx">
+    <div class="card" style="display:flex;align-items:center;gap:16px">
+      <span class="btn ok">▶️ Iniciar a aula</span><span class="btn am">📆 Remarcar aula</span><span class="btn sec">🏁 Finalizar aula</span>
+      <span class="ajuda" style="margin-left:8px">📆 = mudar qualquer aula de qualquer turma para outro dia e horário, também em dia sem aula da turma, como a sexta.</span>
+    </div>
+    <div class="dlg">
+      <h2>📆 Remarcar aula</h2>
+      <div class="campo"><label>Turma</label><div class="sel">6º C <span>▾</span></div></div>
+      <div class="campo"><label>Qual aula?</label><div class="sel">seg 30/11, 7h30 · ⭐ Aula especial – Quem inventou a IA? <span class="tag t-av">📝 avaliação</span><span class="tag t-fer">🚫 feriado</span> <span>▾</span></div>
+        <p class="ajuda">A lista mostra as aulas do cronograma da turma (as que faltam e as que caíram em feriado). Dá para escolher também “📌 outra aula”.</p></div>
+      <div class="linha">
+        <div class="campo"><label>Novo dia</label><div class="sel">sex 04/12/2026 <span>📅</span></div></div>
+        <div class="campo"><label>Horário</label><div class="sel">07:30 <span>🕖</span></div><p class="ajuda">⭐ Padrão: o horário da turma.</p></div>
+      </div>
+      <div class="aviso">ℹ️ Sexta não é dia de aula do 6º C. Tudo bem: a aula abre nesse dia e nesse horário como se fosse o dia normal.</div>
+      <div class="leva"><b>A aula vai com tudo o que tinha, sozinha:</b>
+        <p>✅ 📝 vale como a <b>avaliação do bimestre</b> (a caixinha já vem marcada no ▶️ Iniciar a aula)</p>
+        <p>✅ 🚂 <b>sem revisão rápida</b> (é dia de aula avaliativa)</p>
+        <p>✅ 📌 a missão <b>⭐ Quem inventou a IA?</b> já vem escolhida</p>
+        <p>✅ 📢 os alunos veem o aviso “Sua aula mudou de dia” no portal</p></div>
+      <div class="tambem"><b>Fazer o mesmo para outras turmas?</b> (mesmo novo dia, cada uma no seu horário)<br>
+        <span>☑ 7º C</span><span>☑ 9º A</span><span>☑ 9º B</span><span>☐ outras…</span>
+        <p class="ajuda" style="margin:6px 0 0">Aparecem marcadas as turmas que perderam a mesma aula (aqui: o feriado de 30/11).</p></div>
+      <p style="margin-top:16px"><span class="btn ok">📆 Remarcar</span> &nbsp; <span class="btn sec">Cancelar</span></p>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 2. A lista e o Diário ============ -->
+<div class="rot"><span class="num">2</span>A lista “📆 Aulas remarcadas” (com ↩️ Desfazer) e o 📒 Diário
+<small>Desfazer volta a aula para o dia original, sem perder nada.</small></div>
+<div class="tela"><div class="cx">
+  <div class="card"><h3>📆 Aulas remarcadas</h3>
+    <table><tr><th>Turma</th><th>Aula</th><th>Era</th><th></th><th>Agora</th><th></th></tr>
+      <tr><td><b>6º C</b></td><td>⭐ Quem inventou a IA? <span class="tag t-av">📝</span></td><td>seg 30/11, 7h30</td><td class="seta">→</td><td><b>sex 04/12, 7h30</b></td><td><span class="btn sec">✏️ Mudar</span> <span class="btn sec">↩️ Desfazer</span></td></tr>
+      <tr><td><b>7º C</b></td><td>⭐ Quem inventou a IA? <span class="tag t-av">📝</span></td><td>seg 30/11, 9h</td><td class="seta">→</td><td><b>sex 04/12, 9h</b></td><td><span class="btn sec">✏️ Mudar</span> <span class="btn sec">↩️ Desfazer</span></td></tr>
+      <tr><td><b>9º A</b></td><td>⭐ Quem inventou a IA? <span class="tag t-av">📝</span></td><td>seg 30/11, 13h30</td><td class="seta">→</td><td><b>sex 04/12, 13h30</b></td><td><span class="btn sec">✏️ Mudar</span> <span class="btn sec">↩️ Desfazer</span></td></tr>
+      <tr><td><b>9º B</b></td><td>⭐ Quem inventou a IA? <span class="tag t-av">📝</span></td><td>seg 30/11, 15h</td><td class="seta">→</td><td><b>sex 04/12, 15h</b></td><td><span class="btn sec">✏️ Mudar</span> <span class="btn sec">↩️ Desfazer</span></td></tr>
+    </table>
+    <p class="ajuda">Depois que a aula acontece, ela sai desta lista e fica registrada no Diário.</p></div>
+  <div class="card"><h3>📒 Diário · 6º C · cronograma</h3>
+    <table><tr><th>Data</th><th>Aula</th><th>Situação</th></tr>
+      <tr><td>seg 23/11</td><td>M4 · …</td><td>✅ dada</td></tr>
+      <tr><td><s>seg 30/11</s></td><td>⭐ Quem inventou a IA? <span class="tag t-av">📝 avaliação</span></td><td><span class="tag t-fer">🚫 feriado</span> <span class="tag t-re">📆 remarcada → sex 04/12, 7h30</span></td></tr>
+      <tr><td><b>sex 04/12</b></td><td>⭐ Quem inventou a IA? <span class="tag t-av">📝 avaliação</span></td><td>⏳ próxima aula (remarcada)</td></tr>
+    </table></div>
+</div></div>
+
+<!-- ============ 3. O que o aluno vê ============ -->
+<div class="rot"><span class="num">3</span>O que o aluno vê: o aviso no portal e o lobby no dia novo
+<small>O aviso aparece desde a remarcação até o dia da aula. No dia, o lobby e a contagem funcionam no horário novo.</small></div>
+<div class="tela"><div class="aluno">
+  <div class="faixa">📆 A sua aula de Informática mudou de dia!<small>Agora é na <b>sexta, 04/12, às 7h30</b>. (Era na segunda, 30/11, que foi feriado.)</small></div>
+  <div class="lobby"><h2>🚦 Sala de espera · 6º C</h2><p>Sexta, 04/12 · a aula começa às <b>7h30</b> · faltam <b>4 min</b></p><p>🎮 Enquanto espera: monte o seu avatar e jogue o aquecimento.</p></div>
+</div></div>
+
+<!-- ============ 4. No dia novo, no painel ============ -->
+<div class="rot"><span class="num">4</span>No dia novo: o painel abre o ▶️ Iniciar a aula sozinho, já preenchido
+<small>Do mesmo jeito que acontece no horário normal da turma.</small></div>
+<div class="tela"><div class="cx">
+  <div class="dlg ini"><h2>▶️ Iniciar a aula</h2>
+    <div class="badge">📆 Aula remarcada: era <b>seg 30/11, 7h30</b> (feriado)</div>
+    <div class="campo"><label>Turma</label><div class="sel">6º C <span>▾</span></div></div>
+    <div class="campo"><label>📌 Missão de hoje</label><div class="sel">⭐ Aula especial – Quem inventou a IA? <span>▾</span></div></div>
+    <p class="ck">☑ 🔒 Travar nela</p><p class="ck">☑ 🚦 Sala de espera</p>
+    <p class="ck">☑ 📝 <b>Esta aula é a AVALIAÇÃO do bimestre</b> <span class="ajuda">(veio marcada porque a aula remarcada era a avaliação)</span></p>
+    <p style="margin-top:14px"><span class="btn ok">▶️ Iniciar a aula</span> &nbsp; <span class="btn sec">Cancelar</span></p>
+  </div>
+</div></div>
+
+<!-- ============ 5. Controles ============ -->
+<div class="rot"><span class="num">5</span>Controles no painel (⚙️ Configurações › gaveta 📆 Remarcar aula) · ⭐ = padrão
+<small>Regra do portal: toda função nova nasce com controle e padrão.</small></div>
+<div class="tela"><div class="cx"><div class="card">
+  <p class="ck">☑ 📢 Mostrar aos alunos o aviso “Sua aula mudou de dia” ⭐ ligado</p>
+  <p class="ck">☑ 🧭 Marcar sozinho as outras turmas que perderam a mesma aula ⭐ ligado</p>
+  <p class="ck">☑ ▶️ No dia novo, abrir o Iniciar a aula sozinho no horário ⭐ ligado</p>
+  <p class="ajuda">❓ Para que serve: remarcar qualquer aula (comum, especial, avaliativa, prova ou revisão) para qualquer dia e horário. Desfazer volta tudo ao normal.</p>
+</div></div></div>
+</body></html>
