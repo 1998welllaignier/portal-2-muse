@@ -1015,6 +1015,7 @@ O botão 🎮 Sala de jogos (o mesmo do 5º ano) aparece na lista de missões de
 - **Projetor** (`#/painel/avaltela/<turma>`, botão em 📝 Prova): termina às, tempo restante, agora são e “X de Y já terminaram”, só números, sem nomes.
 - **Regras no painel** (gaveta 📝 Regras da aula avaliativa, `config/geral.avaliativa`; ⭐ = padrão): peso do Grande final (⭐ 50%), mostrar a nota no fim (⭐ não), os 4 avisos (⭐ ligados), quem faltou (⭐ faz a prova do portal na 2ª chamada / 🏠 refaz a mesma aula em casa). Valem a partir da próxima aula avaliativa iniciada.
 - **Diário e boletim:** a aula fica registrada em `aulas/<dia>.avaliativa`; depois do dia, a nota de quem estava na aula fica **congelada** nesse registro. O 📒 Meu boletim mostra “📝 Aula avaliativa (no lugar da prova)” com as partes, o “acertou de primeira” e o 💡 como foi calculada.
+- **Sem 🚂 revisão rápida** no dia da avaliação para turma em “📝 Aula avaliativa” ou “📘 Só tarefas” (decisão do professor, 30/11: a revisão rápida é só para a prova).
 - **⚔️ Revanche:** na 1ª aula depois da prova, o ▶️ Iniciar aula pergunta sozinho se quer começar pela Revanche (uma vez por bimestre; `revanchePerguntada`).
 - Não mexe em `js/nuvem.js` nem nas regras do Firebase (o painel calcula a nota a partir do progresso que o aluno já envia). Teste: `ferramentas/aula-simulada/roteiro-aula-avaliativa.js`.
 

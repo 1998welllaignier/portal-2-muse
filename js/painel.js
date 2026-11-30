@@ -2260,7 +2260,8 @@
     /* 🚂 Revisão rápida no dia da prova (28/11/2026, pedido do professor): a turma chega à prova sem ter tido a aula de
        🔁 Revisão (ex.: a revisão caiu num feriado) → no dia da prova, começa com o Trem da Revisão rápido e depois a prova.
        Liga/desliga por turma em 📝 Prova (config/prova_<turma>.semRevRapida). */
-    if (lp && !lp.trabalho && temRv && Object.keys(dadas).some(m => /^m\d+$/.test(m)) && !linhas.some(l => l.d < lp.d && l.mid === "rv" && !l.ocorr)) {
+    // 📝 30/11/2026 (decisão do professor): turma em "📝 Aula avaliativa" (ou "📘 Só tarefas") NÃO tem revisão rápida no dia
+    if (lp && !lp.trabalho && !["aula", "tarefas"].includes(modoAvaliar(T)) && temRv && Object.keys(dadas).some(m => /^m\d+$/.test(m)) && !linhas.some(l => l.d < lp.d && l.mid === "rv" && !l.ocorr)) {
       lp.revJunto = true; lp.encontro = lp.titulo = "🚂 Revisão rápida + 📝 Avaliação bimestral"; }
     return { t, alunos, linhas, dadas, tituloM, base, semVaga, prova: lp ? lp.d : null, revJunto: !!(lp && lp.revJunto), provaEscolhida: provaDiaDe(T) };
   }
