@@ -431,9 +431,9 @@
   const VIDA = (...ps) => perg("🛠️ E na vida real?", ...ps);
 
   A.m1.lembra = [perg("🔍 O que você já sabe?",
-    ["No 6º ano você escreveu <b>algoritmos</b>. Um algoritmo é…", ["Passos em ordem para resolver um problema", "Um tipo de computador"], "Algoritmo = <b>passos em ordem</b>."],
+    ["Um <b>algoritmo</b> é…", ["Passos em ordem para resolver um problema", "Um tipo de computador"], "Algoritmo = <b>passos em ordem</b>."],
     ["“Fazer 10 polichinelos” é um exemplo de…", ["🔁 Repetição", "🔀 Seleção"], "Fazer a mesma coisa várias vezes é <b>repetição</b>."])];
-  A.m1.lembra[0].enunciado = "<p>Responda o que você lembra do 6º ano. Se não souber, tudo bem: o portal mostra onde está a resposta. 😉</p>";
+  A.m1.lembra[0].enunciado = "<p>Veja o que você já sabe. Se não souber, tudo bem: o portal mostra onde está a resposta. 😉</p>";
 
   A.m1.aplicar = [
     { tipo: "blocos", titulo: "🛠️ Na vida real: as 3 vidas do jogo",

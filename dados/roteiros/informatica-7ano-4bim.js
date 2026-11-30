@@ -98,7 +98,7 @@
       atencao: [
         "A lista começa na posição 1 (em algumas linguagens começa no 0; comente só com quem perguntar).",
         "No Desafio, peça que o aluno “seja o robô” com o dedo na mesa: andando e virando só 3 vezes, o quadrado não fecha.",
-        "Retome do 6º ano: sequência, repetição e seleção reaparecem no algoritmo das casas, na pintura do portal."
+        "Explique de novo, do começo, as três ideias do algoritmo: sequência (um passo depois do outro), repetição (fazer várias vezes) e seleção (“se… senão”). Elas aparecem no algoritmo das casas, na pintura do portal."
       ],
       perguntas: [
         { p: "O que é reúso?", r: "Escrever os passos de um bloco uma vez e usar o bloco várias vezes, chamando pelo nome." },

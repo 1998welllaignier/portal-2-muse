@@ -715,9 +715,9 @@
   A.m1.gancho = { html: "<p>🎮 No jogo do celular do Caio, o personagem começa com <b>3 vidas</b>. Cada vez que ele bate num obstáculo, perde uma. Quando chega a <b>0</b>, aparece <b>“Fim de jogo”</b>.</p><p>🤔 Como o jogo <b>guarda</b> quantas vidas ainda restam? E como ele <b>decide</b> a hora de mostrar “Fim de jogo”?</p>" };
   A.m1.lembra = [
     { tipo: "escolha", titulo: "🔍 O que você já sabe?",
-      enunciado: "<p>Primeiro dia de Informática do 7º ano! Responda o que você lembra do 6º ano. Se não souber, tudo bem: chute com calma, e o portal mostra onde está a resposta. 😉</p>",
+      enunciado: "<p>Primeiro dia de Informática do 7º ano! Veja o que você já sabe. Se não souber, tudo bem: chute com calma, e o portal mostra onde está a resposta. 😉</p>",
       perguntas: [
-        { p: "No 6º ano você escreveu <b>algoritmos</b>. Um algoritmo é…", opcoes: ["Passos em ordem para resolver um problema", "Um tipo de computador", "Um jogo de celular"], certo: 0, why: "Algoritmo = <b>passos em ordem</b> para resolver um problema. Um programa é um algoritmo numa linguagem que o computador entende." },
+        { p: "Um <b>algoritmo</b> é…", opcoes: ["Passos em ordem para resolver um problema", "Um tipo de computador", "Um jogo de celular"], certo: 0, why: "Algoritmo = <b>passos em ordem</b> para resolver um problema. Um programa é um algoritmo numa linguagem que o computador entende." },
         { p: "“Fazer 10 polichinelos” é um exemplo de qual ideia?", opcoes: ["🔁 Repetição", "🔀 Seleção", "➡️ Sequência"], certo: 0, why: "Fazer a mesma coisa várias vezes é <b>repetição</b>." },
         { p: "“Se chover, levar guarda-chuva; senão, levar boné” é um exemplo de qual ideia?", opcoes: ["🔀 Seleção", "🔁 Repetição", "➡️ Sequência"], certo: 0, why: "Escolher um caminho conforme uma condição é <b>seleção</b>." }
       ] }

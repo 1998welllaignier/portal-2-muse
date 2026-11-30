@@ -579,7 +579,7 @@ PORTAL.registrarConteudo("informatica-7ano-4bim", {
    "comecar": [
     {
      "t": "p",
-     "h": "No 6º ano você aprendeu que um <strong>algoritmo</strong> é uma sequência de passos para resolver um problema, usando sequência, repetição e seleção. Agora vamos usar quatro ideias que os programadores usam todos os dias:"
+     "h": "Um <strong>algoritmo</strong> é uma sequência de passos para resolver um problema. Ele usa três ideias: <strong>sequência</strong> (um passo depois do outro), <strong>repetição</strong> (fazer a mesma coisa várias vezes) e <strong>seleção</strong> (escolher um caminho com “se… senão”). Agora vamos usar quatro ideias que os programadores usam todos os dias:"
     },
     {
      "t": "tabela",

@@ -29,7 +29,7 @@
       abertura: [
         { fala: "Quando vocês procuram um contato no celular, ele aparece em menos de um segundo, mesmo com centenas de nomes. Como o celular encontra tão rápido? Ele olha nome por nome?" },
         { acao: "Ouça 3 ou 4 respostas sem corrigir. Depois:" },
-        { fala: "No 7º ano vocês aprenderam que uma lista guarda dados em posições. Hoje vamos ver os dois trabalhos que o computador mais faz com uma lista: procurar e colocar em ordem. E vocês vão fazer isso do mesmo jeito que ele faz." }
+        { fala: "Uma lista guarda dados em ordem, cada um numa posição, como os nomes na lista de chamada. Hoje vamos ver os dois trabalhos que o computador mais faz com uma lista: procurar e colocar em ordem. E vocês vão fazer isso do mesmo jeito que ele faz." }
       ],
       extras: [
         {
@@ -72,7 +72,7 @@
       abertura: [
         { fala: "Quando vocês assistem a um vídeo no celular, onde esse vídeo está guardado? Dentro do celular? Em Curionópolis? Em outro país?" },
         { acao: "Ouça as respostas. Depois:" },
-        { fala: "O vídeo está num prédio cheio de computadores, chamado data center, que pode ficar a milhares de quilômetros daqui. No 7º ano vocês viram os pacotes e os roteadores. Hoje vamos ver o caminho inteiro e como esses computadores dão conta de tanta gente ao mesmo tempo." }
+        { fala: "O vídeo está num prédio cheio de computadores, chamado data center, que pode ficar a milhares de quilômetros daqui. A mensagem viaja picada em pacotes, e os roteadores escolhem o caminho de cada um. Hoje vamos ver o caminho inteiro e como esses computadores dão conta de tanta gente ao mesmo tempo." }
       ],
       extras: [
         {

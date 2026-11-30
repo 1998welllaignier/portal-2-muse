@@ -133,7 +133,7 @@ PORTAL.registrarConteudo("informatica-7ano-2027-4bim", {
    "comecar": [
     {
      "t": "p",
-     "h": "No 6º ano você viu que aparelho jogado no lixo comum vira <strong>lixo eletrônico</strong>. Agora vamos mais fundo."
+     "h": "Celular, carregador, pilha ou fone jogados no lixo comum viram <strong>lixo eletrônico</strong>: as peças têm metais que contaminam a terra e a água. Agora vamos mais fundo."
     },
     {
      "t": "p",

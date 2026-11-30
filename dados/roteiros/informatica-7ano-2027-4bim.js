@@ -22,7 +22,7 @@
       datas: "1ª aula do bimestre · BNCC EF07CO10 · datas pelo calendário da SEMED 2027",
       tempo: T,
       abertura: [
-        { fala: "No 6º ano vocês viram que celular no lixo comum vira lixo eletrônico. Mas para onde ele vai depois?" },
+        { fala: "Celular, carregador e pilha jogados no lixo comum viram lixo eletrônico: as peças têm metais que contaminam a terra e a água. Mas para onde ele vai depois?" },
         { fala: "Segundo a ONU, em 2022 o mundo produziu 62 milhões de toneladas de lixo eletrônico, e menos de um quarto foi reciclado do jeito certo." },
         { acao: "Escreva no quadro os quatro destinos: lixo comum, queimar, gaveta, ponto de coleta." }
       ],

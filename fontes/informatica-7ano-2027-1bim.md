@@ -56,7 +56,7 @@ Neste bimestre você vai **programar de verdade**, montando blocos no próprio p
 **Objetivo:** montar programas com blocos usando sequência, repetição e seleção, e entender como o computador executa cada bloco.
 📅 **Data da aula:** ........ / ........
 ### 💡 Para começar
-No 6º ano você escreveu **algoritmos**: passos em ordem para resolver um problema. Um **programa** é um algoritmo escrito numa linguagem que o computador entende. Aqui, a linguagem são **blocos** que se encaixam como peças de montar.
+Um **algoritmo** é uma lista de passos em ordem para resolver um problema, como uma receita de bolo. Um **programa** é um algoritmo escrito numa linguagem que o computador entende. Aqui, a linguagem são **blocos** que se encaixam como peças de montar.
 O computador lê os blocos **de cima para baixo**, um de cada vez, e faz **exatamente** o que eles mandam:
 | Bloco | O que faz | Exemplo |
 | 📺 mostrar na tela | Escreve uma mensagem na Tela do programa | mostrar na tela “Olá!” → aparece Olá! |

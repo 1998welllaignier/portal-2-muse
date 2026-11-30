@@ -55,7 +55,7 @@ Bem-vindo ao 4º bimestre! O tema é **Criar e cuidar**: primeiro você vai desc
 **Objetivo:** saber para onde vai o lixo eletrônico e como descartar do jeito certo.
 📅 **Data da aula:** ........ / ........
 ### 💡 Para começar
-No 6º ano você viu que aparelho jogado no lixo comum vira **lixo eletrônico**. Agora vamos mais fundo.
+Celular, carregador, pilha ou fone jogados no lixo comum viram **lixo eletrônico**: as peças têm metais que contaminam a terra e a água. Agora vamos mais fundo.
 **O tamanho do problema:** segundo a ONU (Global E-waste Monitor 2024), o mundo produziu **62 milhões de toneladas** de lixo eletrônico em 2022, e **menos de um quarto** foi coletado e reciclado do jeito certo.
 | Destino | O que acontece |
 | 🗑️ Lixo comum | Vai para o lixão ou aterro; metais e baterias podem **contaminar o solo e a água** |

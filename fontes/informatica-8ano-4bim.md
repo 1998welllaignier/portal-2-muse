@@ -48,7 +48,7 @@ Neste bimestre você vai cumprir **3 missões** e um **projeto final**. Cada mis
 **Objetivo:** usar listas para organizar informações, encontrar um item com a busca sequencial e a busca binária e colocar uma lista em ordem com o método da bolha.
 📅 **Data da aula:** ........ / ........
 ### 💡 Para começar
-No 7º ano você viu que uma **lista** guarda vários dados em ordem e que cada item ocupa uma **posição** (a primeira é a posição 1). Agora vamos aprender o que os computadores fazem com as listas o tempo todo: **buscar** um item e **ordenar** os itens.
+Uma **lista** guarda vários dados em ordem, e cada item ocupa uma **posição** (a primeira é a posição 1), como os nomes na lista de chamada. Agora vamos aprender o que os computadores fazem com as listas o tempo todo: **buscar** um item e **ordenar** os itens.
 | Algoritmo | Como funciona | Quando usar |
 | 🔎 Busca sequencial | Olha os itens um por um, do começo ao fim, até achar | Em qualquer lista, mesmo desordenada |
 | ✂️ Busca binária | Olha o item do **meio**: se o procurado for maior, descarta a metade da esquerda; se for menor, descarta a da direita; repete com a metade que sobrou | Só em lista **ordenada**; é muito mais rápida em listas grandes |
@@ -132,7 +132,7 @@ Uma **lista** guarda dados em ordem, cada um em uma **posição**. Para encontra
 **Objetivo:** conhecer as partes que formam a internet (provedor, backbone, cabos submarinos, DNS e data centers) e entender como os computadores dividem o trabalho em paralelo, disputam recursos e guardam dados de forma distribuída.
 📅 **Data da aula:** ........ / ........
 ### 💡 Para começar
-No 7º ano você viu que as mensagens viajam em **pacotes**, passam por **roteadores** e chegam a **servidores**. Agora vamos ver o caminho completo e onde ficam os servidores.
+Quando você manda uma mensagem, ela é dividida em pedacinhos chamados **pacotes**. Eles passam por **roteadores** (aparelhos que escolhem o caminho de cada pacote) e chegam a **servidores** (computadores que guardam e entregam os dados). Agora vamos ver o caminho completo e onde ficam os servidores.
 | Parte da internet | O que é | Comparação |
 | 🏢 Provedor | Empresa que liga a sua casa ou a escola à internet (fibra, rádio ou rede do celular) | A “porta de saída” do bairro |
 | 🛣️ Backbone | As ligações principais e mais rápidas da internet, entre cidades e países | As rodovias principais |
@@ -142,7 +142,7 @@ No 7º ano você viu que as mensagens viajam em **pacotes**, passam por **rotead
 | ☁️ Nuvem | Guardar arquivos e usar programas em servidores de data centers, pela internet | Guardar as coisas num armário fora de casa |
 
 🔌 **Você sabia? Os cabos dentro do data center**
-Dentro de um **data center**, milhares de servidores conversam entre si o tempo todo, a poucos metros um do outro. Para isso, usam os cabos de rede mais rápidos que existem. No 7º ano você conheceu o **CAT5e** e o **CAT6**, mas as categorias continuam subindo:
+Dentro de um **data center**, milhares de servidores conversam entre si o tempo todo, a poucos metros um do outro. Para isso, usam os cabos de rede mais rápidos que existem. Nas casas e escolas, os cabos mais comuns são o **CAT5e** (até 1 Gbps) e o **CAT6**, mas as categorias continuam subindo:
 | Cabo | Velocidade | Distância máxima | Onde se usa |
 | **CAT6** | 1 a 10 Gbps | 100 m (10 Gbps só até uns 55 m) | Casas, escolas, escritórios |
 | **CAT6a** | 10 Gbps | 100 m | Escritórios e escolas novas |
@@ -161,7 +161,7 @@ Os computadores também precisam **dividir o trabalho**:
 - **Fibra óptica**: cabo fininho, de vidro ou plástico, que leva os dados em forma de luz, muito rápido.
 - **Cabo submarino**: cabo de fibra óptica no fundo do mar que liga os continentes.
 - **DNS** (*Domain Name System*, Sistema de Nomes de Domínio): a “agenda de contatos” da internet, que troca o nome do site pelo endereço IP do servidor. **Domínio** é o nome do site, como escola.com.br.
-- **IP** (*Internet Protocol*, Protocolo de Internet): o número que identifica cada aparelho na rede, visto no 7º ano.
+- **IP** (*Internet Protocol*, Protocolo de Internet): o número que identifica cada aparelho na rede, como o endereço de uma casa.
 - **Data center** (em inglês, centro de dados): prédio com milhares de servidores ligados 24 horas, com energia reserva e refrigeração.
 - **CAT6, CAT6a, CAT7 e CAT8** (*CAT* = categoria): categorias de cabo de rede de cobre; quanto maior o número, mais rápido e mais protegido contra interferência. O CAT8 chega a 40 Gbps, mas só em até 30 metros. Onde eu vejo: escrito na capa do cabo.
 - **Blindagem**: capa fina de metal em volta dos pares de fios do cabo, que protege o sinal da interferência (o "barulho" elétrico de motores, lâmpadas e outros cabos). Aparece no CAT7 e no CAT8.

@@ -369,7 +369,7 @@
   A.m1.lembra = [perg("🔍 O que você já sabe?",
     ["Uma <b>variável</b> guarda…", ["Um valor com um nome, que pode mudar", "Só fotos"], "A variável guarda um valor com nome, e ele pode mudar (como os pontos de um jogo)."],
     ["“Repita 3 vezes: ande um passo” é…", ["Repetição", "Lista"], "Fazer o mesmo passo várias vezes é <b>repetição</b>."])];
-  A.m1.lembra[0].enunciado = "<p>Responda o que você lembra do 7º ano. Se não souber, tudo bem: o portal mostra onde está a resposta. 😉</p>";
+  A.m1.lembra[0].enunciado = "<p>Veja o que você já sabe. Se não souber, tudo bem: o portal mostra onde está a resposta. 😉</p>";
 
   A.m1.aplicar = [
     { tipo: "lista_ops", titulo: "🛠️ Na vida real: a fila da impressora", nome: "IMPRESSAO",

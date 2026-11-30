@@ -88,7 +88,7 @@
       onde: {
         pergunta: "Como a rede social sabe quantos amigos você tem?",
         fechamento: "Ela guarda a sua lista de amigos (vizinhos) e conta o tamanho: o grau.",
-        dica: "Ligue com o 7º ano: fichas com campos e listas."
+        dica: "Explique de novo, do começo: uma ficha tem campos (nome, idade…) e uma lista guarda vários itens em ordem."
       },
       demonstracao: "No projetor, monte o “se dentro de se” da árvore dos objetos, um galho por vez.",
       atencao: ["O nome do campo precisa ser escrito igual, com acento (Pátio).", "No Desafio, montar a árvore inteira (as 4 folhas), não só o caminho até “Teclado”."],

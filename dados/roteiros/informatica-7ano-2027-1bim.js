@@ -24,7 +24,7 @@
       datas: "BNCC EF07CO03 · 1ª aula de programação · datas pelo calendário da SEMED 2027",
       tempo: T,
       abertura: [
-        { fala: "Ano passado vocês escreveram algoritmos. Este ano vocês vão PROGRAMAR de verdade: montar programas com blocos, como peças de encaixar." },
+        { fala: "Algoritmo é uma lista de passos em ordem para resolver um problema, como uma receita. Este ano vocês vão PROGRAMAR de verdade: montar programas com blocos, como peças de encaixar." },
         { fala: "O computador é obediente e muito literal: faz exatamente o que os blocos mandam, de cima para baixo." },
         { acao: "No projetor, monte: repita 3 vezes [mostrar “pulo”] e mostrar “fim”. Rode." },
         { fala: "Agora vou arrastar o “fim” para dentro do repita. O que vai acontecer?" },

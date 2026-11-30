@@ -29,7 +29,7 @@
       abertura: [
         { fala: "Quando vocês pedem uma rota no aplicativo de mapas, ele mostra o caminho mais rápido em um segundo, mesmo com milhares de ruas. Como ele descobre qual é o melhor caminho?" },
         { acao: "Ouça 3 ou 4 respostas sem corrigir. Depois:" },
-        { fala: "No 8º ano vocês trabalharam com listas, em que tudo fica em fila. Mas um mapa não é uma fila: cada esquina se liga a várias ruas. Para isso o computador usa uma estrutura chamada grafo. Hoje vocês vão pensar como o aplicativo de mapas." }
+        { fala: "Numa lista, tudo fica em fila: um item depois do outro, como na lista de chamada. Mas um mapa não é uma fila: cada esquina se liga a várias ruas. Para isso o computador usa uma estrutura chamada grafo. Hoje vocês vão pensar como o aplicativo de mapas." }
       ],
       extras: [
         {
@@ -80,7 +80,7 @@
       abertura: [
         { fala: "Quando vocês mandam uma mensagem para um amigo, ela passa por roteadores, provedores e servidores de várias empresas. Se alguém no meio do caminho pegasse essa mensagem, conseguiria ler?" },
         { acao: "Ouça as respostas. Depois:" },
-        { fala: "Não consegue, porque a mensagem viaja embaralhada. Isso se chama criptografia. No 7º ano vocês aprenderam a se defender de golpes; hoje vão ver como os dados são escondidos e como os ataques funcionam por dentro." }
+        { fala: "Não consegue, porque a mensagem viaja embaralhada. Isso se chama criptografia. Golpe é uma mensagem que tenta enganar para roubar dados ou dinheiro; hoje vão ver como os dados são escondidos e como os ataques funcionam por dentro." }
       ],
       extras: [
         {
@@ -120,7 +120,7 @@
       abertura: [
         { fala: "Quem aqui já viu um vídeo de um famoso dizendo algo absurdo e depois descobriu que era montagem?" },
         { acao: "Deixe dois ou três contarem. Em seguida:" },
-        { fala: "Hoje a inteligência artificial consegue criar uma foto, uma voz ou um vídeo de qualquer pessoa em poucos minutos. Isso se chama deepfake. No 8º ano vocês aprenderam a checar uma notícia. Hoje vamos aprender duas coisas novas: a respeitar quem cria e a perguntar por que alguém espalhou aquilo." }
+        { fala: "Hoje a inteligência artificial consegue criar uma foto, uma voz ou um vídeo de qualquer pessoa em poucos minutos. Isso se chama deepfake. Para checar uma notícia, a gente olha quem publicou, quando e se outras fontes confirmam. Hoje vamos aprender duas coisas novas: a respeitar quem cria e a perguntar por que alguém espalhou aquilo." }
       ],
       extras: [
         {

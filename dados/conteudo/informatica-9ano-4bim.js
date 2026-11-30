@@ -105,7 +105,7 @@ PORTAL.registrarConteudo("informatica-9ano-4bim", {
    "comecar": [
     {
      "t": "p",
-     "h": "No 8º ano você trabalhou com <strong>listas</strong>, em que cada item ocupa uma posição, um depois do outro. Mas muita informação não cabe em fila: as ruas de um mapa, as amizades de uma rede social e as pastas do computador têm ligações para vários lados. Para guardar esse tipo de informação, os computadores usam <strong>grafos</strong> e <strong>árvores</strong>."
+     "h": "Uma <strong>lista</strong> guarda informações em fila: cada item ocupa uma posição, um depois do outro, como os nomes na lista de chamada. Mas muita informação não cabe em fila: as ruas de um mapa, as amizades de uma rede social e as pastas do computador têm ligações para vários lados. Para guardar esse tipo de informação, os computadores usam <strong>grafos</strong> e <strong>árvores</strong>."
     },
     {
      "t": "tabela",
@@ -260,7 +260,7 @@ PORTAL.registrarConteudo("informatica-9ano-4bim", {
    "comecar": [
     {
      "t": "p",
-     "h": "No 7º ano você aprendeu a reconhecer golpes e a criar senhas fortes. Agora vamos ver o que acontece por dentro: como os dados viajam escondidos e como os ataques funcionam."
+     "h": "Para se proteger na internet, é preciso reconhecer <strong>golpes</strong> (mensagens que tentam enganar para roubar dados ou dinheiro) e criar <strong>senhas fortes</strong> (longas, com letras, números e símbolos, sem dados pessoais). Agora vamos ver o que acontece por dentro: como os dados viajam escondidos e como os ataques funcionam."
     },
     {
      "t": "tabela",
@@ -546,7 +546,7 @@ PORTAL.registrarConteudo("informatica-9ano-4bim", {
    "comecar": [
     {
      "t": "p",
-     "h": "No 8º ano você aprendeu a checar uma informação antes de compartilhar: quem publicou, quando, se outros confirmam e como está escrita. Agora vamos dar mais dois passos: <strong>respeitar quem cria</strong> e descobrir <strong>por que</strong> um conteúdo foi espalhado."
+     "h": "Antes de compartilhar uma informação, confira <strong>quem publicou</strong>, <strong>quando</strong>, se <strong>outras fontes confirmam</strong> e <strong>como está escrita</strong> (gritaria, erros e “urgente!!!” são sinais de alerta). Agora vamos dar mais dois passos: <strong>respeitar quem cria</strong> e descobrir <strong>por que</strong> um conteúdo foi espalhado."
     },
     {
      "t": "p",

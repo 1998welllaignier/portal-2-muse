@@ -356,7 +356,7 @@ PORTAL.registrarConteudo("informatica-9ano-2027-4bim", {
    "comecar": [
     {
      "t": "p",
-     "h": "No 8º ano você aprendeu a olhar quem publicou, quando e se outros confirmam. Agora, duas técnicas dos checadores profissionais:"
+     "h": "Para checar uma informação, olhe <strong>quem publicou</strong>, <strong>quando</strong> foi publicada e se <strong>outras fontes confirmam</strong>. Agora, duas técnicas dos checadores profissionais:"
     },
     {
      "t": "tabela",

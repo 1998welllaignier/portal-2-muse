@@ -253,7 +253,7 @@ Uma **rede** liga aparelhos para trocar informações, e a **internet** é uma r
 **Objetivo:** dividir um problema grande em partes menores, guardar dados em listas, reaproveitar partes de um algoritmo e encontrar e corrigir erros.
 📅 **Data da aula:** ........ / ........
 ### 💡 Para começar
-No 6º ano você aprendeu que um **algoritmo** é uma sequência de passos para resolver um problema, usando sequência, repetição e seleção. Agora vamos usar quatro ideias que os programadores usam todos os dias:
+Um **algoritmo** é uma sequência de passos para resolver um problema. Ele usa três ideias: **sequência** (um passo depois do outro), **repetição** (fazer a mesma coisa várias vezes) e **seleção** (escolher um caminho com “se… senão”). Agora vamos usar quatro ideias que os programadores usam todos os dias:
 | Ideia | O que é | Exemplo |
 | ✂️ Decomposição | Dividir um problema grande em partes menores, mais fáceis de resolver | “Fazer um bolo” = separar ingredientes, misturar a massa, assar, decorar |
 | 📋 Lista | Guardar vários dados em ordem; cada item ocupa uma **posição** | CORES = [azul, verde, amarelo] → posição 1 = azul |

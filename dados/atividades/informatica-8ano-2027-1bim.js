@@ -657,7 +657,7 @@
 
   /* ---------- M1 · listas ---------- */
   A.m1.gancho = { html: "<p>📲 No grupo da turma já são <b>200 mensagens</b>. Elas aparecem uma embaixo da outra: a mais antiga em cima, a mais nova embaixo.</p><p>🤔 Como o aplicativo guarda tantas mensagens <b>em ordem</b>? Será que ele cria 200 variáveis diferentes?</p>" };
-  A.m1.lembra = [perg("🔍 O que você já sabe?", "Primeiro dia de Informática do 8º ano! Responda o que você lembra do 7º ano. Se não souber, tudo bem: chute com calma, e o portal mostra onde está a resposta. 😉",
+  A.m1.lembra = [perg("🔍 O que você já sabe?", "Primeiro dia de Informática do 8º ano! Veja o que você já sabe. Se não souber, tudo bem: chute com calma, e o portal mostra onde está a resposta. 😉",
     ["Uma <b>variável</b> no programa é…", ["Um espaço com nome que guarda um valor que pode mudar", "Um botão do teclado", "Uma pasta do computador"], "A variável guarda um valor com um nome, e esse valor pode mudar (como os <b>pontos</b> de um jogo)."],
     ["“Repita 3 vezes: ande um passo” é um exemplo de…", ["Repetição", "Variável", "Lista"], "Fazer o mesmo passo várias vezes, sem escrever tudo de novo, é <b>repetição</b>."],
     ["<b>Percorrer</b> uma lista quer dizer…", ["Passar por todos os itens, do primeiro ao último", "Apagar a lista", "Escolher só o último item"], "Percorrer é passar por <b>todos</b> os itens, do primeiro ao último."])];

@@ -132,7 +132,7 @@ PORTAL.registrarConteudo("informatica-7ano-2027-1bim", {
    "comecar": [
     {
      "t": "p",
-     "h": "No 6º ano você escreveu <strong>algoritmos</strong>: passos em ordem para resolver um problema. Um <strong>programa</strong> é um algoritmo escrito numa linguagem que o computador entende. Aqui, a linguagem são <strong>blocos</strong> que se encaixam como peças de montar."
+     "h": "Um <strong>algoritmo</strong> é uma lista de passos em ordem para resolver um problema, como uma receita de bolo. Um <strong>programa</strong> é um algoritmo escrito numa linguagem que o computador entende. Aqui, a linguagem são <strong>blocos</strong> que se encaixam como peças de montar."
     },
     {
      "t": "p",

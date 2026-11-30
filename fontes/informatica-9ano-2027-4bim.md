@@ -136,7 +136,7 @@ O **direito de imagem** exige **autorização** para publicar foto, vídeo ou vo
 **Objetivo:** usar a leitura lateral e a fonte original para separar o verdadeiro do falso.
 📅 **Data da aula:** ........ / ........
 ### 💡 Para começar
-No 8º ano você aprendeu a olhar quem publicou, quando e se outros confirmam. Agora, duas técnicas dos checadores profissionais:
+Para checar uma informação, olhe **quem publicou**, **quando** foi publicada e se **outras fontes confirmam**. Agora, duas técnicas dos checadores profissionais:
 | Técnica | Como fazer |
 | ↔️ **Leitura lateral** | Em vez de ficar só no site suspeito, **abra outras abas** e pesquise sobre o site e sobre a notícia |
 | 🔙 **Fonte original** | Procure **quem disse primeiro**: o documento, a pesquisa, a entrevista completa |

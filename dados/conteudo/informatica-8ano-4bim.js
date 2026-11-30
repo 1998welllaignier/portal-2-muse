@@ -105,7 +105,7 @@ PORTAL.registrarConteudo("informatica-8ano-4bim", {
    "comecar": [
     {
      "t": "p",
-     "h": "No 7º ano você viu que uma <strong>lista</strong> guarda vários dados em ordem e que cada item ocupa uma <strong>posição</strong> (a primeira é a posição 1). Agora vamos aprender o que os computadores fazem com as listas o tempo todo: <strong>buscar</strong> um item e <strong>ordenar</strong> os itens."
+     "h": "Uma <strong>lista</strong> guarda vários dados em ordem, e cada item ocupa uma <strong>posição</strong> (a primeira é a posição 1), como os nomes na lista de chamada. Agora vamos aprender o que os computadores fazem com as listas o tempo todo: <strong>buscar</strong> um item e <strong>ordenar</strong> os itens."
     },
     {
      "t": "tabela",
@@ -245,7 +245,7 @@ PORTAL.registrarConteudo("informatica-8ano-4bim", {
    "comecar": [
     {
      "t": "p",
-     "h": "No 7º ano você viu que as mensagens viajam em <strong>pacotes</strong>, passam por <strong>roteadores</strong> e chegam a <strong>servidores</strong>. Agora vamos ver o caminho completo e onde ficam os servidores."
+     "h": "Quando você manda uma mensagem, ela é dividida em pedacinhos chamados <strong>pacotes</strong>. Eles passam por <strong>roteadores</strong> (aparelhos que escolhem o caminho de cada pacote) e chegam a <strong>servidores</strong> (computadores que guardam e entregam os dados). Agora vamos ver o caminho completo e onde ficam os servidores."
     },
     {
      "t": "tabela",
@@ -293,7 +293,7 @@ PORTAL.registrarConteudo("informatica-8ano-4bim", {
     },
     {
      "t": "p",
-     "h": "Dentro de um <strong>data center</strong>, milhares de servidores conversam entre si o tempo todo, a poucos metros um do outro. Para isso, usam os cabos de rede mais rápidos que existem. No 7º ano você conheceu o <strong>CAT5e</strong> e o <strong>CAT6</strong>, mas as categorias continuam subindo:"
+     "h": "Dentro de um <strong>data center</strong>, milhares de servidores conversam entre si o tempo todo, a poucos metros um do outro. Para isso, usam os cabos de rede mais rápidos que existem. Nas casas e escolas, os cabos mais comuns são o <strong>CAT5e</strong> (até 1 Gbps) e o <strong>CAT6</strong>, mas as categorias continuam subindo:"
     },
     {
      "t": "tabela",
@@ -392,7 +392,7 @@ PORTAL.registrarConteudo("informatica-8ano-4bim", {
     {
      "termo": "IP",
      "rotulo": "<strong>IP</strong> (<em>Internet Protocol</em>, Protocolo de Internet)",
-     "def": "o número que identifica cada aparelho na rede, visto no 7º ano."
+     "def": "o número que identifica cada aparelho na rede, como o endereço de uma casa."
     },
     {
      "termo": "Data center",

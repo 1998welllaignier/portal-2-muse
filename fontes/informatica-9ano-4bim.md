@@ -48,7 +48,7 @@ Neste bimestre você vai cumprir **3 missões** e um **projeto final**. Cada mis
 **Objetivo:** representar informações ligadas com grafos e árvores, encontrar o caminho mais curto em um mapa e organizar escolhas em uma árvore de decisão.
 📅 **Data da aula:** ........ / ........
 ### 💡 Para começar
-No 8º ano você trabalhou com **listas**, em que cada item ocupa uma posição, um depois do outro. Mas muita informação não cabe em fila: as ruas de um mapa, as amizades de uma rede social e as pastas do computador têm ligações para vários lados. Para guardar esse tipo de informação, os computadores usam **grafos** e **árvores**.
+Uma **lista** guarda informações em fila: cada item ocupa uma posição, um depois do outro, como os nomes na lista de chamada. Mas muita informação não cabe em fila: as ruas de um mapa, as amizades de uma rede social e as pastas do computador têm ligações para vários lados. Para guardar esse tipo de informação, os computadores usam **grafos** e **árvores**.
 | Estrutura | O que é | Exemplo |
 | 🕸️ Grafo | Pontos, chamados **vértices**, ligados por linhas, chamadas **arestas** | Cidades ligadas por estradas; amigos em uma rede social |
 | ⚖️ Grafo com pesos | Cada aresta tem um número, o **peso**: distância, tempo ou custo | O aplicativo de mapas calculando a melhor rota |
@@ -198,7 +198,7 @@ Um **grafo** representa informações ligadas entre si: os pontos são os **vér
 **Objetivo:** entender como a criptografia esconde uma mensagem com uma chave, usar a cifra de César e conhecer como funcionam ataques como a força bruta, o ransomware e a engenharia social.
 📅 **Data da aula:** ........ / ........
 ### 💡 Para começar
-No 7º ano você aprendeu a reconhecer golpes e a criar senhas fortes. Agora vamos ver o que acontece por dentro: como os dados viajam escondidos e como os ataques funcionam.
+Para se proteger na internet, é preciso reconhecer **golpes** (mensagens que tentam enganar para roubar dados ou dinheiro) e criar **senhas fortes** (longas, com letras, números e símbolos, sem dados pessoais). Agora vamos ver o que acontece por dentro: como os dados viajam escondidos e como os ataques funcionam.
 | Termo | O que é |
 | 🔐 Criptografia | Transformar uma mensagem para que só quem tem a **chave** consiga ler |
 | 📄 Texto claro | A mensagem original, que qualquer pessoa entende |
@@ -302,7 +302,7 @@ A **criptografia** transforma o **texto claro** em **texto cifrado**, e só quem
 **Objetivo:** respeitar os direitos autorais e o direito de imagem ao criar e compartilhar conteúdo, reconhecer conteúdos falsos feitos com inteligência artificial e descobrir por que uma informação foi espalhada.
 📅 **Data da aula:** ........ / ........
 ### 💡 Para começar
-No 8º ano você aprendeu a checar uma informação antes de compartilhar: quem publicou, quando, se outros confirmam e como está escrita. Agora vamos dar mais dois passos: **respeitar quem cria** e descobrir **por que** um conteúdo foi espalhado.
+Antes de compartilhar uma informação, confira **quem publicou**, **quando**, se **outras fontes confirmam** e **como está escrita** (gritaria, erros e “urgente!!!” são sinais de alerta). Agora vamos dar mais dois passos: **respeitar quem cria** e descobrir **por que** um conteúdo foi espalhado.
 **Quem cria tem direitos:**
 - **Direito autoral:** quem cria uma música, foto, texto, desenho ou vídeo é o **autor** e decide como a obra pode ser usada (Lei nº 9.610/1998). Estar na internet **não** significa que a obra é livre.
 - **Plágio:** copiar o trabalho de outra pessoa e apresentar como se fosse seu.
