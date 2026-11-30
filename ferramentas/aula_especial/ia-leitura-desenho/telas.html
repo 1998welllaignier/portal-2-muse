@@ -1,0 +1,324 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
+<title>Desenho · Leitura guiada "Visita ao museu" · Quem inventou a IA? · 9º ano</title>
+<style>
+@font-face{font-family:P;src:local("Poppins Bold"),local("Poppins-Bold");font-weight:800}
+@font-face{font-family:P;src:local("Poppins Medium"),local("Poppins-Medium"),local("Poppins");font-weight:500}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#222;font-family:Poppins,"DejaVu Sans",sans-serif;color:#14213d;padding:20px;display:flex;flex-direction:column;gap:30px;align-items:center}
+.tela{width:1280px;height:720px;position:relative;overflow:hidden;flex:none}
+.rot{width:1280px;color:#fde68a;font:800 18px Poppins;margin-bottom:-20px}
+/* ---------- museu ---------- */
+.museu{background:radial-gradient(ellipse at 50% 0%,#5b2a52 0%,#2a1430 45%,#150a1c 100%)}
+.museu::before{content:"";position:absolute;left:0;right:0;bottom:0;height:150px;background:repeating-linear-gradient(90deg,#4a2b16 0 120px,#55331b 120px 240px);border-top:8px solid #b8860b}
+.museu::after{content:"";position:absolute;left:0;right:0;top:0;height:14px;background:#b8860b}
+.holofote{position:absolute;top:0;width:520px;height:620px;background:radial-gradient(ellipse at 50% 0%,rgba(255,220,140,.35),rgba(255,220,140,0) 70%);pointer-events:none}
+.contorno{border:5px solid #14213d}
+.chip{position:absolute;background:rgba(10,14,36,.82);color:#fde68a;border-radius:16px;padding:8px 16px;font:800 20px Poppins;border:3px solid #b8860b;display:flex;gap:10px;align-items:center}
+.marca{position:absolute;right:18px;bottom:12px;background:#ffd23f;color:#14213d;font:800 15px Poppins;padding:5px 14px;border-radius:10px;border:3px solid #14213d;z-index:5}
+.pecas{display:grid;grid-template-columns:repeat(4,30px);gap:5px}
+.pc{width:30px;height:22px;border-radius:6px;border:2px solid #fde68a;background:#1f2937;font-size:13px;display:flex;align-items:center;justify-content:center}
+.pc.ok{border-color:#fff}
+/* vitrine */
+.vitrine{position:absolute;border:7px solid #b8860b;border-radius:14px;background:linear-gradient(160deg,rgba(255,255,255,.18),rgba(255,255,255,.04) 40%,rgba(255,255,255,.12));box-shadow:0 0 0 5px #14213d, 0 18px 0 -2px #3f2a14}
+.base{position:absolute;background:#3f2a14;border:5px solid #14213d;border-radius:8px}
+.foto{position:absolute;background:#e8dcc4;border:6px solid #fff;outline:4px solid #14213d;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.foto img{filter:sepia(.7) contrast(1.1)}
+.selo-foto{position:absolute;left:0;right:0;bottom:0;background:rgba(20,33,61,.88);color:#fde68a;font:800 13px Poppins;padding:5px 8px;text-align:center}
+.credito{position:absolute;color:#e5e7eb;font:500 12px Poppins;opacity:.85}
+/* plaquinha de latão */
+.placa{position:absolute;background:linear-gradient(170deg,#f6d77a,#d9a93a 55%,#c08a1e);border:6px solid #14213d;border-radius:16px;padding:22px 30px;box-shadow:inset 0 0 0 4px #fff3c4,0 10px 0 #14213d}
+.placa h2{font:800 30px Poppins;color:#3b1d0e;margin-bottom:6px}
+.placa .ano{display:inline-block;background:#3b1d0e;color:#fde68a;border-radius:10px;padding:2px 12px;font:800 20px Poppins;margin-bottom:10px}
+.placa p{font:500 22px/1.42 Poppins;color:#2a1608}
+.pt{border-bottom:3px dotted #7c2d12;font-weight:800}
+.prego{position:absolute;width:16px;height:16px;border-radius:50%;background:#7c5a12;border:3px solid #14213d}
+.onde{position:absolute;background:#0f766e;color:#fff;border:4px solid #14213d;border-radius:14px;padding:10px 16px;font:500 18px/1.35 Poppins;box-shadow:0 6px 0 #14213d}
+.onde b{color:#fde68a}
+.faixa-ler{position:absolute;left:0;right:0;top:14px;height:54px;background:#6d28d9;color:#fff;font:800 24px Poppins;display:flex;align-items:center;justify-content:center;gap:12px;border-bottom:4px solid #14213d;z-index:4}
+.faixa-ler small{font:500 18px Poppins;opacity:.9}
+/* mapa */
+.mapa{position:absolute}
+/* aluno */
+.aluno{background:#eef2ff}
+.aluno.museu{background:radial-gradient(ellipse at 50% 0%,#5b2a52 0%,#2a1430 45%,#150a1c 100%)}
+.barra{position:absolute;left:0;right:0;top:0;height:58px;background:#14213d;color:#fff;display:flex;align-items:center;gap:14px;padding:0 18px;font:800 18px Poppins;z-index:4}
+.av{width:40px;height:40px;border-radius:50%;background:#fbbf24;border:3px solid #fff;display:flex;align-items:center;justify-content:center;font-size:22px}
+.xp{margin-left:auto;background:#ffd23f;color:#14213d;border-radius:10px;padding:4px 12px}
+.trava{position:absolute;left:0;right:0;bottom:0;height:40px;background:#1f2937;color:#e5e7eb;font:500 16px Poppins;display:flex;align-items:center;justify-content:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:5px solid #14213d;border-radius:18px;font:800 26px Poppins;box-shadow:0 7px 0 #14213d;color:#fff}
+.modal-fundo{position:absolute;inset:0;background:rgba(10,14,36,.6);z-index:6;display:flex;align-items:center;justify-content:center}
+.modal{background:#fffbeb;border:6px solid #14213d;border-radius:22px;padding:26px 32px;box-shadow:0 12px 0 #14213d;position:relative}
+.vsabia{font:800 30px Poppins;color:#b45309;margin-bottom:8px}
+.titulo-int{position:absolute;left:0;right:0;text-align:center;font:800 38px Poppins;color:#fff;text-shadow:0 4px 0 #14213d}
+.sub-int{position:absolute;left:0;right:0;text-align:center;font:500 22px Poppins;color:#fde68a}
+.pts{display:inline-block;background:#ffd23f;color:#14213d;border:3px solid #14213d;border-radius:10px;padding:0 10px;font:800 18px Poppins}
+.bal{position:absolute;background:#fff;border:5px solid #14213d;border-radius:22px;padding:12px 18px;font:800 22px Poppins}
+</style></head><body>
+
+<!-- ========== T1 · Sala de espera: o gancho ========== -->
+<div class="rot">T1 · 🎣 Sala de espera do museu · projetor (o gancho, ANTES)</div>
+<div class="tela museu" id="t1">
+  <div class="holofote" style="left:380px"></div>
+  <div class="titulo-int" style="top:40px;font-size:30px;color:#fde68a">🏛️ MUSEU DA INTELIGÊNCIA ARTIFICIAL · a visita já vai começar</div>
+  <div style="position:absolute;left:470px;top:110px;width:340px;height:420px" class="vitrine"></div>
+  <img src="pecas/cronobo0.png" style="position:absolute;left:545px;top:170px;height:340px;filter:brightness(.55)">
+  <div class="base" style="left:450px;top:520px;width:380px;height:44px"></div>
+  <div class="bal" style="left:120px;top:150px;width:330px;transform:rotate(-4deg);background:#fffbeb;font-size:26px;line-height:1.3">📝 Bilhete deixado no vidro:<br><span style="color:#b91c1c;font-size:34px">"Uma máquina pode pensar?"</span></div>
+  <div style="position:absolute;left:860px;top:120px;width:380px;background:rgba(10,14,36,.85);border:4px solid #b8860b;border-radius:18px;padding:18px;color:#fff">
+    <div style="font:800 22px Poppins;color:#fde68a;margin-bottom:10px">🗳️ O que a turma acha?</div>
+    <div style="font:800 20px Poppins;margin:8px 0">🤖 Sim, pode <span style="float:right">6</span></div><div style="height:22px;background:#334155;border-radius:8px"><div style="width:33%;height:100%;background:#22c55e;border-radius:8px"></div></div>
+    <div style="font:800 20px Poppins;margin:8px 0">🙅 Não, nunca <span style="float:right">8</span></div><div style="height:22px;background:#334155;border-radius:8px"><div style="width:44%;height:100%;background:#ef4444;border-radius:8px"></div></div>
+    <div style="font:800 20px Poppins;margin:8px 0">🤔 Depende <span style="float:right">4</span></div><div style="height:22px;background:#334155;border-radius:8px"><div style="width:22%;height:100%;background:#f59e0b;border-radius:8px"></div></div>
+    <div style="font:500 17px Poppins;margin-top:12px;color:#cbd5e1">👥 18 de 18 já votaram · o voto fica guardado: no fim da visita a turma vota de novo</div>
+  </div>
+  <div class="chip" style="left:30px;top:600px">🕛 00:00 · o museu abre às 8h</div>
+  <div class="marca">Prof. Welington Laignier · 9º ano · Aula especial</div>
+</div>
+
+<!-- T1b aluno votando -->
+<div class="rot">T1b · 🎣 Na tela do aluno: o voto do gancho (antes)</div>
+<div class="tela aluno museu" id="t1b">
+  <div class="barra"><div class="av">🧑🏽</div>Bia · 9º A<div class="xp">🏆 55 pts</div></div>
+  <div class="titulo-int" style="top:110px">Uma máquina pode pensar?</div>
+  <div class="sub-int" style="top:170px">Não tem resposta errada agora. No fim da visita você vota de novo. 👀</div>
+  <div style="position:absolute;top:250px;left:0;right:0;display:flex;gap:40px;justify-content:center">
+    <div class="btn" style="width:300px;height:220px;background:#16a34a;flex-direction:column;font-size:30px"><span style="font-size:70px">🤖</span>Sim, pode</div>
+    <div class="btn" style="width:300px;height:220px;background:#dc2626;flex-direction:column;font-size:30px"><span style="font-size:70px">🙅</span>Não, nunca</div>
+    <div class="btn" style="width:300px;height:220px;background:#d97706;flex-direction:column;font-size:30px"><span style="font-size:70px">🤔</span>Depende</div>
+  </div>
+  <div class="sub-int" style="top:520px;color:#fff">Votou? <span class="pts">+5 pts</span> e já fica pronto para a visita.</div>
+</div>
+
+<!-- ========== T2 · Mapa ========== -->
+<div class="rot">T2 · 🗺️ Mapa do museu com "📍 você está aqui" · projetor (abre entre uma sala e outra)</div>
+<div class="tela museu" id="t2">
+  <div class="titulo-int" style="top:28px;font-size:34px">🗺️ Mapa do Museu da IA</div>
+  <svg class="mapa" id="mapaGrande" style="left:40px;top:90px" width="1200" height="470"></svg>
+  <div class="chip" style="left:40px;top:585px">🕑 02:10 · faltam 5h50 para o museu abrir</div>
+  <div class="chip" style="left:520px;top:585px">🧩 Peças do Cronobô: <div class="pecas" id="pecasT2"></div> 3 de 8</div>
+  <div class="marca">Prof. Welington Laignier · 9º ano · Aula especial</div>
+</div>
+
+<!-- ========== T3 · Sala 1 leitura ========== -->
+<div class="rot">T3 · 🏛️ Sala 1 · vitrine (foto real) + pioneira (ilustração) + 📖 plaquinha lida pelo sorteado · projetor</div>
+<div class="tela museu" id="t3">
+  <div class="faixa-ler">📖 Lendo agora: Davi Oliveira <small>· acompanhe com os olhos</small></div>
+  <div class="holofote" style="left:-40px"></div>
+  <div class="vitrine" style="left:40px;top:100px;width:400px;height:390px"></div>
+  <div class="foto" style="left:70px;top:130px;width:340px;height:300px"><img src="pecas/maquina.png" style="width:300px"><div class="selo-foto">📷 AQUI ENTRA A FOTO REAL</div></div>
+  <div class="credito" style="left:56px;top:436px;width:370px;font-size:11px;line-height:1.35">Parte da Máquina Analítica que Babbage chegou a montar · Science Museum, Londres · foto: Mrjohncummings · CC BY-SA 2.0</div>
+  <div class="base" style="left:30px;top:495px;width:420px;height:40px"></div>
+  <img src="pecas/ada.png" style="position:absolute;left:400px;top:300px;height:270px">
+  <div class="chip" style="left:470px;top:600px;font-size:15px;padding:3px 10px">Ada Lovelace (ilustração)</div>
+  <div class="placa" style="left:610px;top:92px;width:640px">
+    <div class="prego" style="left:10px;top:10px"></div><div class="prego" style="right:10px;top:10px"></div>
+    <span class="ano">SALA 1 · LONDRES · 1843</span>
+    <h2>⚙️ Sala das Engrenagens</h2>
+    <p>Charles Babbage projetou a Máquina Analítica, uma calculadora gigante de engrenagens que <span class="pt">nunca foi construída</span> inteira. Ada Lovelace estudou a máquina e escreveu notas consideradas o primeiro <span class="pt">programa</span> de computador publicado. E fez um alerta: a máquina não cria nada sozinha; só faz o que a gente sabe mandar.</p>
+  </div>
+  <div class="onde" style="left:610px;top:470px;width:640px">🌎 <b>Onde eu uso isso?</b> O despertador do celular toca na hora certa porque um <b>programa</b> manda: ele segue os passos, sem pensar.</div>
+  <svg class="mapa" id="mapaMini3" style="left:22px;top:590px" width="300" height="118"></svg>
+  <div class="chip" style="left:340px;top:650px;font-size:17px">🕛 00:20</div>
+  <div class="marca">Prof. Welington Laignier · 9º ano</div>
+</div>
+
+<!-- ========== T4 · Sala 1 interação (aluno) ========== -->
+<div class="rot">T4 · 👆 Sala 1 · interação "toque nas peças da vitrine" + 📖 "Você sabia?" · tela do aluno</div>
+<div class="tela aluno museu" id="t4">
+  <div class="barra"><div class="av">🧑🏽</div>Bia · 9º A<div style="margin-left:20px;font:500 16px Poppins;color:#fde68a">🏛️ Sala 1 · 1843</div><div class="xp">🏆 70 pts</div></div>
+  <div class="titulo-int" style="top:76px;font-size:30px">👆 Toque nos 3 ❓ da vitrine e descubra cada peça</div>
+  <div class="vitrine" style="left:170px;top:140px;width:940px;height:420px"></div>
+  <img src="pecas/maquina.png" style="position:absolute;left:220px;top:200px;width:430px;filter:sepia(.5)">
+  <img src="pecas/cartao.png" style="position:absolute;left:720px;top:210px;width:190px;transform:rotate(-8deg)">
+  <div style="position:absolute;left:740px;top:370px;width:150px;height:170px;background:#fffbeb;border:4px solid #92400e;transform:rotate(5deg);padding:10px;font:500 13px Poppins;color:#78350f">Notas de Ada<br>───────<br>Nota A …<br>Nota G …</div>
+  <div class="btn" style="position:absolute;left:400px;top:230px;width:64px;height:64px;background:#22c55e;font-size:30px">✔</div>
+  <div class="btn" style="position:absolute;left:880px;top:200px;width:64px;height:64px;background:#7c3aed;font-size:34px">❓</div>
+  <div class="btn" style="position:absolute;left:860px;top:350px;width:64px;height:64px;background:#7c3aed;font-size:34px">❓</div>
+  <div class="sub-int" style="top:580px;color:#fff">1 de 3 descobertas · <span class="pts">+5 pts</span> quando abrir as 3</div>
+  <div class="modal-fundo"><div class="modal" style="width:720px">
+    <div class="vsabia">💡 Você sabia?</div>
+    <div style="display:flex;gap:20px;align-items:center"><img src="pecas/cartao.png" style="width:170px">
+    <p style="font:500 22px/1.45 Poppins">Este é um <b>cartão perfurado</b>: os furos diziam à máquina o que fazer, um passo de cada vez. Era assim que se "escrevia" um <span class="pt">programa</span> para a Máquina Analítica.</p></div>
+    <div style="text-align:right;margin-top:16px"><span class="btn" style="background:#2563eb;padding:8px 22px;font-size:22px">Entendi! ✔</span></div>
+  </div></div>
+</div>
+
+<!-- ========== T5 · Sala 3 Turing ========== -->
+<div class="rot">T5 · 🕵️ Sala 3 · uma rodada do "Humano ou máquina?" · tela do aluno (o aluno é o JUIZ)</div>
+<div class="tela aluno" id="t5" style="background:linear-gradient(#3f3f46,#27272a)">
+  <div class="barra"><div class="av">🧑🏽</div>Bia · 9º A<div style="margin-left:20px;font:500 16px Poppins;color:#fde68a">🏛️ Sala 3 · 1950</div><div class="xp">🏆 85 pts</div></div>
+  <div class="titulo-int" style="top:72px;font-size:32px">🕵️ Você é o juiz! Uma porta esconde uma pessoa; a outra, uma máquina.</div>
+  <div class="sub-int" style="top:122px">O juiz perguntou: <b style="color:#fff">"Some 34 957 com 70 764."</b> Leia as respostas e escolha: quem é a máquina?</div>
+  <div style="position:absolute;top:180px;left:0;right:0;display:flex;gap:60px;justify-content:center">
+    <div style="width:470px">
+      <div style="height:250px;background:#7c2d12;border:6px solid #14213d;border-radius:12px;position:relative"><div style="position:absolute;inset:16px;border:4px solid #92400e;border-radius:6px"></div><div style="position:absolute;left:0;right:0;top:80px;text-align:center;font:800 80px Poppins;color:#fde68a">A</div></div>
+      <div class="bal" style="position:relative;margin-top:-30px;font:500 22px/1.4 Poppins">(30 segundos de silêncio…)<br>"105 621."</div>
+      <div class="btn" style="width:100%;height:70px;margin-top:16px;background:#2563eb">🤖 A é a máquina</div>
+    </div>
+    <div style="width:470px">
+      <div style="height:250px;background:#7c2d12;border:6px solid #14213d;border-radius:12px;position:relative"><div style="position:absolute;inset:16px;border:4px solid #92400e;border-radius:6px"></div><div style="position:absolute;left:0;right:0;top:80px;text-align:center;font:800 80px Poppins;color:#fde68a">B</div></div>
+      <div class="bal" style="position:relative;margin-top:-30px;font:500 22px/1.4 Poppins">"Ixi, conta grande… peraí que eu vou fazer no papel. Dá 105 721."</div>
+      <div class="btn" style="width:100%;height:70px;margin-top:16px;background:#2563eb">🤖 B é a máquina</div>
+    </div>
+  </div>
+  <div class="trava">🔒 Responda e olhe para o projetor: a resposta aparece para todos ao mesmo tempo · <span class="pts" style="margin-left:8px">+5 pts</span>&nbsp;quem acertar</div>
+</div>
+
+<!-- ========== T6 · Sala 4 linha do tempo ========== -->
+<div class="rot">T6 · 🗓️ Sala 4 · arrastar a data para a linha do tempo · tela do aluno</div>
+<div class="tela aluno" id="t6" style="background:linear-gradient(#38bdf8,#bae6fd)">
+  <div class="barra"><div class="av">🧑🏽</div>Bia · 9º A<div style="margin-left:20px;font:500 16px Poppins;color:#fde68a">🏛️ Sala 4 · Dartmouth</div><div class="xp">🏆 90 pts</div></div>
+  <img src="pecas/mccarthy.png" style="position:absolute;left:40px;top:330px;height:250px">
+  <div class="bal" style="left:150px;top:250px;width:420px;font-size:20px">"Escrevi o convite com o nome novo: <b>Artificial Intelligence</b>. Em que ano foi o encontro?"</div>
+  <div class="titulo-int" style="top:80px;font-size:32px">🗓️ Arraste o crachá 🏷️ para o lugar certo da linha do tempo</div>
+  <div style="position:absolute;left:60px;right:60px;top:180px;height:14px;background:#14213d;border-radius:8px"></div>
+  <div id="linha" style="position:absolute;left:60px;right:60px;top:140px;display:flex;justify-content:space-between"></div>
+  <div style="position:absolute;left:700px;top:330px;width:240px;height:110px;background:#a855f7;border:5px solid #14213d;border-radius:16px;box-shadow:0 8px 0 #14213d;color:#fff;text-align:center;padding-top:10px;transform:rotate(-4deg)">
+    <div style="font:800 34px Poppins">🏷️ 1956</div><div style="font:500 16px Poppins">nasce o nome "IA"</div></div>
+  <div style="position:absolute;left:770px;top:440px;font-size:50px">👆</div>
+  <div class="onde" style="left:620px;top:560px;width:600px">🌎 <b>Onde eu uso isso?</b> Toda vez que você vê "IA" num app ou na TV, está usando o nome criado para esse encontro.</div>
+</div>
+
+<!-- ========== T7 · Sala 7 qual máquina ========== -->
+<div class="rot">T7 · 🏛️ Sala 7 · "Qual máquina é desta época?" · projetor, na hora da resposta (com quem acertou)</div>
+<div class="tela museu" id="t7">
+  <div class="titulo-int" style="top:30px;font-size:34px">♞ Nova York, 1997 · Qual destas máquinas venceu o campeão?</div>
+  <div style="position:absolute;top:110px;left:0;right:0;display:flex;gap:40px;justify-content:center">
+    <div style="width:340px;text-align:center;opacity:.45"><div class="foto" style="position:relative;width:340px;height:270px"><img src="pecas/maquina.png" style="width:300px"></div><div class="btn" style="margin-top:14px;width:100%;height:64px;background:#64748b;font-size:22px">A · engrenagens</div></div>
+    <div style="width:340px;text-align:center;transform:scale(1.06)"><div class="foto" style="position:relative;width:340px;height:270px;outline-color:#22c55e;outline-width:8px"><img src="pecas/deepblue.png" style="height:240px;filter:none"><div class="selo-foto">📷 aqui entra a foto real do Deep Blue</div></div><div class="btn" style="margin-top:14px;width:100%;height:64px;background:#16a34a;font-size:22px">✔ B · Deep Blue</div></div>
+    <div style="width:340px;text-align:center;opacity:.45"><div class="foto" style="position:relative;width:340px;height:270px;font-size:150px">📱</div><div class="btn" style="margin-top:14px;width:100%;height:64px;background:#64748b;font-size:22px">C · celular</div></div>
+  </div>
+  <div style="position:absolute;left:80px;right:80px;top:500px;background:rgba(10,14,36,.88);border:4px solid #22c55e;border-radius:16px;padding:12px 20px;color:#fff;font:500 19px/1.5 Poppins">
+    <b style="color:#86efac">✔ Acertaram (12):</b> Bia, Davi, Lara, Kauã, Yara, Ana, João, Maria, Pedro, Luiz, Rafa, Sofia &nbsp;·&nbsp; <b style="color:#fca5a5">✘ Erraram (4):</b> Caio, Duda, Leo, Nina<br>
+    <span style="color:#fde68a">O Deep Blue (IBM) analisava cerca de 200 milhões de posições por segundo. Mas só sabia jogar xadrez.</span></div>
+  <div class="marca">Prof. Welington Laignier · 9º ano</div>
+</div>
+
+<!-- ========== T8 · figurinha ========== -->
+<div class="rot">T8 · 🃏 Saindo da sala: a figurinha do pioneiro entra no álbum · tela do aluno</div>
+<div class="tela aluno museu" id="t8">
+  <div class="barra"><div class="av">🧑🏽</div>Bia · 9º A<div class="xp">🏆 100 pts</div></div>
+  <div class="titulo-int" style="top:76px;font-size:34px">🃏 Figurinha nova no seu álbum!</div>
+  <div style="position:absolute;left:450px;top:128px;width:380px;height:540px;border-radius:24px;border:6px solid #14213d;background:conic-gradient(from 30deg,#fde68a,#f9a8d4,#a5b4fc,#86efac,#fde68a);box-shadow:0 12px 0 #14213d;padding:14px;transform:rotate(-3deg)">
+    <div style="background:#fffbeb;border:4px solid #14213d;border-radius:16px;height:100%;position:relative;overflow:hidden">
+      <div style="background:#6d28d9;color:#fff;font:800 18px Poppins;padding:6px 12px;display:flex;justify-content:space-between"><span>Nº 1 de 10</span><span>⚙️ 1843 · Londres</span></div>
+      <div style="height:205px;background:radial-gradient(#fef3c7,#fde68a);display:flex;justify-content:center;align-items:flex-end;border-bottom:4px solid #14213d"><img src="pecas/ada.png" style="height:190px"></div>
+      <div style="text-align:center;font:800 30px Poppins;margin-top:8px">ADA LOVELACE</div>
+      <div style="text-align:center;font:500 17px/1.4 Poppins;padding:4px 18px">Escreveu notas consideradas o primeiro programa de computador publicado.</div>
+      <div style="margin:10px auto 0;width:260px;background:#f59e0b;color:#fff;border:4px solid #14213d;border-radius:12px;text-align:center;font:800 19px Poppins;padding:6px">deu ao Cronobô: 🗂️ PROGRAMA</div>
+    </div>
+  </div>
+  <div style="position:absolute;left:40px;top:220px;width:330px;color:#fff;font:800 22px Poppins">📒 Seu álbum: 1 de 10<div id="album" style="display:grid;grid-template-columns:repeat(5,56px);gap:8px;margin-top:12px"></div></div>
+  <div style="position:absolute;left:910px;top:230px;width:330px;color:#fde68a;font:500 20px/1.5 Poppins">✨ Junte as 10 e ganhe a <b>figurinha dourada</b> do Cronobô.<br><br><span class="pts">+5 pts</span> por figurinha</div>
+</div>
+
+<!-- ========== T9 · antes x depois ========== -->
+<div class="rot">T9 · 🎣 Fim da visita: "Uma máquina pode pensar?" de novo · ANTES × DEPOIS · projetor</div>
+<div class="tela museu" id="t9">
+  <div class="titulo-int" style="top:30px;font-size:38px">Uma máquina pode pensar? 🤔 E agora?</div>
+  <div class="sub-int" style="top:90px">Os mesmos 18 alunos, antes e depois da visita (números de exemplo)</div>
+  <div id="graf" style="position:absolute;left:120px;top:150px;width:760px;height:400px"></div>
+  <img src="pecas/cronobo8.png" style="position:absolute;left:960px;top:240px;height:320px">
+  <div class="bal" style="left:900px;top:130px;width:330px;font-size:19px">"Turing também achou essa pergunta escorregadia… por isso trocou por um jogo!"</div>
+  <div class="marca">Prof. Welington Laignier · 9º ano</div>
+</div>
+
+<!-- ========== T10 · quem é o Cronobô ========== -->
+<div class="rot">T10 · ❓ A pergunta-revelação: "Quem é o Cronobô?" · projetor</div>
+<div class="tela museu" id="t10">
+  <div class="titulo-int" style="top:28px;font-size:40px">❓ Quem é o Cronobô?</div>
+  <div class="sub-int" style="top:88px">Cada peça dele já está no seu bolso.</div>
+  <img src="pecas/cronobo8.png" style="position:absolute;left:120px;top:170px;height:420px">
+  <svg style="position:absolute;left:0;top:0" width="1280" height="720" id="fios"></svg>
+  <div style="position:absolute;left:880px;top:140px;width:250px;height:500px;background:#1c1f27;border:6px solid #14213d;border-radius:40px;padding:22px 14px">
+    <div style="background:linear-gradient(#6366f1,#0ea5e9);height:100%;border-radius:24px;display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:16px;align-content:start" id="apps"></div>
+  </div>
+  <div style="position:absolute;left:420px;top:600px;width:440px;background:#ffd23f;border:5px solid #14213d;border-radius:16px;padding:10px 16px;font:800 22px Poppins;text-align:center;box-shadow:0 7px 0 #14213d">O Cronobô é a IA de hoje. 🤖📱</div>
+</div>
+
+<!-- ========== T11 · professor 2 telas ========== -->
+<div class="rot">T11 · 🖥️📽️ 2 telas (estendido): monitor do professor no modo apresentador, com ✅ Resposta aberta</div>
+<div class="tela" id="t11" style="background:#0f172a">
+  <div style="position:absolute;left:16px;top:16px;width:640px;height:360px;overflow:hidden;border:4px solid #fde68a;border-radius:10px"><div id="previa" style="transform:scale(.5);transform-origin:0 0;width:1280px;height:720px"></div></div>
+  <div style="position:absolute;left:16px;top:384px;color:#94a3b8;font:500 14px Poppins">Prévia do projetor · Sala 9 · 2017 · etapa 2 de 3 (interação)</div>
+  <div style="position:absolute;left:16px;top:410px;width:640px;display:flex;gap:8px;flex-wrap:wrap" id="etapas"></div>
+  <div style="position:absolute;left:16px;top:470px;width:640px;background:#1e293b;border-radius:12px;padding:12px;color:#e2e8f0;font:500 15px/1.6 Poppins">
+    <b style="color:#fde68a">👥 A turma agora</b> · 17 de 18 online · 15 responderam · 2 no 🌟 Modo Helena · 1 fora da tela cheia (PC 07)<br>
+    🎤 Já leram: Davi (Sala 1), Lara (Sala 3), Kauã (Sala 5)… · roleta: 9 ainda não leram</div>
+  <div style="position:absolute;left:680px;top:16px;width:584px;display:grid;grid-template-columns:1fr 1fr;gap:10px">
+    <div class="btn" style="height:58px;background:#475569;font-size:19px;border-width:3px">◀ Voltar</div>
+    <div class="btn" style="height:58px;background:#16a34a;font-size:19px;border-width:3px">Próximo ▶</div>
+    <div class="btn" style="height:58px;background:#7c3aed;font-size:19px;border-width:3px">🎡 Sortear quem lê</div>
+    <div class="btn" style="height:58px;background:#0ea5e9;font-size:19px;border-width:3px">🗺️ Mostrar o mapa</div>
+    <div class="btn" style="height:58px;background:#f59e0b;font-size:19px;border-width:3px;color:#14213d">✅ Resposta</div>
+    <div class="btn" style="height:58px;background:#dc2626;font-size:19px;border-width:3px">✕ Fechar (sala de espera)</div>
+  </div>
+  <div style="position:absolute;left:680px;top:300px;width:584px;background:#fffbeb;border:5px solid #f59e0b;border-radius:16px;padding:16px 20px;font:500 17px/1.5 Poppins">
+    <div style="font:800 22px Poppins;color:#b45309">✅ Resposta · Sala 9 · "Ligue o fio"</div>
+    <p style="margin:6px 0"><b>Frase:</b> "Fui ao BANCO sacar dinheiro." <b>Certa: "dinheiro".</b></p>
+    <p style="margin:6px 0"><b>💬 Como explicar:</b> a palavra "banco" tem dois sentidos. A máquina olha para as outras palavras da frase (presta <b>atenção</b> nelas): "dinheiro" mostra que é o banco onde se guarda dinheiro, não o banco da praça. É a ideia do Transformer, de 2017, que está no tradutor e no corretor do celular.</p>
+    <p style="margin:6px 0;color:#64748b">Só o professor vê este botão.</p>
+  </div>
+</div>
+
+<!-- ========== T12 · Modo Helena ========== -->
+<div class="rot">T12 · 🌟 Roleta caiu no Modo Helena: o aluno vira o MAESTRO/a MAESTRA da leitura · tela do aluno</div>
+<div class="tela aluno museu" id="t12">
+  <div class="barra"><div class="av">👧🏾</div>Yara · 9º A<div class="xp">🏆 95 pts</div></div>
+  <div class="titulo-int" style="top:80px;font-size:36px">🌟 Sua vez, Yara! Você é a maestra da leitura!</div>
+  <div class="sub-int" style="top:136px">Toque em quem vai ler a plaquinha da <b style="color:#fff">Sala 5 · Perceptron</b></div>
+  <div id="maestra" style="position:absolute;left:90px;right:90px;top:200px;display:grid;grid-template-columns:repeat(4,1fr);gap:18px"></div>
+  <img src="pecas/cronobo3.png" style="position:absolute;right:20px;bottom:10px;height:170px">
+</div>
+
+<script>
+const SALAS=[["⚙️","1843","Engrenagens"],["⚡","1943","Neurônio"],["💬","1950","Jogo da Imitação"],["🏷️","1956","Batismo"],["🔁","1958","Perceptron"],["❄️","1974–1990","Inverno"],["♞","1997","Xadrez"],["🖼️","2009–2012","Dados"],["🔦","2017","Atenção"],["📱","2022 →","Agora"]];
+const PECAS=[["#f59e0b","🗂️"],["#22c55e","⚡"],["#3b82f6","💬"],["#a855f7","🏷️"],["#ec4899","🔁"],["#ef4444","♞"],["#06b6d4","👁️"],["#eab308","🔦"]];
+function mapa(svg,W,H,aqui,mini){const s=document.getElementById(svg),ns="http://www.w3.org/2000/svg";let h="";
+ const cw=W/5,ch=mini?H*.36:H*.36,cy=[mini?4:10,H-ch-(mini?4:10)];
+ h+=`<rect x="0" y="0" width="${W}" height="${H}" rx="${mini?12:22}" fill="#fef3c7" stroke="#14213d" stroke-width="${mini?3:6}"/>`;
+ h+=`<rect x="${cw*.15}" y="${H/2-H*.07}" width="${W-cw*.3}" height="${H*.14}" fill="#e9d3a6" stroke="#92400e" stroke-width="${mini?1.5:3}" stroke-dasharray="${mini?'4 3':'10 6'}"/>`;
+ if(!mini)h+=`<text x="${W*.25}" y="${H/2+8}" text-anchor="middle" font-family="Poppins" font-weight="800" font-size="22" fill="#92400e">CORREDOR DO TEMPO →</text>`;
+ SALAS.forEach((r,i)=>{const lin=i<5?0:1,col=i<5?i:9-i,x=col*cw+(mini?3:8),y=cy[lin],w=cw-(mini?6:16);
+  const vis=i<aqui,at=i==aqui,cor=at?"#ffd23f":vis?"#fde68a":"#cbd5e1";
+  h+=`<rect x="${x}" y="${y}" width="${w}" height="${ch}" rx="${mini?6:14}" fill="${cor}" stroke="#14213d" stroke-width="${mini?2:5}" ${at?'filter="drop-shadow(0 0 10px #ffd23f)"':''}/>`;
+  if(!mini){h+=`<text x="${x+w/2}" y="${y+46}" text-anchor="middle" font-size="34">${vis||at?r[0]:"🔒"}</text>`;
+   h+=`<text x="${x+w/2}" y="${y+86}" text-anchor="middle" font-family="Poppins" font-weight="800" font-size="20" fill="#14213d">${i+1} · ${r[1]}</text>`;
+   h+=`<text x="${x+w/2}" y="${y+112}" text-anchor="middle" font-family="Poppins" font-weight="500" font-size="16" fill="#334155">${r[2]}</text>`;
+   if(vis)h+=`<text x="${x+w-22}" y="${y+30}" text-anchor="middle" font-size="22">✅</text>`;}
+  else h+=`<text x="${x+w/2}" y="${y+ch/2+6}" text-anchor="middle" font-size="16">${vis||at?r[0]:"·"}</text>`;
+  if(at){const px=x+w/2,py=lin?y-(mini?2:6):y+ch+(mini?2:6);
+   h+= mini?`<text x="${px}" y="${lin?py-2:py+14}" text-anchor="middle" font-size="16">📍</text>`:
+   `<g><rect x="${px-120}" y="${lin?py-70:py+8}" width="240" height="56" rx="14" fill="#dc2626" stroke="#14213d" stroke-width="4"/><text x="${px}" y="${lin?py-33:py+45}" text-anchor="middle" font-family="Poppins" font-weight="800" font-size="22" fill="#fff">📍 VOCÊ ESTÁ AQUI</text></g>`;}
+ });
+ if(mini)h+=`<text x="${W-8}" y="${H-6}" text-anchor="end" font-family="Poppins" font-weight="800" font-size="11" fill="#92400e"></text>`;
+ s.innerHTML=h;}
+mapa("mapaGrande",1200,470,3,false); mapa("mapaMini3",300,118,0,true);
+document.getElementById("pecasT2").innerHTML=PECAS.map((p,i)=>`<div class="pc ${i<3?'ok':''}" style="${i<3?'background:'+p[0]:''}">${i<3?p[1]:''}</div>`).join("");
+// linha do tempo T6
+document.getElementById("linha").innerHTML=[["1843","⚙️"],["1943","⚡"],["1950","💬"],["?",""],["1958","🔁"],["1997","♞"]].map(([a,e])=>a=="?"?
+ `<div style="width:150px;height:96px;border:5px dashed #14213d;border-radius:16px;background:#e0f2fe;display:flex;align-items:center;justify-content:center;font:800 40px Poppins;color:#14213d">?</div>`:
+ `<div style="width:150px;height:96px;background:#fff;border:5px solid #14213d;border-radius:16px;text-align:center;box-shadow:0 6px 0 #14213d"><div style="font-size:32px">${e}</div><div style="font:800 24px Poppins">${a}</div></div>`).join("");
+// álbum T8
+document.getElementById("album").innerHTML=SALAS.map((r,i)=>`<div style="height:72px;border:3px solid #fde68a;border-radius:10px;background:${i==0?'#fde68a':'rgba(255,255,255,.08)'};display:flex;align-items:center;justify-content:center;font-size:${i==0?28:20}px">${i==0?'👩🏻':'?'}</div>`).join("");
+// gráfico T9
+(function(){const d=[["🤖 Sim",6,11,"#22c55e"],["🙅 Não",8,2,"#ef4444"],["🤔 Depende",4,5,"#f59e0b"]];let h="";
+ d.forEach(([n,a,b,c],i)=>{const y=i*130;h+=`<div style="position:absolute;top:${y}px;left:0;width:200px;font:800 28px Poppins;color:#fff">${n}</div>`;
+ h+=`<div style="position:absolute;top:${y+2}px;left:210px;height:44px;width:${a*30}px;background:${c};opacity:.45;border:4px solid #14213d;border-radius:10px"></div><div style="position:absolute;top:${y+8}px;left:${220+a*30}px;font:800 22px Poppins;color:#cbd5e1">antes: ${a}</div>`;
+ h+=`<div style="position:absolute;top:${y+54}px;left:210px;height:44px;width:${b*30}px;background:${c};border:4px solid #14213d;border-radius:10px"></div><div style="position:absolute;top:${y+60}px;left:${220+b*30}px;font:800 22px Poppins;color:#fff">depois: ${b}</div>`;});
+ document.getElementById("graf").innerHTML=h;})();
+// revelação T10
+(function(){const apps=[["🗂️","Todo app é um programa","#f59e0b"],["💬","O assistente que conversa","#3b82f6"],["🔁","O vídeo recomendado","#ec4899"],["♞","O adversário do jogo","#ef4444"],["👁️","Desbloquear pelo rosto","#06b6d4"],["🔦","Tradutor e corretor","#eab308"],["⚡","Reconhecer a sua voz","#22c55e"],["🏷️","O nome “IA” nos apps","#a855f7"]];
+ document.getElementById("apps").innerHTML=apps.map(([e,t,c])=>`<div style="background:${c};border:3px solid #14213d;border-radius:14px;height:96px;color:#fff;text-align:center;padding:5px 3px;font:800 11px/1.15 Poppins"><div style="font-size:30px">${e}</div>${t}</div>`).join("");
+ let s="";for(let i=0;i<8;i++){const y1=330+Math.floor(i/2)*26,x1=i%2?345:300,y2=185+Math.floor(i/2)*102+46,x2=i%2?1060:950;s+=`<path d="M${x1} ${y1} C 600 ${y1}, 700 ${y2}, ${x2-60} ${y2}" stroke="${apps[i][2]}" stroke-width="5" fill="none" stroke-dasharray="10 7"/>`;}
+ document.getElementById("fios").innerHTML=s;})();
+// T11 prévia: sala 9 na tela do projetor (interação "Ligue o fio")
+document.getElementById("previa").innerHTML=`<div class="tela museu"><div class="titulo-int" style="top:60px;font-size:40px">🔦 Sala 9 · 2017 · Ligue o fio!</div><div class="sub-int" style="top:130px;font-size:28px">Qual palavra mostra de QUAL banco a frase fala?</div>
+ <div style="position:absolute;top:280px;left:0;right:0;display:flex;gap:22px;justify-content:center">${["Fui","ao","BANCO","sacar","dinheiro"].map(p=>`<div class="btn" style="padding:18px 30px;font-size:44px;background:${p=="BANCO"?"#eab308":p=="dinheiro"?"#16a34a":"#334155"}">${p}</div>`).join("")}</div>
+ <svg style="position:absolute;left:0;top:0" width="1280" height="720"><path d="M640 400 C 760 520, 900 520, 1010 400" stroke="#fde68a" stroke-width="8" fill="none" stroke-dasharray="14 8"/></svg>
+ <div class="sub-int" style="top:540px;font-size:30px;color:#fff">👥 15 de 17 responderam</div></div>`;
+document.getElementById("etapas").innerHTML=[["📖 Plaquinha","#334155"],["🔦 Interação","#16a34a"],["🃏 Figurinha","#334155"],["🗺️ Mapa","#334155"]].map(([t,c],i)=>`<div style="background:${c};color:#fff;border-radius:10px;padding:6px 14px;font:800 15px Poppins;border:3px solid ${i==1?'#fde68a':'#475569'}">${i+1}. ${t}</div>`).join("");
+// T12 maestra
+document.getElementById("maestra").innerHTML=[["Bia","🧑🏽","#7c3aed"],["Davi","👦🏻","#2563eb"],["Lara","👧🏼","#16a34a"],["Kauã","👦🏾","#ea580c"],["Ana","👧🏻","#db2777"],["João","👦🏽","#0891b2"],["Maria","👧🏽","#65a30d"],["Pedro","👦🏼","#9333ea"]].map(([n,a,c])=>`<div class="btn" style="height:150px;background:${c};flex-direction:column;font-size:28px;position:relative"><span style="font-size:58px">${a}</span>${n}<span style="position:absolute;top:-14px;right:-10px;background:#ffd23f;color:#14213d;border:3px solid #14213d;border-radius:10px;font:800 13px Poppins;padding:2px 8px">👆 Toque aqui</span></div>`).join("");
+window.pronto=true;
+</script></body></html>

@@ -1,0 +1,56 @@
+# 🏛️ Leitura guiada "Visita ao museu" · Quem inventou a IA? · 9º ano (piloto) · DESENHO PARA APROVAÇÃO
+
+> Só o desenho (29/11/2026). Nada foi construído no portal. Ramo `aula-especial-ia-leitura` (saiu de `origin/aula-especial-ia`), só arquivos novos nesta pasta.
+> Prints: `prints/T1.png` … `prints/T12.png` (gerados por `prints.py` a partir de `telas.html`). Personagens tirados das MESMAS funções de desenho do vídeo (`pecas.py` → `pecas/`), para o Cronobô e os pioneiros ficarem iguais no vídeo e na leitura.
+
+## 1. O caminho da leitura (engrenagem que já existe: palco, roleta, Modo Helena, pergunta, pincel)
+🚦 Sala de espera → 🎣 **voto do gancho** "Uma máquina pode pensar?" (T1/T1b) → 🗺️ **mapa** com "📍 você está aqui" (T2) →
+em cada uma das 10 salas: 📖 **plaquinha** lida pelo sorteado da 🎡 roleta (T3) → 👆 **interação da sala** (cada sala uma diferente; T4–T7) → 🃏 **figurinha** do pioneiro (T8) → 🗺️ mapa de novo (sala acesa, peça no peito, relógio andando) →
+no fim: 🎣 **voto de novo** e o gráfico **antes × depois** (T9) → ❓ **"Quem é o Cronobô?"** (T10) → volta à sala de espera / 🏁 largada.
+
+- **Projetor:** cenário de museu (parede vinho, holofote, piso de tábuas, molduras douradas), vitrine com a **foto real** da máquina, o pioneiro em **ilustração** (nunca foto de rosto), plaquinha de latão, "🌎 Onde eu uso isso?" logo embaixo, mini mapa no canto, 🕛 relógio do museu (meia-noite → 8h), 🧩 peças do Cronobô.
+- **Tela do aluno:** a mesma plaquinha (slide 1280 × 720, como hoje) e, na hora da interação, os botões na tela dele; na hora da resposta, todos olham para o projetor (lista de quem acertou e errou, com nomes, regra de 23/11).
+- **1 tela (duplicado) e 2 telas (estendido):** igual à leitura guiada de hoje. Com 2 telas, o monitor do professor fica no modo apresentador (T11): prévia, etapas da sala (📖 → 👆 → 🃏 → 🗺️), 👥 A turma agora e o botão ✅ Resposta (só ele vê).
+- **🌟 Modo Helena:** a roleta cai num aluno do Modo Helena → ele vira **maestra/maestro** e toca em quem vai ler (T12; mesma regra de 27/11, masculino/feminino pelo avatar). Nas interações, ele recebe a versão com figura grande e 2 opções.
+- **Palavras explicadas:** pontilhadas na plaquinha (o professor clica e abre para todos, regra de 20/11). Lista proposta: programa, rede neural, aprendizado de máquina, peso, supercomputador, base de dados, aprendizado profundo, Transformer, atenção, alucinação, fonte confiável.
+- **Sons (indispensáveis):** "vuuum" da porta do tempo ao entrar na sala (um por época, como no vídeo), clec da roleta, plim da figurinha, pling-plong da interação, tan-dam da resposta, badalada do relógio a cada sala.
+
+## 2. As 10 salas
+| Sala | Peça do Cronobô | Plaquinha (só fatos ✅ de `ia-fontes.md`) | 👆 Interação (diferente em cada sala) | ✅ Resposta | 🌎 Onde eu uso isso? | 📷 Foto real na vitrine |
+|---|---|---|---|---|---|---|
+| 1 · 1843 Engrenagens | 🗂️ PROGRAMA | Babbage, Máquina Analítica nunca construída inteira; notas da Ada = primeiro programa publicado; o alerta (T3) | Tocar nos 3 ❓ da vitrine (engrenagem, cartão perfurado, notas da Ada) e abrir o "💡 Você sabia?" (T4) | abrir os 3 (+5) | o despertador toca porque um programa manda | Parte da Máquina Analítica montada · Science Museum · Mrjohncummings · **CC BY-SA 2.0** ✅ |
+| 2 · 1943 Neurônio | ⚡ NEURÔNIO | McCulloch e Pitts; soma + limite; tudo ou nada | **Acenda a lâmpada:** ligar/desligar 3 entradas até a soma passar do limite | soma ≥ limite (2) | a rede neural que reconhece a sua voz | sem máquina: desenho do neurônio (ideia abstrata) |
+| 3 · 1950 Jogo da imitação | 💬 PERGUNTA | Turing, o jogo, a previsão dos 70%, a objeção de Lady Lovelace; **e a pegadinha:** Turing imaginou a máquina demorando e até errando uma conta de propósito, para parecer gente | **Humano ou máquina?** O aluno é o juiz (T5) | **A** (demorou 30 s e errou: 105 621; o certo é 105 721) | o "Não sou um robô" dos sites é um teste ao contrário | Pilot ACE (projeto de Turing) · Science Museum · ⏳ conferir licença da foto exata |
+| 4 · 1956 Batismo | 🏷️ NOME: IA | Proposta de 1955 (McCarthy e mais três), encontro de 1956 em Dartmouth | **Arraste o crachá 1956** para a linha do tempo (T6) | entre 1950 e 1958 | todo "IA" que você vê num app | ⏳ foto do prédio de Dartmouth (lugar, sem pessoas) |
+| 5 · 1958 Perceptron | 🔁 EXEMPLOS | Rosenblatt; aprende com exemplos; pesos | **Ensine a máquina:** 3 cartões; ela chuta, o aluno marca ✔/✘ e vê o botão de peso girar | marcar certo os 3 | o filtro de spam aprende com exemplos de golpe | Mark I Perceptron · Marinha dos EUA · **domínio público** ✅ (legenda: construído por volta de 1959–1960) |
+| 6 · Inverno | (nenhuma: o Cronobô congela) | Invernos (1974–1980 e fim dos anos 1980); Karen Spärck Jones: palavra rara vale mais; Hinton, LeCun e Bengio não desistiram | **Palavra rara:** na busca "a máquina de engrenagens de Babbage", tocar na palavra que mais ajuda o buscador | "Babbage" | no buscador, use a palavra mais específica | máquina Lisp CADR · MIT Museum · ⏳ conferir licença |
+| 7 · 1997 Xadrez | ♞ ESTRATÉGIA | Deep Blue x Kasparov (1996 4–2; 1997 3½–2½; ~200 milhões de posições/s); só sabia xadrez | **Qual máquina é desta época?** (3 fotos; T7) | Deep Blue | o adversário nos jogos do celular | Deep Blue · Computer History Museum · James the photographer · **CC BY 2.0** ✅ |
+| 8 · 2009–2012 Dados | 👁️ OLHOS | Fei-Fei Li, ImageNet (2009), o salto de 2012; camadas; Prêmio Turing 2018 | **Etiquete as fotos** como no ImageNet (gato, cachorro, banana, carro) | cada etiqueta no lugar | desbloquear pelo rosto, a câmera que reconhece objetos | data center (já no portal, `img/fotos/data-center.webp`) ✅ |
+| 9 · 2017 Atenção | 🔦 ATENÇÃO | Transformer (Google, 2017); o exemplo do "banco" | **Ligue o fio:** qual palavra mostra de qual banco a frase fala? (T11) | "dinheiro" (e "praça" na outra frase) | tradutor e corretor do teclado | ⏳ TPU do Google (Wikimedia) ou ficar sem foto |
+| 10 · 2022 → Agora | (ele fala!) | assistentes que conversam (fim de 2022; 1 milhão em 5 dias); a IA erra: alucinação; confira a fonte | **Confira a fonte:** o Cronobô diz 3 frases; tocar na alucinação ("Ada Lovelace inventou o celular em 1843") | a frase da Ada | sempre que usar um assistente de IA, conferir | celular (foto livre ⏳) |
+
+- **Figurinhas (10):** Ada · McCulloch e Pitts · Turing · McCarthy · Rosenblatt · Karen Spärck Jones · Kasparov × Deep Blue · Fei-Fei Li · "Equipe do Transformer" (sem rosto: o holofote) · "Você" (a próxima peça). Com as 10, a **figurinha dourada do Cronobô**. Ficam no 🃏 álbum que já existe.
+- **Pontos:** +10 quem lê (como hoje), +5 por interação certa, +5 por figurinha, +5 pelos dois votos do gancho. Entram no 📖 XP da leitura (placar, pódio, rei da sala).
+
+## 3. 🎣 O gancho e a revelação
+- **Antes (sala de espera):** "Uma máquina pode pensar?" 🤖 Sim · 🙅 Não · 🤔 Depende (sem resposta errada). O voto fica guardado.
+- **Depois (fim da visita):** a mesma pergunta; o projetor mostra **antes × depois** (T9) e o Cronobô lembra que o próprio Turing achou a pergunta escorregadia e a trocou por um jogo.
+- **❓ Quem é o Cronobô? (T10):** pergunta-revelação para quem não percebeu: cada peça do peito dele se liga por um fio a um app do celular (programa → todo app; pergunta → o assistente que conversa; exemplos → o vídeo recomendado; estratégia → o adversário do jogo; olhos → desbloquear pelo rosto; atenção → tradutor e corretor; neurônio → reconhecer a sua voz; nome IA → o "IA" nos apps). Fecho: "O Cronobô é a IA de hoje." Fica antes do 🏁.
+
+## 4. BNCC (9º ano) · entra como atualidade (decisão de 29/11)
+- **EF09CO10** (avaliar a veracidade, a credibilidade e a relevância da informação): Sala 10, "Confira a fonte" (alucinação).
+- **EF09CO07** (avaliar aplicações e implicações das tecnologias digitais): "Onde eu uso isso?" de cada sala + "Quem é o Cronobô?".
+- **EF09CO08** (distribuição desigual de recursos de computação: equidade, acesso e poder): proposta, pergunta no fim da Sala 8 ou 10: "Treinar uma IA precisa de muitos dados e de computadores enormes (data center). Quem consegue fazer isso?" (precisa de fato verificado antes de entrar).
+- Textos conferidos em 2 fontes secundárias (Profez e computacional.com.br); o **PDF oficial** do Parecer CNE/CEB nº 2/2022 no gov.br pediu um código anti-robô e não abriu daqui: confirmar no PDF antes de publicar.
+
+## 5. Controles no painel (regra de 28/11), com padrão ⭐
+🏛️ Visita ao museu: ligada ⭐ / leitura comum · Interações: todas as salas ⭐ / só salas ímpares (visita expressa) · Gancho: ligado ⭐ / desligado · Figurinhas: ligadas ⭐ · Automático (avança sozinho depois da resposta) / manual ⭐ · Sons ligados ⭐.
+
+## 6. Fatos novos que entram (precisam ir para `ia-fontes.md` com ✅ antes de construir)
+1. Turing (1950), o exemplo do artigo: "Add 34957 to 70764" → pausa de cerca de 30 s → "105621" (resposta errada de propósito). Fonte: o próprio artigo, *Computing Machinery and Intelligence*, *Mind*, 1950 (conferido numa transcrição; falta a 2ª fonte).
+2. CAPTCHA = "teste de Turing público e automático para diferenciar computadores e humanos" (para o "Onde eu uso" da Sala 3). ⏳
+3. Pilot ACE: computador construído a partir do projeto de Turing, em funcionamento em 1950, hoje no Science Museum. ⏳ (2ª fonte e licença da foto)
+4. Licenças: Máquina Analítica (CC BY-SA 2.0) ✅, Deep Blue (CC BY 2.0) ✅, Mark I Perceptron (domínio público) ✅; Pilot ACE, Dartmouth, CADR, TPU e celular ⏳. As fotos são baixadas depois (o servidor do Claude não acessa o Wikimedia; da última vez foi pelo Chrome do professor).
+
+## 7. ⚠️ Ponto de atenção: o tempo
+10 salas × (plaquinha ~1,5 min + interação ~1,5 min + figurinha ~0,3 min) ≈ **35 min**, mais que os 15 min da leitura guiada na faixa padrão. Proposta: na aula especial, a visita **é** a aula (vinheta + vídeo 11 min + visita ~35 min + pódio). Alternativa: "visita expressa" (interação só em 5 salas, ~25 min). Decisão do professor.
