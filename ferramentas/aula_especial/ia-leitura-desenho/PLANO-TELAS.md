@@ -1,3 +1,7 @@
+## ✅ DECISÃO FINAL (30/11/2026, 13h40): a aula segue o FORMATO PADRÃO
+🚦 sala de espera/lobby com jogos → 🎬 vídeo inteiro em sincronia → 📖 leitura guiada curta (o 💡 Para começar, ~200 palavras) → 🏁 largada → apostila interativa em **estações** (o museu), cada aluno sozinho → jogos. Única diferença: o professor marca **aula avaliativa** no seletor.
+**Não será feito** (fica só como ideia neste desenho): estações no projetor (T3, T7, T9, T11 e T12 do modo 🎤), vídeo em capítulos e chave de dois modos. As decisões abaixo ficam como histórico.
+
 # 🏛️ Leitura guiada "Visita ao museu" · Quem inventou a IA? · 9º ano (piloto) · DESENHO PARA APROVAÇÃO
 
 > Só o desenho (29/11/2026). Nada foi construído no portal. Ramo `aula-especial-ia-leitura` (saiu de `origin/aula-especial-ia`), só arquivos novos nesta pasta.
