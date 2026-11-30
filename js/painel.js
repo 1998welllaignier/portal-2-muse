@@ -82,6 +82,7 @@
   // 🕘 nas listas de turma: nome + dia e hora da aula (ex.: "6º A · qui 13:30"), em todo lugar (pedido em 14/11/2026)
   const rotuloTurma = id => { const t = todasTurmas().find(x => x.id === id); return nomeTurma(id) + (t && t.aula && t.aula.ini ? " · " + ["dom", "seg", "ter", "qua", "qui", "sex", "sáb"][t.aula.dia] + " " + t.aula.ini : ""); };
   const dataBR = d => { const [a, m, dd] = d.split("-"); return `${dd}/${m}/${a}`; };
+  const horaBR = hm => { const [H, M] = String(hm || "").split(":").map(Number); return isNaN(H) ? "" : H + "h" + (M ? String(M).padStart(2, "0") : ""); };
   const semana = d => ["dom", "seg", "ter", "qua", "qui", "sex", "sáb"][new Date(d + "T12:00:00").getDay()];
   const novoId = () => "a" + Math.random().toString(36).slice(2, 9);
   const normNome = s => String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/\s+/g, " ").trim();
@@ -281,12 +282,13 @@
     <nav class="pp-abas">${[["aula", "🎤 Aula"], ["", "🏫 Turmas"], ["diario", "📒 Diário"], ["panorama", "🗺️ Panorama"], ["prova", "📝 Prova"], ["config", "⚙️ Configurar"]].map(([k, r]) =>
       `<a href="#/painel${k ? "/" + k : ""}" class="${ativo === k ? "atual" : ""}">${r}</a>`).join("")}</nav>
     <div class="pp-user">
-      <button class="btn btn-peq pp-ini-btn" id="pp-ini" type="button" title="Iniciar uma aula agora (abre as tarefas da turma)">▶️ Iniciar aula</button><button class="btn btn-peq pp-fim-btn" id="pp-fim" type="button" title="Finaliza a aula agora: fecha as tarefas e mostra o pódio">🏁 Finalizar</button><button class="btn btn-peq pp-vivo-btn" id="pp-vivo" type="button" title="Painel ao vivo da turma">🔴 Ao vivo</button><button class="btn btn-peq pp-placar-btn" id="pp-placar" type="button" title="Abre numa aba nova, para deixar no projetor">🏆 Placar</button>
+      <button class="btn btn-peq pp-ini-btn" id="pp-ini" type="button" title="Iniciar uma aula agora (abre as tarefas da turma)">▶️ Iniciar aula</button><button class="btn btn-peq pp-rm-btn" id="pp-remarcar" type="button" title="📆 Remarcar qualquer aula de qualquer turma para outro dia e horário (também sexta)">📆 Remarcar</button><button class="btn btn-peq pp-fim-btn" id="pp-fim" type="button" title="Finaliza a aula agora: fecha as tarefas e mostra o pódio">🏁 Finalizar</button><button class="btn btn-peq pp-vivo-btn" id="pp-vivo" type="button" title="Painel ao vivo da turma">🔴 Ao vivo</button><button class="btn btn-peq pp-placar-btn" id="pp-placar" type="button" title="Abre numa aba nova, para deixar no projetor">🏆 Placar</button>
       <span class="pp-icones"><button class="btn btn-peq pp-ic" id="pp-busca" type="button" title="🔎 Procurar um aluno (em todas as turmas) e abrir a ficha dele" aria-label="Procurar aluno">🔎</button><button class="btn btn-peq pp-ic" id="pp-semana" type="button" title="📅 Minha semana: as aulas de segunda a quinta, com a missão de cada turma e o que falta registrar" aria-label="Minha semana">📅</button><button class="btn btn-peq pp-ic" id="pp-cod" type="button" title="🔑 Códigos dos alunos (para quem esqueceu)" aria-label="Códigos">🔑</button><button class="btn btn-peq pp-ic" id="pp-hor" type="button" title="🕘 Horários da sala de informática" aria-label="Horários">🕘</button><button class="btn btn-peq pp-ic pp-sino" id="pp-sino" type="button" title="🔔 Datas de hoje: abre de novo as datas e lembretes do dia, inclusive os que você deixou para ver depois" aria-label="Datas de hoje">🔔<span class="pp-sino-n" id="pp-sino-n" hidden></span></button>${ajudaAba(ativo)}<details class="pp-conta"><summary class="btn btn-peq pp-ic" title="Conta: ${esc(u.email)}" aria-label="Conta">👤</summary><div class="pp-conta-c"><b>${esc(cat().professor)}</b><span class="pp-email">${esc(u.email)}</span><button class="btn btn-sec btn-peq" id="pp-sair" type="button">Sair do painel</button></div></details></span>
     </div></div>`;
   /* ❓ quadro "Para que serve e como usar" de cada aba (fica fechado; o professor abre quando quiser) */
   const AJUDA = {
     aula: ["Use durante a aula, projetando ou no seu computador.", [
+      "<b>📆 Remarcar</b> (botão amarelo na barra do topo): muda <b>qualquer aula de qualquer turma</b> para outro dia e horário, até em dia sem aula da turma (ex.: sexta). Escolha a turma, <b>qual aula</b> (a lista mostra as aulas da turma, inclusive as que caíram em feriado), o que a aula vai ter, o <b>novo dia</b> e o <b>horário</b> (⭐ o da turma). Ela vai com tudo: 📝 avaliação (o dia da avaliação muda junto), sem revisão rápida, a missão já escolhida e um 📣 aviso para os alunos. Dá para fazer o mesmo para <b>outras turmas</b> de uma vez. No dia novo, o ▶️ Iniciar a aula abre sozinho no horário novo, já preenchido. Na mesma janela, a lista <b>📆 Aulas remarcadas</b> tem ✏️ Mudar e ↩️ Desfazer (volta tudo ao normal). Regras em ⚙️ Regras do 📆 Remarcar aula (ligar/desligar o aviso, marcar as outras turmas, abrir o Iniciar sozinho).",
       "<b>🎒 Agregados</b> (botão na barra da turma): depois do ▶️ Iniciar aula, se tiver agregado no portal o painel pergunta sozinho se quer incluir; quem chegar no meio da aula aparece numa faixa com <b>✔ Incluir na aula</b>. O agregado incluído participa como aluno da turma (sala de espera, vídeo, leitura guiada, roleta, placar e pódio), <b>sem diário, sem nota e sem prova</b>, e a tela dele entra na aula em até 15 segundos. Vale só nesta aula: quando ela acaba, ele volta às missões da série dele.",
       "<b>✏️ Pincel e ⬜ Quadro branco</b>: os botões redondos no canto direito (nesta aba, na 👀 apostila do aluno e no 🎬 modo apresentação). ✏️ = riscar, sublinhar, passar marca-texto, formas, texto, laser e carimbos <b>por cima da página</b> (os riscos acompanham a rolagem; 🖱️ Mouse deixa a página clicável de novo; ⇄ muda a barra de lugar; Ctrl+Z desfaz). ⬜ = quadro branco em tela cheia, com fundos (branco, quadriculado, pautado, lousa verde), páginas, colar imagem (Ctrl+V) e 💾 salvar em imagem. Espelhando a tela, os alunos veem tudo.",
       "<b>🎤 Aula ao vivo</b> (o caminho do começo da aula): ▶️ Iniciar a aula → 🚦 os alunos esperam na <b>sala de espera</b> → <b>🎬 Vídeo</b> ou <b>📖 Leitura guiada</b> em todas as telas ao mesmo tempo (troque quando quiser) → ✕ fechar = todos voltam para a sala de espera → <b>🏁 Dar a largada</b> (cada um vai para a missão, no próprio ritmo; a largada não abre vídeo). Use os botões do quadro 🚦 Sala de espera ou da barra 🧰. <b>Telas</b>: 🖥️ <b>1 tela</b> (o projetor repete o seu monitor; comandos numa barra embaixo e 👥 A turma num botão) ou 🖥️📽️ <b>2 telas</b> (abre a janela do projetor, só com o conteúdo e o vídeo com som: clique uma vez nela; no seu monitor ficam o slide, os comandos e a turma). Na leitura: 🎡 sortear quem lê (com o <b>🎙️ Duelo do Microfone</b> ligado no botão 🎡 Roleta da sala de espera ou no ⚙️ da roleta: 2 ou 3 roletas sorteiam nomes diferentes e eles disputam no pedra, papel e tesoura, no par ou ímpar ou no zerinho ou um; quem vence lê), ✔ Leu, ◀ ▶ slides, ✏️ Riscar, 🔴 Laser, 🧽 Apagar, 🖱️ Mouse (para clicar na palavra pontilhada e abrir para todos). As 🤔 perguntas relâmpago são slides: quando todos responderem, a certa aparece sozinha com quem acertou e quem errou. No vídeo: ▶️/⏸, 🔇/🔊, ⏮ voltar ao início (pausado). Os alunos não precisam clicar em nada. 🖥️ Mostrar minha tela e ⬜ Quadro continuam na barra 🧰.",
@@ -1052,7 +1054,7 @@
     iv = setInterval(() => { pinta(); if (estado) botaoFinalizar(dlg.querySelector("#pv-fim"), estado.t.id); }, 30000);
     try { await carregarT(); } catch (err) { dlg.querySelector("#pv-c").innerHTML = `<p class="ajuda">Erro: ${esc(err.message || err)}</p>`; }
   }
-  document.addEventListener("click", e => { if (e.target.closest("#pp-sino")) mostrarAvisos({ manual: true }); if (e.target.closest("#pp-ini")) { let tid; try { if (/^#\/painel\/aula/.test(location.hash)) tid = sessionStorage.getItem("painel:turma") || undefined; } catch (x) {} iniciarAula(null, { manual: true, tid }); } if (e.target.closest("#pp-busca")) abrirBusca(); if (e.target.closest("#pp-semana")) abrirSemana(); if (!e.target.closest(".pp-ajuda, .pp-conta")) document.querySelectorAll(".pp-ajuda[open], .pp-conta[open]").forEach(d => d.open = false); if (e.target.closest("#cfg-tema")) abrirTema(); { const pc = e.target.closest("[data-pan-dia]"); if (pc) try { sessionStorage.setItem("painel:diario:" + pc.dataset.panT, pc.dataset.panDia); } catch (x) {} } if (e.target.closest("#pp-hor")) abrirHorarios(); if (e.target.closest("#pp-cod")) abrirCodigos(); if (e.target.closest("#pp-vivo")) abrirAoVivo(); if (e.target.closest("#pp-placar")) window.open("#/painel/placar/" + escolherTurma(null, todasTurmas()), "_blank"); if (e.target.closest("#pp-fim")) finalizarAgora(); if (e.target.closest("#pp-tema")) abrirTema(); });
+  document.addEventListener("click", e => { if (e.target.closest("#pp-sino")) mostrarAvisos({ manual: true }); if (e.target.closest("#pp-ini")) { let tid; try { if (/^#\/painel\/aula/.test(location.hash)) tid = sessionStorage.getItem("painel:turma") || undefined; } catch (x) {} iniciarAula(null, { manual: true, tid }); } if (e.target.closest("#pp-remarcar")) abrirRemarcar().catch(x => console.warn("remarcar", x)); if (e.target.closest("#pp-busca")) abrirBusca(); if (e.target.closest("#pp-semana")) abrirSemana(); if (!e.target.closest(".pp-ajuda, .pp-conta")) document.querySelectorAll(".pp-ajuda[open], .pp-conta[open]").forEach(d => d.open = false); if (e.target.closest("#cfg-tema")) abrirTema(); { const pc = e.target.closest("[data-pan-dia]"); if (pc) try { sessionStorage.setItem("painel:diario:" + pc.dataset.panT, pc.dataset.panDia); } catch (x) {} } if (e.target.closest("#pp-hor")) abrirHorarios(); if (e.target.closest("#pp-cod")) abrirCodigos(); if (e.target.closest("#pp-vivo")) abrirAoVivo(); if (e.target.closest("#pp-placar")) window.open("#/painel/placar/" + escolherTurma(null, todasTurmas()), "_blank"); if (e.target.closest("#pp-fim")) finalizarAgora(); if (e.target.closest("#pp-tema")) abrirTema(); });
   // 🎨 tema do portal: automático pela data, ou ligado/desligado à mão (vale para todos os computadores)
   async function abrirTema() {
     if (document.querySelector(".pp-tema-dlg")) return;
@@ -1127,6 +1129,7 @@
      Grava em config/hoje_<turma>: dia, missão (ou nenhuma = o aluno escolhe), travar e iniciadaDia. */
   function turmaAgora(turmas) {
     const ag = new Date(), min = ag.getHours() * 60 + ag.getMinutes(), dur = cat().duracaoAula || 75;
+    if (P.remarcar) turmas = turmas.map(t => P.remarcar.naData(t, ag));   // 📆 aula remarcada: vale o dia e o horário novos
     return turmas.filter(t => t.aula && t.aula.dia === ag.getDay() && t.aula.ini).find(t => { const [h, m] = t.aula.ini.split(":").map(Number); const i = h * 60 + m; return min >= i - 15 && min < i + dur; }) || null;
   }
   const casaLivreAtivo = a => !!a.casaLivre && String(a.casaLivre) === String(new Date().getFullYear());
@@ -1144,6 +1147,7 @@
     const passo2 = async () => {
       c.innerHTML = `<h2>▶️ Iniciar a aula</h2>
         <p><label>Turma <select id="ini-t">${turmas.map(x => `<option value="${x.id}" ${atual && x.id === atual.id ? "selected" : ""}>${esc(rotuloTurma(x.id))}</option>`).join("")}</select></label></p>
+        <p class="pp-ini-rm" id="ini-rm" hidden></p>
         <p class="pp-ini-casa" id="ini-casa" hidden></p>
         <p><label>📌 Missão de hoje <select id="ini-m"><option value="">Carregando…</option></select></label></p>
         <p><label class="pp-auto"><input type="checkbox" id="ini-trav" checked> 🔒 Travar nela (o aluno cai direto nesta missão e as outras ficam fechadas)</label></p>
@@ -1164,7 +1168,13 @@
         const [sug, alunos, sit] = await Promise.all([missaoSugerida(t, C), alunosDaTurma(t.id), situacaoMissoes(t)]);
         ctx = { t, ap, C, alunos: alunos.filter(a => a.ativo !== false && !a.teste) };
         selM.innerHTML = `<option value="">— nenhuma: os alunos escolhem —</option>` + C.missoes.filter(m => m.id !== "rc").map(m => `<option value="${esc(m.id)}" ${m.id === sug ? "selected" : ""}>${esc(SIG(m.id))} · ${esc(((m.titulo || "").replace(/^[^–]*–\s*/, "")).slice(0, 60))}${m.id === sug ? " · ⭐ sugerida" : ""}${esc(sitMis(sit, m.id))}</option>`).join("") + (() => { const esp = cat().apostilas.filter(a => a.especial && a.serie === t.serie.id); return esp.length ? `<optgroup label="⭐ Aulas especiais">${esp.map(a => `<option value="esp|${esc(a.id)}">⭐ ${esc(a.titulo)}</option>`).join("")}</optgroup>` : ""; })();
-        trav.disabled = !selM.value; if (!selM.value) trav.checked = false;
+        // 📆 aula remarcada para hoje (30/11/2026): avisa de onde ela veio e já escolhe o que estava planejado
+        const rm = P.remarcar ? P.remarcar.para(t.id, N.hoje()) : null, rmBx = c.querySelector("#ini-rm");
+        rmBx.hidden = !rm; ctx.rm = rm;
+        if (rm) { rmBx.innerHTML = `📆 <b>Aula remarcada</b>: era ${esc(dataBR(rm.de))}${rm.deIni ? ", " + esc(horaBR(rm.deIni)) : ""}.`;
+          const alvo = rm.aid && (cat().apostilas.find(a => a.id === rm.aid) || {}).especial ? "esp|" + rm.aid : rm.mid || "";
+          if (alvo && [...selM.options].some(o => o.value === alvo)) selM.value = alvo; }
+        trav.disabled = !selM.value; if (!selM.value) trav.checked = false; else if (rm) trav.checked = true;
         const casa = ctx.alunos.filter(a => a.emCasa);
         const cx = c.querySelector("#ini-casa");
         await montarDupla(t).catch(e => console.warn("aula dupla", e));
@@ -1177,10 +1187,11 @@
       const montarAv = async t => {
         const bx = c.querySelector("#ini-av"); bx.innerHTML = ""; avCtx = null;
         const T = await db().collection(DIARIO).doc(t.id).get().then(x => x.exists ? x.data() : {}).catch(() => ({}));
-        const modo = modoAvaliar(T), dia = diaAvaliacao(t, T), hj = N.hoje(), marcado = modo === "aula" && dia === hj;
+        const rmAv = !!(P.remarcar && (P.remarcar.para(t.id, N.hoje()) || {}).avaliativa);   // 📆 a aula remarcada para hoje era a avaliação
+        const modo = modoAvaliar(T), dia = diaAvaliacao(t, T), hj = N.hoje(), marcado = (modo === "aula" && dia === hj) || rmAv;
         avCtx = { T, modo, dia };
         bx.innerHTML = `<p><label class="pp-auto"><input type="checkbox" id="ini-av-ck" ${marcado ? "checked" : ""}> 📝 <b>Esta aula é a AVALIAÇÃO do bimestre</b></label></p>
-          <p class="ajuda">${marcado ? `Já veio marcada porque esta turma está em <b>“📝 Aula avaliativa”</b> e hoje é o dia da avaliação dela. ` : modo === "aula" ? `Esta turma está em <b>“📝 Aula avaliativa”</b>${dia ? `; o dia da avaliação dela é ${esc(dataBR(dia))}` : ""}. ` : `Marque só se esta aula valer a nota do bimestre, no lugar da prova (escolha de cada turma em 📝 Prova › 🧭 Como avaliar este bimestre?). `}A pontuação das atividades com correção automática do 🟢 Básico vira a nota de 0 a 10 (vale até 5,0 no boletim). Precisa de uma 📌 missão escolhida.</p>`;
+          <p class="ajuda">${rmAv && !(modo === "aula" && dia === hj) ? `Já veio marcada porque a aula remarcada para hoje era a avaliação do bimestre. ` : marcado ? `Já veio marcada porque esta turma está em <b>“📝 Aula avaliativa”</b> e hoje é o dia da avaliação dela. ` : modo === "aula" ? `Esta turma está em <b>“📝 Aula avaliativa”</b>${dia ? `; o dia da avaliação dela é ${esc(dataBR(dia))}` : ""}. ` : `Marque só se esta aula valer a nota do bimestre, no lugar da prova (escolha de cada turma em 📝 Prova › 🧭 Como avaliar este bimestre?). `}A pontuação das atividades com correção automática do 🟢 Básico vira a nota de 0 a 10 (vale até 5,0 no boletim). Precisa de uma 📌 missão escolhida.</p>`;
       };
       // 👥 AULA DUPLA (17/11/2026): turmas com aula no mesmo dia e horário podem ser iniciadas juntas
       //    (cada uma com a sua missão e o seu diário) ou separadas. Desliga em Configurações › "Nunca juntar turmas".
@@ -1297,6 +1308,185 @@
     };
     desenhar().catch(e => { c.textContent = "Não foi possível abrir os avisos: " + (e.message || e); });
   }
+  /* ============================================================
+     📆 REMARCAR AULA (30/11/2026, regra do professor: "ter o controle de tudo"; desenho aprovado às 19h47)
+     Qualquer aula de qualquer turma vai para qualquer dia e horário (até sexta), pelo botão 📆 Remarcar da barra do topo.
+     Grava config/remarcadas (ver js/remarcar.js). Junto, sozinho: 📝 se a aula era a avaliação, o dia da avaliação da
+     turma muda também (provaDiaPor, o mesmo do 📆 Mudar o dia da prova; ↩️ Desfazer devolve o que era); 📣 um aviso para
+     os alunos (config/avisos_<turma>, some depois do dia novo). No dia novo, o ▶️ Iniciar a aula abre sozinho no horário
+     novo, já com a missão e a caixinha 📝. Controles: config/geral.remarcar { aviso, outras, abrir } (⭐ todos ligados).
+     ============================================================ */
+  const SEMANA_LONGA = ["domingo", "segunda", "terça", "quarta", "quinta", "sexta", "sábado"];
+  const diaCurtoBR = d => semanaCurta(new Date(d + "T12:00:00").getDay()) + " " + d.slice(8, 10) + "/" + d.slice(5, 7);
+  async function dadosRemarcar(t) {
+    const T = await db().collection(DIARIO).doc(t.id).get().then(x => x.exists ? x.data() : {}).catch(() => ({}));
+    const base = cat().apostilas.find(a => a.serie === t.serie.id && P.doPeriodo(a) && !a.oculta && !a.trilha);
+    if (base) await P.carregarApostila(base.id).catch(() => null);
+    const C = base && P.conteudo[base.id];
+    const tituloM = m => { const x = C && C.missoes.find(y => y.id === m); return x ? rotMis(C, m) : SIG(m); };
+    const cron = cronComRede(t, (cronDoBim(T) || Object.entries(missoes4Bim(t)).map(([data, m]) => ({ data, encontro: tituloM(m), mid: m }))).slice(), provaDiaDe(T));
+    return { T, base, C, cron, diaAv: diaAvaliacao(t, T) };
+  }
+  // dias de aula da turma numa janela (3 semanas para trás, 6 para a frente), com o que o cronograma diz de cada um
+  function diasDaTurma(t, info) {
+    const R = cat().calendarioRede || {}, sem = new Set(R.semAula || []), hoje = N.hoje(), out = [];
+    if (!t.aula) return out;
+    const ini = new Date(hoje + "T12:00:00"); ini.setDate(ini.getDate() - 21);
+    for (let i = 0; i < 63; i++) { const d = new Date(ini); d.setDate(ini.getDate() + i); if (d.getDay() !== t.aula.dia) continue;
+      const iso = P.remarcar.diaISO(d), c = info.cron.find(x => x.data === iso);
+      out.push({ d: iso, feriado: sem.has(iso), av: iso === info.diaAv, txt: c ? String(c.encontro || "").replace(/ · 📆.*$/, "") : (sem.has(iso) ? "" : "Aula"), mid: c && c.mid }); }
+    return out;
+  }
+  // a aula especial "igual" de outra série (ex.: informatica-6ano-ia → informatica-7ano-ia)
+  const especialIgual = (aid, serie) => { const suf = String(aid || "").replace(/^.*?\dano/, ""); const a = cat().apostilas.find(x => x.especial && x.serie === serie && x.id.replace(/^.*?\dano/, "") === suf); return a ? a.id : ""; };
+  async function gravarRemarcacao(t, it, info, g) {
+    const R = P.remarcar, key = R.chave(t.id, it.de), pid = P.periodoAtual();
+    const doc = await R.carregar(true), itens = Object.assign({}, doc.itens || {});
+    if (it.chaveAntiga && it.chaveAntiga !== key && itens[it.chaveAntiga]) await desfazerRemarcacao(itens[it.chaveAntiga], { quieto: true });
+    const ant = (await R.carregar(true)).itens || {}, velho = ant[key];
+    const item = { turma: t.id, de: it.de, deIni: (t.aula && t.aula.ini) || "", para: it.para, ini: it.ini, aid: it.aid || "", mid: it.mid || "", titulo: it.titulo || "",
+      avaliativa: !!it.avaliativa, em: Date.now(), por: pid };
+    // 📝 era a avaliação do bimestre: o dia da avaliação da turma vai junto (e o ↩️ Desfazer devolve o que era)
+    if (it.de === info.diaAv && it.avaliativa) {
+      item.provaMudou = true; item.provaAntes = velho && velho.provaMudou ? (velho.provaAntes || "") : provaDiaDe(info.T);
+      await db().collection(DIARIO).doc(t.id).set({ provaDiaPor: { [pid]: it.para } }, { merge: true });
+    } else if (velho && velho.provaMudou) { await db().collection(DIARIO).doc(t.id).set({ provaDiaPor: { [pid]: velho.provaAntes || "" } }, { merge: true }); }
+    // 📣 aviso para os alunos (some sozinho depois do dia novo)
+    const refAv = db().collection("config").doc("avisos_" + t.id), snA = await refAv.get().catch(() => null), lista = ((snA && snA.exists && snA.data().lista) || []).filter(a => a.id !== "rm-" + key);
+    if (g.aviso !== false) {
+      const sem = d => SEMANA_LONGA[new Date(d + "T12:00:00").getDay()];
+      lista.push({ id: "rm-" + key, alvo: "todos", vezes: 2, ate: it.para, criadoEm: Date.now(),
+        texto: `📆 A sua aula de Informática mudou de dia! Agora é na ${sem(it.para)}, ${it.para.slice(8, 10)}/${it.para.slice(5, 7)}, às ${horaBR(it.ini)}. (Era na ${sem(it.de)}, ${it.de.slice(8, 10)}/${it.de.slice(5, 7)}.)` });
+      item.aviso = true;
+    }
+    await refAv.set({ lista });
+    itens[key] = item; if (it.chaveAntiga && it.chaveAntiga !== key) delete itens[it.chaveAntiga];
+    await db().collection("config").doc("remarcadas").set({ itens, atualizado: Date.now() });
+    R._usar({ itens }); Object.keys(_sug).forEach(k => delete _sug[k]);
+    return item;
+  }
+  async function desfazerRemarcacao(item, op = {}) {
+    const R = P.remarcar, key = R.chave(item.turma, item.de), doc = await R.carregar(true), itens = Object.assign({}, doc.itens || {});
+    delete itens[key];
+    await db().collection("config").doc("remarcadas").set({ itens, atualizado: Date.now() });
+    if (item.provaMudou) await db().collection(DIARIO).doc(item.turma).set({ provaDiaPor: { [item.por || P.periodoAtual()]: item.provaAntes || "" } }, { merge: true });
+    const refAv = db().collection("config").doc("avisos_" + item.turma), snA = await refAv.get().catch(() => null);
+    if (snA && snA.exists) await refAv.set({ lista: (snA.data().lista || []).filter(a => a.id !== "rm-" + key) });
+    R._usar({ itens }); Object.keys(_sug).forEach(k => delete _sug[k]);
+    if (!op.quieto) toast("↩️ " + nomeTurma(item.turma) + ": a aula voltou para " + diaCurtoBR(item.de) + ".");
+  }
+  async function abrirRemarcar(op = {}) {
+    if (document.querySelector(".pp-rm-dlg")) return;
+    const R = P.remarcar; if (!R) { toast("Recarregue a página (falta o js/remarcar.js)."); return; }
+    await R.carregar(true); R.ouvir(() => { Object.keys(_sug).forEach(k => delete _sug[k]); });
+    const dlg = h(`<dialog class="pp-dlg pp-dlg-larga pp-rm-dlg"><form method="dialog"><div class="pp-hor-top"><h2>📆 Remarcar aula</h2><button class="btn btn-sec btn-peq" value="x">Fechar</button></div><div id="rm-c">Carregando…</div></form></dialog>`);
+    document.body.appendChild(dlg); dlg.showModal(); dlg.addEventListener("close", () => dlg.remove());
+    const c = dlg.querySelector("#rm-c"), turmas = turmasDeAula().filter(t => t.aula && t.aula.ini);
+    let editando = op.editar || null;
+    const desenhar = async () => {
+      const g = Object.assign({ aviso: true, outras: true, abrir: true }, (await config()).remarcar || {}), hoje = N.hoje();
+      const ativas = R.itens().filter(x => x.para >= hoje || x.de >= hoje).sort((a, b) => a.para < b.para ? -1 : a.para > b.para ? 1 : a.turma < b.turma ? -1 : 1);
+      const tSel = (editando && turmas.find(x => x.id === editando.turma)) || turmas.find(x => x.id === op.tid) || turmas[0];
+      c.innerHTML = `${ativas.length ? `<div class="pp-rm-lista"><h3>📆 Aulas remarcadas</h3><table class="pp-tab"><tr><th>Turma</th><th>Aula</th><th>Era</th><th></th><th>Agora</th><th></th></tr>
+          ${ativas.map(x => `<tr><td><b>${esc(nomeTurma(x.turma))}</b></td><td>${esc(x.titulo || "o que estava planejado")}${x.avaliativa ? ` <span class="pp-rm-tag av">📝 avaliação</span>` : ""}</td><td>${esc(diaCurtoBR(x.de))}${x.deIni ? ", " + esc(horaBR(x.deIni)) : ""}</td><td>→</td><td><b>${esc(diaCurtoBR(x.para))}, ${esc(horaBR(x.ini))}</b></td>
+            <td class="row-btns"><button type="button" class="btn btn-sec btn-peq" data-rm-mudar="${esc(R.chave(x.turma, x.de))}">✏️ Mudar</button><button type="button" class="btn btn-sec btn-peq" data-rm-desf="${esc(R.chave(x.turma, x.de))}">↩️ Desfazer</button></td></tr>`).join("")}</table>
+          <p class="ajuda">Depois que a aula acontece, ela sai desta lista e fica no 📒 Diário (com “📆 remarcada”).</p></div>` : ""}
+        <h3>${editando ? "✏️ Mudar a remarcação" : "Remarcar uma aula"}</h3>
+        <p><label>Turma <select id="rm-t">${turmas.map(x => `<option value="${x.id}" ${x.id === tSel.id ? "selected" : ""}>${esc(rotuloTurma(x.id))}</option>`).join("")}</select></label></p>
+        <p><label>Qual aula? <select id="rm-de"><option>Carregando…</option></select></label></p>
+        <p><label>O que a aula vai ter <select id="rm-m"><option value="">— o que já estava planejado —</option></select></label></p>
+        <p class="pp-rm-linha"><label>Novo dia <input type="date" id="rm-para" min="${hoje}" value="${esc(editando ? editando.para : "")}"></label>
+          <label>Horário <input type="time" id="rm-ini" value="${esc(editando ? editando.ini : tSel.aula.ini)}"></label> <small>⭐ padrão: o horário da turma</small></p>
+        <div id="rm-aviso"></div>
+        <p><label class="pp-auto"><input type="checkbox" id="rm-av"> 📝 <b>Vale como a avaliação do bimestre</b> (a caixinha já vem marcada no ▶️ Iniciar a aula do dia novo)</label></p>
+        <div class="pp-rm-leva" id="rm-leva"></div>
+        <div class="pp-rm-outras" id="rm-outras"></div>
+        <p class="erro" id="rm-e" hidden></p>
+        <div class="row-btns"><button type="button" class="btn btn-grande" id="rm-ok">📆 ${editando ? "Salvar a mudança" : "Remarcar"}</button>${editando ? `<button type="button" class="btn btn-sec" id="rm-cancel-ed">Cancelar a mudança</button>` : ""}</div>
+        <details class="pp-rm-ctl"><summary>⚙️ Regras do 📆 Remarcar aula</summary>
+          <p><label class="pp-auto"><input type="checkbox" data-rmc="aviso" ${g.aviso !== false ? "checked" : ""}> 📣 Mostrar aos alunos o aviso “Sua aula mudou de dia” (⭐ ligado)</label></p>
+          <p><label class="pp-auto"><input type="checkbox" data-rmc="outras" ${g.outras !== false ? "checked" : ""}> 🧭 Já marcar as outras turmas que perderam a mesma aula (feriado na mesma semana) (⭐ ligado)</label></p>
+          <p><label class="pp-auto"><input type="checkbox" data-rmc="abrir" ${g.abrir !== false ? "checked" : ""}> ▶️ No dia novo, abrir o Iniciar a aula sozinho no horário novo (⭐ ligado)</label></p>
+          <p class="ajuda">Valem a partir da próxima remarcação. Desfazer volta tudo ao normal (dia, avaliação e aviso).</p></details>`;
+      c.querySelectorAll("[data-rmc]").forEach(k => k.onchange = async () => { await db().collection("config").doc("geral").set({ remarcar: { [k.dataset.rmc]: k.checked } }, { merge: true }); toast("✔ Regra salva."); });
+      c.querySelectorAll("[data-rm-desf]").forEach(b => b.onclick = async () => { const it = R.itens().find(x => R.chave(x.turma, x.de) === b.dataset.rmDesf); if (!it) return;
+        if (!await P.confirmar(`Desfazer? A aula do ${nomeTurma(it.turma)} volta para ${diaCurtoBR(it.de)}${it.provaMudou ? " (e o dia da avaliação também)" : ""}, e o aviso dos alunos some.`)) return;
+        await desfazerRemarcacao(it); editando = null; desenhar(); });
+      c.querySelectorAll("[data-rm-mudar]").forEach(b => b.onclick = () => { editando = R.itens().find(x => R.chave(x.turma, x.de) === b.dataset.rmMudar) || null; desenhar(); });
+      const ce = c.querySelector("#rm-cancel-ed"); if (ce) ce.onclick = () => { editando = null; desenhar(); };
+      const selT = c.querySelector("#rm-t"), selDe = c.querySelector("#rm-de"), selM = c.querySelector("#rm-m"), inPara = c.querySelector("#rm-para"), inIni = c.querySelector("#rm-ini"), ckAv = c.querySelector("#rm-av");
+      let ctx = null;
+      const atualizar = () => {
+        if (!ctx) return;
+        const { t, dias } = ctx, de = selDe.value, dd = dias.find(x => x.d === de) || {}, para = inPara.value, avisos = [];
+        if (para) { const w = new Date(para + "T12:00:00").getDay(), fer = ((cat().calendarioRede || {}).semAula || []).includes(para);
+          if (w === 0 || w === 6) avisos.push(`⚠️ ${diaCurtoBR(para)} é ${SEMANA_LONGA[w]}. Confira se é isso mesmo.`);
+          else if (w !== t.aula.dia) avisos.push(`ℹ️ ${SEMANA_LONGA[w][0].toUpperCase() + SEMANA_LONGA[w].slice(1)} não é dia de aula do ${esc(nomeTurma(t.id))}. Tudo bem: a aula abre nesse dia e nesse horário como se fosse o dia normal.`);
+          if (fer) avisos.push(`⚠️ ${diaCurtoBR(para)} está como feriado / sem aula no calendário da rede.`);
+          const choque = R.itens().find(x => x.turma === t.id && x.para === para && x.de !== de); if (choque) avisos.push(`⚠️ Já tem outra aula do ${esc(nomeTurma(t.id))} remarcada para esse dia (era ${diaCurtoBR(choque.de)}).`);
+          if (para === de) avisos.push("ℹ️ O dia novo é o mesmo dia da aula. Para mudar só o horário, tudo bem."); }
+        c.querySelector("#rm-aviso").innerHTML = avisos.map(a => `<p class="pp-rm-av">${a}</p>`).join("");
+        const mOpt = selM.options[selM.selectedIndex], oque = selM.value ? mOpt.textContent : (dd.txt || "o que estava planejado");
+        c.querySelector("#rm-leva").innerHTML = `<b>A aula vai com tudo, sozinha:</b>
+          <p>✅ 📌 ${selM.value ? "a missão <b>" + esc(oque) + "</b> já vem escolhida no ▶️ Iniciar a aula" : "o que estava planejado para essa aula" + (dd.txt && dd.txt !== "Aula" ? ": <b>" + esc(dd.txt) + "</b>" : "")}</p>
+          ${ckAv.checked ? `<p>✅ 📝 vale como a <b>avaliação do bimestre</b>${de === ctx.info.diaAv ? " (o dia da avaliação da turma muda junto)" : ""}</p><p>✅ 🚂 <b>sem revisão rápida</b> (é dia de aula avaliativa)</p>` : ""}
+          <p>${ctx.g.aviso !== false ? "✅ 📣 os alunos veem o aviso “Sua aula mudou de dia” ao entrar no portal" : "☐ 📣 sem aviso para os alunos (regra desligada)"}</p>
+          <p>✅ 🚦 no dia novo, a sala de espera e o ▶️ Iniciar a aula funcionam no horário novo</p>`;
+      };
+      const montarOutras = async () => {
+        const bx = c.querySelector("#rm-outras"); bx.innerHTML = ""; if (editando || !ctx) return;
+        const de = selDe.value, sem = new Set((cat().calendarioRede || {}).semAula || []), deFer = sem.has(de);
+        const wkIni = new Date(de + "T12:00:00"); wkIni.setDate(wkIni.getDate() - wkIni.getDay());
+        const naSemana = tt => { const d = new Date(wkIni); d.setDate(wkIni.getDate() + tt.aula.dia); return P.remarcar.diaISO(d); };
+        const outras = turmas.filter(x => x.id !== ctx.t.id).map(x => ({ t: x, de: naSemana(x) })).filter(o => !R.itens().some(y => y.turma === o.t.id && y.de === o.de));
+        const marcar = o => ctx.g.outras !== false && deFer && sem.has(o.de);
+        bx.innerHTML = `<b>Fazer o mesmo para outras turmas?</b> (mesmo dia novo, cada uma no seu horário; a aula de cada uma é a da mesma semana)<br>
+          ${outras.map(o => `<label class="pp-auto pp-rm-ot"><input type="checkbox" data-ot="${o.t.id}" data-otde="${o.de}" ${marcar(o) ? "checked" : ""}> ${esc(nomeTurma(o.t.id))} <small>(${esc(diaCurtoBR(o.de))}, ${esc(horaBR(o.t.aula.ini))}${sem.has(o.de) ? " · 🚫 sem aula" : ""})</small></label>`).join(" ")}
+          ${deFer && ctx.g.outras !== false ? `<p class="ajuda">Já vêm marcadas as turmas que também ficaram sem aula nessa semana (feriado).</p>` : ""}`;
+      };
+      const carregarT = async () => {
+        const t = turmas.find(x => x.id === selT.value), info = await dadosRemarcar(t), dias = diasDaTurma(t, info), gg = Object.assign({ aviso: true, outras: true, abrir: true }, (await config()).remarcar || {});
+        ctx = { t, info, dias, g: gg };
+        const jaFoi = new Set(R.itens().filter(x => x.turma === t.id && (!editando || x.de !== editando.de)).map(x => x.de));
+        const ops = dias.filter(x => !jaFoi.has(x.d));
+        const padrao = editando ? editando.de : ((ops.find(x => x.feriado && x.d <= hoje && x.d >= P.remarcar.diaISO(Date.now() - 7 * 864e5)) || ops.find(x => x.d >= hoje) || ops[0] || {}).d);
+        selDe.innerHTML = ops.map(x => `<option value="${x.d}" ${x.d === padrao ? "selected" : ""}>${esc(diaCurtoBR(x.d))}, ${esc(horaBR(t.aula.ini))}${x.txt ? " · " + esc(x.txt) : ""}${x.av ? " · 📝 avaliação" : ""}${x.feriado ? " · 🚫 feriado / sem aula" : ""}${x.d < hoje ? " · (já passou)" : ""}</option>`).join("");
+        const esp = cat().apostilas.filter(a => a.especial && a.serie === t.serie.id);
+        selM.innerHTML = `<option value="">— o que já estava planejado —</option>` + (info.C ? info.C.missoes.filter(m => m.id !== "rc").map(m => `<option value="${esc(m.id)}">${esc(rotMis(info.C, m.id))}</option>`).join("") : "")
+          + (esp.length ? `<optgroup label="⭐ Aulas especiais">${esp.map(a => `<option value="esp|${esc(a.id)}">⭐ ${esc(a.titulo)}</option>`).join("")}</optgroup>` : "");
+        if (editando) { const alvo = editando.aid && esp.some(a => a.id === editando.aid) ? "esp|" + editando.aid : editando.mid || ""; if ([...selM.options].some(o => o.value === alvo)) selM.value = alvo; ckAv.checked = !!editando.avaliativa; }
+        else { inIni.value = t.aula.ini; ckAv.checked = selDe.value === info.diaAv; }
+        await montarOutras(); atualizar();
+      };
+      selT.onchange = () => { carregarT().catch(e => console.warn("remarcar", e)); };
+      selDe.onchange = () => { if (ctx && !editando) ckAv.checked = selDe.value === ctx.info.diaAv; montarOutras().then(atualizar); };
+      [selM, inPara, inIni, ckAv].forEach(x => x.addEventListener("change", atualizar));
+      await carregarT();
+      c.querySelector("#rm-ok").onclick = async () => {
+        const e = c.querySelector("#rm-e"), b = c.querySelector("#rm-ok"); e.hidden = true;
+        const para = inPara.value, ini = inIni.value, de = selDe.value;
+        if (!de) { e.textContent = "Escolha qual aula vai mudar."; e.hidden = false; return; }
+        if (!/^\d{4}-\d\d-\d\d$/.test(para)) { e.textContent = "Escolha o novo dia."; e.hidden = false; return; }
+        if (!/^\d\d:\d\d$/.test(ini)) { e.textContent = "Escolha o horário."; e.hidden = false; return; }
+        b.disabled = true; b.textContent = "Salvando…";
+        try {
+          const espId = selM.value.startsWith("esp|") ? selM.value.split("|")[1] : "", mOpt = selM.options[selM.selectedIndex];
+          const base = { para, ini, avaliativa: ckAv.checked, aid: espId || (selM.value && ctx.info.base ? (ctx.info.base.base || ctx.info.base.id) : ""), mid: espId ? "ae" : selM.value,
+            titulo: selM.value ? (espId ? "⭐ " + (cat().apostilas.find(a => a.id === espId) || {}).titulo : mOpt.textContent) : "" };
+          const feitos = [];
+          await gravarRemarcacao(ctx.t, Object.assign({ de, chaveAntiga: editando ? R.chave(editando.turma, editando.de) : "" }, base), ctx.info, ctx.g); feitos.push(nomeTurma(ctx.t.id));
+          for (const k of [...c.querySelectorAll("[data-ot]:checked")]) {
+            const tt = turmas.find(x => x.id === k.dataset.ot); if (!tt) continue;
+            const inf = await dadosRemarcar(tt), deX = k.dataset.otde, espX = espId ? especialIgual(espId, tt.serie.id) : "";
+            await gravarRemarcacao(tt, { de: deX, para, ini: tt.aula.ini, avaliativa: ckAv.checked && (deX === inf.diaAv || !!espX), aid: espX, mid: espX ? "ae" : "",
+              titulo: espX ? "⭐ " + (cat().apostilas.find(a => a.id === espX) || {}).titulo : "" }, inf, ctx.g); feitos.push(nomeTurma(tt.id));
+          }
+          toast(`📆 Remarcada para ${diaCurtoBR(para)}: ${feitos.join(", ")}.`); editando = null; desenhar();
+        } catch (err) { e.textContent = "Não foi possível remarcar: " + (err.message || err); e.hidden = false; b.disabled = false; b.textContent = "📆 Remarcar"; }
+      };
+    };
+    desenhar().catch(e => { c.textContent = "Não foi possível abrir: " + (e.message || e); });
+  }
   /* 📅 plano para quem estuda em casa: em que semana fazer cada missão (mesmo cronograma dos presenciais,
      pelo histórico do Panorama) e o dia da prova. Gravado em config/plano_<turma> uma vez por dia. */
   const semanaDe = d => { const x = new Date(d + "T12:00:00"), dw = (x.getDay() + 6) % 7; const ini = new Date(x); ini.setDate(x.getDate() - dw); const fim = new Date(ini); fim.setDate(ini.getDate() + 6); const f = y => y.toISOString().slice(0, 10); return [f(ini), f(fim)]; };
@@ -1310,11 +1500,13 @@
     await db().collection("config").doc("plano_" + t.id).set({ aid: hst.base.id, missoes, prova: hst.prova || "", revisa, atualizado: Date.now() });
   }
   async function perguntarInicio(u) {
+    if (P.remarcar) { await P.remarcar.carregar(true).catch(() => {}); P.remarcar.ouvir(() => { Object.keys(_sug).forEach(k => delete _sug[k]); }); }
     // 🏠 uma vez por dia, atualiza em todas as turmas a lista de quem estuda em casa (fica sem trava)
     if (!ss.get("painel:casa:" + N.hoje())) { ss.set("painel:casa:" + N.hoje(), "1"); turmasDeAula().forEach(t => alunosDaTurma(t.id).then(al => sincronizarCasa(t, al).then(() => gravarPlanoCasa(t))).catch(() => {})); }
     try {
       const g = await config(); if (g.modoAula === false) return;
       const t = turmaAgora(turmasDeAula()); if (!t) return;
+      if (t.remarcada && (g.remarcar || {}).abrir === false) return;   // 📆 controle: não abrir sozinho na aula remarcada
       const hoje = N.hoje(), k = "painel:ini:" + t.id + ":" + hoje;
       if (ss.get(k)) return; ss.set(k, "1");
       const hs = await db().collection("config").doc("hoje_" + t.id).get();
@@ -2104,7 +2296,8 @@
     if (x) {
       const g = await config().catch(() => ({})), R = P.avaliativa ? P.avaliativa.regras(g) : {};
       const dur = (cat().duracaoAula || 75) * 60000, agora = Date.now(), d = new Date(); let fimMs = agora + dur;
-      if (t.aula && t.aula.ini && d.getDay() === t.aula.dia) { const [H, M] = t.aula.ini.split(":").map(Number), ini = new Date(d); ini.setHours(H, M, 0, 0);
+      const tR = P.remarcar ? P.remarcar.naData(t, d) : t;   // 📆 aula remarcada: o fim é o do horário novo
+      if (tR.aula && tR.aula.ini && d.getDay() === tR.aula.dia) { const [H, M] = tR.aula.ini.split(":").map(Number), ini = new Date(d); ini.setHours(H, M, 0, 0);
         if (agora > ini.getTime() - 30 * 60000 && agora < ini.getTime() + dur) fimMs = ini.getTime() + dur; }
       av = { dia: hoje, aid: x.aid, mid: x.mid, titulo: x.titulo || "", pid: P.periodoAtual(), fimMs, pesoFinal: R.pesoFinal,
         regras: { mostrarNota: !!R.mostrarNota, avisoIni: R.avisoIni !== false, faixa: R.faixa !== false, aviso15: R.aviso15 !== false, avisoFim: R.avisoFim !== false }, em: agora };
@@ -2181,6 +2374,13 @@
     if (hoje < prova) datas(hoje, prova).filter(d => d < prova && !tem.has(d)).forEach(d => out.push({ data: d, encontro: "Aula", vaga: true }));
     out.push({ data: prova, encontro: "Avaliação bimestral", prova: true, escolhida: !!diaEscolhido });
     datas(prova, R.fimAulas > prova ? R.fimAulas : pf).filter(d => d > prova).forEach(d => out.push({ data: d, encontro: "2ª chamada / recuperação" }));
+    // 📆 aulas remarcadas (30/11/2026): o dia original diz para onde foi; o dia novo entra no cronograma (presença automática incluída)
+    if (P.remarcar) P.remarcar.daTurma(t.id).forEach(rm => {
+      out.forEach(c => { if (c.data === rm.de && c.data !== rm.para) { c.encontro = (c.encontro || "Aula") + " · 📆 remarcada → " + dataBR(rm.para); c.remarcadaPara = rm.para; } });
+      const novo = out.find(c => c.data === rm.para);
+      if (novo) { novo.remarcadaDe = rm.de; if (!/remarcada de/.test(novo.encontro || "")) novo.encontro = (novo.encontro || "Aula") + " · 📆 remarcada de " + dataBR(rm.de); }
+      else out.push(Object.assign({ data: rm.para, encontro: (rm.titulo || "Aula") + " · 📆 remarcada de " + dataBR(rm.de), remarcadaDe: rm.de }, rm.mid && rm.mid !== "ae" ? { mid: rm.mid } : {}));
+    });
     return out.sort((a, b) => a.data < b.data ? -1 : 1);
   }
   const midDoTexto = s => { const m = /Miss[aã]o\s*(\d+)/i.exec(s || ""); return m ? "m" + m[1] : null; };

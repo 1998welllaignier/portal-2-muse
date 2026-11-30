@@ -69,7 +69,9 @@
     if (h.dia === d && h.iniciadaDia === d) return h.espera && !h.largadaEm ? h : null;
     // ainda não iniciada: só na janela da aula da turma (de 40 min antes até o fim do horário) e se a aula não foi finalizada hoje
     if (h.finalizadaEm && new Date(h.finalizadaEm).toLocaleDateString("sv-SE") === d) return null;
-    const t = P.turma && P.turma(tid); if (!t || !t.aula || !t.aula.ini) return null;
+    const t0 = P.turma && P.turma(tid); if (!t0 || !t0.aula || !t0.aula.ini) return null;
+    if (P.remarcar) await P.remarcar.carregar();
+    const t = P.remarcar ? P.remarcar.naData(t0, Date.now()) : t0;   // 📆 aula remarcada (30/11/2026): sala de espera no dia e na hora novos
     const agora = new Date(); if (agora.getDay() !== t.aula.dia) return null;
     const [H, M] = t.aula.ini.split(":").map(Number), ini = new Date(agora); ini.setHours(H, M, 0, 0);
     const dur = ((P.catalogo && P.catalogo.duracaoAula) || 75) * 60000;

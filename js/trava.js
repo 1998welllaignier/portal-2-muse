@@ -46,6 +46,7 @@
   const dur = () => (P.catalogo.duracaoAula || 75) * 60000;
   function noHorario(t, ms) {
     if (!t || !t.aula) return true;
+    if (P.remarcar) t = P.remarcar.naData(t, ms);   // 📆 aula remarcada (30/11/2026): vale o dia e o horário novos
     const d = new Date(ms); if (d.getDay() !== t.aula.dia) return false;
     const [H, M] = t.aula.ini.split(":").map(Number); const ini = new Date(d); ini.setHours(H, M, 0, 0);
     return ms >= ini.getTime() - tol() && ms <= ini.getTime() + dur() + tol();
@@ -200,7 +201,7 @@
         if (h.espera && !h.largadaEm) return { aberta: false, espera: true, hoje: h };
         // ⏰ fim automático (14/11/2026): sem o 🏁 Finalizar, as tarefas fecham sozinhas no fim do horário da aula
         //    (+ tolerância). Aula iniciada fora do horário (reposição) dura o tempo de uma aula a partir do início.
-        const t = P.turma(tAula), dur = (P.catalogo.duracaoAula || 75) * 60000, tl = (P.catalogo.toleranciaTarefas || 15) * 60000;
+        const t0 = P.turma(tAula), t = t0 && P.remarcar ? P.remarcar.naData(t0, h.iniciadaEm || ms) : t0, dur = (P.catalogo.duracaoAula || 75) * 60000, tl = (P.catalogo.toleranciaTarefas || 15) * 60000;
         let fim = (h.iniciadaEm || ms) + dur + tl;
         if (t && t.aula && t.aula.ini && noHorario(t, h.iniciadaEm || ms)) { const d = new Date(h.iniciadaEm || ms), [H, M] = t.aula.ini.split(":").map(Number); d.setHours(H, M, 0, 0); fim = d.getTime() + dur + tl; }
         if (ms > fim) return { aberta: false, encerrada: true };
