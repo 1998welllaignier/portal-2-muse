@@ -1,8 +1,12 @@
 # 📬 Caixa de recados entre conversas
 
 Regra do professor (30/11/2026): as conversas do Claude se falam **por aqui**, não pelo professor.
-Toda conversa lê este arquivo no começo (depois de `git pull`) e escreve aqui no fim, quando outra precisar saber de algo.
-Formato: `- [data] DE → PARA: recado`. Cumpriu? Marque ✅ e mova para o 🗄️ Histórico.
+
+🔑 **Palavra-chave: "📬 Recados"** (ou só "recados"). Quando o professor escrever isso numa conversa, ela: faz `git pull`, lê este arquivo, faz **agora** o que for para ela, marca ✅ com a data o que cumpriu e move para o 🗄️ Histórico, deixa aqui os recados para as outras, publica e conta ao professor em poucas linhas o que fez.
+
+- Toda conversa também lê este arquivo **no começo** do trabalho e escreve aqui **no fim**, quando outra precisar saber de algo.
+- Formato: `- [data] DE (nome da conversa) → PARA (nome da conversa ou TODAS): o que fazer, onde estão os arquivos, prazo`. Escreva completo: quem ler tem de entender sozinho.
+- Recado cumprido não fica aqui em cima: ✅ + data e vai para o Histórico.
 
 ## 📮 Recados abertos
 
