@@ -147,6 +147,14 @@ Um aluno de uma série **não assiste nem lê** o material de outra série, e n�
 - Quando o conteúdo depende de algo de outra série, **explique de novo, completo**, como se fosse a primeira vez ("Uma lista guarda vários dados em ordem…"). No máximo use "Você sabia?" ou "Relembrando:", sem citar a série.
 - Vale para apostila (original e ilustrada), roteiro, guia, vídeo, prova e jogos.
 
+## 📢 Vídeos de AVISO (30/11/2026, ideia do professor) — regras próprias e verificador próprio
+Aviso = vídeo curto em que o **Prof. Welington em desenho** (o mesmo do pixel da vinheta, no estilo das apostilas: cabelo escuro curto, barba, camisa branca com crachá "PROF", calça azul; função `profW()` em `ferramentas/video2d/aviso-ultima-semana/pecas.js`) dá um recado à turma. Passa no começo da aula, antes do vídeo da aula, em sincronia (projetor + tela dos alunos, com legenda, porque os PCs dos alunos não têm som).
+- Pasta começa com `aviso-` e o título da aba com `Aviso · …`; **sem vinheta** (`finalizar.py … --sem-vinheta`).
+- 15 a 75 s; a 1ª fala começa com "Atenção…"; o professor aparece em pelo menos metade das cenas; a mensagem principal aparece **escrita na tela** em pelo menos 60% das cenas; a última cena tem um fecho (frase final ou comemoração).
+- 🏝️ Cada série é uma ilha: o aviso nunca compara com outras turmas ou séries.
+- Não tem "Onde eu uso isso?", abertura de Oscar, cartão final nem "Missão cumprida". As regras visuais (legenda que não cobre nada, texto dentro do fundo, nada cortado, movimento sem travar) e a ortografia valem igual.
+- O `verificador.py` reconhece sozinho a pasta `aviso-*` e aplica estas regras (`avisos_regras()`).
+
 ## 📌 Regras do professor sobre vídeos (trazidas da memória do Claude em 28/11/2026, para a memória ficar mais leve)
 
 - **📁 Entrega no computador do professor (30/11/2026):** tudo o que vai para a pasta Downloads dele vai **numa pasta nova, só daquela entrega**, com nome bem claro: `SUBIR <dd-mm> - <o que é> (<título>)`, por exemplo `SUBIR 30-11 - Video aula IA 7o ano (Quem inventou a IA)`. Nunca misturar arquivo novo com coisa antiga numa pasta que já existe.
