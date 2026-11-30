@@ -63,6 +63,10 @@ const falhas = []; const ok = (c, m) => { if (!c) { falhas.push(m); console.log(
   const df = p.locator(".atv").filter({ hasText: "Desafio final" }).first(); await df.scrollIntoViewIfNeeded(); await foto("desafio-final");
   const st = await p.evaluate(aid => { const pr = PORTAL.getProg(aid); return Object.entries(pr.atv).map(([k, v]) => [k, v.status]); }, AID);
   ok(st.filter(([k, v]) => v).length >= 13, `progresso salvo: ${st.filter(([k, v]) => v).length} atividades concluídas`);
+  const xp = await p.evaluate(aid => { const atv = PORTAL.getProg(aid).atv; const z = PORTAL.podio.xpPartes(aid, "ae", atv); const bar = (document.querySelector(".xp-bar, .barra-xp, [class*=xp]") || {}).innerText || ""; return [z, bar.slice(0, 80)]; }, AID);
+  await vai("basico"); const bar2 = await p.locator(".xp-cab").first().innerText().catch(() => ""); console.log("barra depois de recarregar:", bar2.replace(/\s+/g, " "));
+  ok(new RegExp(xp[0].total + " / 1000").test(bar2.replace(/\s+/g, " ")), "a barra do aluno mostra o mesmo XP do placar");
+  console.log("XP:", JSON.stringify(xp[0]), "| barra:", xp[1].replace(/\s+/g, " ")); ok(xp[0].tarefas > 300, `XP das estações conta no placar (${xp[0].tarefas})`);
   ok(!erros.length, "sem erro de JavaScript" + (erros.length ? ": " + erros.join(" | ") : ""));
   await b.close(); console.log(falhas.length ? `\n❌ ${falhas.length} falha(s)` : "\n✅ tudo certo"); process.exit(falhas.length ? 1 : 0);
 })();

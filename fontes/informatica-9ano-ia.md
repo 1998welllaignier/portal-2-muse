@@ -6,7 +6,8 @@ Esta é uma **aula especial** no formato **🧭 Aula Expedição**: uma visita a
 | Parte | O que você vai fazer |
 | 🎬📖 Juntos | Vídeo e leitura guiada com a turma |
 | 🎣 Antes | Responder: uma máquina pode pensar? |
-| 🏛️ As 10 salas | Vídeo, plaquinha, desafio e figurinha em cada uma |
+| 🏛️ As 10 salas | Plaquinha, desafio e figurinha em cada uma |
+| 🤖 Simulador | Conferir a resposta de um assistente de IA numa fonte confiável |
 | 🎣 Depois | Responder de novo e descobrir quem é o Cronobô |
 | 🏆 Desafio final | 10 perguntas, uma de cada sala |
 

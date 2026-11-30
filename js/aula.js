@@ -169,7 +169,7 @@
         html = `${at.solucao ? `<p>Programa: ${forte(txt(at.solucao))}</p>` : ""}${(at.esperado || []).length ? `<p>A tela mostra: ${forte(at.esperado.join(" · "))}</p>` : ""}`; break;
       }
       default:
-        html = `<p class="aula-obs">Atividade interativa: o portal confere sozinho.${at.explicacao ? " " + limpo(at.explicacao) : ""}</p>`;
+        html = (typeof T.respostaHTML === "function" && T.respostaHTML(at)) || `<p class="aula-obs">Atividade interativa: o portal confere sozinho.${at.explicacao ? " " + limpo(at.explicacao) : ""}</p>`;   // ✅ 30/11/2026: o tipo pode dar a própria resposta (ex.: 🏛️ expedição)
     }
     return { html, auto };
   }

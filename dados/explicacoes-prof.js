@@ -1018,6 +1018,13 @@
     "m3-basico-5": "Pergunte sempre: quem ganha com isso? Link cheio de propaganda = dinheiro; montagem de candidato na véspera da eleição = política; site de piada que muita gente leva a sério = humor; perfil falso com apelidos ofensivos = ódio.",
     "pf-desafio-1": "Revisão do bimestre: aresta e folha (M1), chave e força bruta (M2), plágio e deepfake (M3). Peça um exemplo de cada um."
   });
+  // 🏛️ Aula especial "Quem inventou a IA?" (9º ano), 30/11/2026
+  E["informatica-9ano-ia"] = { vf: { ae: [
+    "F: Babbage nunca terminou a Máquina Analítica; só um pedaço de teste foi montado e está no Science Museum, em Londres (Sala 1).",
+    "V: o neurônio artificial soma os sinais (1 ou 0); quando a soma chega ao limite, ele acende (Sala 2).",
+    "V: o nome nasceu no convite escrito em 1955 por McCarthy e mais três colegas, para o encontro de Dartmouth de 1956 (Sala 4).",
+    "F: o Deep Blue só sabia jogar xadrez. Ele venceu Kasparov em 1997, mas não conversava com ninguém (Sala 7).",
+    "V: alucinar é inventar uma resposta que parece certa e é falsa; por isso a regra de ouro: confira numa fonte confiável (Sala 10)."] } };
   at("informatica-8ano-4bim-trilha", { "m4-basico-4": "A frase lembra a regra da missão: ler (ou pelo menos procurar o mais importante) antes de aceitar.", "m1-basico-5": "Do menor para o maior é a ordem crescente: 1, 2, 3, 4.", "m2-basico-4": "O caminho tem 3 desenhos: o celular manda, o roteador (Wi-Fi) leva, a nuvem guarda.", "m3-basico-4": "Digitar MEUS DADOS lembra que nome, endereço e telefone são meus e eu protejo." });
   at("informatica-6ano-4bim-trilha", { "m4-basico-4": "0 E 1: os dois únicos valores de um bit.", "m1-basico-4": "Ctrl + S salva. O arquivo se chama EU: é o nome que ele digitou na hora de salvar.", "m3-basico-4": "Verde é a cor da natureza: o cartaz lembra de cuidar do planeta (lixo eletrônico no lugar certo)." });
   at("informatica-7ano-4bim-trilha", { "m4-basico-2": "3 + 2 = 5 minutos pela Padaria; a rua direta é 9.", "m1-basico-4": "O portal usa https, por isso aparece o cadeado 🔒: os dados viajam protegidos.", "m3-basico-4": "A frase lembra a regra mais importante contra golpe: o código que chega no celular não se passa para ninguém." });

@@ -238,6 +238,20 @@
   /* ---------- o tipo ---------- */
   T.expedicao = {
     auto: true,
+    /* ✅ Resposta do professor (30/11/2026): a resposta de verdade de cada estação, para o modal da 👀 Visualização do professor */
+    respostaHTML(at) {
+      const lst = a => `<ul class="aula-lista">${a.map(x => `<li>${x}</li>`).join("")}</ul>`, b = x => `<strong>${x}</strong>`;
+      if (at.k === "voto") return `<p>Não tem resposta certa nem errada: é a opinião do aluno${at.antes ? ", agora comparada com o voto do começo" : ""}. Vale ponto por participar.</p>`;
+      if (at.k === "revelacao") return `<p>O Cronobô é a própria IA de hoje, montada com as peças que cada pioneiro deixou. Cada peça está no celular:</p>` + lst((at.itens || []).map(i => `${i.ic} ${b(i.peca)} → ${i.app}`));
+      const I = at.int || {}, ok = (I.opcoes || []).find(o => o.ok);
+      if (I.tipo === "descobrir") return `<p>Tocar nos ${(I.itens || []).length} ❓ e ler cada “Você sabia?”:</p>` + lst((I.itens || []).map(i => `${b(i.nome)}: ${i.texto}`));
+      if (I.tipo === "lampada") return lst((I.rodadas || []).map((r, k) => `Rodada ${k + 1} (limite ${r.limite}): ligar ${b(r.limite + " entradas")} (soma = ${r.limite}) e a lâmpada acende.`));
+      if (I.tipo === "escolher" && I.layout === "linha") return `<p>O crachá ${b(I.valor)} vai na vaga entre ${b(I.linha[I.certo - 1])} e ${b(I.linha[I.certo + 1])}.</p>`;
+      if (I.tipo === "escolher" && ok) return `<p>${ok.letra ? "Porta " + ok.letra + ": " : ""}${b(ok.t || ok.nome || ok.cap || "a opção certa")}${ok.why ? " → " + ok.why : ""}</p>`;
+      if (I.tipo === "ensinar") return lst((I.cartoes || []).map(c => `${c.fig} é ${c.nome}; a máquina disse “${c.palpite}” → ${b(c.palpite === c.nome ? "acertou" : "errou")}`));
+      if (I.tipo === "etiquetar") return lst((I.itens || []).map(i => `${i.fig} → ${b(i.r)}`));
+      return "";
+    },
     render(c, at, ctx) {
       const st = ctx.st, W = mundo(at); st.passo = st.passo || 0;
       if (ctx.esconderVerificar) ctx.esconderVerificar();

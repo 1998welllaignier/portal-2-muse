@@ -24,7 +24,11 @@ PORTAL.registrarConteudo("informatica-9ano-ia", {
     ],
     [
      "🏛️ As 10 salas",
-     "Vídeo, plaquinha, desafio e figurinha em cada uma"
+     "Plaquinha, desafio e figurinha em cada uma"
+    ],
+    [
+     "🤖 Simulador",
+     "Conferir a resposta de um assistente de IA numa fonte confiável"
     ],
     [
      "🎣 Depois",
