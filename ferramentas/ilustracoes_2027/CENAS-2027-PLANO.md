@@ -6,7 +6,7 @@ Regra de ouro 4 (`docs/PADRAO-DE-QUALIDADE.md`): toda missão abre com uma cena 
 | Bimestre | 6º | 7º | 8º | 9º |
 |---|---|---|---|---|
 | 1º | ✅ M1–M8 | ✅ M1–M8 | ✅ M1–M8 | ✅ M1–M8 |
-| 2º | ✅ M1–M8 | ideias aprovadas | ideias aprovadas (M3 fica só com a foto real do cabo) | ideias aprovadas |
+| 2º | ✅ M1–M8 | ✅ M1–M2 · faltam M3–M8 (ideias aprovadas) | ideias aprovadas (M3 fica só com a foto real do cabo) | ideias aprovadas |
 | 3º | falta | falta | falta | falta |
 | 4º | falta | falta | falta | falta |
 

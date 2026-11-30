@@ -150,5 +150,11 @@ fig("m8", "No labirinto No grafo Entrada e saída",
 
 ICONES = {"m1": "🕸️", "m2": "🧭", "m3": "🤝", "m4": "🗂️", "m5": "📋", "m6": "🛠️", "m7": "🗺️", "m8": "🌀", "rv": "🔁"}
 
+try:
+    from cenas_7_2 import F as CENAS   # 🎬 cenas de abertura (IA + camada que ensina), quando existirem
+    F[:0] = CENAS
+except ImportError:
+    pass
+
 if __name__ == "__main__":
     print("figuras:", gerar("informatica-7ano-2027-2bim", F, ICONES))
