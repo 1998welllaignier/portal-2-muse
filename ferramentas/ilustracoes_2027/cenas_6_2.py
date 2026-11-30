@@ -53,4 +53,47 @@ L.append(("m4",
     + contorno(1372, 112, 108, 104, "vermelho", 16),
     "Sim ou não? Cada resposta leva a um caminho diferente."))
 
+# Missão 5 — Entradas e saídas de um problema
+L.append(("m5",
+    "Na cozinha da escola, a turma vai fazer um bolo: na bancada há farinha, açúcar, leite, fermento, uma tigela, uma colher de pau e uma forma. "
+    "A Bia abre a caixa de ovos e ela está vazia; a Lara mostra um cartão com os desenhos dos ingredientes; o Kauã aponta para o forno; o Davi pensa "
+    "com uma folha em branco e um lápis; e a Yara imagina, num balão de pensamento, o bolo pronto.",
+    etiqueta(24, 22, 500, "azul", "Do que eu preciso?", ["Falta alguma coisa?"])
+    + contorno(368, 606, 228, 166, "vermelho", 20)
+    + etiqueta(870, 22, 640, "verde", "E o que eu quero no fim?")
+    + seta(1350, 100, 1350, 170, "verde")
+    + contorno(1236, 186, 280, 190, "verde", 60),
+    "Antes de começar: do que eu preciso e o que eu quero conseguir no fim?"))
+
+# Missão 6 — Decompor: dividir para resolver
+L.append(("m6",
+    "A sala de aula sendo arrumada para a festa de aniversário: a Bia enche balões e a Lara pendura bandeirinhas; o Davi arruma o bolo e os salgados na mesa; "
+    "o Kauã escolhe músicas no celular ao lado de uma caixinha de som; a Yara varre e recolhe o lixo. No quadro, um círculo dividido em quatro partes, "
+    "com um balão, um bolo, uma nota musical e uma vassoura.",
+    etiqueta(24, 16, 560, "vermelho", "Muita coisa para fazer?")
+    + etiqueta(1104, 16, 416, "verde", "Dá para dividir?")
+    + seta(1180, 96, 1040, 200, "verde")
+    + contorno(690, 76, 346, 344, "verde", 172),
+    "Um problema grande fica fácil quando cada parte vai para uma pessoa."))
+
+# Missão 7 — Extra: Caça ao erro
+L.append(("m7",
+    "Num museu, diante de um computador antigo e enorme, cheio de válvulas, fios e luzes, a Yara encontra com uma lupa uma mariposa presa dentro de um painel "
+    "aberto; a Bia ilumina com uma lanterna, a Lara aponta surpresa, o Kauã faz careta de nojo e o Davi segura um caderno antigo com uma mariposa colada na página.",
+    etiqueta(24, 22, 530, "vermelho", "Onde está o erro?", ["O computador deu defeito…"])
+    + contorno(744, 394, 178, 178, "vermelho", 89)
+    + contorno(134, 566, 290, 176, "amarelo", 20)
+    + etiqueta(940, 16, 576, "amarelo", "Erro com nome de inseto?"),
+    "Até os computadores gigantes erravam. Como se acha o erro?"))
+
+# Missão 8 — Extra: Desenho com a tartaruga
+L.append(("m8",
+    "Na quadra da escola, um quadriculado de giz no chão. Uma tartaruga-robô verde, com um giz amarelo embaixo da barriga, deixa um rastro que forma um quadrado "
+    "com três lados prontos e um faltando. O Kauã segura um controle com quatro botões de setas; a Bia aponta para o lado que falta; a Yara, agachada, sorri; "
+    "o Davi e a Lara torcem.",
+    etiqueta(24, 22, 500, "verde", "Que desenho vai sair?")
+    + contorno(368, 818, 600, 170, "amarelo", 24)
+    + etiqueta(890, 16, 626, "azul", "Para onde ela anda agora?"),
+    "Cada seta anda uma casa, e o rastro da tartaruga vira desenho."))
+
 F = cenas(AID, L)
