@@ -5,6 +5,7 @@
 > Qualquer IA que mexer no portal segue esta lista **no fim de cada mudança**, antes do commit.
 
 ## Sempre, em qualquer mudança
+- [ ] **📋 `docs/QUADRO.md` (OBRIGATÓRIO):** a sua linha diz o que você está fazendo e em que etapa; ao terminar, o resultado vai para "✅ Feito" com data e hora e o próximo passo fica escrito.
 - [ ] **❓ "Para que serve esta aba e como usar"** da(s) aba(s) afetada(s) (`AJUDA` em `js/painel.js`) explica o jeito novo.
 - [ ] **`docs/PADRAO-DE-QUALIDADE.md`**: a regra nova entra no mesmo dia.
 - [ ] **`docs/PLANO-DE-ACAO.md`**: marcar o que foi feito e anotar o que ficou pendente.
