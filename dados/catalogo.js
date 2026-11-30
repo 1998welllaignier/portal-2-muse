@@ -226,6 +226,9 @@ PORTAL.catalogo = {
       titulo: "Aula especial — Meu papel de parede", modo: "individual" },
     /* ⭐ Aula especial "Quem inventou a IA?" · 9º · modelo 🧭 Aula Expedição (30/11/2026, ramo aula-especial-ia-leitura) */
     { id: "informatica-9ano-ia", serie: "9", disciplina: "informatica", unidade: "⭐ Aula especial", periodo: "sempre", especial: true,
+      titulo: "Aula especial — Quem inventou a IA? 🏛️", modo: "individual", expedicao: true },
+    /* ⭐ Aula especial "Quem inventou a IA?" · 7º · modelo 🧭 Aula Expedição (30/11/2026, conversa Nova 3, ramo aula-especial-ia-7ano) */
+    { id: "informatica-7ano-ia", serie: "7", disciplina: "informatica", unidade: "⭐ Aula especial", periodo: "sempre", especial: true,
       titulo: "Aula especial — Quem inventou a IA? 🏛️", modo: "individual", expedicao: true }
   ],
 

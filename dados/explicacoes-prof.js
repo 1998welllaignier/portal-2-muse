@@ -1025,6 +1025,13 @@
     "V: o nome nasceu no convite escrito em 1955 por McCarthy e mais três colegas, para o encontro de Dartmouth de 1956 (Sala 4).",
     "F: o Deep Blue só sabia jogar xadrez. Ele venceu Kasparov em 1997, mas não conversava com ninguém (Sala 7).",
     "V: alucinar é inventar uma resposta que parece certa e é falsa; por isso a regra de ouro: confira numa fonte confiável (Sala 10)."] } };
+  // 🏛️ Aula especial "Quem inventou a IA?" (7º ano), 30/11/2026
+  E["informatica-7ano-ia"] = { vf: { ae: [
+    "F (mito): o nome “inteligência artificial” é de 1956, e a história começa em 1843 (Salas 1 e 4).",
+    "V: o neurônio artificial soma os sinais (1 ou 0); se a soma chega ao limite, acende, como um interruptor (Sala 2).",
+    "F (mito): são pessoas que escolhem os exemplos e conferem se a máquina aprende certo (Sala 5).",
+    "V: o Deep Blue venceu Kasparov em 1997, mas só sabia jogar xadrez (Sala 7).",
+    "F (mito): nenhum robô inventou a IA; ela foi construída por muita gente, em mais de 180 anos (Sala 9)."] } };
   at("informatica-8ano-4bim-trilha", { "m4-basico-4": "A frase lembra a regra da missão: ler (ou pelo menos procurar o mais importante) antes de aceitar.", "m1-basico-5": "Do menor para o maior é a ordem crescente: 1, 2, 3, 4.", "m2-basico-4": "O caminho tem 3 desenhos: o celular manda, o roteador (Wi-Fi) leva, a nuvem guarda.", "m3-basico-4": "Digitar MEUS DADOS lembra que nome, endereço e telefone são meus e eu protejo." });
   at("informatica-6ano-4bim-trilha", { "m4-basico-4": "0 E 1: os dois únicos valores de um bit.", "m1-basico-4": "Ctrl + S salva. O arquivo se chama EU: é o nome que ele digitou na hora de salvar.", "m3-basico-4": "Verde é a cor da natureza: o cartaz lembra de cuidar do planeta (lixo eletrônico no lugar certo)." });
   at("informatica-7ano-4bim-trilha", { "m4-basico-2": "3 + 2 = 5 minutos pela Padaria; a rua direta é 9.", "m1-basico-4": "O portal usa https, por isso aparece o cadeado 🔒: os dados viajam protegidos.", "m3-basico-4": "A frase lembra a regra mais importante contra golpe: o código que chega no celular não se passa para ninguém." });
