@@ -18,10 +18,10 @@
   const h = html => { const t = document.createElement("template"); t.innerHTML = html.trim(); return t.content.firstElementChild; };
 
   /* ---------- ⚙️ controles (config/geral.duelo) — ⭐ = o padrão já escolhido ---------- */
-  const PADRAO = { liga: false, jogo: "rodizio", quem: "roletas", quando: 0, tempo: 15, tempoTurma: 6, semEscolha: "sorte", empate: 3, perde: 2, volta: true, sons: true, vol: 100 };
+  const PADRAO = { liga: true, jogo: "rodizio", quem: "roletas", quando: 0, tempo: 15, tempoTurma: 6, semEscolha: "sorte", empate: 3, perde: 2, volta: true, sons: true, vol: 100 };
   const cfgDe = c => Object.assign({}, PADRAO, c || {});
   const OPC = [
-    ["liga", "⚔️ Chave do duelo", [[false, "🎡 Desligado: roleta simples"], [true, "⚔️ Ligado: duelo do microfone"]]],
+    ["liga", "⚔️ Chave do duelo", [[true, "⚔️ Ligado: duelo do microfone"], [false, "🎡 Desligado: roleta simples"]]],
     ["jogo", "🎮 Jogo do desempate", [["ppt", "✊ Só pedra, papel e tesoura"], ["pi", "✌️ Só par ou ímpar"], ["zou", "☝️ Só zerinho ou um"], ["rodizio", "🔁 Os três em rodízio: 1, 2, 3…"]]],
     ["quem", "☝️ Quem joga o zerinho ou um", [["roletas", "🎡 Os 3 das roletas"], ["turma", "🙋 A turma toda (quem ainda não leu)"]]],
     ["quando", "👥 Quando usar o duelo", [[0, "Sempre"], [10, "Só com 10 ou mais na sala"], [15, "Só com 15 ou mais"]]],

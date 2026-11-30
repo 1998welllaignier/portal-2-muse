@@ -7,7 +7,7 @@ let falhas = 0; const conf = (ok, msg) => { console.log((ok ? "✅ " : "❌ ") +
 const pts = pg => pg.locator(".es-pts").innerText().then(Number).catch(() => -1);
 const espera = ms => new Promise(r => setTimeout(r, ms));
 (async () => { const b = await chromium.launch({ executablePath: "/usr/bin/google-chrome" });
-  await T.semear({ "config/geral": { modoAula: true, salaEspera: true, praca: { tempo: 15, liga: true } } });   // 29/11: a praça nasce desligada (padrão); o teste liga
+  await T.semear({ "config/geral": { modoAula: true, salaEspera: true, praca: { tempo: 15, liga: true } } });
   const prof = await T.professor(b, "#/painel/aula/9A"); await prof.waitForTimeout(2500);
   const al = []; for (let i = 0; i < 3; i++) al.push(await T.aluno(b, i)); await espera(4000);
   const [a0, a1, a2] = al, nome = i => T.ALUNOS[i].nome.split(" ")[0];

@@ -24,7 +24,7 @@ async function cena(b, nAl, duelo, fn, extra) {
   await bt(prof, "Sortear quem lê"); await prof.waitForTimeout(2000);
   try { await fn(prof, al); } finally { erros.push(...prof.erros, ...al.flatMap(a => a.erros)); await Promise.all([prof, ...al].map(p => p.context().close())); }
 }
-const jogadores = async al => { const j = []; for (const pg of al) if (await pg.locator(".du-op").count()) j.push(pg); return j; };
+const jogadores = async (al, n) => { let j = []; for (let k = 0; k < (n ? 20 : 1); k++) { j = []; for (const pg of al) if (await pg.locator(".du-op:not([disabled])").count()) j.push(pg); if (!n || j.length >= n) break; await espera(500); } return j; };   // n: espera até n jogadores (a tela de cada aluno chega em tempos diferentes)
 const escolher = (pg, v) => pg.locator(`.du-op[data-v="${v}"]`).click();
 const ateFim = async prof => { for (let i = 0; i < 30; i++) { if (await prof.locator(".rl-nome h1").count()) return; await prof.waitForTimeout(500); } };
 
@@ -40,7 +40,7 @@ const P2 = process.env.DUELO_PARTE === "2";
     await sh(prof, "1-prof-roletas"); await sh(al[0], "1-aluno-roletas"); await sh(tel, "1-telao-roletas");
     C.ppt_duasRodasProf = await prof.locator(".du-roda").count() === 2; C.ppt_duasRodasAluno = await al[0].locator(".du-roda").count() === 2; C.ppt_duasRodasTelao = await tel.locator(".du-roda").count() === 2;
     await prof.waitForTimeout(7500);
-    const J = await jogadores(al); C.ppt_doisJogam = J.length === 2;
+    const J = await jogadores(al, 2); C.ppt_doisJogam = J.length === 2;
     const nomesJ = (await prof.locator(".du-jog h3").allInnerTexts()); C.ppt_nomesDiferentes = nomesJ.length === 2 && nomesJ[0] !== nomesJ[1];
     const fora = al.find(p => !J.includes(p));
     await sh(J[0], "2-sorteado"); await sh(fora, "2-assiste"); await sh(tel, "2-telao-duelo"); await sh(prof, "2-prof-duelo");
@@ -67,7 +67,7 @@ const P2 = process.env.DUELO_PARTE === "2";
   // 2) ✌️ par ou ímpar
   await cena(b, 3, { liga: true, jogo: "pi", tempo: 15 }, async (prof, al) => {
     await prof.locator(".rl-girar").click(); await prof.waitForTimeout(10000);
-    const J = await jogadores(al); C.pi_doisJogam = J.length === 2;
+    const J = await jogadores(al, 2); C.pi_doisJogam = J.length === 2;
     const papel = [await J[0].locator(".du-top h2").innerText(), await J[1].locator(".du-top h2").innerText()];
     C.pi_papeis = papel.some(x => /PAR/.test(x) && !/ÍMPAR/.test(x)) && papel.some(x => /ÍMPAR/.test(x));
     C.pi_seisOpcoes = await J[0].locator(".du-op").count() === 6; await sh(J[0], "7-par-impar");
@@ -80,13 +80,13 @@ const P2 = process.env.DUELO_PARTE === "2";
     C.zou_botao = /3 roletas/.test(await prof.locator(".rl-girar").innerText());
     await prof.locator(".rl-girar").click(); await prof.waitForTimeout(2500); C.zou_tresRodas = await prof.locator(".du-roda").count() === 3; await sh(prof, "8-tres-roletas");
     await prof.waitForTimeout(8500);
-    const J = await jogadores(al); C.zou_tresJogam = J.length === 3; C.zou_duasOpcoes = await J[0].locator(".du-op").count() === 2;
+    const J = await jogadores(al, 3); C.zou_tresJogam = J.length === 3; C.zou_duasOpcoes = await J[0].locator(".du-op").count() === 2;
     await sh(J[0], "9-zerinho");
     await escolher(J[0], 0); await escolher(J[1], 0); await escolher(J[2], 1); await prof.waitForTimeout(4000);
     await sh(prof, "10-zerinho-saiu"); C.zou_saiu = /saiu/.test(await prof.locator(".du-palco").innerText());
     await prof.waitForTimeout(3500);
     await sh(J[2], "11-quem-saiu"); C.zou_quemSaiuVe = /saiu desta disputa/.test(await J[2].locator(".du-cobre").innerText().catch(() => ""));
-    const J2 = await jogadores(al); C.zou_viraParOuImpar = J2.length === 2 && await J2[0].locator(".du-op").count() === 6 && !J2.includes(J[2]);
+    const J2 = await jogadores(al, 2); C.zou_viraParOuImpar = J2.length === 2 && await J2[0].locator(".du-op").count() === 6 && !J2.includes(J[2]);
     await escolher(J2[0], 1); await escolher(J2[1], 1); await ateFim(prof);
     const par = /ÍMPAR/.test(await J2[0].locator(".du-top h2").innerText().catch(() => "")) ? J2[1] : J2[0];
     R.zou_vence = await prof.locator(".rl-nome h1").innerText().catch(() => "—"); C.zou_parVence = [J2[0].aluno.nome, J2[1].aluno.nome].includes(R.zou_vence);
@@ -102,11 +102,11 @@ const P2 = process.env.DUELO_PARTE === "2";
   await cena(b, 5, { liga: true, jogo: "zou", quem: "turma", tempoTurma: 8 }, async (prof, al) => {
     C.turma_botao = /turma toda/.test(await prof.locator(".rl-girar").innerText());
     await prof.locator(".rl-girar").click(); await prof.waitForTimeout(2000);
-    const J = await jogadores(al); C.turma_todosJogam = J.length === 5; await sh(prof, "12-turma-toda");
+    const J = await jogadores(al, 5); C.turma_todosJogam = J.length === 5; await sh(prof, "12-turma-toda");
     C.turma_avatares = await prof.locator(".du-av svg").count() === 5;
     await escolher(J[0], 0); await escolher(J[1], 0); await escolher(J[2], 0); await escolher(J[3], 1); await escolher(J[4], 1); await prof.waitForTimeout(4200);
     C.turma_saemOsDiferentes = /saíram/.test(await prof.locator(".du-palco").innerText()); await sh(prof, "13-turma-saem");
-    await prof.waitForTimeout(3500); const J2 = await jogadores(al); C.turma_ficam3 = J2.length === 3;
+    await prof.waitForTimeout(3500); const J2 = await jogadores(al, 3); C.turma_ficam3 = J2.length === 3;
     // deixa o tempo acabar: a sorte escolhe por eles e o duelo continua até alguém vencer
     await ateFim(prof); for (let i = 0; i < 40 && !(await prof.locator(".rl-nome h1").count()); i++) { const J3 = await jogadores(al); for (const p of J3) await escolher(p, p === J3[0] ? 1 : 0).catch(() => {}); await prof.waitForTimeout(1500); }
     R.turma_vence = await prof.locator(".rl-nome h1").innerText().catch(() => "—"); C.turma_temVencedor = T.ALUNOS.some(a => a.nome === R.turma_vence);
@@ -114,10 +114,10 @@ const P2 = process.env.DUELO_PARTE === "2";
   // 6) empate: joga de novo
   await cena(b, 2, { liga: true, jogo: "ppt", tempo: 15 }, async (prof, al) => {
     await prof.locator(".rl-girar").click(); await prof.waitForTimeout(10000);
-    const J = await jogadores(al); await escolher(J[0], "papel"); await escolher(J[1], "papel"); await prof.waitForTimeout(3500);
+    const J = await jogadores(al, 2); await escolher(J[0], "papel"); await escolher(J[1], "papel"); await prof.waitForTimeout(3500);
     C.empate_msg = /empate/i.test(await prof.locator(".du-palco").innerText()); await sh(prof, "14-empate");
     await prof.waitForTimeout(3500); C.empate_rodada2 = /rodada 2/.test(await prof.locator(".du-palco").innerText());
-    const J2 = await jogadores(al); C.empate_botoesDeNovo = J2.length === 2;
+    const J2 = await jogadores(al, 2); C.empate_botoesDeNovo = J2.length === 2;
     await escolher(J2[0], "tesoura"); await escolher(J2[1], "papel"); await ateFim(prof);
     C.empate_vence = (await prof.locator(".rl-nome h1").innerText().catch(() => "")) === J2[0].aluno.nome;
   });

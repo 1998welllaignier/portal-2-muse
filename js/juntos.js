@@ -37,7 +37,7 @@
   const PPT_GANHA = { pedra: "tesoura", tesoura: "papel", papel: "pedra" };
   // pontos de cada fim (venceu · empate · jogou até o fim), escolhidos no painel
   const PONTOS = { "532": [5, 3, 2], "1053": [10, 5, 3], "0": [0, 0, 0] };
-  const CFG_PADRAO = { liga: false, onde: "ambos", jogos: { velha: true, lig4: true, ppt: true }, tempo: 20, pts: "532", dupla: "metade", ppt: 3, proj: "todos", tutorial: "auto" };
+  const CFG_PADRAO = { liga: true, onde: "ambos", jogos: { velha: true, lig4: true, ppt: true }, tempo: 20, pts: "532", dupla: "metade", ppt: 3, proj: "todos", tutorial: "auto" };
   const cfgPraca = c => { const x = Object.assign({}, CFG_PADRAO, c || {}); x.jogos = Object.assign({}, CFG_PADRAO.jogos, (c || {}).jogos || {}); return x; };
   const ESPERA_CONVITE = 30000, MAX_CONVITES_MIN = 3, RECUSAS_BLOQUEIO = 2, AUSENCIAS_FIM = 3, PARES_CHEIOS = 3;
 

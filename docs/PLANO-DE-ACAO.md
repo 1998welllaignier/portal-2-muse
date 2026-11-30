@@ -28,7 +28,7 @@
 - 🎣 **Gancho em toda aula** (ideia do professor; texto pronto para a caixa de ideias, conversa 03): pergunta disparadora no início (sala de espera → gancho → vídeo → leitura → gancho de volta → largada), antes × depois no projetor, XP de participação, gaveta "🎣 Gancho" no painel.
 
 ## ⏭️ PRÓXIMO PASSO IMEDIATO
-**✅ (29/11, noite) 🎙️ Duelo do Microfone construído, testado e publicado junto com a Etapa 2 (🎲 Praça das Mesas DESLIGADA).** O duelo está no ar com a chave **desligada** (padrão) até o professor aprovar pelos prints; ele liga em 🎤 Aula › sala de espera › "🎡 Roleta…" (ou no ⚙️ da roleta). Detalhes em `docs/PADRAO-DE-QUALIDADE.md` (🎙️ Duelo do Microfone). Próximo da fila: 🧑‍🏫 lembrar o professor de revisar as questões das provas e as 216 explicações (até sex 04/12).
+**✅ (29/11, noite) 🎙️ Duelo do Microfone construído, testado e publicado junto com a Etapa 2 (🎲 Praça das Mesas DESLIGADA).** **Atualização (29/11, 23h40): o professor aprovou os prints e mandou "liga tudo"** — o duelo, a 🎲 Praça das Mesas e o 🎮 lobby vivo (Etapa 1) passaram a nascer **ligados**; ele desliga cada um no painel (🎤 Aula › sala de espera: botão "🎡 Roleta…", gavetas 🎲 e 🎮). Detalhes em `docs/PADRAO-DE-QUALIDADE.md` (🎙️ Duelo do Microfone). Próximo da fila: 🧑‍🏫 lembrar o professor de revisar as questões das provas e as 216 explicações (até sex 04/12).
 
 ### (histórico) Como o duelo foi pedido — definido pelo professor em 29/11/2026, 20h36: "a ideia da caixa é o próximo passo; o resto entra na fila"
 **🎡 Roleta dupla (ou tripla) com desempate** (caixa de ideias nº 1, 2 e 3, de 29/11, 20h26–20h32), para turmas grandes, sobretudo os 6º anos:

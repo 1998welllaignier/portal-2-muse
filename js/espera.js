@@ -237,7 +237,7 @@
     V.liga = async (ids, nomes, turma, el, cb) => {
       V.parar(); V.ids = ids; V.nomes = nomes; V.el = el; V.cb = cb; V.prontos = false;
       const g = await N().app(0).db.collection("config").doc("geral").get().then(x => x.exists ? x.data() : {}).catch(() => ({}));
-      if (!g.lobbyVivo || !P.juntos || !el.isConnected) return;
+      if (g.lobbyVivo === false || !P.juntos || !el.isConnected) return;   // 🎮 padrão: ligado (o professor mandou ligar em 29/11, 23h40); só "false" desliga
       V.on = true; el.querySelector(".es-vivo").hidden = false; el.classList.add("es-vivo-on");
       const rc = el.querySelector(".es-reacoes"); let ult = 0;
       rc.innerHTML = P.juntos.FIGS.map(f => `<button type="button" class="es-fig" data-f="${f}" title="Mandar ${FIG_NOME[f] || "figurinha"} para a turma">${f}</button>`).join("") + `<button type="button" class="es-fig es-comemora" data-c="1">🕺 Comemorar</button>`;
@@ -372,7 +372,7 @@
       palco.scrollIntoView({ behavior: "smooth", block: "nearest" });
     };
     el.querySelectorAll(".es-card").forEach(b => b.onclick = () => abrir(b.dataset.op));
-    // 🎲 o cartão da Praça das Mesas aparece quando o professor deixa (🎤 Aula › Sala de espera › 🎲 Praça das Mesas; padrão: desligada até o professor aprovar pelos prints, 29/11)
+    // 🎲 o cartão da Praça das Mesas aparece quando o professor deixa (🎤 Aula › Sala de espera › 🎲 Praça das Mesas; padrão: ligada; o professor mandou ligar em 29/11, 23h40)
     if (P.praca && P.juntos) N().app(0).db.collection("config").doc("geral").get().then(x => { const c = P.juntos.cfgPraca(x.exists && x.data().praca); const b = el.querySelector(".c-praca");
       if (b && el.isConnected) b.hidden = !(c.liga && c.onde !== "jogos"); }).catch(() => {});
 
@@ -507,8 +507,8 @@
     const gav = (g, titulo, resumo, corpo) => `<details class="es-gav" data-g="${g}"${abertas.has(g) ? " open" : ""}><summary>${titulo} <small>${resumo}</small></summary><div class="es-gav-in">${corpo}</div></details>`;
     const gavetasLobby = () => !carteiro ? "" : gav("interacoes", "🎉 Interações entre os alunos", salaLiga ? "ligadas · figurinhas, toca aqui e jogos com colegas" : "🔕 desligadas",
         `<p class="ajuda">Desligue para pausar na hora tudo o que aparece na tela dos colegas (figurinhas, toca aqui, desafios e as mesas da praça).</p><button type="button" class="btn btn-sec btn-peq es-sala-liga" title="Figurinhas, toca aqui e jogos juntos entre os alunos">${salaLiga ? "🎉 Interações: ligadas" : "🔕 Interações: desligadas"}</button>`)
-      + gav("lobby", "🎮 Lobby vivo", geral.lobbyVivo ? `ligado · meta ${metaDe().join("/")} · ${DANCAS[dancaDe()].replace("🕺 Comemorar: ", "comemorar ")}` : "desligado",
-        `<p class="ajuda">Figurinhas, 🙌 toca aqui, ⚡ desafio relâmpago, 🕺 comemorar e 🎯 meta da turma na sala de espera.</p><p class="es-chips"><button type="button" class="btn btn-sec btn-peq es-lobby-vivo" title="Etapa 1 do lobby: figurinhas, toca aqui, comemorar, entrada em campo, desafio relâmpago e meta da turma">${geral.lobbyVivo ? "🎮 Lobby vivo: ligado" : "🎮 Lobby vivo: desligado"}</button>${geral.lobbyVivo ? `<button type="button" class="btn btn-sec btn-peq es-meta-tg" title="Pontos por aluno para cada medalha da meta da turma (mínimo de 120 no 1º degrau)">🎯 Meta: ${metaDe().join("/")} por aluno</button><button type="button" class="btn btn-sec btn-peq es-danca-tg" title="Quando o aluno pode fazer o boneco dançar na tela da turma (sempre no máximo 1 vez por minuto e 2 bonecos dançando por vez). Só na vitória = depois de vencer um desafio, trocar um toca aqui ou a turma bater uma medalha.">${DANCAS[dancaDe()]}</button>` : ""}</p>`);
+      + gav("lobby", "🎮 Lobby vivo", geral.lobbyVivo !== false ? `ligado · meta ${metaDe().join("/")} · ${DANCAS[dancaDe()].replace("🕺 Comemorar: ", "comemorar ")}` : "desligado",
+        `<p class="ajuda">Figurinhas, 🙌 toca aqui, ⚡ desafio relâmpago, 🕺 comemorar e 🎯 meta da turma na sala de espera.</p><p class="es-chips"><button type="button" class="btn btn-sec btn-peq es-lobby-vivo" title="Etapa 1 do lobby: figurinhas, toca aqui, comemorar, entrada em campo, desafio relâmpago e meta da turma">${geral.lobbyVivo !== false ? "🎮 Lobby vivo: ligado" : "🎮 Lobby vivo: desligado"}</button>${geral.lobbyVivo !== false ? `<button type="button" class="btn btn-sec btn-peq es-meta-tg" title="Pontos por aluno para cada medalha da meta da turma (mínimo de 120 no 1º degrau)">🎯 Meta: ${metaDe().join("/")} por aluno</button><button type="button" class="btn btn-sec btn-peq es-danca-tg" title="Quando o aluno pode fazer o boneco dançar na tela da turma (sempre no máximo 1 vez por minuto e 2 bonecos dançando por vez). Só na vitória = depois de vencer um desafio, trocar um toca aqui ou a turma bater uma medalha.">${DANCAS[dancaDe()]}</button>` : ""}</p>`);
     // 🎲 Praça das Mesas: os controles (config/geral.praca; vale para todas as turmas) — ⭐ = o padrão já escolhido
     const pracaCfg = () => P.juntos ? P.juntos.cfgPraca(geral.praca) : {};
     const OPC = [
@@ -563,7 +563,7 @@
       const mm = C.missoes.find(m => m.id === h.mid);
       publicarSala(dentro, d);
       // 🎯 meta da turma: degraus = pontos por aluno × quem entrou (mínimo 120 no 1º); soma = pontos da sala de espera de quem entrou
-      if (carteiro && geral.lobbyVivo && dentro.length) { const mt = metaDe(), n = dentro.length;
+      if (carteiro && geral.lobbyVivo !== false && dentro.length) { const mt = metaDe(), n = dentro.length;
         carteiro.danca(dancaDe()).catch(e => console.warn("danca", e));
         carteiro.meta({ degraus: mt.map(x => Math.max(x * n, Math.round(120 * x / mt[0]))), soma: dentro.reduce((a, al) => a + (pe[al.id] || 0), 0) }).catch(e => console.warn("meta", e)); }
       box.className = "painel es-prof";
@@ -579,8 +579,8 @@
           <p class="ajuda">🎬 e 📖 aparecem em todas as telas ao mesmo tempo; ao fechar, todos voltam para cá. A 🏁 largada abre as tarefas para todos juntos (cada um no seu ritmo). Quem chegar depois da largada entra direto na missão.</p></div>`;
       ligarGavetas();
       box.querySelectorAll(".es-aovivo").forEach(b => b.onclick = () => P.aulaAoVivo(t, b.dataset.m));
-      const bv = box.querySelector(".es-lobby-vivo"); if (bv) bv.onclick = async () => { bv.disabled = true; geral.lobbyVivo = !geral.lobbyVivo;
-        await db.collection("config").doc("geral").set({ lobbyVivo: geral.lobbyVivo }, { merge: true }).catch(() => {}); P.toast && P.toast(geral.lobbyVivo ? "🎮 Lobby vivo ligado: vale para quem entrar ou recarregar a sala de espera" : "🎮 Lobby vivo desligado"); desenhar(); };
+      const bv = box.querySelector(".es-lobby-vivo"); if (bv) bv.onclick = async () => { bv.disabled = true; geral.lobbyVivo = geral.lobbyVivo === false;
+        await db.collection("config").doc("geral").set({ lobbyVivo: geral.lobbyVivo }, { merge: true }).catch(() => {}); P.toast && P.toast(geral.lobbyVivo !== false ? "🎮 Lobby vivo ligado: vale para quem entrar ou recarregar a sala de espera" : "🎮 Lobby vivo desligado"); desenhar(); };
       const bm = box.querySelector(".es-meta-tg"); if (bm) bm.onclick = async () => { const i0 = METAS.findIndex(x => x.join() === metaDe().join()), nv = METAS[(i0 + 1) % METAS.length]; geral.metaTurma = nv;
         await db.collection("config").doc("geral").set({ metaTurma: nv }, { merge: true }).catch(() => {}); P.toast && P.toast("🎯 Meta da turma: " + nv.join("/") + " pontos por aluno"); desenhar(); };
       const bd = box.querySelector(".es-danca-tg"); if (bd) bd.onclick = async () => { const ks = Object.keys(DANCAS), nv = ks[(ks.indexOf(dancaDe()) + 1) % ks.length]; geral.danca = nv; bd.disabled = true;
