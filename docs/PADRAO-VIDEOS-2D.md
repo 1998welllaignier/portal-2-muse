@@ -141,6 +141,12 @@ Antes de todo vídeo de missão: o Prof. Welington em pixel art (o do jogo Byte)
 - `palavra()` (lib.js) desvia sozinha do selo: desliza para a esquerda ou, se não couber, desce.
 - A placa do "MISSÃO CUMPRIDA!" foi para `rr(70, 92, 860, 112)`, com o texto em (500, 148), longe do selo.
 
+## 🏝️ REGRA: cada série é uma ilha (30/11/2026, pedido do professor)
+Um aluno de uma série **não assiste nem lê** o material de outra série, e não lembra o que viu um ano antes. Então:
+- **Nunca** escrever "no 7º ano você viu…", "como você aprendeu no 6º ano…", "lembra do ano passado?", nem comparar com o vídeo ou a aula de outra série ("o aviso de vocês é diferente").
+- Quando o conteúdo depende de algo de outra série, **explique de novo, completo**, como se fosse a primeira vez ("Uma lista guarda vários dados em ordem…"). No máximo use "Você sabia?" ou "Relembrando:", sem citar a série.
+- Vale para apostila (original e ilustrada), roteiro, guia, vídeo, prova e jogos.
+
 ## 📌 Regras do professor sobre vídeos (trazidas da memória do Claude em 28/11/2026, para a memória ficar mais leve)
 
 - **📁 Entrega no computador do professor (30/11/2026):** tudo o que vai para a pasta Downloads dele vai **numa pasta nova, só daquela entrega**, com nome bem claro: `SUBIR <dd-mm> - <o que é> (<título>)`, por exemplo `SUBIR 30-11 - Video aula IA 7o ano (Quem inventou a IA)`. Nunca misturar arquivo novo com coisa antiga numa pasta que já existe.

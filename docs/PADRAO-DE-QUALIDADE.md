@@ -90,6 +90,12 @@ Detalhes técnicos: `AGENTS.md` (checklist do bimestre), `docs/PADRAO-ATIVIDADES
 > O que a BNCC pede ou exige de prática no computador é ensinado nos **simuladores ultrarrealistas do portal**, com **correção automática** (o professor não precisa conferir aluno por aluno) e em tela cheia. Tarefa no computador de verdade (sair do portal → checklist → voltar) só existe quando **nenhum simulador consegue fazer o papel**; antes disso, o Claude cria no simulador a função que faltar, com o mesmo realismo do Windows 10/11.
 
 
+## 🏝️ REGRA: cada série é uma ilha (30/11/2026, pedido do professor)
+Um aluno de uma série **não assiste nem lê** o material de outra série, e não lembra o que viu um ano antes. Então:
+- **Nunca** escrever "no 7º ano você viu…", "como você aprendeu no 6º ano…", "lembra do ano passado?", nem comparar com o vídeo ou a aula de outra série ("o aviso de vocês é diferente").
+- Quando o conteúdo depende de algo de outra série, **explique de novo, completo**, como se fosse a primeira vez ("Uma lista guarda vários dados em ordem…"). No máximo use "Você sabia?" ou "Relembrando:", sem citar a série.
+- Vale para apostila (original e ilustrada), roteiro, guia, vídeo, prova e jogos.
+
 ## 🛡️ REGRA DE OURO: consertar uma coisa sem bagunçar outra (24/11/2026, pedido do professor, atenção dobrada)
 - Antes de mexer: entender **tudo o que depende** daquele trecho (quem chama a função, que telas usam o dado) e dizer ao professor o que mais a mudança afeta.
 - Mudança **pequena e no lugar certo**: corrigir a causa, sem "aproveitar" para mexer no que está funcionando.
