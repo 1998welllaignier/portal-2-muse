@@ -3,6 +3,17 @@
 > Só o desenho (29/11/2026). Nada foi construído no portal. Ramo `aula-especial-ia-leitura` (saiu de `origin/aula-especial-ia`), só arquivos novos nesta pasta.
 > Prints: `prints/T1.png` … `prints/T12.png` (gerados por `prints.py` a partir de `telas.html`). Personagens tirados das MESMAS funções de desenho do vídeo (`pecas.py` → `pecas/`), para o Cronobô e os pioneiros ficarem iguais no vídeo e na leitura.
 
+## 🧭 Modelo "Aula Expedição" (aprovado pelo professor em 29/11/2026, 23h58)
+Modelo com nome, para replicar quando o assunto pedir (não é obrigatório para toda aula especial). O mundo muda a cada aula (aqui, o 🏛️ museu); a engrenagem é a mesma: **estações** (🎬 trecho do vídeo → 📖 leitura → 👆 interação → 🃏 figurinha → 🗺️ mapa "você está aqui"), com 🎣 pergunta disparadora antes × depois. Nomes técnicos: aula imersiva, aprendizagem por estações.
+- **Dois modos, mesmo conteúdo** (chave no painel, por turma):
+  - 🎤 **Ao vivo (ritmo do professor, *teacher-paced*)** ⭐ padrão: roleta, leitura em voz alta, Modo Helena maestra, resposta com nomes no projetor.
+  - 🎒 **Por conta própria (ritmo do aluno, *self-paced*)**: cada aluno faz as estações sozinho, sem roleta e sem esperar a turma; mesmas plaquinhas, interações (correção automática, robô ajudando) e figurinhas. O vídeo: o professor passa inteiro no projetor (com som; os PCs dos alunos não têm som) e, em cada sala, "🎬 rever o trecho" sem som e com legenda.
+  - Com **3 alunos online ou menos**, o painel **sugere** o 🎒 (o professor decide).
+- **Tempo da aula Ao vivo (75 min):** 🚦 sala de espera e voto 5 · 🎬 abertura 3 · 🏛️ 10 estações ~45 · 🎬 final, voto de novo e "Quem é o Cronobô?" 7 · 🏆 **Desafio final** individual 10 · pódio 5. A missão tradicional depois da largada sai; entra o Desafio final (a visita já é a tarefa).
+- **Nota (quando for aula avaliativa):** só o que é individual e igual nos dois modos: **interações das 10 salas (50%) + Desafio final (50%)**, convertido para 0 a 10 junto com a 📝 Aula avaliativa da conversa 03 (uma conta de nota só). **Não contam para a nota** (só para o placar): ler em voz alta, voto do gancho, rapidez. Quem chega atrasado termina as salas perdidas no modo 🎒 depois da largada.
+- **Respostas guardadas por aluno** (cada interação), para o Diário, o relatório e a nota.
+- **Apostila do 9º:** as plaquinhas **são** o "💡 Para começar" da apostila (um texto só); a apostila do 9º (piloto) é feita nesta conversa, junto com a visita.
+
 ## ✅ Decisão do professor (29/11/2026, 23h42): vídeo e visita JUNTOS, como o 🚂 Trem
 Cada sala é uma **estação**: 🎬 o trecho do vídeo daquela época → 📖 plaquinha (mais curta, 2 ou 3 frases que completam o vídeo, sem repetir a narração) → 👆 interação → 🃏 figurinha → 🗺️ mapa.
 Abertura do vídeo antes da Sala 1; final do vídeo (virada, "Onde eu uso", amanhecer) antes do voto de novo e do "Quem é o Cronobô?".
