@@ -39,6 +39,14 @@ C["informatica-6ano-ia"] = ("ae",
     None,
     "As 8 peças do Cronobô sumiram pelas portas do tempo. Vamos achar todas antes de o museu abrir?")
 
+# ---------------- 9º ano · Quem inventou a IA? (o Cronobô acorda na vitrine e não sabe quem o inventou) ----------------
+C["informatica-9ano-ia"] = ("ae",
+    "Meia-noite no Museu da IA: o Cronobô acorda dentro de uma vitrine de vidro e coça a cabeça, confuso; na plaquinha do pedestal, só três pontos de "
+    "interrogação. A turma chega com lanternas: a Bia ilumina o robô, o Davi segura um bilhete dobrado, a Lara cobre a boca de espanto, a Yara se aproxima "
+    "do vidro e o Kauã espia atrás de uma coluna.",
+    None,
+    "Meia-noite no museu: o Cronobô acorda e não sabe quem o inventou. E você, sabe?")
+
 CAMADA = {
     "informatica-7ano-ia": lambda: (
         etiqueta(24, 22, 560, "roxo", "Quem inventou a IA?", ["A linha do tempo caiu no chão!"])
@@ -52,6 +60,10 @@ CAMADA = {
         + contorno(690, 680, 350, 230, "vermelho", 40)
         + balao(960, 40, 440, "Compartilha logo!", "amarelo", ponta=(1090, 400))
         + balao(1236, 236, 276, "Espera aí!", "roxo", ponta=(1350, 372))),
+    "informatica-9ano-ia": lambda: (
+        etiqueta(24, 24, 600, "amarelo", "Quem inventou a IA?", ["Uma máquina pode pensar?"])
+        + contorno(686, 762, 260, 106, "amarelo", 18)
+        + balao(1066, 110, 400, "Eu… não sei!", "azul", ponta=(960, 372))),
     "informatica-6ano-ia": lambda: (
         etiqueta(24, 22, 500, "amarelo", "Cadê as 8 peças?", ["Elas voaram pelas portas!"])
         + etiqueta(1030, 22, 480, "roxo", "Quem inventou a IA?")
