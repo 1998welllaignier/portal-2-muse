@@ -416,7 +416,8 @@
     if (BC) BC.postMessage({ tipo: "pede", turma });
     // 🎡 a roleta também aparece no projetor (girando e depois o nome)
     let rolVisto = "", rolCx = null;
-    try { db().collection("config").doc("roleta_" + turma).onSnapshot(sn => { const r = sn.exists ? sn.data() : null; if (!r || r.dia !== hoje() || !r.em || Date.now() - r.em > 90000) return;
+    try { db().collection("config").doc("roleta_" + turma).onSnapshot(sn => { const r = sn.exists ? sn.data() : null; if (!r || r.dia !== hoje() || !r.em || Date.now() - r.em > 90000) { if (P.duelo) P.duelo.mostrar(null, "telao"); return; }
+      if (P.duelo && (r.rodas || r.duelo)) { if (rolCx) { rolCx.remove(); rolCx = null; } rolVisto = ""; P.duelo.mostrar(r, "telao"); return; } else if (P.duelo) P.duelo.mostrar(null, "telao");   // 🎙️ duelo do microfone (29/11/2026)
       const k = r.em + (r.girando ? "g" : "n"); if (k === rolVisto) return; rolVisto = k; if (rolCx) rolCx.remove();
       rolCx = h(`<div class="rol-aluno telao"><div>${r.girando ? (r.roda && P.rodaRoletaHTML ? `<h2 class="rol-tit-roda">🎡 A roleta está girando…</h2>${P.rodaRoletaHTML(r.roda)}` : `<p class="rol-ic rol-gira">🎡</p><h2>A roleta está girando…</h2>`)
         : `<div class="rol-festa" aria-hidden="true">${["🎉", "✨", "🎊", "⭐", "🎉", "✨", "🎊", "⭐"].map((x, i) => `<i style="--k:${i}">${x}</i>`).join("")}</div>${P.rolTelaoNome ? P.rolTelaoNome(r) : `<p class="rol-ic">📖</p><p class="rol-sup">Quem vai ler é:</p><h2>${esc(r.nome || "")}</h2>`}`}</div></div>`);
@@ -436,6 +437,7 @@
     return (Array.isArray(vv) ? vv : [vv]).filter(v => v && /^[\w-]{11}$/.test(v.id || v)).map((v, k) => ({ id: v.id || v, nome: v.nome || (k ? "Vídeo extra (passo a passo)" : "Vídeo da missão") })); };
   function abrir(ctx, op) {
     op = op || {};
+    if (P.duelo && !aberto) P.duelo.lerCfg().then(() => { try { if (aberto && aberto.pintar) aberto.pintar(); } catch (e) {} });   // 🎙️ rótulo do botão da roleta com o estado do duelo
     if (aberto) { if (op.momento && op.momento !== "espera") aberto.ir(op.momento, op); else aberto.restaurar(); return aberto; }
     const { t, aid, mid } = ctx, doisTelas = ctx.modo === "3", alvo = [...new Set([t.id, ...(ctx.turmas || [])])].filter(x => x === t.id || (ctx.turmasJuntas || []).includes(x));
     const vids = videosDa(aid, mid);
@@ -636,7 +638,7 @@
     function irSlide(i) { if (!M) return; d.slide = Math.max(0, Math.min(N() - 1, i)); const sl = M.slides[d.slide];
       if ((sl.t === "pergunta" || (sl.t === "cp" && sl.k === "q")) && !doisTelas && P.sons && P.sons.pergunta) try { P.sons.pergunta(); } catch (e) {}   // 🤔 som de atenção (com 2 telas, toca no projetor; 🧾 também na correção)
       d.leitor = sl.t === "trecho" ? (d.lidos[sl.i] || null) : d.leitor; d.leu = sl.t === "trecho" ? !!d.lidos[sl.i] : d.leu; if (sl.t !== "pergunta" || !(d.perg && d.perg.slide === d.slide)) { if (sl.t === "pergunta") d.perg = null; } salvar(); agendarAuto(); agendarAutoRv(); }
-    function sortear(pular) { if (!ctx.roleta) return; ctx.roleta({ leitura: true, pular: pular ? pular.id : null, aoEscolher: (a, ex) => { d.leitor = { id: a.id, nome: a.nome }; if (ex && ex.maestra) d.leitor.maestra = ex.maestra; d.leu = false; salvar(); } }); }
+    function sortear(pular) { if (!ctx.roleta) return; ctx.roleta({ leitura: true, pular: pular ? pular.id : null, aoEscolher: (a, ex) => { d.leitor = { id: a.id, nome: a.nome }; if (ex && ex.maestra) d.leitor.maestra = ex.maestra; if (ex && ex.duelo && ex.duelo.pts) ex.duelo.perderam.forEach(id => { d.xp[id] = (d.xp[id] || 0) + ex.duelo.pts; });   /* 🎙️ quem perdeu o duelo ganha os pontos por jogar */ d.leu = false; salvar(); } }); }
     function leu() { const sl = M.slides[d.slide]; if (!d.leitor || !sl) return; d.leu = true; d.lidos[sl.i] = d.leitor; d.xp[d.leitor.id] = (d.xp[d.leitor.id] || 0) + XP_LEITOR; const mae = d.leitor.maestra; if (mae && mae.id) d.xp[mae.id] = (d.xp[mae.id] || 0) + XP_LEITOR; salvar(); }   // 🌟 a maestra que escolheu ganha os mesmos pontos de quem leu
     async function registrarLeitura() {   // 📒 no Diário (aula do dia) e no relatório da família, como antes
       if (!M || M.cor) return; const leitores = Object.entries(d.lidos).filter(([, x]) => x).map(([i, x]) => ({ id: x.id, nome: x.nome, trecho: +i + 1 }));
@@ -730,6 +732,7 @@
           B.push(["", rvLigada() ? "⚔️ Responder de novo (revanche): ligado" : "👀 Só mostrar (revanche desligada)", () => trocarRv("pc-rv", !rvLigada()), "Ligado: cada aluno responde de novo na tela dele e ganha XP se acertar; o placar mostra prova × revanche. Desligado: só mostra a certa e o porquê"]);
           B.push(["", pistasLigadas() ? "🔦 Pistas: ligadas" : "🔦 Pistas: desligadas", () => trocarRv("pc-rv-pista", !pistasLigadas()), "A pista clareia a questão sem entregar a resposta"]);
           B.push(["", rvAuto() ? "🤖 Automático: ligado" : "✋ Manual (automático desligado)", () => trocarRv("pc-rv-auto", !rvAuto()), "Automático: depois da resposta, passa sozinho para o próximo round. Manual: você passa pelo Próximo ▶"]); }
+        if (P.duelo) B.push(["", P.duelo.rotuloBotao(), () => P.duelo.abrirAjustes(() => pintar()), "🎙️ Duelo do microfone: duas (ou três) roletas e um jogo rápido para decidir quem lê. Liga, desliga e ajusta aqui"]);
         B.push(["pc-g pc-largada", "🏁 Dar a largada", largada, "Cada aluno vai para a missão, no próprio ritmo"]);
         B.push(["", "📚 Vídeo de outra missão", outraMissao, "Todos os vídeos desta apostila, de qualquer missão"]);
         B.push(["", "🔗 Outro vídeo (colar link do YouTube)", colarLink, "Qualquer vídeo do YouTube, em sincronia em todos os computadores"]);
@@ -796,7 +799,7 @@
         <table class="pc-tab"><thead><tr><th>Aluno</th><th>PC</th><th>Agora</th>${perg ? "<th>Resp.</th>" : ""}<th>XP</th></tr></thead><tbody>${linhas.map(x => `<tr class="${x.on ? "" : "fora"}"><td>${esc(nomeCurto(x.a.nome))}${x.leuA ? " 🎤" : ""}</td><td>${x.pc ? "💻 " + x.pc : "–"}</td>
           <td>${!x.on ? "⚪ não entrou" : d.momento === "espera" ? "🟢 na sala de espera" : x.falhou && d.momento === "video" ? "😕 vídeo não abriu" : x.junto ? "🟢 acompanhando" : "🟡 abrindo…"}${x.saiu ? ` <small>🖥️ saiu ${x.saiu}×</small>` : ""}</td>${perg ? `<td>${x.r == null ? "…" : d.perg && d.perg.revelada ? (x.r === sl.q.certa ? "✅" : "❌") : "✔"}</td>` : ""}<td>${x.xp ? "⭐ +" + x.xp : ""}</td></tr>`).join("")}</tbody></table>`;
     }
-    aberto = { ir, fechar, restaurar, minimizar, d: () => d, cx };
+    aberto = { ir, fechar, restaurar, minimizar, d: () => d, cx, pintar };
     tr.then(() => { if (op.momento && op.momento !== "espera") ir(op.momento, op); });
     salvar(); contar();
     return aberto;

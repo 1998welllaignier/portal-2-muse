@@ -153,7 +153,8 @@
     addEventListener("fullscreenchange", pinta); addEventListener("resize", pinta); pinta();
     // 🎡 a roleta também aparece no projetor (no modo 3 telas ela gira na tela do professor): "girando…" e depois o nome com festa
     let rolVisto = "", rolCx = null;
-    db().collection("config").doc("roleta_" + turma).onSnapshot(sn => { const r = sn.exists ? sn.data() : null; if (!r || r.dia !== hoje() || !r.em || Date.now() - r.em > 90000) return;
+    db().collection("config").doc("roleta_" + turma).onSnapshot(sn => { const r = sn.exists ? sn.data() : null; if (!r || r.dia !== hoje() || !r.em || Date.now() - r.em > 90000) { if (P.duelo) P.duelo.mostrar(null, "telao"); return; }
+      if (P.duelo && (r.rodas || r.duelo)) { if (rolCx) { rolCx.remove(); rolCx = null; } rolVisto = ""; P.duelo.mostrar(r, "telao"); return; } else if (P.duelo) P.duelo.mostrar(null, "telao");   // 🎙️ duelo do microfone (29/11/2026)
       const k = r.em + (r.girando ? "g" : "n"); if (k === rolVisto) return; rolVisto = k; if (rolCx) rolCx.remove();
       rolCx = h(`<div class="rol-aluno telao"><div>${r.girando ? (r.roda && P.rodaRoletaHTML ? `<h2 class="rol-tit-roda">🎡 A roleta está girando…</h2>${P.rodaRoletaHTML(r.roda)}` : `<p class="rol-ic rol-gira">🎡</p><h2>A roleta está girando…</h2><p>Quem será que vai ler?</p>`)
         : `<div class="rol-festa" aria-hidden="true">${["🎉", "✨", "🎊", "⭐", "🎉", "✨", "🎊", "⭐", "🎉", "✨"].map((e, i) => `<i style="--k:${i}">${e}</i>`).join("")}</div>${P.rolTelaoNome ? P.rolTelaoNome(r) : `<p class="rol-ic">📖</p><p class="rol-sup">Quem vai ler é:</p><h2>${esc(r.nome || "")}</h2>`}`}</div></div>`);
@@ -195,8 +196,8 @@
     const vid = (Array.isArray(vv) ? vv : [vv]).map(v => v && (v.id || v)).find(v => /^[\w-]{11}$/.test(v || "")) || null;
     const esc1 = h(`<div class="lgc-escolha rl-cobre"><div class="rl-caixa"><h2>📖 Leitura guiada</h2><p class="rl-sub">${esc(T.icone || "")} ${esc(semTags(T.titulo))} · ${T.lista.length} trechos</p>
       <p class="lgc-q">Quantas telas você está usando agora?</p>
-      <div class="lgc-telas"><button type="button" data-m="3"><span>🖥️🖥️📽️</span><b>3 telas</b><small>Projetor + o seu monitor (controles e relatório) + o Veyon</small></button>
-        <button type="button" data-m="2"><span>🖥️📽️</span><b>2 telas</b><small>Esta tela vai para o projetor; os controles ficam numa faixa só aqui</small></button></div>
+      <div class="lgc-telas"><button type="button" data-m="3"><span>🖥️📽️</span><b>2 telas (estendido)</b><small>O projetor é uma tela separada; os controles e o relatório ficam no seu monitor. O monitor do Veyon não conta.</small></button>
+        <button type="button" data-m="2"><span>🖥️</span><b>1 tela (duplicado)</b><small>O projetor repete esta tela; os controles ficam numa faixa só aqui</small></button></div>
       <div class="rl-bts"><button type="button" class="btn btn-sec lgc-cancela">Cancelar</button></div></div></div>`);
     const comecar = modo => { let jan = null; if (modo === "3") jan = window.open("#/telao/" + t.id, "telao-leitura", "popup,width=1280,height=720");   // abre já, perto do clique (o navegador bloqueia janela aberta muito depois)
       esc1.remove(); controle(ctx, T, modo, vid, jan); };

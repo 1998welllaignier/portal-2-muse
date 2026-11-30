@@ -840,8 +840,10 @@
     if (!s || !s.nuvem || !P.nuvem || !P.nuvem.app || !tR || rolTurma === tR) return;
     if (rolUnsub) rolUnsub(); rolTurma = tR;
     try { rolUnsub = P.nuvem.app(0).db.collection("config").doc("roleta_" + tR).onSnapshot(sn => {
-      const d = sn.exists ? sn.data() : null, ss = sess.get(); if (!d || !ss || d.dia !== P.nuvem.hoje() || !d.em || Date.now() - d.em > 90000) return;
+      const d = sn.exists ? sn.data() : null, ss = sess.get(); if (!d || !ss || d.dia !== P.nuvem.hoje() || !d.em || Date.now() - d.em > 90000) { if (P.duelo) P.duelo.mostrar(null, "aluno"); return; }
       if (/^#\/(painel|prova)/.test(location.hash)) return; // não atrapalha a prova
+      // 🎙️ 29/11/2026: duelo do microfone — quem foi sorteado escolhe escondido; os outros assistem
+      if (P.duelo && (d.rodas || d.duelo)) { if (rolCx) { rolCx.remove(); rolCx = null; } rolVisto = ""; P.duelo.mostrar(d, "aluno", { ss }); return; } else if (P.duelo) P.duelo.mostrar(null, "aluno");
       const chave = d.em + (d.girando ? "g" : "n"); if (rolVisto === chave) return; rolVisto = chave;
       if (rolCx) rolCx.remove();
       if (!d.girando && !d.id) { rolCx = null; return; }   // 🌟 o professor pulou a maestra: some e vem a roleta de novo

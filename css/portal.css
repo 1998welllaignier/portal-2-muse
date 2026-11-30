@@ -3551,3 +3551,84 @@ body.modo-pracatela .barra,body.modo-pracatela header.topo{display:none}
 button.jogos5-cta{width:100%;font:inherit;cursor:pointer;text-align:left;margin-bottom:12px}
 .jogos5-praca{border:0;background:linear-gradient(90deg,#15803d,#b45309)}
 @media (max-width:600px){.pr-sub{display:none}.pr-topo h2{font-size:1rem}.pr-topo{flex-wrap:wrap}}
+
+/* 🎙️ DUELO DO MICROFONE (29/11/2026): 2 ou 3 roletas + jogo de desempate (js/duelo.js) */
+.du-cobre{position:fixed;inset:0;z-index:10080;display:flex;align-items:center;justify-content:center;background:rgba(15,23,42,.6);padding:12px}
+.du-cobre.telao{padding:0;background:#0b1023}
+.du-palco{position:relative;overflow:hidden;color:#fff;text-align:center;background:radial-gradient(ellipse at 50% 110%,#7c3aed 0%,#312e81 40%,#0b1023 80%);border-radius:18px;padding:52px 16px 110px;min-height:420px}
+.du-cobre.telao .du-palco{width:100vw;height:100vh;border-radius:0;display:flex;flex-direction:column;justify-content:flex-start}
+.du-palco:before,.du-palco:after{content:"";position:absolute;top:-80px;width:34%;height:140%;background:linear-gradient(180deg,rgba(255,255,200,.22),rgba(255,255,200,0));pointer-events:none}
+.du-palco:before{left:6%;transform:rotate(-18deg);transform-origin:top center}.du-palco:after{right:6%;transform:rotate(18deg);transform-origin:top center}
+.du-palco>*{position:relative;z-index:1}
+.du-barra{position:absolute!important;top:0;left:0;right:0;height:40px;background:rgba(15,23,42,.85);display:flex;align-items:center;justify-content:space-between;padding:0 16px;font-weight:700;font-size:1rem;z-index:2!important}
+.du-tit h1{margin:4px 0 0;font-size:clamp(1.6rem,4.2vw,3rem);letter-spacing:1px;text-shadow:0 4px 0 #000;line-height:1.15}.du-tit h1 small{font-size:.5em;color:#e9d5ff}
+.du-tit p{margin:6px auto 0;font-size:clamp(.95rem,1.8vw,1.35rem);color:#e9d5ff;max-width:980px}
+.du-tit .du-msg{font-size:clamp(1.2rem,2.6vw,2rem);font-weight:900;color:#fde047}
+.du-321{animation:du321 .8s ease-out infinite alternate}@keyframes du321{from{transform:scale(.92)}to{transform:scale(1.08)}}
+.du-rodas{display:flex;justify-content:center;align-items:flex-start;gap:clamp(16px,4vw,70px);margin-top:16px;flex-wrap:wrap}
+.du-roda{position:relative;text-align:center}
+.du-roda .rl-roda,.du-roda .rl-roda-viva{width:min(33vw,46vh)!important;margin:0 auto}
+.du-rodas.n3 .du-roda .rl-roda,.du-rodas.n3 .du-roda .rl-roda-viva{width:min(27vw,40vh)!important}
+.du-roda .rl-ponteiro{color:#fde047;text-shadow:0 3px 0 #000}
+.du-et{display:inline-block;margin-top:6px;background:#fff;color:#4c1d95;font-weight:900;padding:5px 14px;border-radius:999px;font-size:1rem}
+.du-mic{position:absolute!important;left:50%;bottom:118px;transform:translateX(-50%);font-size:clamp(3rem,7vw,5.6rem);filter:drop-shadow(0 0 22px #fde047);pointer-events:none}
+.du-rodas.n3~.du-mic{display:none}
+.du-mic small{display:block;font-size:.85rem;font-weight:800;color:#fde047;margin-top:-6px}
+.du-chao{position:absolute!important;left:0;right:0;bottom:0;height:92px;background:repeating-linear-gradient(90deg,#3b2a1a 0 80px,#4a3522 80px 160px);border-top:6px solid #f59e0b;z-index:0!important}
+.du-ringue{display:flex;justify-content:center;align-items:flex-end;gap:clamp(14px,3vw,40px);margin-top:18px}
+.du-vs{font-size:clamp(2.4rem,6vw,4.4rem);font-weight:900;color:#fde047;text-shadow:0 5px 0 #000;align-self:center}
+.du-jog{width:clamp(170px,24vw,320px);transition:opacity .4s,transform .4s}
+.du-av{width:clamp(96px,12vw,150px);height:clamp(96px,12vw,150px);border-radius:50%;margin:0 auto;background:#fff;border:6px solid #fde047;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.du-av-in svg{width:100%;height:100%}.du-ini{font-size:clamp(2.6rem,6vw,4.4rem);font-weight:900;color:#4c1d95}
+.du-jog h3{margin:8px 0 4px;font-size:clamp(1.3rem,2.8vw,2.1rem);text-shadow:0 3px 0 #000}
+.du-papel{display:inline-block;background:#fde047;color:#3b1d02;font-weight:900;border-radius:999px;padding:2px 12px;font-size:1rem}
+.du-est{display:inline-block;margin-top:8px;padding:7px 15px;border-radius:999px;font-weight:800;font-size:clamp(.95rem,1.6vw,1.2rem)}
+.du-est.pensa{background:#1e293b;color:#cbd5e1}.du-est.ok{background:#16a34a;color:#fff}.du-est.fora{background:#475569;color:#e2e8f0}
+.du-mao{font-size:clamp(3.4rem,8vw,6.6rem);line-height:1.05;animation:duMao .45s ease-out}@keyframes duMao{from{transform:scale(.2) rotate(-25deg);opacity:0}}
+.du-ped{margin:6px auto 0;max-width:250px;padding:10px 8px;border-radius:12px 12px 0 0;background:linear-gradient(#fbbf24,#b45309);font-weight:900;color:#3b1d02;font-size:clamp(.95rem,1.7vw,1.25rem)}
+.du-jog.ganhou .du-av{box-shadow:0 0 0 9px #22c55e,0 0 60px #fde047}.du-jog.ganhou{transform:scale(1.05)}
+.du-jog.perdeu,.du-jog.fora{opacity:.5}
+.du-grade{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 14px;margin-top:14px}
+.du-grade .du-jog{width:clamp(96px,11vw,150px)}.du-grade .du-av{width:clamp(64px,7vw,96px);height:clamp(64px,7vw,96px);border-width:4px}
+.du-grade .du-jog h3{font-size:clamp(.95rem,1.4vw,1.2rem)}.du-grade .du-mao{font-size:clamp(2rem,4vw,3.2rem)}.du-grade .du-est{font-size:.85rem;padding:4px 9px}.du-grade .du-ped{font-size:.85rem}
+.du-relogio{display:inline-block;margin-top:14px;background:#0f172a;border:4px solid #fde047;border-radius:999px;padding:6px 22px;font-size:clamp(1.3rem,2.6vw,1.9rem);font-weight:900;color:#fff}
+.du-relogio.acaba{border-color:#ef4444;animation:du321 .5s ease-in-out infinite alternate}
+.du-faixa{position:absolute!important;left:50%;transform:translateX(-50%);bottom:12px;z-index:3!important;background:#fff;color:#4c1d95;border-radius:20px;padding:12px 30px;font-size:clamp(1.3rem,3vw,2.2rem);font-weight:900;box-shadow:0 10px 30px rgba(0,0,0,.5);white-space:nowrap;animation:rlEntra .5s ease-out}
+.du-faixa small{display:block;font-size:.5em;color:#475569;font-weight:700}
+.du-sigilo{margin:10px 0 0;color:#cbd5e1;font-weight:700}
+/* painel (rl-caixa vira palco) */
+.rl-cobre .rl-caixa:has(.du-palco),.rl-duelo .rl-caixa{width:min(1200px,98vw);background:#0b1023;color:#fff;padding:14px}
+.rl-duelo .rl-caixa>h2,.rl-duelo .rl-caixa>.rl-sub{display:none}
+.rl-duelo .rl-info{color:#e2e8f0}.rl-duelo .rl-x{z-index:5}
+.rl-duelo .rl-bts{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.rl-duelo .du-palco.prof{min-height:min(70vh,640px)}
+/* aluno */
+.du-cx{width:min(980px,96vw);max-height:96vh;overflow:auto;border-radius:26px;box-shadow:0 20px 60px rgba(0,0,0,.5);background:linear-gradient(#4c1d95,#312e81);color:#fff;text-align:center;animation:rlEntra .4s ease-out}
+.du-cx.du-joga.pi{background:linear-gradient(#065f46,#064e3b)}.du-cx.du-joga.zou{background:linear-gradient(#9a3412,#7c2d12)}
+.du-cx .du-palco{border-radius:0;min-height:0;padding-bottom:100px}
+.du-top{padding:20px 26px 10px}.du-top h2{margin:0;font-size:clamp(1.5rem,3.6vw,2.4rem)}.du-top p{margin:6px 0 0;font-size:clamp(1rem,2vw,1.3rem)}
+.du-ve .du-rodas{padding-bottom:18px}
+.du-ops{display:flex;flex-wrap:wrap;gap:16px;justify-content:center;padding:8px 20px 14px}
+.du-op{position:relative;width:clamp(150px,24vw,240px);height:clamp(150px,22vw,200px);border:0;border-radius:24px;color:#fff;font-weight:900;font-size:clamp(1.1rem,2.2vw,1.6rem);display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 8px 0 rgba(0,0,0,.25);cursor:pointer;transition:transform .12s}
+.du-op:hover:not(:disabled){transform:translateY(-4px)}.du-op:disabled{cursor:default;opacity:.35}.du-op.sel{opacity:1;outline:7px solid #fde047;transform:translateY(-4px)}
+.du-op .du-op-ic{font-size:clamp(3.2rem,7vw,5.6rem);line-height:1.1}
+.du-op.c0{background:#7c3aed}.du-op.c1{background:#2563eb}.du-op.c2{background:#ea580c}
+.du-ops.n6 .du-op{width:clamp(96px,13vw,135px);height:clamp(118px,15vw,150px)}.du-ops.n6 .du-op .du-op-ic{font-size:clamp(2.4rem,4.4vw,3.4rem)}.du-ops.n6 .du-op{background:#7c3aed}
+.du-ops.n2 .du-op.c1{background:#16a34a}
+.du-toque{position:absolute;top:-12px;right:-8px;background:#fde047;color:#0f172a;font-size:.9rem;padding:3px 10px;border-radius:999px;font-style:normal;animation:du321 .7s ease-in-out infinite alternate}
+.du-dica{background:#fef9c3;color:#713f12;margin:0 24px 14px;border-radius:14px;padding:10px 16px;font-size:1.05rem;text-align:left}
+.du-rodape{background:#f8fafc;color:#334155;padding:10px 22px;display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:1.05rem;font-weight:700;flex-wrap:wrap}
+.du-rodape .du-relogio{margin:0;border-width:3px;padding:2px 14px;font-size:1.1rem;background:#0f172a}
+.du-saiu{margin:0;padding:12px 18px;background:#f1f5f9;color:#334155;font-weight:800;font-size:1.15rem}.du-saiu.vc{background:#dcfce7;color:#15803d;font-size:1.4rem}
+/* ajustes */
+.du-aj-cx{text-align:left;width:min(860px,96vw)}.du-aj-cx h2,.du-aj-cx .rl-sub{text-align:center}
+.du-aj-ajuda{background:#e0f2fe;border-radius:12px;padding:10px 14px;margin:8px 0}
+.du-aj-l{display:grid;grid-template-columns:minmax(180px,250px) 1fr;gap:8px;align-items:center;margin:6px 0}
+.du-aj-ops{display:flex;flex-wrap:wrap;gap:6px}
+@media (max-width:700px){.du-aj-l{grid-template-columns:1fr}.du-ringue{flex-wrap:wrap}}
+@media (prefers-reduced-motion:reduce){.du-321,.du-toque,.du-relogio.acaba,.du-mao{animation:none}}
+.rl-duelo .du-palco.prof{min-height:0;padding:46px 12px 64px}.rl-duelo .du-palco.prof .du-chao{height:52px}.rl-duelo .du-palco.prof .du-barra{padding-right:130px}
+.rl-duelo .du-palco.prof .du-mic{bottom:60px;font-size:3.2rem}.rl-duelo .du-palco.prof .du-roda .rl-roda-viva{width:min(30vw,38vh)!important}.rl-duelo .du-palco.prof .du-rodas.n3 .du-roda .rl-roda-viva{width:min(24vw,32vh)!important}
+.rl-duelo .du-palco.prof .du-faixa{bottom:6px;font-size:1.5rem;padding:8px 22px}
+.rl-cobre.rl-duelo{z-index:10090;align-items:flex-start;padding-top:8px}.rl-duelo .rl-caixa{max-height:98vh}
+.rl-duelo .du-palco.prof .du-tit p{font-size:1rem}.rl-duelo .du-palco.prof .du-ringue{margin-top:8px}
