@@ -3,7 +3,7 @@
    Mundo: 🏛️ Museu da Inteligência Artificial, com o robô Cronobô (o mesmo do vídeo).
    Cada estação (tipo "expedicao") = 🎬 trecho do vídeo → 📖 plaquinha (campo "texto"; o 💡 Para começar é o texto curto da leitura guiada) → 👆 interação → 🃏 figurinha.
    Fatos: só os ✅ de ferramentas/aula_especial/ia-fontes.md. Tempos do vídeo: PROVISÓRIOS (null) até a 🏭 Produção 2.0 mandar os finais.
-   Nota (aula avaliativa, decisão de 30/11): interações das 10 salas 50% + Desafio final 50% (conversão pela 📝 Aula avaliativa).
+   Nota (aula avaliativa, decisão de 30/11): interações das 10 salas 50% + Grande final do museu 50% (conversão pela 📝 Aula avaliativa).
    Professor Welington Laignier · Portal da Informática
    ============================================================ */
 (function () {
@@ -175,7 +175,7 @@
           fecho: "O Cronobô é a IA de hoje: cada peça dele já está no seu bolso. 🤖📱 E a próxima peça dessa história pode ser a sua.",
           explicacao: "O Cronobô representa a inteligência artificial de hoje: ela foi montada peça por peça, por muita gente, e está no celular." },
 
-        { tipo: "escolha", titulo: "🏆 Desafio final do museu", desafioFinal: true,
+        { tipo: "escolha", titulo: "🏆 Grande final do museu", desafioFinal: true,
           enunciado: "<p>Uma pergunta de cada sala. As respostas estão nas plaquinhas das salas (toque em “📖 Reler a plaquinha” em cada uma).</p>",
           perguntas: [
             { p: "🏛️ Sala 1: por que Ada Lovelace é lembrada?", opcoes: ["Por ter construído a Máquina Analítica inteira", "Pelo primeiro programa de computador publicado", "Por ter inventado o celular"], certo: 1 },

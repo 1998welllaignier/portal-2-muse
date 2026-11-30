@@ -10,7 +10,7 @@
 ## 🔨 O que já está construído (30/11/2026, madrugada; ramo `aula-especial-ia-leitura`, NADA publicado)
 - `fontes/informatica-9ano-ia.md` → `dados/conteudo/informatica-9ano-ia.js`: apostila do 9º; o 💡 Para começar são as 10 plaquinhas ("🏛️ Sala N · …"), 13 palavras explicadas, "Onde eu uso isso?" por sala, 5 Perguntas rápidas e resumo.
 - `js/expedicao.js` (NOVO, tipo de atividade `expedicao`): o modo 🎒 Por conta própria. Cada estação: 🎬 vídeo (rever sem som, com legenda) → 📖 plaquinha **lida da própria apostila** (um texto só) → 👆 interação → 🃏 figurinha + álbum; mapa "você está aqui", peças do Cronobô e relógio do museu em cada estação. Interações: descobrir, lâmpada, escolher (portas, linha do tempo, palavras, cartas, frases), ensinar, etiquetar. Gancho (voto antes e depois, mostrando o voto de antes) e revelação "Quem é o Cronobô?". Estilo dentro do próprio arquivo (não mexe no css/portal.css).
-- `dados/atividades/informatica-9ano-ia.js`: o mundo (salas, peças, 10 figurinhas), Mão na massa = voto do gancho; Básico = 10 estações + voto de novo + revelação + 🏆 Desafio final (10 perguntas, uma por sala). Tempos do vídeo **provisórios** (`ini/fim: null`) e id do YouTube `null` até a 🏭 Produção 2.0.
+- `dados/atividades/informatica-9ano-ia.js`: o mundo (salas, peças, 10 figurinhas), Mão na massa = voto do gancho; Básico = 10 estações + voto de novo + revelação + 🏆 Grande final do museu (10 perguntas, uma por sala). Tempos do vídeo **provisórios** (`ini/fim: null`) e id do YouTube `null` até a 🏭 Produção 2.0.
 - `img/especial-ia/pioneiros/*.webp`: personagens do vídeo (mesmas funções de desenho).
 - Catálogo (`informatica-9ano-ia`, `especial: true`, `expedicao: true`) e `index.html` (uma linha: `js/expedicao.js`).
 - Teste: `node ferramentas/aula_especial/ia-leitura-desenho/testar_expedicao.js` (percorre tudo como aluno, com erros de propósito; prints em `prints-teste/`): ✅ tudo certo. Verificador do portal: 379 missões, 0 erros. Autonomia: 0 tarefas dependendo do professor.
@@ -19,7 +19,7 @@
 ## 📅 Decisão do professor (30/11, 00h02): OPÇÃO 2, a aula de IA é a avaliação do 4º bimestre (sem prova)
 - 9º A (seg 07/12, 13h30) e 9º B (seg 07/12, 15h) → tudo **pronto e aprovado até dom 06/12**; depois 9º C (ter 08/12) e 9º D (qui 10/12).
 - **Rede de segurança:** se o pacote do 9º não estiver aprovado até **sex 04/12 à noite**, o 9º faz a prova do portal.
-- Nota: interações 50% + Desafio final 50%, convertida para 0 a 10 pela 📝 Aula avaliativa da 03 (uma conta só). 6º, 7º e 8º no mesmo modelo, feitos pela 03.
+- Nota: interações 50% + Grande final do museu 50%, convertida para 0 a 10 pela 📝 Aula avaliativa da 03 (uma conta só). 6º, 7º e 8º no mesmo modelo, feitos pela 03.
 
 ## 🧭 Modelo "Aula Expedição" (aprovado pelo professor em 29/11/2026, 23h58)
 Modelo com nome, para replicar quando o assunto pedir (não é obrigatório para toda aula especial). O mundo muda a cada aula (aqui, o 🏛️ museu); a engrenagem é a mesma: **estações** (🎬 trecho do vídeo → 📖 leitura → 👆 interação → 🃏 figurinha → 🗺️ mapa "você está aqui"), com 🎣 pergunta disparadora antes × depois. Nomes técnicos: aula imersiva, aprendizagem por estações.
@@ -27,8 +27,8 @@ Modelo com nome, para replicar quando o assunto pedir (não é obrigatório para
   - 🎤 **Ao vivo (ritmo do professor, *teacher-paced*)** ⭐ padrão: roleta, leitura em voz alta, Modo Helena maestra, resposta com nomes no projetor.
   - 🎒 **Por conta própria (ritmo do aluno, *self-paced*)**: cada aluno faz as estações sozinho, sem roleta e sem esperar a turma; mesmas plaquinhas, interações (correção automática, robô ajudando) e figurinhas. O vídeo: o professor passa inteiro no projetor (com som; os PCs dos alunos não têm som) e, em cada sala, "🎬 rever o trecho" sem som e com legenda.
   - Com **3 alunos online ou menos**, o painel **sugere** o 🎒 (o professor decide).
-- **Tempo da aula Ao vivo (75 min):** 🚦 sala de espera e voto 5 · 🎬 abertura 3 · 🏛️ 10 estações ~45 · 🎬 final, voto de novo e "Quem é o Cronobô?" 7 · 🏆 **Desafio final** individual 10 · pódio 5. A missão tradicional depois da largada sai; entra o Desafio final (a visita já é a tarefa).
-- **Nota (quando for aula avaliativa):** só o que é individual e igual nos dois modos: **interações das 10 salas (50%) + Desafio final (50%)**, convertido para 0 a 10 junto com a 📝 Aula avaliativa da conversa 03 (uma conta de nota só). **Não contam para a nota** (só para o placar): ler em voz alta, voto do gancho, rapidez. Quem chega atrasado termina as salas perdidas no modo 🎒 depois da largada.
+- **Tempo da aula Ao vivo (75 min):** 🚦 sala de espera e voto 5 · 🎬 abertura 3 · 🏛️ 10 estações ~45 · 🎬 final, voto de novo e "Quem é o Cronobô?" 7 · 🏆 **Grande final do museu** individual 10 · pódio 5. A missão tradicional depois da largada sai; entra o Grande final do museu (a visita já é a tarefa).
+- **Nota (quando for aula avaliativa):** só o que é individual e igual nos dois modos: **interações das 10 salas (50%) + Grande final do museu (50%)**, convertido para 0 a 10 junto com a 📝 Aula avaliativa da conversa 03 (uma conta de nota só). **Não contam para a nota** (só para o placar): ler em voz alta, voto do gancho, rapidez. Quem chega atrasado termina as salas perdidas no modo 🎒 depois da largada.
 - **Respostas guardadas por aluno** (cada interação), para o Diário, o relatório e a nota.
 - **Apostila do 9º:** as plaquinhas **são** o "💡 Para começar" da apostila (um texto só); a apostila do 9º (piloto) é feita nesta conversa, junto com a visita.
 

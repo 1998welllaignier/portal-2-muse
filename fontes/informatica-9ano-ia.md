@@ -9,7 +9,7 @@ Esta é uma **aula especial** no formato **🧭 Aula Expedição**: uma visita a
 | 🏛️ As 10 salas | Plaquinha, desafio e figurinha em cada uma |
 | 🤖 Simulador | Conferir a resposta de um assistente de IA numa fonte confiável |
 | 🎣 Depois | Responder de novo e descobrir quem é o Cronobô |
-| 🏆 Desafio final | 10 perguntas, uma de cada sala |
+| 🏆 Grande final do museu | 10 perguntas, uma de cada sala |
 
 🔎 **Todas as respostas estão nas plaquinhas das salas.** Errou? Toque em “📖 Reler a plaquinha” e leia com calma.
 
@@ -48,7 +48,7 @@ Mas cuidado: a IA de hoje acerta muito e também **erra**. Às vezes ela inventa
 - **Sala 9:** o **tradutor** e o **corretor** do teclado entendem a palavra pelo resto da frase.
 - **Sala 10:** sempre que usar um assistente de IA para um trabalho, **confira** a resposta numa fonte confiável.
 ### 🎯 Missão
-Visitar as 10 salas do museu com o Cronobô, fazer o desafio de cada sala, juntar as 10 figurinhas e responder ao Desafio final.
+Visitar as 10 salas do museu com o Cronobô, fazer o desafio de cada sala, juntar as 10 figurinhas e responder à Grande final do museu.
 ### ✅ Perguntas rápidas
 1. ( ) A Máquina Analítica de Babbage foi construída inteira e funcionou em 1843.
 2. ( ) O neurônio artificial de McCulloch e Pitts acende quando a soma dos sinais chega ao limite.

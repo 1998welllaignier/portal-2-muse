@@ -35,7 +35,7 @@ PORTAL.registrarConteudo("informatica-9ano-ia", {
      "Responder de novo e descobrir quem é o Cronobô"
     ],
     [
-     "🏆 Desafio final",
+     "🏆 Grande final do museu",
      "10 perguntas, uma de cada sala"
     ]
    ]

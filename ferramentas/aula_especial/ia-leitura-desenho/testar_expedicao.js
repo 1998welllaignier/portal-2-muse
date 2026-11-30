@@ -1,6 +1,6 @@
 /* 🧪 Teste da 🧭 Aula Expedição (9º, "Quem inventou a IA?") no modo 🎒 Por conta própria.
    Abre o portal de verdade (file://, sem servidor), entra como aluno de teste do 9º e percorre:
-   voto do gancho → 10 estações (vídeo → plaquinha → interação, com um erro de propósito → figurinha) → voto de novo → revelação → Desafio final.
+   voto do gancho → 10 estações (vídeo → plaquinha → interação, com um erro de propósito → figurinha) → voto de novo → revelação → Grande final do museu.
    Tira prints em prints-teste/. Uso: node ferramentas/aula_especial/ia-leitura-desenho/testar_expedicao.js */
 const { chromium } = require("playwright");
 const fs = require("fs"), path = require("path");
@@ -59,8 +59,8 @@ const falhas = []; const ok = (c, m) => { if (!c) { falhas.push(m); console.log(
   await p.waitForTimeout(400); await exp(11).scrollIntoViewIfNeeded(); await foto("revelacao");
   ok(await exp(11).locator(".exp-fim").count() === 1, "revelação: o fecho apareceu");
   ok((await exp(11).locator(".exp-mapa span.ok").count()) === 10, "mapa: as 10 salas aparecem visitadas no fim");
-  // 🏆 desafio final
-  const df = p.locator(".atv").filter({ hasText: "Desafio final" }).first(); await df.scrollIntoViewIfNeeded(); await foto("desafio-final");
+  // 🏆 Grande final do museu
+  const df = p.locator(".atv").filter({ hasText: "Grande final do museu" }).first(); await df.scrollIntoViewIfNeeded(); await foto("desafio-final");
   const st = await p.evaluate(aid => { const pr = PORTAL.getProg(aid); return Object.entries(pr.atv).map(([k, v]) => [k, v.status]); }, AID);
   ok(st.filter(([k, v]) => v).length >= 13, `progresso salvo: ${st.filter(([k, v]) => v).length} atividades concluídas`);
   const xp = await p.evaluate(aid => { const atv = PORTAL.getProg(aid).atv; const z = PORTAL.podio.xpPartes(aid, "ae", atv); const bar = (document.querySelector(".xp-bar, .barra-xp, [class*=xp]") || {}).innerText || ""; return [z, bar.slice(0, 80)]; }, AID);
