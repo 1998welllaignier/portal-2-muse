@@ -24,7 +24,7 @@
      config/geral.aviso; o padrão vale até a data "ate" (sex 04/12/2026) e depois some sozinho. Quando o aviso toca, config/hoje_<turma>.avisoEm = hora. */
   const AVISO_PADRAO = { liga: true, ate: "2026-12-04", video: true,
     faixa: "📢 Esta é a última semana de aulas de Informática. Depois dela, as aulas voltam só no ano que vem.",
-    faixa9: "📢 Esta é a nossa última semana de aulas de Informática. Obrigado por tudo, 9º ano!",
+    faixa9: "📢 Esta é a nossa última semana de aulas de Informática. Foi um prazer caminhar com vocês, 9º ano!",
     vid: "GWDywagN63s", vid9: "O5RX99b9-G4" };
   P.avisoSemana = {
     PADRAO: AVISO_PADRAO,
