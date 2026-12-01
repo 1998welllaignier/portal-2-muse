@@ -37,6 +37,7 @@
     "informatica-7ano-4bim": { m1: ["H-I9rr3zvcA", { id: "CU1eC_bPv-w", nome: "🔌 Curiosidade: o cabo de rede por dentro", sub: "o que tem dentro do cabo da sala de informática", curiosidade: true }], m2: "GZV5XHt8ffQ", m3: "pXqdg8IYbMI", m4: "KZi4Yco_RwI" },
     "informatica-8ano-4bim": { m1: ["147fmYY0uNU", "PKB6Wp09WP8"], m2: "TIIizqcGvQ4", m3: "gDbjAzGVP3k", m4: "TBagAmKBMew" }, // m1: [principal, extra passo a passo]
     "informatica-7ano-ia": { ae: { id: "d1yB_X_x4Lo", nome: "🏛️ Quem inventou a IA? (aula especial)" } },   // 30/11/2026, 🏭 Produção 2.0 (6:47, versão final)
+    "informatica-6ano-ia": { ae: { id: "xJ89h7fH1pI", nome: "🏛️ Quem inventou a IA? (aula especial)" } },   // 30/11/2026, 🏭 Produção 2.0 (6:47, cópia do 7º com o selo do 6º)
     "informatica-8ano-ia": { ae: { id: "AYEDPLsJXC0", nome: "🏛️ Quem inventou a IA? (aula especial)" } },   // 30/11/2026, 🏭 Produção 2.0 (7:31)
     "informatica-9ano-ia": { ae: { id: "XHfPyHCTfO4", nome: "🏛️ Quem inventou a IA? (aula especial)" } },   // 30/11/2026, 🏭 Produção 2.0
     "informatica-9ano-4bim": { m1: "9kQjYVojNag", m2: "epiTtUxQ3Yg", m3: ["ktBI5GZfEvo", { id: "0blVJESjpzs", nome: "🎞️ Versão anterior (sem vinheta)", sub: "o mesmo vídeo, sem a abertura em pixel art" }], m4: "jLz6jur-msY" },
