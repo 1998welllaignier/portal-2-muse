@@ -4,6 +4,11 @@
 **Calendário que manda na ordem:** última semana de aulas antes das provas de 30/11 a 03/12; **provas de 07 a 11/12** (cada turma no seu dia); Conselho de Classe em 14/12; formatura do 9º em 15/12; aulas até 18/12 (a aula pós-prova de cada turma cai entre 14 e 17/12).
 **📥 Ideias novas do professor chegam primeiro na caixa de ideias**, que desde 28/11 é o doc do Claude "📥 Caixa de ideias — Portal da Informática" (https://claude.ai/artifact/8rnfEq4s8TyrSrFecoFcHc; o `docs/CAIXA-DE-IDEIAS.md` fica parado até ele liberar o GitHub para a conversa de anotações): ler a caixa no começo de toda conversa; ao levar uma ideia para cá, trocar o status dela no doc para "✅ levada para o plano em [data]".
 
+### 🏭 Da 🏭 Produção 2.0 (anotado em 30/11/2026, 23h)
+- **Ter 01/12 à noite:** mandar ao professor 2 listas: **✅ funcionalidades no ar** (o que já funciona) e **🗓️ fila dos próximos dias e meses** (a partir desta lista única).
+- **Vídeos de 2027 sem estourar o limite (preocupação do professor, 30/11):** (1) biblioteca de personagens e cenários **por apostila**, desenhada uma vez e reaproveitada em todas as missões; (2) produção em **lotes** (roteiros juntos → vozes juntas → montagem em fila); (3) roteiro aprovado já com a lista de conferência (🧭 regra do jogo no começo + 🔁 revisão no fim) para não refazer; (4) **medir** o tempo/gasto do próximo vídeo de missão e mostrar ao professor; se passar de ~1h30 de trabalho do Claude, ajustar o método; (5) vídeo grande em **conversa nova** (conversa pesada gasta mais limite).
+- **Guardado para um dia:** a história “aventura” do 6º da aula de IA (vídeo: `ferramentas/video2d/especial-ia-6ano-guardado-aventura`, roteiro e voz prontos; apostila: `ferramentas/aula_especial/ia-6ano-guardado-aventura`).
+
 ### 🥇 1º DA FILA — 📸 Painel que lê menos + 📅 Minha semana com a aula remarcada (pedido do professor, 30/11/2026, 21h32: "no começo da fila")
 **Por quê:** o 🗺️ Panorama e a 📅 Minha semana leem tudo de todas as turmas a cada abertura (uns 3 a 4 mil leituras cada vez, estimativa); limite grátis do Firebase = 50 mil/dia (pior dia medido: 30 mil). **Até ficar pronto, tudo funciona normalmente, só gasta mais leitura: o professor evita abrir essas duas telas sem precisar.**
 **Quando:** dia sem aula, com regressão completa (sugestão: sex 04/12). Nada de publicação que mexa na aula durante as avaliações (07 a 11/12).
