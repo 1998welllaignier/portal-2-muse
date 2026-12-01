@@ -49,8 +49,11 @@ const { chromium } = require("playwright"); const T = require("./turma.js");
   const amanha = (() => { const d = new Date(); d.setDate(d.getDate() + 1); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); })();
   await p2.evaluate(async ([k, am]) => { const db = window.PORTAL.nuvem.db(), sn = await db.collection("config").doc("remarcadas").get(), it = sn.data().itens;
     it[k] = Object.assign({}, it[k], { para: am }); await db.collection("config").doc("remarcadas").set({ itens: it }); }, ["9A_" + deEsc, amanha]);
-  const al = await T.aluno(b, 0); await al.waitForSelector(".aviso-prof", { timeout: 9000 }).catch(() => {});   // fora da sala de espera, o portal leva o aluno às apostilas e mostra os avisos (uma vez por entrada)
-  if (!(await al.locator(".aviso-prof").count())) { await al.goto(T.BASE + "/#/apostilas"); await al.waitForSelector(".aviso-prof", { timeout: 9000 }).catch(() => {}); }
+  // entrada limpa: o T.aluno recarrega a página logo depois do login e, às vezes, apaga o aviso que acabou de abrir
+  // (o portal mostra os avisos uma vez por entrada); por isso o teste zera a marca de entrada e recarrega, como um aluno que acabou de entrar
+  const al = await T.aluno(b, 0);
+  await al.evaluate(() => Object.keys(sessionStorage).filter(k => k.startsWith("portalJK:entrou:")).forEach(k => sessionStorage.removeItem(k)));
+  await al.goto(T.BASE + "/#/apostilas"); await al.reload(); await al.waitForSelector(".aviso-prof", { timeout: 20000 }).catch(() => {});
   R.alunoAviso = (await al.locator(".aviso-prof").innerText().catch(() => "")).replace(/\s+/g, " ");
   await al.screenshot({ path: "/tmp/rm-aluno.png" });
   // ↩️ desfazer
