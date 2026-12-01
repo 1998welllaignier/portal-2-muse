@@ -1,5 +1,5 @@
-/* 🧪 Teste da 🧭 Aula Expedição (6º, "Quem inventou a IA?" · as peças perdidas) no modo 🎒 Por conta própria.
-   Abre o portal de verdade (file://, sem servidor), entra como aluno de teste do 9º e percorre:
+/* 🧪 Teste da 🧭 Aula Expedição (6º, "Quem inventou a IA?" · cópia fiel do 7º) no modo 🎒 Por conta própria.
+   Abre o portal de verdade (file://, sem servidor), entra como aluno de teste do 6º e percorre:
    voto do gancho → 9 estações (vídeo → plaquinha → interação, com um erro de propósito → figurinha) → voto de novo → revelação → Grande final do museu.
    Tira prints em prints-teste/. Uso: node ferramentas/aula_especial/ia-leitura-desenho/testar_expedicao.js */
 const { chromium } = require("playwright");
@@ -43,7 +43,7 @@ const falhas = []; const ok = (c, m) => { if (!c) { falhas.push(m); console.log(
     if (tipo.tipo === "lampada") { await e.locator(".exp-ok").click(); await p.waitForTimeout(300); ok(await p.locator(".fb-erro").count() > 0, "sala 2: conferir com a lâmpada apagada dá erro");
       await e.locator(".exp-ent button").nth(0).click(); await e.locator(".exp-ent button").nth(1).click(); await foto(`sala${s + 1}-lampada-acesa`); await e.locator(".exp-ok").click(); await p.waitForTimeout(300);
       await e.locator(".exp-ent button").nth(1).click(); await e.locator(".exp-ent button").nth(2).click(); await e.locator(".exp-ok").click(); await p.waitForTimeout(300); }
-    if (tipo.tipo === "escolher") { if (tipo.layout === "linha") { const vc = tipo.linha.slice(0, tipo.certo).filter(x => x === "?").length, nv = tipo.linha.filter(x => x === "?").length; await e.locator(".exp-vaga").nth(vc === 0 ? nv - 1 : 0).click(); await p.waitForTimeout(300); await foto(`sala${s + 1}-erro`); await p.waitForTimeout(1000); await e.locator(`.exp-vaga`).nth(vc).click(); }
+    if (tipo.tipo === "escolher") { if (tipo.layout === "linha") { await e.locator(".exp-vaga").nth(0).click(); await p.waitForTimeout(300); await foto(`sala${s + 1}-erro`); await p.waitForTimeout(1000); await e.locator(`.exp-vaga`).nth(2).click(); }
       else { const certo = tipo.opcoes.findIndex(o => o.ok), errado = tipo.opcoes.findIndex(o => !o.ok);
         await e.locator(".exp-op").nth(errado).click(); await p.waitForTimeout(300); if (s === 2) await foto(`sala${s + 1}-erro`); await p.waitForTimeout(1000); await e.locator(".exp-op").nth(certo).click(); }
       await p.waitForTimeout(1200); }

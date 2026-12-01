@@ -1,0 +1,6 @@
+  E["informatica-6ano-ia"] = { vf: { ae: [
+    "F: a IA foi inventada por uma turma, em mais de 180 anos, de 1843 até hoje (Portas 1 a 9).",
+    "V: programa é uma lista de ordens em sequência, como uma receita: primeiro isso, depois aquilo (Porta 1).",
+    "V: a máquina de 1958 aprendia com exemplos: errou, tenta de novo; acertou, guarda (Porta 5).",
+    "V: em 1997, o supercomputador Deep Blue venceu o campeão Garry Kasparov (Porta 7).",
+    "F: a IA também erra. Por isso, quem confere é você (Porta 9)."] } };
