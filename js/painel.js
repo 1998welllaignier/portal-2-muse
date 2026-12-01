@@ -1785,7 +1785,7 @@
             else fim.setTime(Date.now() + (+escolha) * 60000);
             const ateTxt = fim.toDateString() === new Date().toDateString() ? `hoje, até as ${String(fim.getHours()).padStart(2, "0")}h${String(fim.getMinutes()).padStart(2, "0")}` : `${fim.toLocaleDateString("pt-BR")}, 23h59`;
             // pergunta QUAL missão liberar, para o aluno não entrar na missão dos outros dias (12/11/2026)
-            let ms = null, lista = [];
+            let ms = null, lista = [], escolhidoT = "";
             if (+d > 0) {
               // a lista é montada na hora a partir do catálogo e do conteúdo: missão nova ou ⭐ aula especial
               // acrescentada depois aparece sozinha aqui (17/11/2026)
@@ -1796,7 +1796,7 @@
                 for (const apx of aps) {
                   try { await P.carregarApostila(apx.id); } catch (e) { continue; }
                   ((P.conteudo[apx.id] || {}).missoes || []).filter(m => m.id !== "rc").forEach(m => {
-                    if (lista.some(z => z.id === m.id)) return;
+                    if (lista.some(z => z.id === m.id && (!apx.especial || z.aid === (apx.base || apx.id)))) return;   // 01/12/2026: duas ⭐ aulas especiais com o mesmo id "ae" (papel de parede e IA) aparecem as duas
                     const t = (m.titulo || "").replace(/^[^–]*–\s*/, "");
                     lista.push({ id: m.id, aid: apx.base || apx.id, esp: !!apx.especial, ic: m.icone || "", t: apx.especial ? "⭐ Aula especial – " + t : SIG(m.id) + " · " + t });
                   });
@@ -1810,7 +1810,7 @@
               const sug = lista.find(m => !m.esp && !(prog(m) || {}).basicoOk);
               const r = await new Promise(res => {
                 const dl = document.createElement("dialog"); dl.className = "pp-dlg lib-missao";
-                const bt = (m, extra) => { const [ic, txt] = sit(m); return `<button type="button" class="btn ${m === sug ? "btn-ok" : "btn-sec"} lib-m" data-m="${esc(m.id)}"><span class="lib-m-sit" title="${esc(txt)}">${ic}</span><span class="lib-m-t">${esc(m.ic)} ${esc(m.t)}${extra || ""}</span><small>${esc(txt)}</small></button>`; };
+                const bt = (m, extra) => { const [ic, txt] = sit(m); return `<button type="button" class="btn ${m === sug ? "btn-ok" : "btn-sec"} lib-m" data-m="${esc(m.id)}" data-t="${esc(m.t)}"><span class="lib-m-sit" title="${esc(txt)}">${ic}</span><span class="lib-m-t">${esc(m.ic)} ${esc(m.t)}${extra || ""}</span><small>${esc(txt)}</small></button>`; };
                 const normais = lista.filter(m => !m.esp), esps = lista.filter(m => m.esp);
                 dl.innerHTML = `<h2>🎯 Qual missão ${esc(a.nome)} vai fazer?</h2><p class="ajuda">O aluno só abre as tarefas da missão escolhida (e as da missão de hoje da turma).</p>
                   ${sug ? `<p class="lib-sug-t">⭐ Sugerida: a primeira que ainda não foi terminada</p>${bt(sug, midHoje === sug.id ? " · 📌 hoje" : "")}` : ""}
@@ -1823,7 +1823,7 @@
                     <p class="row-btns"><button type="button" class="btn btn-ok" data-repo="1">🏠 Liberar as marcadas para fazer de casa</button></p></details>
                   <div class="row-btns"><button type="button" class="btn btn-sec" data-m="x">Cancelar</button></div>`;
                 document.body.appendChild(dl); let v = null; dl.addEventListener("close", () => { dl.remove(); res(v); });
-                dl.querySelectorAll("[data-m]").forEach(b2 => b2.onclick = () => { v = b2.dataset.m === "x" ? null : b2.dataset.m; dl.close(); });
+                dl.querySelectorAll("[data-m]").forEach(b2 => b2.onclick = () => { v = b2.dataset.m === "x" ? null : b2.dataset.m; if (b2.dataset.t) escolhidoT = b2.dataset.t; dl.close(); });
                 dl.querySelector("[data-repo]").onclick = async () => { const ms2 = [...dl.querySelectorAll(".lib-repo-m input:checked")].map(c => c.value);
                   if (!ms2.length) { await P.aviso("Marque pelo menos uma missão para a reposição em casa."); return; } v = { repo: ms2 }; dl.close(); };
                 dl.showModal();
@@ -1839,7 +1839,7 @@
             }
             // 🚫 tirar a liberação também tira a reposição em casa (25/11/2026)
             await db().collection("config").doc("liberar_" + a.turma).set(Object.assign({ alunos: { [a.id]: +d > 0 ? fim.getTime() : 0 }, alunosMissao: { [a.id]: ms } }, +d > 0 ? {} : { repo: { [a.id]: { mids: [], ate: 0 } } }), { merge: true });
-            await P.aviso(+d > 0 ? `Pronto! ${a.nome} pode fazer ${ms ? "só: " + ((lista.find(m => m.id === ms) || {}).t || SIG(ms)) + " (e a missão de hoje da turma)" : "as tarefas de todas as missões"} ${ateTxt}. Depois disso, a liberação acaba sozinha.` : "Liberação retirada."); dlg.close(); return;
+            await P.aviso(+d > 0 ? `Pronto! ${a.nome} pode fazer ${ms ? "só: " + (escolhidoT || (lista.find(m => m.id === ms) || {}).t || SIG(ms)) + " (e a missão de hoje da turma)" : "as tarefas de todas as missões"} ${ateTxt}. Depois disso, a liberação acaba sozinha.` : "Liberação retirada."); dlg.close(); return;
           }
           if (x === "familia") {
             if (a.lembreteFamilia) { await db().collection("alunos").doc(a.id).update({ lembreteFamilia: "" }); await P.aviso(`Lembrete da família desligado para ${a.nome}.`); }
