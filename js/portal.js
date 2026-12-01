@@ -960,8 +960,16 @@
     if (telaUnsub) telaUnsub(); telaTurma = s.turma;
     try {
       const db = P.nuvem.app(0).db;
-      db.collection("config").doc("liberar_" + s.turma).get().then(sn => { const c = (sn.exists && sn.data().casa) || {}; tcCasa = (s.alunoIds || []).length > 0 && (s.alunoIds || []).every(id => c[id]); checarTela(); }).catch(() => {});
-      telaUnsub = db.collection("config").doc("tela_" + s.turma).onSnapshot(sn => { const d = sn.exists ? sn.data() : {}; telaOn = !!(d.cheia && d.dia === P.nuvem.hoje()); telaEstava = emTelaCheia(); checarTela(); }, () => {});
+      /* 🏫 01/12/2026 (relato do professor): o aluno que "frequenta a aula de outra turma" (config/liberar_<turma>.outra) não recebia a
+         tela cheia obrigatória da turma onde está assistindo, só a da turma dele. Agora vale a da turma dele OU a da turma da aula. */
+      const liga = {}, uns = {}, recalc = () => { telaOn = Object.values(liga).some(Boolean); telaEstava = emTelaCheia(); checarTela(); };
+      const ouvir = tid => { if (!tid || uns[tid]) return; uns[tid] = db.collection("config").doc("tela_" + tid).onSnapshot(sn => { const d = sn.exists ? sn.data() : {}; liga[tid] = !!(d.cheia && d.dia === P.nuvem.hoje()); recalc(); }, () => {}); };
+      const unLib = db.collection("config").doc("liberar_" + s.turma).onSnapshot(sn => { const L = sn.exists ? sn.data() : {}, c = L.casa || {}; tcCasa = (s.alunoIds || []).length > 0 && (s.alunoIds || []).every(id => c[id]);
+        const outras = new Set((s.alunoIds || []).map(id => (L.outra || {})[id]).filter(x => x && x !== s.turma));
+        Object.keys(uns).forEach(tid => { if (tid !== s.turma && !outras.has(tid)) { uns[tid](); delete uns[tid]; delete liga[tid]; } });
+        outras.forEach(ouvir); recalc(); }, () => {});
+      ouvir(s.turma);
+      telaUnsub = () => { unLib(); Object.values(uns).forEach(f => f()); };
     } catch (e) {}
     if (!telaIv) { telaIv = setInterval(checarTela, 1500); ["fullscreenchange", "resize"].forEach(ev => addEventListener(ev, () => { contarSaida(); checarTela(); })); addEventListener("hashchange", checarTela); }
   }
