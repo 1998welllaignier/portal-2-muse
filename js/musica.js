@@ -96,16 +96,97 @@
     ["Lo-fi 10 · Foco total",            { bpm: 82, ac: [[11, "m7"], [7, "maj7"], [2, "maj7"], [9, "6"]], tom: 11, menor: true, sw: 0.18, piano: "triangle", strum: 0.02, sust: 1.8, comp: [10, 14], kick: [0, 8, 11], caixa: [4, 12], hat: 2, baixo: [[0, 0], [11, 0]], melDe: 2 }],
   ];
   LOFIS.forEach(([nome, v], i) => { ESTILOS["lofi" + (i + 1)] = { nome: "☕ " + nome, bpm: v.bpm, acordes: v.ac.map(([r, q]) => ac(r, q)), melo: pent(v.tom, v.menor), v, toca: "lofiV" }; });
+  /* 🎄 10 CLÁSSICOS DE NATAL EM VERSÃO INSTRUMENTAL (01/12/2026, pedido do professor). Melodias antigas, em DOMÍNIO PÚBLICO,
+     conferidas nota por nota em partitura de fonte confiável (Mutopia Project; coleção de carols de Benjamin Bloomfield, em
+     LilyPond; Jingle Bells com o refrão moderno, como é cantado hoje). Só a melodia: nenhuma letra aparece na tela.
+     O arranjo (acordes, baixo, guizos, sininhos, caixinha de música, celesta) é original, feito para o portal.
+     NÃO ficam presas ao Natal nem à data: são mais uma família do 🎵 (🔀 todas, 🔀 só 🎄 Natal ou uma música à mão).
+     Notação: "nota:duração", duração em semicolcheias (4 = semínima, 2 = colcheia, 6 = semínima pontuada); "r" = pausa.
+     Acordes: "acorde:duração". A anacruse (nota antes do 1º compasso) vai para o fim, para a música dar a volta sem tropeço. */
+  const NATAIS = [
+    ["Noite Feliz",                { bpm: 72,  comp: 12, inst: ["caixinha", "celesta"], acomp: "harpa", guizos: 0, sino: true,
+      mel: "F4:3 G4:1 F4:2 D4:6 F4:3 G4:1 F4:2 D4:6 C5:4 C5:2 A4:6 Bb4:4 Bb4:2 F4:6 G4:4 G4:2 Bb4:3 A4:1 G4:2 F4:3 G4:1 F4:2 D4:6 G4:4 G4:2 Bb4:3 A4:1 G4:2 F4:3 G4:1 F4:2 D4:6 C5:4 C5:2 Eb5:3 C5:1 A4:2 Bb4:6 D5:6 Bb4:3 F4:1 D4:2 F4:3 Eb4:1 C4:2 Bb3:12",
+      ac: "Bb:12 Bb:12 F7:12 Bb:12 Eb:12 Bb:12 Eb:12 Bb:12 F7:12 Bb:12 Bb:6 F7:6 Bb:12" }],
+    ["Jingle Bells (Bate o Sino)", { bpm: 150, comp: 16, inst: ["glock", "celesta"], acomp: "polca", guizos: 2, bumbo: true,
+      mel: "G4:4 E5:4 D5:4 C5:4 G4:12 G4:2 G4:2 G4:4 E5:4 D5:4 C5:4 A4:16 A4:4 F5:4 E5:4 D5:4 B4:16 G5:4 G5:4 F5:4 D5:4 E5:16 " +
+           "G4:4 E5:4 D5:4 C5:4 G4:16 G4:4 E5:4 D5:4 C5:4 A4:12 A4:4 A4:4 F5:4 E5:4 D5:4 G5:4 G5:4 G5:6 G5:2 A5:4 G5:4 F5:4 D5:4 C5:8 G5:8 " +
+           "E5:4 E5:4 E5:8 E5:4 E5:4 E5:8 E5:4 G5:4 C5:6 D5:2 E5:16 F5:4 F5:4 F5:6 F5:2 F5:4 E5:4 E5:4 E5:2 E5:2 E5:4 D5:4 D5:4 E5:4 D5:8 G5:8 " +
+           "E5:4 E5:4 E5:8 E5:4 E5:4 E5:8 E5:4 G5:4 C5:6 D5:2 E5:16 F5:4 F5:4 F5:6 F5:2 F5:4 E5:4 E5:4 E5:2 E5:2 G5:4 G5:4 F5:4 D5:4 C5:16",
+      ac: "C:16 C:16 C:16 F:16 Dm:16 G:16 G7:16 C:16 C:16 C:16 C:16 F:16 Dm:16 G:16 G7:16 C:16 " +
+          "C:16 C:16 C:16 C:16 F:16 C:16 D7:16 G:16 C:16 C:16 C:16 C:16 F:16 C:16 G7:16 C:16" }],
+    ["We Wish You a Merry Christmas", { bpm: 144, comp: 12, inst: ["glock", "caixinha"], acomp: "valsa", guizos: 1, bumbo: true,
+      mel: "Ab4:4 Ab4:2 Bb4:2 Ab4:2 G4:2 F4:4 F4:4 F4:4 Bb4:4 Bb4:2 C5:2 Bb4:2 Ab4:2 G4:4 Eb4:4 Eb4:4 C5:4 C5:2 Db5:2 C5:2 Bb4:2 Ab4:4 F4:4 Eb4:2 Eb4:2 F4:4 Bb4:4 G4:4 Ab4:8 Eb4:4 " +
+           "Ab4:4 Ab4:4 Ab4:4 G4:8 G4:4 Ab4:4 G4:4 F4:4 Eb4:8 Bb4:4 C5:4 Bb4:4 Ab4:4 Eb5:4 Eb4:4 Eb4:2 Eb4:2 F4:4 Bb4:4 G4:4 Ab4:8 Eb4:4",
+      ac: "Ab:12 Db:12 Bb7:12 Eb:12 C7:12 Fm:12 Db:4 Eb7:8 Ab:12 Ab:12 Eb:12 Db:4 Eb7:8 Ab:12 Ab:12 Fm:12 Db:4 Eb7:8 Ab:12" }],
+    ["Deck the Halls",             { bpm: 132, comp: 16, inst: ["glock", "celesta"], acomp: "marcha", guizos: 2, bumbo: true,
+      mel: "C5:6 Bb4:2 A4:4 G4:4 F4:4 G4:4 A4:4 F4:4 G4:2 A4:2 Bb4:2 G4:2 A4:6 G4:2 F4:4 E4:4 F4:8 " +
+           "C5:6 Bb4:2 A4:4 G4:4 F4:4 G4:4 A4:4 F4:4 G4:2 A4:2 Bb4:2 G4:2 A4:6 G4:2 F4:4 E4:4 F4:8 " +
+           "G4:6 A4:2 Bb4:4 G4:4 A4:6 Bb4:2 C5:4 G4:4 A4:2 B4:2 C5:4 D5:2 E5:2 F5:4 E5:4 D5:4 C5:8 " +
+           "C5:6 Bb4:2 A4:4 G4:4 F4:4 G4:4 A4:4 F4:4 D5:2 D5:2 D5:2 D5:2 C5:6 Bb4:2 A4:4 G4:4 F4:8",
+      ac: "F:16 F:16 C7:8 F:8 F:4 C7:4 F:8 F:16 F:16 C7:8 F:8 F:4 C7:4 F:8 C7:16 F:8 C:8 F:4 C:4 Dm:4 Bb:4 C:4 G7:4 C:8 F:16 F:16 Bb:8 F:8 F:4 C7:4 F:8" }],
+    ["Ó Pinheirinho (O Tannenbaum)", { bpm: 100, comp: 12, inst: ["caixinha", "glock"], acomp: "valsa", guizos: 0, sino: true,
+      mel: "G4:3 G4:1 G4:4 A4:4 B4:3 B4:1 B4:6 B4:2 A4:2 B4:2 C5:4 F#4:4 A4:4 G4:4 r:2 D4:2 " +
+           "G4:3 G4:1 G4:4 A4:4 B4:3 B4:1 B4:6 B4:2 A4:2 B4:2 C5:4 F#4:4 A4:4 G4:4 r:2 D5:2 " +
+           "D5:2 B4:2 E5:6 D5:2 D5:2 C5:2 C5:6 C5:2 C5:2 A4:2 D5:6 C5:2 C5:2 B4:2 B4:4 D4:4 " +
+           "G4:3 G4:1 G4:4 A4:4 B4:3 B4:1 B4:6 B4:2 A4:2 B4:2 C5:4 F#4:4 A4:4 G4:4 r:2 D4:2",
+      ac: "G:12 G:12 D7:12 D:4 G:8 G:12 G:12 D7:12 D:4 G:8 G:4 C:8 D7:12 D7:12 G:12 G:12 G:12 D7:12 D:4 G:8" }],
+    ["Alegria para o Mundo (Joy to the World)", { bpm: 120, comp: 8, inst: ["glock", "celesta"], acomp: "marcha", guizos: 1, sino: true,
+      mel: "D5:4 C#5:3 B4:1 A4:6 G4:2 F#4:4 E4:4 D4:6 A4:2 B4:6 B4:2 C#5:6 C#5:2 D5:6 D5:2 D5:2 C#5:2 B4:2 A4:2 A4:3 G4:1 F#4:2 D5:2 " +
+           "D5:2 C#5:2 B4:2 A4:2 A4:3 G4:1 F#4:2 F#4:2 F#4:2 F#4:2 F#4:2 F#4:1 G4:1 A4:6 G4:1 F#4:1 E4:2 E4:2 E4:2 E4:1 F#4:1 G4:6 F#4:1 E4:1 " +
+           "D4:2 D5:4 B4:2 A4:3 G4:1 F#4:2 G4:2 F#4:4 E4:4 D4:8",
+      ac: "D:8 D:6 G:2 D:4 A:4 D:8 G:8 A:8 D:8 D:8 D:8 D:8 D:8 D:8 D:8 A7:8 A7:8 D:4 G:4 D:6 A7:2 D:4 A7:4 D:8" }],
+    ["The First Noel",             { bpm: 96,  comp: 12, inst: ["celesta", "caixinha"], acomp: "harpa", guizos: 0, sino: true,
+      mel: "D4:6 E4:2 F#4:2 G4:2 A4:8 B4:2 C#5:2 D5:4 C#5:4 B4:4 A4:8 B4:2 C#5:2 D5:4 C#5:4 B4:4 A4:4 B4:4 C#5:4 D5:4 A4:4 G4:4 F#4:8 F#4:2 E4:2 " +
+           "D4:6 E4:2 F#4:2 G4:2 A4:8 B4:2 C#5:2 D5:4 C#5:4 B4:4 A4:8 B4:2 C#5:2 D5:4 C#5:4 B4:4 A4:4 B4:4 C#5:4 D5:4 A4:4 G4:4 F#4:8 F#4:2 E4:2 " +
+           "D4:6 E4:2 F#4:2 G4:2 A4:8 D5:2 C#5:2 B4:8 B4:4 A4:8 A4:4 D5:4 C#5:4 B4:4 A4:4 B4:4 C#5:4 D5:4 A4:4 G4:4 F#4:8 F#4:2 E4:2",
+      ac: "D:12 D:8 G:2 A:2 G:4 A:4 Bm:4 D:8 G:2 A:2 G:4 A:4 Bm:4 D:4 G:4 A:4 Bm:4 D:4 A7:4 D:12 " +
+          "D:12 D:8 G:2 A:2 G:4 A:4 Bm:4 D:8 G:2 A:2 G:4 A:4 Bm:4 D:4 G:4 A:4 Bm:4 D:4 A7:4 D:12 " +
+          "D:12 D:10 A:2 G:12 D:12 G:4 A:4 Bm:4 D:4 G:4 A:4 Bm:4 D:4 A7:4 D:12" }],
+    ["Vinde, Fiéis (Adeste Fideles)", { bpm: 96, comp: 16, inst: ["celesta", "glock"], acomp: "hino", guizos: 0, sino: true,
+      mel: "G4:8 D4:4 G4:4 A4:8 D4:8 B4:4 A4:4 B4:4 C5:4 B4:8 A4:4 G4:4 G4:8 F#4:4 E4:4 F#4:4 G4:4 A4:4 B4:4 F#4:8 E4:6 D4:2 D4:16 " +
+           "D5:8 C5:4 B4:4 C5:8 B4:8 A4:4 B4:4 G4:4 A4:4 F#4:6 E4:2 D4:4 B4:4 B4:4 A4:4 B4:4 C5:4 B4:8 A4:4 B4:4 " +
+           "B4:4 A4:4 B4:4 C5:4 B4:8 A4:4 B4:4 C5:4 B4:4 A4:4 G4:4 F#4:8 G4:4 C5:4 B4:8 A4:6 G4:2 G4:12 G4:4",
+      ac: "G:8 D:4 G:4 D:16 G:4 D:4 G:4 C:4 G:8 D:4 Em:4 Em:8 D:4 C:4 D:4 Em:4 D:4 G:4 D:8 A7:8 D:16 " +
+          "G:8 Am:4 G:4 C:8 G:8 D:4 G:4 C:4 D:4 D:8 G:8 G:4 D:4 G:4 C:4 G:8 D:4 G:4 " +
+          "G:4 D:4 G:4 C:4 G:8 D:4 G:4 C:4 G:4 D:4 Em:4 D:8 Em:4 C:4 G:8 D:8 G:16" }],
+    ["God Rest Ye Merry, Gentlemen", { bpm: 132, comp: 16, inst: ["glock", "caixinha"], acomp: "marcha", guizos: 1, menor: true,
+      mel: "E4:4 B4:4 B4:4 A4:4 G4:4 F#4:4 E4:4 D4:4 E4:4 F#4:4 G4:4 A4:4 B4:12 E4:4 " +
+           "E4:4 B4:4 B4:4 A4:4 G4:4 F#4:4 E4:4 D4:4 E4:4 F#4:4 G4:4 A4:4 B4:8 r:4 B4:4 " +
+           "C5:4 A4:4 B4:4 C5:4 D5:4 E5:4 B4:4 A4:4 G4:4 E4:4 F#4:4 G4:4 A4:8 G4:4 A4:4 " +
+           "B4:8 C5:4 B4:4 B4:4 A4:4 G4:4 F#4:4 E4:8 G4:2 F#4:2 E4:4 A4:8 G4:4 A4:4 B4:4 C5:4 D5:4 E5:4 B4:4 A4:4 G4:4 F#4:4 E4:12 E4:4",
+      ac: "Em:12 D:4 Em:4 B7:4 Em:4 D:4 Em:4 B7:4 C:4 D:4 G:12 Em:4 Em:12 D:4 Em:4 B7:4 Em:4 D:4 Em:4 B7:4 C:4 D:4 G:16 " +
+          "Am:8 G:4 C:4 G:4 C:4 Em:4 D:4 Em:8 B7:4 Em:4 D:8 Em:4 D:4 " +
+          "G:8 C:4 G:4 G:4 D:4 Em:4 B7:4 Em:16 Am:8 Em:4 D:4 G:4 Am:4 G:4 C:4 G:4 D:4 Em:4 B7:4 Em:16" }],
+    ["Hark! The Herald Angels Sing", { bpm: 104, comp: 16, inst: ["celesta", "glock"], acomp: "hino", guizos: 1, sino: true,
+      mel: "D4:4 G4:4 G4:6 F#4:2 G4:4 B4:4 B4:4 A4:4 D5:4 D5:4 D5:6 C5:2 B4:4 A4:4 B4:8 D4:4 G4:4 G4:6 F#4:2 G4:4 B4:4 B4:4 A4:4 D5:4 A4:4 A4:6 F#4:2 F#4:4 E4:4 D4:8 " +
+           "D5:4 D5:4 D5:4 G4:4 C5:4 B4:4 B4:4 A4:4 D5:4 D5:4 D5:4 G4:4 C5:4 B4:4 B4:4 A4:4 E5:4 E5:4 E5:4 D5:4 C5:4 B4:4 C5:8 " +
+           "A4:4 B4:2 C5:2 D5:6 G4:2 G4:4 A4:4 B4:8 E5:6 E5:2 E5:4 D5:4 C5:4 B4:4 C5:8 A4:4 B4:2 C5:2 D5:6 G4:2 G4:4 A4:4 G4:8",
+      ac: "G:16 G:12 D:4 G:8 D7:8 G:4 D:4 G:8 G:16 G:4 Em:8 A:4 D:8 A7:8 D:4 A7:4 D:8 " +
+          "G:16 C:4 G:8 D:4 G:16 C:4 G:8 D:4 C:12 G:4 Am:4 G:4 C:8 " +
+          "D:4 G:12 C:4 D:4 G:8 C:12 G:4 Am:4 G:4 C:8 D:4 G:12 G:4 D7:4 G:8" }],
+  ];
+  const NOME_NOTA = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
+  const midiDe = s => { const r = /^([A-G])(#|b)?(-?\d)$/.exec(s); return r ? NOME_NOTA[r[1]] + (r[2] === "#" ? 1 : r[2] === "b" ? -1 : 0) + (+r[3] + 1) * 12 : null; };
+  const acordeDe = s => { const r = /^([A-G])(#|b)?(.*)$/.exec(s), q = r[3] === "" ? "M" : r[3]; return ac(NOME_NOTA[r[1]] + (r[2] === "#" ? 1 : r[2] === "b" ? -1 : 0), QUAL[q] ? q : "M"); };
+  function montarNatal(v) {   // transforma as notas e os acordes numa "partitura" passo a passo (1 passo = 1 semicolcheia)
+    const notas = [], acordes = []; let p = 0;
+    v.mel.trim().split(/\s+/).forEach(tk => { const [n, d] = tk.split(":"); const m = n === "r" ? null : midiDe(n); if (m != null) notas[p] = { m, d: +d }; p += +d; });
+    const total = p; p = 0;
+    v.ac.trim().split(/\s+/).forEach(tk => { const [n, d] = tk.split(":"); const A = acordeDe(n); for (let k = 0; k < +d; k++) acordes[p + k] = { A, ini: k === 0, d: +d, nome: n }; p += +d; });
+    return { notas, acordes, total, totalAc: p };
+  }
+  NATAIS.forEach(([nome, v], i) => { v.part = montarNatal(v); ESTILOS["natal" + (i + 1)] = { nome: "🎄 " + nome, bpm: v.bpm, acordes: [ac(0, "M")], melo: [72], v, toca: "natalV" }; });
   let estilo = ESTILOS[lerLS("portal:musica:estilo", "animada")] ? lerLS("portal:musica:estilo", "animada") : "animada";
   const E = () => ESTILOS[estilo];
   /* 🔀 MODOS (20/11/2026, pedido do professor): manual (sempre a mesma) · aleatório misto (alterna 1 pagode e 1 de 8 bits)
      · aleatório só pagodinho · aleatório só 8 bits. No aleatório, troca a cada X MINUTOS DE USO, escolhidos no painel (padrão 5; era 1 hora até 25/11/2026): o relógio só anda enquanto
      a música está ligada no painel (computador desligado ou portal fechado não conta). */
-  const GRUPO = { pagode: Object.keys(ESTILOS).filter(k => /^pagode\d+$/.test(k)), oito: Object.keys(ESTILOS).filter(k => /^oito\d+$/.test(k)), lofi: Object.keys(ESTILOS).filter(k => /^lofi\d+$/.test(k)) };
+  const GRUPO = { pagode: Object.keys(ESTILOS).filter(k => /^pagode\d+$/.test(k)), oito: Object.keys(ESTILOS).filter(k => /^oito\d+$/.test(k)), lofi: Object.keys(ESTILOS).filter(k => /^lofi\d+$/.test(k)), natal: Object.keys(ESTILOS).filter(k => /^natal\d+$/.test(k)) };
   /* 🔀 20/11/2026 (2º pedido): o aleatório também com os OUTROS estilos, e uma variante de cada estilo tocando EM DUPLA com
      cada um dos outros (todas as duplas possíveis), além de "todos os estilos" e "um estilo só". */
   const FAM = { pagode: { nome: "🥁 Pagodinho", L: [...GRUPO.pagode, "pagodinho"] }, oito: { nome: "👾 8 bits", L: [...GRUPO.oito, "oitobits"] },
-    animada: { nome: "🎉 Animada", L: ["animada"] }, lofi: { nome: "☕ Lo-fi", L: [...GRUPO.lofi, "lofi"] }, tv: { nome: "📺 Programa de TV", L: ["tv"] } };
+    animada: { nome: "🎉 Animada", L: ["animada"] }, lofi: { nome: "☕ Lo-fi", L: [...GRUPO.lofi, "lofi"] }, tv: { nome: "📺 Programa de TV", L: ["tv"] },
+    natal: { nome: "🎄 Natal", L: GRUPO.natal } };   // 🎄 01/12/2026: mais uma família, sem ligação com data (o professor escolhe)
   const FK = Object.keys(FAM);
   const famDe = k => FK.find(f => FAM[f].L.includes(k));
   const MODOS = { nenhuma: "🔇 Nenhuma música (só os efeitos sonoros)", manual: "✋ Manual: sempre a que eu escolher", todos: "🔀 Aleatório: todos os estilos, um de cada vez" };
@@ -181,6 +262,24 @@
     o.frequency.setValueAtTime(de || 140, t); o.frequency.exponentialRampToValueAtTime(ate || 48, t + 0.12);
     g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.22); o.connect(g).connect(filtro); o.start(t); o.stop(t + 0.25);
   }
+  /* 🎄 timbres do Natal: sininho (glockenspiel), celesta e caixinha de música, montados com "parciais" (frequências que
+     soam juntas, como num sino de verdade); os guizos são vários chiadinhos agudos quase juntos. Vão direto para o volume
+     geral (sem o filtro que abafa os agudos), para o brilho dos sinos aparecer. */
+  const TIMBRE = { glock: [[1, 1, 1], [2.756, 0.22, 0.18], [5.404, 0.07, 0.08]], celesta: [[1, 1, 1], [2, 0.3, 0.45], [3, 0.08, 0.2]], caixinha: [[1, 1, 1], [2, 0.16, 0.35], [4.2, 0.12, 0.07]] };
+  function natalNota(tipo, m, t, dur, vv) {
+    const P0 = TIMBRE[tipo] || TIMBRE.glock, f = hz(m + 12), dec = Math.min(1.8, Math.max(0.5, dur * (tipo === "caixinha" ? 1.3 : 1.6))), v = vv || 0.075;
+    P0.forEach(([r, a, fr]) => { if (f * r > 16000) return; const o = ctx.createOscillator(), gg = ctx.createGain(); o.type = "sine"; o.frequency.value = f * r;
+      const d = dec * fr; gg.gain.setValueAtTime(0.0001, t); gg.gain.exponentialRampToValueAtTime(v * a, t + 0.004); gg.gain.exponentialRampToValueAtTime(0.0001, t + d);
+      o.connect(gg); gg.connect(mestre); if (r === 1) gg.connect(eco); o.start(t); o.stop(t + d + 0.05); });
+  }
+  let ruidoG = null;
+  function guizo(t, v) {
+    if (!ruidoG || ruidoG.c !== ctx) { const n = Math.floor(ctx.sampleRate * 0.06), b = ctx.createBuffer(1, n, ctx.sampleRate), d = b.getChannelData(0);
+      for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 3); ruidoG = { c: ctx, b }; }
+    for (let k = 0; k < 3; k++) { const s = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain(); s.buffer = ruidoG.b;
+      f.type = "bandpass"; f.frequency.value = 6200 + Math.random() * 2600; f.Q.value = 2.5; g.gain.value = v * (1 - k * 0.28) * 1.6;
+      s.connect(f).connect(g).connect(mestre); s.start(t + k * 0.012 + Math.random() * 0.004); }
+  }
   function novoMotivo(n) {   // pedacinho de melodia que muda sozinho (pausas + passos pela escala do estilo)
     const M = E().melo; let i = Math.floor(Math.random() * 3); motivo = [];
     for (let k = 0; k < (n || 8); k++) { if (Math.random() < 0.42) { motivo.push(null); continue; } i = Math.max(0, Math.min(M.length - 1, i + [-1, 1, 1, 2, -2][Math.floor(Math.random() * 5)])); motivo.push(M[i]); }
@@ -218,6 +317,25 @@
       const B = { roda: [[0, 0], [6, 7], [8, 12], [14, 4]], partido: [[0, 0], [3, 7], [6, 12], [8, 0], [11, 7], [14, 4]], longo: [[0, 0], [8, 7]], bossa: [[0, 0], [6, 7], [8, 7], [14, 0]], rock: [[0, 0], [3, 0], [6, 12], [10, 7], [12, 10], [14, 12]] }[v.baixo] || [];
       B.forEach(([k, iv]) => { if (s === k) toque(A.b + iv, t, v.baixo === "longo" ? 0.7 : 0.3, 0.15, "triangle"); });
       const nota = s % 2 ? null : motivo[s / 2]; if (nota && barra % 4 < v.melBarras) toque(nota, t, v.flauta ? 0.35 : 0.2, v.flauta ? 0.06 : 0.05, v.mel, true, v.flauta ? 0.03 : 0.012);
+    },
+    natalV(s, t, A0, barra) {      // 🎄 os 10 clássicos de Natal (a "partitura" vem de E().v.part)
+      const v = E().v, Pt = v.part, sm = semi(), g = barra * 16 + s, volta = Math.floor(g / Pt.total), p = g % Pt.total, pb = p % v.comp, bt = v.beat || 4;
+      const ci = Pt.acordes[p], A = ci ? ci.A : A0, n = Pt.notas[p];
+      if (n) natalNota(v.inst[volta % v.inst.length], n.m, t, n.d * sm);                          // a melodia
+      const bx = (iv, d, vv) => toque(A.b + iv, t, d, vv || 0.13, "triangle", false, 0.02);        // baixo suave
+      const stab = (d, vv, tipo) => A.n.forEach(m => toque(m, t, d, vv, tipo || "triangle", false, 0.01));
+      if (v.acomp === "polca") { if (pb % 8 === 0) bx(pb % 16 ? 7 : 0, sm * 3); if (pb % 8 === 4) stab(sm * 1.6, 0.026); }
+      if (v.acomp === "valsa") { if (pb === 0) bx(0, sm * 6); if (pb === 4 || pb === 8) stab(sm * 1.8, 0.022, "sine"); }
+      if (v.acomp === "marcha") { if (pb % 4 === 0) bx((pb / 4) % 2 ? 7 : 0, sm * 2.5); if (pb % 4 === 2) stab(sm * 1.2, 0.02); }
+      if (v.acomp === "harpa") {
+        if (pb % 2 === 0) { const T = [...A.n, A.n[0] + 12, A.n[1] + 12]; toque(T[(pb / 2) % T.length], t, sm * 7, 0.026, "sine", true, 0.006); }
+        if (pb === 0 || (ci && ci.ini)) toque(A.b, t, sm * bt * 2, 0.12, "sine", false, 0.05);
+      }
+      if (v.acomp === "hino" && ci && ci.ini) { A.n.forEach(m => toque(m, t, ci.d * sm, 0.02, "triangle", false, 0.18)); toque(A.b, t, ci.d * sm, 0.12, "sine", false, 0.06); }
+      if (v.guizos === 2 && pb % 2 === 0) guizo(t, pb % 4 === 0 ? 0.05 : 0.03);                    // guizos (sleigh bells)
+      if (v.guizos === 1 && pb % bt === 0) guizo(t, pb === 0 ? 0.04 : 0.028);
+      if (v.bumbo && (pb === 0 || (v.comp === 16 && pb === 8))) bumbo(t, 0.13, 120, 50);
+      if (v.sino && pb === 0 && barra % 2 === 0) natalNota("glock", A.n[A.n.length - 1] + 12, t, sm * 8, 0.022);  // sininho no 1º tempo
     },
     oitoV(s, t, A, barra) {        // as 10 versões de 8 bits (os detalhes vêm de E().v)
       const v = E().v; if (v.balanco && s % 2) t += semi() * 0.2;
@@ -342,7 +460,7 @@
   let ui = null, aberto = false;
   /* 🎛️ Janela da música (20/11/2026, pedido do professor): abre compacta, com cada opção escondida (Volume, Modo, Música);
      clicando no título, ela abre (uma de cada vez). Cada título já mostra o que está escolhido. */
-  const OUTROS = () => Object.keys(ESTILOS).filter(k => !GRUPO.pagode.includes(k) && !GRUPO.oito.includes(k) && !GRUPO.lofi.includes(k));
+  const OUTROS = () => Object.keys(ESTILOS).filter(k => !GRUPO.pagode.includes(k) && !GRUPO.oito.includes(k) && !GRUPO.lofi.includes(k) && !GRUPO.natal.includes(k));
   const opc = (tipo, k, txt) => `<button type="button" class="mus-op" data-${tipo}="${k}">${txt}</button>`;
   function pintar(forcar) {
     if (!ehProf()) { if (ui) { ui.remove(); ui = null; } return; }
@@ -368,6 +486,7 @@
             <div class="mus-lista"><p class="mus-gr">🥁 Pagodinho</p>${GRUPO.pagode.map(k => opc("e", k, ESTILOS[k].nome.replace(/^🥁 /, ""))).join("")}
               <p class="mus-gr">👾 Videogame 8 bits</p>${GRUPO.oito.map(k => opc("e", k, ESTILOS[k].nome.replace(/^👾 /, ""))).join("")}
               <p class="mus-gr">☕ Lo-fi (calminhas, para a prova)</p>${GRUPO.lofi.map(k => opc("e", k, ESTILOS[k].nome.replace(/^☕ /, ""))).join("")}
+              <p class="mus-gr">🎄 Natal (clássicos instrumentais)</p>${GRUPO.natal.map(k => opc("e", k, ESTILOS[k].nome.replace(/^🎄 /, ""))).join("")}
               <p class="mus-gr">🎵 Outros estilos</p>${OUTROS().map(k => opc("e", k, ESTILOS[k].nome)).join("")}</div>
             <p class="mus-dica">Escolher uma música aqui deixa no modo ✋ Manual (ela não troca).</p></details>
           <p class="mus-pe">Ela abaixa sozinha durante vídeos, a roleta e as comemorações, e volta depois. Fica memorizado neste computador.</p></div>`;
