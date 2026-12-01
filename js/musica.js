@@ -488,7 +488,8 @@
               <p class="mus-gr">☕ Lo-fi (calminhas, para a prova)</p>${GRUPO.lofi.map(k => opc("e", k, ESTILOS[k].nome.replace(/^☕ /, ""))).join("")}
               <p class="mus-gr">🎄 Natal (clássicos instrumentais)</p>${GRUPO.natal.map(k => opc("e", k, ESTILOS[k].nome.replace(/^🎄 /, ""))).join("")}
               <p class="mus-gr">🎵 Outros estilos</p>${OUTROS().map(k => opc("e", k, ESTILOS[k].nome)).join("")}</div>
-            <p class="mus-dica">Escolher uma música aqui deixa no modo ✋ Manual (ela não troca).</p></details>
+            <p class="mus-dica">Escolher uma música aqui deixa no modo ✋ Manual (ela não troca).</p>
+            <p class="mus-dica">🎄 <b>Natal</b>: 10 clássicos instrumentais (melodias antigas, de domínio público). Não dependem da data: entram no 🔀 Aleatório com todos, no 🔀 Só 🎄 Natal, em dupla com outro estilo ou escolhidos aqui.</p></details>
           <p class="mus-pe">Ela abaixa sozinha durante vídeos, a roleta e as comemorações, e volta depois. Fica memorizado neste computador.</p></div>`;
       document.body.appendChild(ui);
       const pn = ui.querySelector(".mus-pn"), rg = ui.querySelector("input[type=range]");

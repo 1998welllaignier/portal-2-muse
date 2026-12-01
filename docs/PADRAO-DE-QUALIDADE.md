@@ -811,6 +811,12 @@ O tamanho é o do **💡 Para começar** (é ele que vira a leitura guiada). Cad
 ## 🎵 Música aleatória: tempo de troca escolhido pelo professor (25/11/2026, pedido do professor)
 - Padrão 5 min no 🔀 Aleatório; o professor escolhe no painel da música (⏱️ Trocar a cada: 1 min a 1 hora), memorizado no computador.
 
+## 🎄 Música de Natal no 🎵 (01/12/2026, pedido do professor)
+- **10 clássicos de Natal em versão instrumental** (família 🎄 Natal): Noite Feliz, Jingle Bells (Bate o Sino), We Wish You a Merry Christmas, Deck the Halls, Ó Pinheirinho, Alegria para o Mundo, The First Noel, Vinde, Fiéis (Adeste Fideles), God Rest Ye Merry, Gentlemen e Hark! The Herald Angels Sing. Tocadas pelo próprio navegador (nenhum arquivo de áudio), com guizos, sininho, caixinha de música, celesta e harpa; arranjo original.
+- **Só melodias em domínio público, conferidas nota por nota em partitura de fonte confiável** (Mutopia Project; coleção de Benjamin Bloomfield em LilyPond; Jingle Bells com o refrão moderno). **Nenhuma letra na tela** (as letras em português, como a de "Bate o Sino", têm direito autoral).
+- **Não ficam presas à data nem ao tema de Natal** (decisão do professor): são mais uma família no 🎵 — 🔀 Aleatório com todos (Natal incluído), 🔀 Só 🎄 Natal, em dupla com outra família ou uma música escolhida à mão. Volume "ambiente" igual ao das outras; abaixa sozinha com vídeo, roleta e pódio. Na 📝 prova continua o ☕ lo-fi.
+- Teste das partituras: `node ferramentas/musica-natal/conferir_natal.js` (compassos fechados, acordes do mesmo tamanho da melodia).
+
 ### (histórico) Música aleatória troca a cada 10 minutos (25/11/2026)
 - Em qualquer modo aleatório da música do painel, a música troca a cada **10 minutos de uso** (antes, 1 hora). Vale para todos os modos 🔀.
 
