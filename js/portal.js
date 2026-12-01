@@ -1417,14 +1417,14 @@
     const ehAG = P.agEh(s) && !naAulaAG, abAG = ehAG ? await missaoAbertaAG(s, true) : null;   // 🎒 na aula de uma turma, sem a trava de uma por vez
     const card = mm => {
       const st = statusMissao(aid, mm.id);
-      if (abAG && mm.id !== "rc" && (abAG.aid !== aid || abAG.mid !== mm.id)) { const ic0 = (P.ilustracoes[aid] || { icones: {} }).icones[mm.id];
+      if (abAG && mm.id !== "rc" && (abAG.aid !== aid || abAG.mid !== mm.id)) { const ic0 = (((P.ilustracoes[aid] || {}).icones) || {})[mm.id];
         return `<a class="card-missao ag-trancada${st.basicoOk ? " ok" : ""}" href="#/missao/${esc(abAG.aid)}/${esc(abAG.mid)}" title="Termine primeiro o Básico da missão que você começou"><span class="cm-repo">🔒 Termine primeiro: ${esc(abAG.titulo.replace(/ –.*/, ""))}</span>
         <span class="cm-ic" aria-hidden="true">${ic0 ? `<span class="cm-svg">${ic0}</span>` : esc(mm.icone)}</span><span class="cm-tit">${esc(mm.titulo)}</span><span class="cm-obj">${mm.objetivo}</span>
         <span class="cm-prog"><span>${st.basicoOk ? "🟢 Básico ✔" : "🔒 Fechada por enquanto"}</span></span></a>`; }
       const rpTag = repo && mm.id !== "rc" ? (repo.mids.includes(mm.id) ? `<span class="cm-repo ok">🔓 Liberada para fazer de casa</span>` : `<span class="cm-repo">🔒 Feita na aula, com a turma</span>`) : "";
       const pct = st.basico[1] ? Math.round(st.basico[0] / st.basico[1] * 100) : 0;
       const ok = st.basicoOk;
-      const ic = (P.ilustracoes[aid] || { icones: {} }).icones[mm.id];
+      const ic = (((P.ilustracoes[aid] || {}).icones) || {})[mm.id];
       return `<a class="card-missao ${ok ? "ok" : ""}${rpTag ? (repo.mids.includes(mm.id) ? " repo-sim" : " repo-nao") : ""}" href="#/missao/${aid}/${mm.id}">${rpTag}
         <span class="cm-ic" aria-hidden="true">${ic ? `<span class="cm-svg">${ic}</span>` : esc(mm.icone)}</span>
         <span class="cm-tit">${esc(mm.titulo)}</span>
