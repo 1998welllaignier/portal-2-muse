@@ -4,6 +4,25 @@
 **Calendário que manda na ordem:** última semana de aulas antes das provas de 30/11 a 03/12; **provas de 07 a 11/12** (cada turma no seu dia); Conselho de Classe em 14/12; formatura do 9º em 15/12; aulas até 18/12 (a aula pós-prova de cada turma cai entre 14 e 17/12).
 **📥 Ideias novas do professor chegam primeiro na caixa de ideias**, que desde 28/11 é o doc do Claude "📥 Caixa de ideias — Portal da Informática" (https://claude.ai/artifact/8rnfEq4s8TyrSrFecoFcHc; o `docs/CAIXA-DE-IDEIAS.md` fica parado até ele liberar o GitHub para a conversa de anotações): ler a caixa no começo de toda conversa; ao levar uma ideia para cá, trocar o status dela no doc para "✅ levada para o plano em [data]".
 
+### 🥇 1º DA FILA — 📸 Painel que lê menos + 📅 Minha semana com a aula remarcada (pedido do professor, 30/11/2026, 21h32: "no começo da fila")
+**Por quê:** o 🗺️ Panorama e a 📅 Minha semana leem tudo de todas as turmas a cada abertura (uns 3 a 4 mil leituras cada vez, estimativa); limite grátis do Firebase = 50 mil/dia (pior dia medido: 30 mil). **Até ficar pronto, tudo funciona normalmente, só gasta mais leitura: o professor evita abrir essas duas telas sem precisar.**
+**Quando:** dia sem aula, com regressão completa (sugestão: sex 04/12). Nada de publicação que mexa na aula durante as avaliações (07 a 11/12).
+**Regra do professor:** sem gambiarra. Só diminui onde a solução é limpa; onde não der, a leitura fica como está.
+
+**Onde diminui: 🗺️ Panorama e 📅 Minha semana** (uma "foto" dos dados no 1º acesso do dia; no topo, "📸 Dados das HH:MM" e o botão **🔄 Atualizar agora**)
+| Situação | Risco | Solução |
+|---|---|---|
+| O professor muda algo neste computador (chamada, visto, registro, 📆 remarcar, 🏁) | Foto mostrar o antes | Refaz a foto **só daquela turma**, na hora |
+| Aula terminou depois da foto (com ou sem 🏁) | Presença e vistos da aula de fora | Ao abrir, refaz **só as turmas que tiveram aula depois da foto** |
+| Virou o dia | Foto velha | Foto nova sozinha no 1º acesso do dia |
+| Navegador limpo ou memória cheia | Foto sumir | Lê de novo, sem perder nada |
+| Aluno fez tarefa em casa, à noite | Aparece só na foto do dia seguinte | 🔄 Atualizar, se quiser na hora |
+| Mudou algo em **outro computador** | A foto deste computador não saber | 🔄 Atualizar (a hora da foto mostra se ela é antiga) |
+
+**Descartado por ser gambiarra:** "carimbo" de mudança para avisar os outros computadores (cada botão que grava teria de lembrar de marcar; um esquecido = tela errada sem ninguém perceber).
+**Não diminui (fica ao vivo):** 🎤 Aula, 🔴 Ao vivo, placar e pódio · 📝 Prova e Revanche · 📒 Diário de uma turma (já lê pouco) · 🧮 Boletim e notas (decide aprovação) · tudo o que o aluno vê.
+**Junto:** 📅 Minha semana mostra a aula remarcada (📆 "remarcada (era seg 30/11)" e horário novo no dia novo; "📆 foi para sex 04/12" apagadinho no dia antigo).
+
 ## 🚧 TRABALHOS EM ANDAMENTO EM PARALELO (para as conversas não se atrapalharem) — 29/11/2026, 22h
 | Conversa | O quê | Mexe em | Regra |
 |---|---|---|---|
@@ -480,7 +499,7 @@ Fazer (em ordem):
 1. ✅ (26/11/2026) **Fechar `#/ver` e `#/testar`** sem login do painel (hoje abrem qualquer apostila inteira). Fazer fora do horário de aula; o botão "👀 Abrir a apostila do aluno" do painel tem que continuar funcionando.
 2. **Proteger o login por código** (4 números = 10 mil combinações): limitar tentativas (ex.: esperar 1 min depois de 5 erros) e talvez pedir a turma junto.
 3. **Cópia de segurança semanal** do diário, das notas e das provas (planilha ou arquivo no Google Drive do professor).
-4. **Painel que lê menos (pedido do professor):** 🗺️ Panorama, 📅 Minha semana e 🧮 Boletim leem os dados **uma vez por dia** e guardam no computador; mostram "Dados de hoje às HH:MM" e um botão **🔄 Atualizar agora** para buscar de novo quando ele quiser. Atualiza sozinho quando o próprio professor muda algo (chamada, visto, finalizar aula). A aba 🎤 Aula e o 🔴 Ao vivo continuam em tempo real.
+4. ➡️ **Subiu para o 1º da fila (30/11/2026), com o levantamento completo: ver “🥇 1º DA FILA” no topo deste arquivo.** **Painel que lê menos (pedido do professor):** 🗺️ Panorama, 📅 Minha semana e 🧮 Boletim leem os dados **uma vez por dia** e guardam no computador; mostram "Dados de hoje às HH:MM" e um botão **🔄 Atualizar agora** para buscar de novo quando ele quiser. Atualiza sozinho quando o próprio professor muda algo (chamada, visto, finalizar aula). A aba 🎤 Aula e o 🔴 Ao vivo continuam em tempo real.
 5. **Alerta de uso** do Firebase (ex.: aviso se passar de 40 mil leituras num dia). Precisa de configuração na conta Google dele: fazer junto com ele.
 6. Carregar mais rápido na sala (guardar os arquivos do portal no computador depois da primeira vez).
 7. Registrar os códigos da BNCC nos roteiros de 2026 (como em 2027).
