@@ -115,11 +115,15 @@
       if (fase === "desafio") d.querySelector(".cur-topo").insertAdjacentHTML("beforeend", `<div class="cur-aviso"><b>📖 Leia os cartões com calma.</b> Quando o tempo acabar, vem um <b>🎮 desafio</b> sobre o que está aqui: só quem leu consegue resolver! Venceu o desafio? Aí você entra na tarefa do dia. 🚀</div>`);
       const pinta = () => { b.disabled = r > 0; b.innerHTML = r > 0 ? `⏳ Leia com calma… ${Math.floor(r / 60)}:${String(r % 60).padStart(2, "0")}` : fase === "desafio" ? "🎮 Desafio para entrar!" : fase === "feito" ? "✔ Entrar na apostila" : "✔ Li e aprendi!"; };
       pinta(); if (r > 0) iv = setInterval(() => { r--; pinta(); if (r <= 0) clearInterval(iv); }, 1000);
+      /* 🔓 01/12/2026 (pedido do professor): no 🎨 Tema do painel, "Leitura obrigatória" desligada → a janela aberta agora libera na hora
+         (sem relógio e sem desafio) e, nas próximas entradas, ela não abre sozinha (o aluno pode ver pela faixa 📚 Saiba mais). */
+      let unLiv = null; if (comTempo && P.nuvem && P.nuvem.app) { try { unLiv = P.nuvem.app(0).db.collection("config").doc("tema").onSnapshot(sn => {
+        if (sn.exists && sn.data().leituraLivre === true && (r > 0 || fase === "desafio")) { r = 0; clearInterval(iv); fase = "livre"; const av = d.querySelector(".cur-aviso"); if (av) av.remove(); pinta(); } }, () => {}); } catch (e) {} }
       d.addEventListener("cancel", e => { if (r > 0 || fase === "desafio" || fase === "jogando") e.preventDefault(); }); // Esc não fecha antes do tempo nem do desafio
       b.onclick = () => { if (r > 0) return;
         if (fase === "desafio") { fase = "jogando"; P.desafioNaJanela(d, tema, () => { fase = "feito"; pinta(); }); return; }
         d.close(); };
-      d.addEventListener("close", () => { clearInterval(iv); d.remove(); fim(true); });
+      d.addEventListener("close", () => { clearInterval(iv); unLiv && unLiv(); d.remove(); fim(true); });
     });
   }
   P.verCuriosidades = tema => janela(tema || P.tema, false);
@@ -132,6 +136,7 @@
     let falta = false;
     for (const r of refs) { try { const sn = await r.get(); if (!(sn.exists && (sn.data().vistos || {})[k])) falta = true; } catch (e) { falta = true; } }
     if (!falta) return;
+    try { const sn = await N.app(0).db.collection("config").doc("tema").get(); if (sn.exists && sn.data().leituraLivre === true) return; } catch (e) {}   // 🔓 leitura não obrigatória: não abre sozinha (e fica como "não vista")
     await janela(tema, true);
     await Promise.all(refs.map((r, i) => r.set({ alunoId: infos[i].alunoId, turma, tipo: "temas", vistos: { [k]: Date.now() } }, { merge: true }).catch(e => console.warn("curiosidades", e))));
   };

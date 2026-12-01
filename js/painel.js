@@ -350,7 +350,7 @@
     config: ["Configurações: importar alunos, ano letivo, “Iniciar a aula” e o 🎨 tema do portal.", [
       "<b>📥 Importar alunos</b>: cole a lista da turma (um nome por linha). Cada aluno ganha um código de 4 números.",
       "<b>📅 Ano letivo e aulas</b>: 🗓️ escolhe o <b>bimestre em uso</b> (o que os alunos veem e o que o painel usa; os outros ficam guardados), liga/desliga o ▶️ “tarefas só depois de Iniciar a aula” e começa um ano novo.",
-      "<b>🎨 Tema</b>: decoração do portal por época do ano."]],
+      "<b>🎨 Tema</b>: decoração do portal por época do ano. Lá dentro, a caixinha <b>📚 Leitura obrigatória</b> liga ou desliga o relógio de 1 min 30 s e o desafio da janela de curiosidades; desmarcada, libera na hora quem está com a janela aberta."]],
     importar: ["Colocar as listas de alunos no portal.", [
       "Cole a lista da turma (um nome por linha). Cada aluno ganha um código de 4 números.",
       "Imprima os cartões com os códigos para entregar aos alunos."]],
@@ -1058,13 +1058,14 @@
   // 🎨 tema do portal: automático pela data, ou ligado/desligado à mão (vale para todos os computadores)
   async function abrirTema() {
     if (document.querySelector(".pp-tema-dlg")) return;
-    let atual = "auto"; try { const sn = await db().collection("config").doc("tema").get(); if (sn.exists) atual = sn.data().modo || "auto"; } catch (e) {}
+    let atual = "auto", livre = false; try { const sn = await db().collection("config").doc("tema").get(); if (sn.exists) { atual = sn.data().modo || "auto"; livre = sn.data().leituraLivre === true; } } catch (e) {}
     const cal = P.temaCalendario ? P.temaCalendario() : [], hojeT = P.temaPelaData ? P.temaPelaData(new Date()) : null, nomeHoje = (cal.find(x => x.id === hojeT) || {}).nome;
     const ops = [["auto", "📅 Automático pela data (recomendado)", `Entra e sai sozinho no calendário abaixo. Hoje: ${nomeHoje || "sem tema"}.`]]
       .concat([["byte", "🎮 Byte 8 bits (videogame antigo)", "Tema manual, sem data: o portal inteiro no estilo da página inicial, com o robozinho Byte. Fica até você trocar."]])
       .concat(cal.map(x => [x.id, x.nome + " agora", `No automático: de ${x.ini} a ${x.fim}`])).concat([["nenhum", "⚪ Sem tema", "Portal normal, mesmo nas datas comemorativas"]]);
     const dlg = h(`<dialog class="pp-dlg pp-tema-dlg"><form method="dialog"><h2>🎨 Tema do portal</h2>
       <p class="ajuda">Vale para todos os computadores (alunos, placar e o seu), a partir da próxima vez que a página abrir.</p>
+      <label class="pp-auto pp-tema-livre"><input type="checkbox" id="tm-obr" ${livre ? "" : "checked"}> 📚 <b>Leitura obrigatória</b> da janela de curiosidades do tema (1 min 30 s + desafio na primeira entrada) <small>· desmarcado: libera na hora quem está com a janela aberta e não abre mais sozinha</small></label>
       <div class="pp-tema-ops pp-tema-rolar">${ops.map(([v, r, d]) => `<label class="pp-tema-op"><input type="radio" name="tm" value="${v}" ${v === atual ? "checked" : ""}><span><b>${r}</b><small>${d}</small></span></label>`).join("")}</div>
       <p class="erro" id="tm-e" hidden></p>
       <div class="row-btns"><button type="button" class="btn" id="tm-ok">Salvar</button><button class="btn btn-sec" value="x">Fechar</button></div>
@@ -1073,6 +1074,9 @@
         <div class="row-btns"><label>Turma <select id="tm-rt">${turmasDeAula().map(x => `<option value="${x.id}" ${x.id === escolherTurma(null, turmasDeAula()) ? "selected" : ""}>${esc(rotuloTurma(x.id))}</option>`).join("")}</select></label>
         <button type="button" class="btn btn-sec" id="tm-reset">🔄 Refazer para esta turma</button></div></details></form></dialog>`);
     document.body.appendChild(dlg); dlg.showModal(); dlg.addEventListener("close", () => dlg.remove());
+    dlg.querySelector("#tm-obr").onchange = async ev => { const obr = ev.target.checked;
+      try { await db().collection("config").doc("tema").set({ leituraLivre: !obr }, { merge: true }); toast(obr ? "📚 Leitura do tema obrigatória de novo (relógio + desafio na primeira entrada)." : "🔓 Leitura do tema liberada: quem está com a janela aberta já pode fechar, e ela não abre mais sozinha."); }
+      catch (err) { ev.target.checked = !obr; toast("Não foi possível: " + (err.message || err)); } };
     dlg.querySelector("#tm-reset").onclick = async () => { const tid = dlg.querySelector("#tm-rt").value;
       if (!await P.confirmar(`Refazer a janela do tema para toda a turma ${nomeTurma(tid)}? Na próxima entrada, cada aluno vê de novo as curiosidades com o relógio e o desafio.`, "Sim, refazer")) return;
       try { const q = await db().collection("progresso").where("turma", "==", tid).get(); const ds = q.docs.filter(d => /_temas$/.test(d.id));
