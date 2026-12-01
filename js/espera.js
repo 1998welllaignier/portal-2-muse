@@ -60,6 +60,11 @@
     // 🎒 Agregados (26/11/2026): só entra na Sala de espera da aula em que o professor o incluiu (sem inclusão: sem sala de espera)
     if (P.agEh && P.agEh(s)) { const r = P.trava && P.trava.aulaDe ? await P.trava.aulaDe(s, lib).catch(() => null) : null; if (!r || r.tAula === s.turma) return null; const v = await calcularT(s, r.tAula, db); return v ? Object.assign(v, { _turma: r.tAula }) : null; }
     if (s.serie === "5" && P.trava && P.trava.aulaDe) { const r = await P.trava.aulaDe(s, lib).catch(() => null); outras = r && r.t && r.tAula !== s.turma ? [r.tAula] : []; }
+    /* 🏫 01/12/2026 (relato do professor, 7º B → 7º A): a turma onde o aluno ASSISTE manda primeiro. Se a aula dela já foi
+       iniciada hoje, vale o que ela diz (sala de espera até a largada; depois da largada, nada de sala). Antes, a janela de
+       40 min antes da aula da turma DELE (7º B às 15h) prendia o aluno na sala de espera mesmo com a largada dada no 7º A. */
+    for (const tid of outras) { const hs = await db.collection("config").doc("hoje_" + tid).get().then(x => x.exists ? x.data() : null).catch(() => null);
+      if (hs && hs.dia === hoje() && hs.iniciadaDia === hoje()) return hs.espera && !hs.largadaEm ? Object.assign(hs, { _turma: tid }) : null; }
     for (const tid of [s.turma, ...outras]) { const v = await calcularT(s, tid, db); if (v) return Object.assign(v, { _turma: tid }); }
     return null;
   }
