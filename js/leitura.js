@@ -80,7 +80,10 @@
   }
   // diminui a letra até o trecho caber inteiro na tela (todos veem tudo, sem rolar)
   function caber(box) { if (!box) return; let f = 1.6; box.style.fontSize = f + "rem"; let n = 0;
-    box.querySelectorAll(".ilustracao svg, .ilustracao img").forEach(x => { x.style.maxHeight = "36vh"; });
+    // 01/12/2026 (pedido do professor, 9º): trecho com pouco ou nenhum texto fora da ilustração → a figura começa grande (até 72vh) e só diminui se não couber
+    const fora = [...box.children].filter(c => !c.classList.contains("ilustracao") && !c.querySelector(".ilustracao")).map(c => c.textContent).join(" ").trim().split(/\s+/).filter(Boolean).length;
+    const ini = fora < 25 ? 72 : fora < 60 ? 50 : 36;
+    box.querySelectorAll(".ilustracao svg, .ilustracao img").forEach(x => { x.style.maxHeight = ini + "vh"; });
     while (box.scrollHeight > box.clientHeight + 2 && n++ < 40) {
       if (f > 1.05) { f -= 0.05; box.style.fontSize = f + "rem"; continue; }
       const ims = box.querySelectorAll(".ilustracao svg, .ilustracao img"); const mh = parseFloat((ims[0] && ims[0].style.maxHeight) || "36");
