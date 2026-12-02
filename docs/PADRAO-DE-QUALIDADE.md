@@ -91,6 +91,14 @@ Detalhes técnicos: `AGENTS.md` (checklist do bimestre), `docs/PADRAO-ATIVIDADES
 > O que a BNCC pede ou exige de prática no computador é ensinado nos **simuladores ultrarrealistas do portal**, com **correção automática** (o professor não precisa conferir aluno por aluno) e em tela cheia. Tarefa no computador de verdade (sair do portal → checklist → voltar) só existe quando **nenhum simulador consegue fazer o papel**; antes disso, o Claude cria no simulador a função que faltar, com o mesmo realismo do Windows 10/11.
 
 
+## 🚦 REGRA: todo botão mostra se a função está LIGADA ou DESLIGADA (02/12/2026, pedido do professor)
+- Pode haver mais de um botão, em lugares diferentes, para a mesma função. **Desde que todos mostrem, claramente e do mesmo jeito, se ela está ligada ou desligada.** Nunca um lugar diz "ligado" e outro diz "desligado".
+- O estado vem de **um só registro** (fonte única da verdade). Todos os botões leem esse registro.
+- O que não combina com o que está ligado fica **opaco, sem clique**. Ao tocar, diz o porquê. Exemplo: "🔒 Feche a leitura antes de dar a largada".
+- O que só vale a partir da próxima aula diz isso na hora. Exemplo: as regras da avaliativa congelam no ▶️ Iniciar.
+- Nome técnico: **visibilidade do status do sistema** (1ª heurística de Nielsen) e **prevenção de erros** (5ª heurística).
+- A lista de problemas e a fila de correção estão em `docs/PROBLEMAS-DO-PAINEL.md`.
+
 ## 🏝️ REGRA: cada série é uma ilha (30/11/2026, pedido do professor)
 Um aluno de uma série **não assiste nem lê** o material de outra série, e não lembra o que viu um ano antes. Então:
 - **Nunca** escrever "no 7º ano você viu…", "como você aprendeu no 6º ano…", "lembra do ano passado?", nem comparar com o vídeo ou a aula de outra série ("o aviso de vocês é diferente").

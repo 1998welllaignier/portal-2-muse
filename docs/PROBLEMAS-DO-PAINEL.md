@@ -51,7 +51,9 @@
 - [ ] Casos especiais: aula dupla, agregados, aluno de outra turma, 1 tela × 2 telas, aluno que sai e volta (inclui o P2).
 - [ ] O professor acrescenta o que lembrar.
 
-## 4. Fila (proposta, o professor ajusta a ordem)
+## 4. Fila (✅ aprovada pelo professor em 02/12/2026, 19h42)
+> **Princípio aprovado:** pode haver botões repetidos em lugares diferentes, **desde que cada um mostre claramente se a função está ligada ou desligada**. Esse é o problema central de agora. O princípio virou regra no `PADRAO-DE-QUALIDADE.md`.
+
 1. **P10 + P9 + P7 + P6:** o **painel de status da aula**, que mostra o que está valendo agora. Resolve o "não sei se está contando".
 2. **P1 + P18:** o 🎟️ **Aluno visitante**, de qualquer turma e série, com presença registrada.
 3. **P2:** a tela cheia para quem vem de outra turma e para os agregados.
