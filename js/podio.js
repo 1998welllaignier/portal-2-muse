@@ -251,7 +251,7 @@
         <div class="av-dupla">${espera ? `🚦 <b>Sala de espera:</b> monte o seu avatar com calma, até o professor dar a 🏁 largada. ${anterior ? "Se você não mexer em nada, fica com o avatar da última vez." : "Se você não montar, o portal sorteia um avatar com o uniforme de Curionópolis."} Ao salvar pela primeira vez hoje, você ganha <b>+10 pontos</b>. <b>🔒 Depois da largada, o avatar não muda durante a aula.</b>` : dupla ? `👥 <b>Atividade em dupla: vez ${dupla.vez} de 2.</b> ${dupla.vez === 1 ? `Primeiro ${esc(nome)} monta o avatar; depois é a vez de <b>${esc(dupla.outro)}</b>.` : `Agora é a vez de <b>${esc(nome)}</b>.`} Cada um tem <b>${tempoTxt(segundos)}</b>.` : `⏱️ Você tem <b>${tempoTxt(segundos)}</b> para montar o seu avatar.`}
           <span class="av-nao-espera">${`Se o tempo acabar${dupla && dupla.vez === 1 ? " (aí passa para o colega)" : ""}, o portal <b>salva sozinho o que você já escolheu</b>, do jeitinho que estiver.`} ${anterior ? "Se você não mexer em nada, entra com o avatar da última vez." : "Se você não escolher nada, o portal sorteia masculino ou feminino, pele e cabelo, e você entra com o uniforme de Curionópolis."}
           <b>🔒 Depois de entrar, o avatar não muda durante a aula.</b></span></div>
-        ${P.temaAcessorio && P.temaAcessorio() ? (([ic, nome, alt]) => `<div class="av-tema">${ic} <b>${esc(((P.temaNome && P.temaNome(P.tema)) || "Data comemorativa").replace(/!*$/, "!"))}</b> Quem fica sem ${alt} ganha o <b>${nome}</b> automaticamente. Se você escolher ${alt}, fica o que você escolheu. Quando a data acabar, o enfeite sai sozinho.</div>`)(P.temaAcessorio()) : ""}
+        ${P.temaAcessorio && P.temaAcessorio() ? (([ic, nome, alt]) => `<div class="av-tema">${ic} <b>${esc(((P.temaNome && P.temaNome(P.tema)) || "Data comemorativa").replace(/!*$/, "!"))}</b> Quem fica sem ${alt} ganha o <b>${nome}</b> automaticamente. Se você escolher ${alt}, fica o que você escolheu. Quando a data acabar, o enfeite sai sozinho. <button type="button" class="btn btn-sec btn-peq" id="av-enf">${ic} Tirar o ${nome}</button></div>`)(P.temaAcessorio()) : ""}
         <div class="av-rapidos"><button type="button" class="btn btn-grande av-rap" id="av-pula" ${anterior ? "" : "disabled"}>😎 Usar o mesmo da última vez${anterior ? "" : "<small>(você ainda não tem)</small>"}</button>
           <button type="button" class="btn btn-grande av-rap uni" id="av-uni">🏫 Usar o uniforme de Curionópolis<small class="av-uni-trava">(escolha antes o passo 1 aqui embaixo 👇)</small></button></div>
         <p class="av-ou">ou monte um novo avatar aqui embaixo 👇</p>
@@ -331,6 +331,9 @@
         d.querySelectorAll("[data-i]").forEach(b => b.onclick = () => { mexeu = true; Object.assign(a, LIMPA, { oculos: "nenhum" }, ESCOLA[+b.dataset.i][1]); pinta(); d.close(); });
         const fecha = setInterval(() => { if (acabou) { clearInterval(fecha); if (d.open) d.close(); } else if (!d.isConnected) clearInterval(fecha); }, 300);
       };
+      // 🎅 02/12/2026 (pedido do professor): o enfeite do tema (gorro de Natal etc.) é opcional, como um acessório: o aluno tira e põe de volta
+      const enf = el.querySelector("#av-enf"); if (enf) { const rot = () => { const [ic, nome] = P.temaAcessorio(); enf.textContent = a.semEnfeite ? `${ic} Pôr o ${nome}` : `${ic} Tirar o ${nome}`; }; rot();
+        enf.onclick = () => { mexeu = true; a.semEnfeite = !a.semEnfeite; rot(); pinta(); }; }
       el.querySelector("#av-num").oninput = e => { mexeu = true; a.numero = Math.max(0, Math.min(99, +e.target.value || 0)); pinta(); };
       const sair = v => { if (acabou) return; acabou = true; clearInterval(iv); resolve(v); };
       el.querySelector("#av-ok").onclick = () => sair({ avatar: a, salvo: true });

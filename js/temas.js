@@ -185,7 +185,7 @@
   P.temaAcessorio = function () { const t = tema && DEF[tema] && DEF[tema].avatar;
     return ({ gorro: ["🎅", "gorro de Papai Noel", "boné ou chapéu"], palha: ["👒", "chapéu de palha", "boné ou chapéu"], festa: ["🥳", "chapéu de festa", "boné ou chapéu"], carapuca: ["🌪️", "gorro vermelho do Saci", "boné ou chapéu"], mascara: ["🎭", "máscara de Carnaval", "óculos"] })[t] || null; };
   P.enfeiteAvatar = function (a) {
-    const d = tema && DEF[tema], tipo = d && d.avatar; if (!tipo) return "";
+    const d = tema && DEF[tema], tipo = d && d.avatar; if (!tipo || (a && a.semEnfeite)) return "";   // 🎅 o aluno tirou o enfeite (02/12/2026)
     const livre = !(a.chapeu && a.chapeu !== "nenhum") && !(a.bone && a.bone !== "nenhum");
     if (tipo === "gorro" && livre) return `<path d="M36 25 Q44 4 66 6 Q86 8 92 20 L84 22 Q78 14 70 15 Q80 22 84 25 Z" fill="#dc2626"/><path d="M36 25 Q50 10 70 15 Q80 22 84 25 Z" fill="#b91c1c" opacity=".35"/><rect x="32" y="21" width="56" height="9" rx="4.5" fill="#fff" stroke="#e5e7eb"/><circle cx="92" cy="21" r="5" fill="#fff" stroke="#e5e7eb"/>`;
     if (tipo === "palha" && livre) return `<ellipse cx="60" cy="24" rx="38" ry="7" fill="#eab308" stroke="#a16207" stroke-width="1.5"/><path d="M40 24 Q42 4 60 4 Q78 4 80 24 Z" fill="#facc15" stroke="#a16207" stroke-width="1.5"/><path d="M41 18 H79" stroke="#dc2626" stroke-width="4"/><path d="M48 10 L52 6 M66 8 L70 12 M30 26 L26 30 M90 26 L94 30" stroke="#a16207" stroke-width="1.5"/><rect x="62" y="10" width="7" height="6" fill="#3b82f6" transform="rotate(12 65 13)"/>`;
