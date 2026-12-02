@@ -21,7 +21,7 @@
 | **P1** | **Não conseguiu pôr na aula um aluno de outra turma.** Teve que fazer um cadastro novo, como uma matrícula, para o aluno entrar e assistir. Hoje só dá para trocar de turma dentro da mesma série. O 🎟️ Só hoje também só aceita a mesma série e fica escondido na ficha. | Ficha do aluno, 🎒 Agregados | 🔴 Proposta pronta: 🎟️ **Aluno visitante** (MAPA, parte 4), esperando aprovação |
 | **P2** | **A tela cheia não foi exigida.** Aconteceu com o aluno trocado de turma e com os agregados. Já tinha sido corrigido em 01/12 e voltou a acontecer. | Tela do aluno | 🔴 🔍 conferir se é o mesmo caso ou um caso novo |
 | **P3** | **Na hora da leitura, mostrava 0 alunos presentes**, e a roleta dizia "ninguém online". | 🎤 Aula ao vivo, 🎡 Roleta | ✅ 02/12 (versões d, e, f): agora conta quem entrou hoje. 🔍 Falta descobrir por que o sinal dos computadores chega atrasado (P15). |
-| **P4** | **Não deu para entender como os alunos chamam uns aos outros para jogar online juntos.** | Sala de espera do aluno (🎲 Praça das Mesas, convites) | 🟠 🔍 mapear o passo a passo do aluno |
+| **P4** | **Não deu para entender como os alunos chamam uns aos outros para jogar online juntos.** Pelo código, o caminho do aluno é: 🎲 Praça das Mesas → 🪑 Mesinhas → escolhe o jogo → escolhe o colega → o colega recebe o convite e aceita. Só funciona com 🎉 Interações ligadas e com o painel aberto na aba Aula (P21). | Sala de espera do aluno | 🟠 🔍 conferir no simulador como a tela mostra isso |
 | **P5** | **🌟 Modo Helena ligado, mas não funcionou na aula.** A marcação só era lida quando a aluna entrava, e ela já estava dentro. | Tela do aluno | ✅ 02/12 (versão g): relida a cada minuto. Falta o P11. |
 | **P6** | **Marcou "mostrar a nota no fim" e a nota não apareceu.** As regras da avaliativa congelam no ▶️ Iniciar, e a mudança feita depois só vale na próxima aula. O painel não avisa isso. | 📝 Prova → Regras da aula avaliativa | 🔴 |
 | **P7** | **A aula avaliativa parecia não ter contado** (8º A). Estava gravada, mas o painel não mostra em lugar nenhum "esta aula está valendo nota, com estas regras". | ▶️ Iniciar, 📒 Boletim | 🔴 |
@@ -42,6 +42,7 @@
 | **P17** | **A ficha do aluno tem 18 botões do mesmo tamanho**, misturando o dia a dia com o raro (desativar, novo código). | 🟠 |
 | **P18** | **Quatro jeitos de pôr aluno de fora na aula** (🎟️ Só hoje, 🏫 Outra turma sempre, 🎒 Agregados, 👥 Aula dupla). Junta com o P1. | 🟠 |
 | **P19** | **Botões ativos fora da hora** (lista no MAPA, parte 2B), como Finalizar e largada antes de iniciar, e a largada dada duas vezes. | 🔴 🔍 conferir clicando |
+| **P21** | **Os jogos online entre os alunos só funcionam com o painel do professor aberto na aba 🎤 Aula.** O painel faz o papel de "servidor": ele confere cada convite e cada jogada. Se o professor vai para outra aba, fecha o painel ou o computador dele dorme, os convites e as jogadas param, e nenhuma tela avisa. Isso explica parte do P4. | 🔴 (status: mostrar "🎮 jogos online: ligados e funcionando" no painel e um aviso na tela do aluno quando cair) |
 | **P20** | **Restos de código antigo sem uso** (as telas antigas da leitura guiada). Não atrapalham o professor, mas confundem quem mexe no código. | 🟡 |
 
 ## 3. Ainda falta levantar (antes de fechar a fila)
