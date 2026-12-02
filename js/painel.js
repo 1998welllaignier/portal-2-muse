@@ -153,11 +153,22 @@
   }
   // 🏫 alunos de outras turmas que frequentam a aula desta turma (alunos/{id}.outraTurma = esta turma), 18/11/2026
   async function visitantesDe(tid) {
-    try { const q = await db().collection("alunos").where("outraTurma", "==", tid).get(); return q.docs.map(d => ({ id: d.id, ...d.data(), visitante: true })).filter(a => a.ativo !== false && !a.teste); } catch (e) { return []; }
+    await limparVisitasVencidas();
+    try { const q = await db().collection("alunos").where("outraTurma", "==", tid).get(); return q.docs.map(d => ({ id: d.id, ...d.data(), visitante: true })).filter(a => a.ativo !== false && !a.teste && !(a.outraSoHoje && a.outraSoHoje !== P.nuvem.hoje())); } catch (e) { return []; }
+  }
+  /* 🎟️ 02/12/2026 (pedido do professor): "só hoje" = o aluno de outra turma assiste a UMA aula (vídeo ao vivo, sala de espera, tarefas).
+     alunos/<id>.outraSoHoje = "AAAA-MM-DD"; num dia seguinte, o painel desfaz sozinho (outraTurma e config/liberar_<turma>.outra). */
+  let visitasLimpas = false;
+  async function limparVisitasVencidas() {
+    if (visitasLimpas) return; visitasLimpas = true;
+    try { const hj = P.nuvem.hoje(), q = await db().collection("alunos").where("outraSoHoje", "<", hj).get();
+      await Promise.all(q.docs.map(async d => { const a = d.data(); if (!a.outraSoHoje) return;
+        await db().collection("config").doc("liberar_" + a.turma).set({ outra: { [d.id]: null } }, { merge: true });
+        await d.ref.update({ outraTurma: null, outraSoHoje: null }); })); } catch (e) { console.warn("visitas", e); }
   }
   const tagVisitante = a => a.agregado ? ` <span class="pp-visit pp-visit-ag" title="Agregado incluído nesta aula: participa como aluno da turma, sem diário e sem nota">🎒 agregado${(cat().series.find(x => x.id === a.serie) || {}).nome ? " · " + esc(cat().series.find(x => x.id === a.serie).nome) : ""} · participa desta aula</span>`
     : a.visitante ? ` <span class="pp-visit" title="Não é desta turma no sistema: participa da aula daqui">🏫 da turma ${esc(nomeTurma(a.turma))} · participa desta aula</span>` : "";
-  const tagOutra = a => a.outraTurma && !a.visitante ? ` <span class="pp-visit pp-visit-fora" title="Frequenta a aula de outra turma">🏫 frequenta a aula do ${esc(nomeTurma(a.outraTurma))}</span>` : "";
+  const tagOutra = a => a.outraTurma && !a.visitante ? ` <span class="pp-visit pp-visit-fora" title="Frequenta a aula de outra turma">${a.outraSoHoje ? "🎟️ só hoje na" : "🏫 frequenta a"} aula do ${esc(nomeTurma(a.outraTurma))}</span>` : "";
   async function lerProg(turmaIds) { return (await Promise.all(turmaIds.map(id => progressoDaTurma(id)))).flat(); }
   function ouvirProg(turmaIds, cb, onErr) {
     const por = {}; const uns = turmaIds.map(id => db().collection("progresso").where("turma", "==", id).onSnapshot(q => { por[id] = q.docs.map(d => ({ id: d.id, ...d.data() })); cb(Object.values(por).flat()); }, onErr));
@@ -310,7 +321,7 @@
       "<b>🗄️ Controles da sala de espera em gavetas</b> (no quadro 🚦 Sala de espera): cada gaveta tem um nome que diz o que tem dentro e abre ao tocar no título: 🎉 Interações (pausa tudo o que aparece na tela dos colegas), 🎮 Lobby vivo (meta e comemorar), 🌳 Jogos de sozinho, 🎲 Praça das Mesas e 📡 Mesas jogando agora. A gaveta que você abriu continua aberta. ⭐ marca o padrão.",
       "<b>🎲 Praça das Mesas</b> (jogos com os colegas): o aluno toca em 🎲 na sala de espera (ou, depois do Básico, na 🎮 Sala de jogos) e escolhe uma mesa: ⭕ Jogo da velha, 🔴 Lig 4 ou ✊ Pedra, papel e tesoura. Chama um colega livre ou senta e espera. Na gaveta 🎲 você escolhe: ligada ou desligada, quem pode jogar (sala de espera, quem terminou o Básico ou os dois), quais mesas abrem, o tempo de cada vez (passou o tempo, perde a vez; 3 vezes seguidas, sai da mesa), os pontos (venceu · empate · jogou até o fim), a regra da mesma dupla (depois de 3 partidas juntos, metade dos pontos), melhor de 3 ou de 5, as vitórias no projetor e o tutorial. Em 📡 Mesas jogando agora: ver quem joga, ⏹ encerrar uma ou todas (+ pontos de participação) e 📽️ abrir a praça no projetor. Na 🏁 largada, as mesas da sala de espera acabam sozinhas. A praça só funciona com este painel aberto nesta aba."]],
     "": ["A lista de alunos de cada turma, com códigos e progresso.", [
-      "<b>Toque no nome do aluno</b> para: gerar novo código, corrigir o nome, mudar de turma, marcar 🧩 (tem PEI), escrever os 📝 Apoios, usar a 👣 Trilha Passo a Passo, marcar 🧪 aluno de teste, liberar as tarefas fora do horário só para ele e marcar que ele frequenta a aula de outra turma.",
+      "<b>Toque no nome do aluno</b> para: gerar novo código, corrigir o nome, mudar de turma, marcar 🧩 (tem PEI), escrever os 📝 Apoios, usar a 👣 Trilha Passo a Passo, marcar 🧪 aluno de teste, liberar as tarefas fora do horário só para ele marcar que ele frequenta a aula de outra turma (🏫 sempre) ou 🎟️ <b>só hoje</b> (o aluno de outra turma que vem a uma aula só: recebe o vídeo ao vivo, a sala de espera e as tarefas dessa aula, e no dia seguinte volta sozinho para a turma dele).",
       "<b>🎒 Agregados</b> (turma livre, sem horário): para quem não é seu aluno oficial (o antigo 5º ano e alunos do 6º ao 9º de fora das turmas). Cada aluno faz as missões <b>da série dele</b>, na hora que quiser, <b>uma por vez</b> (a que começou fica aberta até terminar o 🟢 Básico; as outras ficam 🔒), e a 🎮 Sala de jogos fica sempre aberta. Ao <b>➕ Adicionar aluno</b> ou <b>🔀 Mudar de turma</b> para os Agregados, o painel pergunta a série; para trocar depois, use <b>🎓 Mudar a série</b> no ⚙️. Os Agregados não aparecem nas telas de aula (Aula, Placar, Diário, Prova).",
       "<b>🏠 Estuda em casa</b>: o aluno faz as missões de casa, sem trava de aula: ao entrar vê a tela “🏠 Estudo em casa” (vídeo de instruções na 1ª vez, prazo e sugestão de semanas), faz <b>uma missão por dia, até 2 horas</b> (cronômetro no canto), assiste ao vídeo da missão até o fim antes das tarefas (o longo, quando houver). No Diário fica J (justificada) sozinho.",
       "<b>📣 Avisos para os alunos</b> (botão nesta aba): para todos, só presenciais, só os de casa ou um aluno; escolha quantas vezes aparece (1, 2, 3, 5 ou até apagar) e uma data para sumir. O aluno lê um aviso de cada vez, com um cronômetro de leitura antes do “OK, já li”. Aqui você vê 👀 quem já leu.",
@@ -1696,7 +1707,8 @@
           <button class="btn btn-sec" type="button" data-x="libera">🔓 Liberar as tarefas fora do horário (só este aluno: 1 h, 2 h, 3 h, o dia…)</button>
           <!-- 🧍 "Deixar montar o avatar de novo" saiu em 01/12/2026 (obsoleto, pergunta do professor): o aluno troca o visual sozinho no lobby (🎨 Trocar meu visual) e menino/menina tem o botão ↔️ Corrigir acima -->
           <button class="btn btn-sec" type="button" data-x="temas">🎉 Refazer a janela do tema (curiosidades + desafio do relógio)</button>
-          <button class="btn btn-sec" type="button" data-x="outra">🏫 Frequenta a aula de outra turma</button>
+          <button class="btn btn-sec" type="button" data-x="hoje1">🎟️ Só hoje: assistir à aula de outra turma (desfaz sozinho amanhã)</button>
+          <button class="btn btn-sec" type="button" data-x="outra">🏫 Frequenta a aula de outra turma (sempre)</button>
           <button class="btn btn-sec" type="button" data-x="familia">${a.lembreteFamilia ? "🎬 Desligar o lembrete da família (no fim de cada aula)" : "🎬 Lembrar de mandar o relatório/vídeo à família no fim de cada aula"}</button>
           <button class="btn btn-sec" type="button" data-x="ativo">${a.ativo ? "⛔ Desativar (saiu da escola)" : "✅ Reativar"}</button>
           <button class="btn" value="x">Fechar</button></div></form></dialog>`);
@@ -1847,13 +1859,23 @@
               await db().collection("alunos").doc(a.id).update({ lembreteFamilia: o.trim() });
               await P.aviso(`Pronto! Toda vez que a aula de ${a.nome} terminar (no 🏁 Finalizar aula ou no fim do horário), o painel avisa na hora. Se o painel estiver fechado, o aviso aparece quando você entrar.`); }
           }
+          if (x === "hoje1") {   // 🎟️ visita de um dia (02/12/2026)
+            const opc = todasTurmas().filter(y => y.id !== a.turma && y.serie.id === (todasTurmas().find(z => z.id === a.turma) || { serie: {} }).serie.id);
+            const sugT = (() => { try { const m = /#\/painel\/(?:aula|turmas)\/([^/?]+)/.exec(location.hash); return m && opc.some(y => y.id === m[1]) ? m[1] : ""; } catch (e) { return ""; } })();
+            const r = await P.perguntar(`${a.nome} vai assistir SÓ HOJE à aula de qual turma? (vídeo ao vivo, sala de espera e tarefas dessa aula; amanhã volta sozinho para a turma dele, e a presença e as notas continuam na turma dele)\nDigite o código: ${opc.map(y => y.id + " (" + rotuloTurma(y.id) + ")").join(", ")}`, sugT);
+            if (r === null || !r.trim()) return; const nt = opc.find(y => y.id.toLowerCase() === r.trim().toLowerCase());
+            if (!nt) { await P.aviso("Turma não encontrada."); return; }
+            await db().collection("config").doc("liberar_" + a.turma).set({ outra: { [a.id]: nt.id } }, { merge: true });
+            await db().collection("alunos").doc(a.id).update({ outraTurma: nt.id, outraSoHoje: P.nuvem.hoje() });
+            await P.aviso(`Pronto! Hoje ${a.nome} assiste à aula do ${nomeTurma(nt.id)}. No computador dele, aperte F5 (ou entre com o código). Amanhã ele volta sozinho para a turma dele.`);
+          }
           if (x === "outra") {
             const opc = todasTurmas().filter(y => y.id !== a.turma && y.serie.id === (todasTurmas().find(z => z.id === a.turma) || { serie: {} }).serie.id);
             const r = await P.perguntar(`${a.nome} também frequenta a aula de qual turma? (as tarefas abrem no horário dela; a presença e as notas continuam na turma dele)\nDigite o código (antes do parêntese): ${opc.map(y => y.id + " (" + rotuloTurma(y.id) + ")").join(", ")}\nDeixe em branco para tirar.`, "");
             if (r === null) return; const nt = opc.find(y => y.id.toLowerCase() === r.trim().toLowerCase());
             if (r.trim() && !nt) { await P.aviso("Turma não encontrada."); return; }
             await db().collection("config").doc("liberar_" + a.turma).set({ outra: { [a.id]: nt ? nt.id : null } }, { merge: true });
-            await db().collection("alunos").doc(a.id).update({ outraTurma: nt ? nt.id : null });
+            await db().collection("alunos").doc(a.id).update({ outraTurma: nt ? nt.id : null, outraSoHoje: null });
             await P.aviso(nt ? `Pronto! As tarefas de ${a.nome} abrem também no horário do ${nomeTurma(nt.id)}.` : "Pronto! Voltou ao horário da própria turma.");
           }
           if (x === "ativo") { if (a.ativo && !await P.confirmar(`Desativar ${a.nome}? O código para de funcionar, mas o histórico fica guardado.`)) return; await mudarAtivo(a, !a.ativo); }
