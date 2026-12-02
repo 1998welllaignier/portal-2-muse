@@ -496,7 +496,9 @@
     /* ---- quem está online e respostas ---- */
     const online = () => { const pr = ctx.getProg(), ag = Date.now(); return ctx.alunos.filter(a => { const s2 = pr.find(p => p.tipo === "sessao" && p.alunoId === a.id); if (s2 && ag - ms(s2.ping) < 180000) return true;
       /* 02/12/2026 (8º B): o aluno que está acompanhando o palco (ping do doc "palco") também conta como "entrou" — antes a tabela dizia "0 de 32 entraram · 8 acompanhando" e o 🎡 sorteio ficava sem ninguém */
-      const pp = pr.find(p => p.tipo === "palco" && p.alunoId === a.id && p.dia === hoje()); return !!(pp && ag - ms(pp.ping) < 180000); }); };
+      const pp = pr.find(p => p.tipo === "palco" && p.alunoId === a.id && p.dia === hoje()); if (pp && ag - ms(pp.ping) < 180000) return true;
+      /* e, como na 🚦 sala de espera do painel, quem tem "entrada" hoje (o sinal da sessão às vezes não chega) */
+      return pr.some(p => p.tipo === "entrada" && p.alunoId === a.id && p.dias && p.dias[hoje()]); }); };
     const docP = id => ctx.getProg().find(p => p.tipo === "palco" && p.alunoId === id && p.dia === hoje() && p.sessao === d.sessao);
     function contar() {
       const on = online(), n = { n: on.length, total: ctx.alunos.length };

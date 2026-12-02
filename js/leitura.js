@@ -235,7 +235,9 @@
     document.body.appendChild(cx);
     const tela = cx.querySelector(".lgc-tela, .lgc-previa"), bts = cx.querySelector(".lgc-bts"), st = cx.querySelector(".lgc-st"), rel = cx.querySelector(".lgc-rel");
     const msT = v => v == null ? 0 : typeof v === "number" ? v : v.toMillis ? v.toMillis() : (v.seconds || 0) * 1000;
-    const online = () => { const pr = getProg(), ag = Date.now(); return alunos.filter(a => { const s2 = pr.find(p => p.tipo === "sessao" && p.alunoId === a.id); return s2 && ag - msT(s2.ping) < 180000; }); };
+    const online = () => { const pr = getProg(), ag = Date.now(); return alunos.filter(a => { const s2 = pr.find(p => p.tipo === "sessao" && p.alunoId === a.id); if (s2 && ag - msT(s2.ping) < 180000) return true;
+      const dH = new Date(), dk = dH.getFullYear() + "-" + String(dH.getMonth() + 1).padStart(2, "0") + "-" + String(dH.getDate()).padStart(2, "0");   // 02/12/2026: como na 🚦 sala de espera, quem tem "entrada" hoje conta
+      return pr.some(p => p.tipo === "entrada" && p.alunoId === a.id && p.dias && p.dias[dk]); }); };
     const docL = id => getProg().find(p => p.tipo === "leitura" && p.alunoId === id && p.dia === hoje() && p.aid === aid && p.mid === mid);
     function bonus() { if (P.podio && P.podio.setBonus) alvo.forEach(id => P.podio.setBonus(id, hoje(), d.xp)); }
     function addXP(id, n) { d.xp[id] = (d.xp[id] || 0) + n; bonus(); }
