@@ -193,6 +193,13 @@
   const DUPLAS = [], SOS = [];
   FK.forEach((a, x) => FK.slice(x + 1).forEach(b => { const k = "par:" + a + "+" + b; MODOS[k] = `🔀 ${FAM[a].nome} + ${FAM[b].nome}`; DUPLAS.push(k); }));
   FK.forEach(a => { const k = "so:" + a; MODOS[k] = `🔀 Só ${FAM[a].nome}`; SOS.push(k); });
+  /* ▶️ PLAYLISTS (01/12/2026, pedido do professor): músicas escolhidas que tocam EM ORDEM, uma depois da outra, e dão a volta.
+     Cada música toca pelo menos 1 minuto e só passa para a próxima quando termina a volta dela (nunca corta no meio).
+     Aqui o ⏱️ "trocar a cada" não vale. Para criar outra playlist, é só acrescentar uma linha em PLAYLISTS. */
+  const PLAYLISTS = { natalAnimado: { nome: "🎄 Natal animado", L: ["natal2", "natal4", "natal6", "natal9", "natal3"] } };
+  const LISTAS = [], MIN_LISTA = 60;
+  Object.keys(PLAYLISTS).forEach(a => { const k = "lista:" + a; MODOS[k] = `▶️ Playlist ${PLAYLISTS[a].nome} (${PLAYLISTS[a].L.length} músicas, em ordem)`; LISTAS.push(k); });
+  const listaDoModo = m => m.startsWith("lista:") && PLAYLISTS[m.slice(6)] ? PLAYLISTS[m.slice(6)].L : null;
   const ANTIGO = { misto: "par:pagode+oito", pagode: "so:pagode", oito: "so:oito" };
   const famsDoModo = m => m === "todos" ? FK : m.startsWith("par:") ? m.slice(4).split("+") : m.startsWith("so:") ? [m.slice(3)] : [];
   /* ⏱️ 25/11/2026 (pedido do professor): no aleatório, troca a cada X MINUTOS de uso. Padrão: 5 min (era 10; antes, 1 hora).
@@ -211,7 +218,7 @@
   }
   function contarUso(tocandoMesmo) {   // chamado 4× por segundo: soma o tempo de uso e troca de música depois do tempo escolhido
     const ag = Date.now(), dt = ultTick ? Math.min(2000, ag - ultTick) : 0; ultTick = ag;
-    if (modo === "manual" || !tocandoMesmo) return;
+    if (modo === "manual" || listaDoModo(modo) || !tocandoMesmo) return;   // ▶️ a playlist troca sozinha no fim de cada música (em agendar)
     usado += dt;
     if (usado >= HORA) { usado = 0; trocarEstilo(proximaAleatoria()); pintar(true); }
     if (ag - ultGrava > 5000) { ultGrava = ag; gravarLS("portal:musica:usado", String(Math.round(usado))); }
@@ -222,6 +229,7 @@
     if (!ligada) { ligada = true; gravarLS("portal:musica", "1"); }
     modo = m; gravarLS("portal:musica:modo", m); usado = 0; gravarLS("portal:musica:usado", "0");
     const F = famsDoModo(m); if (F.length && !F.includes(famDe(estilo))) trocarEstilo(sortearDe(F[0]));
+    const L = listaDoModo(m); if (L) trocarEstilo(L[0]);   // ▶️ playlist começa sempre pela 1ª música
   }
   const semi = () => 15 / E().bpm;                                // duração de uma semicolcheia (s)
   let passo = 0, motivo = [];
@@ -397,6 +405,10 @@
     if (prox < ctx.currentTime) prox = ctx.currentTime + 0.1;
     const lim = ate != null ? ate : ctx.currentTime + 1.5;
     while (prox < lim) {
+      const L = listaDoModo(modo), vt = L && E().v && E().v.part ? E().v.part.total : 64;   // ▶️ playlist: no fim da volta (depois de 1 min), passa para a próxima
+      if (L && passo > 0 && passo % vt === 0 && passo * semi() >= MIN_LISTA) {
+        const i = L.indexOf(estilo); estilo = L[(i + 1) % L.length]; gravarLS("portal:musica:estilo", estilo); passo = 0; motivo = []; prox += 0.6; setTimeout(() => pintar(true), 0);
+      }
       const s = passo % 16, barra = Math.floor(passo / 16), A = E().acordes[barra % E().acordes.length];
       try { TOCA[E().toca || estilo](s, prox, A, barra); } catch (e) {}
       prox += semi(); passo++;
@@ -478,7 +490,9 @@
           <details class="mus-sec" data-s="modo"><summary>🔀 Modo: <b class="mus-r-modo"></b></summary>
             <div class="mus-lista">${["nenhuma", "manual", "todos"].map(k => opc("m", k, MODOS[k])).join("")}
               <p class="mus-gr">🔀 Aleatório em dupla (revezando os dois)</p>${DUPLAS.map(k => opc("m", k, MODOS[k])).join("")}
-              <p class="mus-gr">🔀 Aleatório com um estilo só</p>${SOS.map(k => opc("m", k, MODOS[k])).join("")}</div></details>
+              <p class="mus-gr">🔀 Aleatório com um estilo só</p>${SOS.map(k => opc("m", k, MODOS[k])).join("")}
+              <p class="mus-gr">▶️ Playlists (em ordem, uma depois da outra)</p>${LISTAS.map(k => opc("m", k, MODOS[k])).join("")}
+              <p class="mus-dica">▶️ <b>Natal animado</b>: Jingle Bells → Deck the Halls → Alegria para o Mundo → God Rest Ye Merry, Gentlemen → We Wish You a Merry Christmas, e recomeça. Cada uma toca pelo menos 1 minuto e só troca quando termina (o ⏱️ “trocar a cada” não vale aqui).</p></div></details>
           <details class="mus-sec" data-s="tempo"><summary>⏱️ Trocar a cada: <b class="mus-r-tempo"></b></summary>
             <div class="mus-lista">${TEMPOS.map(m => opc("t", m, txtTempo(m))).join("")}</div>
             <p class="mus-dica">Vale para os modos 🔀 Aleatório. O tempo só conta enquanto a música está tocando.</p></details>
