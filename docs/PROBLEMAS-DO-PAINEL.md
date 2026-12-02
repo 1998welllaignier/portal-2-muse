@@ -19,9 +19,9 @@
 | Nº | Problema | Onde | Situação |
 |---|---|---|---|
 | **P1** | **Não conseguiu pôr na aula um aluno de outra turma.** Teve que fazer um cadastro novo, como uma matrícula, para o aluno entrar e assistir. Hoje só dá para trocar de turma dentro da mesma série. O 🎟️ Só hoje também só aceita a mesma série e fica escondido na ficha. | Ficha do aluno, 🎒 Agregados | 🔴 Proposta pronta: 🎟️ **Aluno visitante** (MAPA, parte 4), esperando aprovação |
-| **P2** | **A tela cheia não foi exigida.** Aconteceu com o aluno trocado de turma e com os agregados. Já tinha sido corrigido em 01/12 e voltou a acontecer. | Tela do aluno | 🔴 🔍 conferir se é o mesmo caso ou um caso novo |
+| **P2** | **A tela cheia não foi exigida.** Aconteceu com o aluno trocado de turma e com os agregados. Já tinha sido corrigido em 01/12 e voltou a acontecer. | Tela do aluno | 🔴 Conferido no simulador em 02/12: o aluno de outra turma (🏫) e o 🎒 agregado incluído **recebem** a tela cheia (correções 20261201d e 20261202b). **Caso novo achado:** o aluno trocado de turma com o portal aberto (P22). 🔍 Falta o professor dizer como os agregados entraram na aula de hoje (pelo 🎒 do painel ou sozinhos). |
 | **P3** | **Na hora da leitura, mostrava 0 alunos presentes**, e a roleta dizia "ninguém online". | 🎤 Aula ao vivo, 🎡 Roleta | ✅ 02/12 (versões d, e, f): agora conta quem entrou hoje. 🔍 Falta descobrir por que o sinal dos computadores chega atrasado (P15). |
-| **P4** | **Não deu para entender como os alunos chamam uns aos outros para jogar online juntos.** Pelo código, o caminho do aluno é: 🎲 Praça das Mesas → 🪑 Mesinhas → escolhe o jogo → escolhe o colega → o colega recebe o convite e aceita. Só funciona com 🎉 Interações ligadas e com o painel aberto na aba Aula (P21). | Sala de espera do aluno | 🟠 🔍 conferir no simulador como a tela mostra isso |
+| **P4** | **Não deu para entender como os alunos chamam uns aos outros para jogar online juntos.** Pelo código, o caminho do aluno é: 🎲 Praça das Mesas → 🪑 Mesinhas → escolhe o jogo → escolhe o colega → o colega recebe o convite e aceita. Só funciona com 🎉 Interações ligadas e com o painel aberto na aba Aula (P21). | Sala de espera do aluno | 🟠 Conferido em 02/12: na sala de espera o aluno vê 4 cartões (🎮 Jogos de aquecimento · 👀 Espiar a missão · 💡 Você sabia? · 🎲 Praça das Mesas). Na Praça: abas 🌳 Banquinho, 🪑 Mesinhas, 🪑🪑 Mesa grande, 🎪 Coreto; a mesa vem escolhida sozinha (Lig 4); o botão 📨 Chamar fica apagado até tocar num colega da lista à direita, e a dica disso é uma linha pequena. O convite aparece no canto de cima, por cima das abas. |
 | **P5** | **🌟 Modo Helena ligado, mas não funcionou na aula.** A marcação só era lida quando a aluna entrava, e ela já estava dentro. | Tela do aluno | ✅ 02/12 (versão g): relida a cada minuto. Falta o P11. |
 | **P6** | **Marcou "mostrar a nota no fim" e a nota não apareceu.** As regras da avaliativa congelam no ▶️ Iniciar, e a mudança feita depois só vale na próxima aula. O painel não avisa isso. | 📝 Prova → Regras da aula avaliativa | 🔴 |
 | **P7** | **A aula avaliativa parecia não ter contado** (8º A). Estava gravada, mas o painel não mostra em lugar nenhum "esta aula está valendo nota, com estas regras". | ▶️ Iniciar, 📒 Boletim | 🔴 |
@@ -41,18 +41,33 @@
 | **P16** | **Cinco tipos de aviso:** 📣 Avisos para alunos · 📢 Aviso da semana · 🟧 Meus recados · 🗣️ Para falar à turma · 🔔 Datas de hoje. | 🟡 |
 | **P17** | **A ficha do aluno tem 18 botões do mesmo tamanho**, misturando o dia a dia com o raro (desativar, novo código). | 🟠 |
 | **P18** | **Quatro jeitos de pôr aluno de fora na aula** (🎟️ Só hoje, 🏫 Outra turma sempre, 🎒 Agregados, 👥 Aula dupla). Junta com o P1. | 🟠 |
-| **P19** | **Botões ativos fora da hora** (lista no MAPA, parte 2B), como Finalizar e largada antes de iniciar, e a largada dada duas vezes. | 🔴 🔍 conferir clicando |
-| **P21** | **Os jogos online entre os alunos só funcionam com o painel do professor aberto na aba 🎤 Aula.** O painel faz o papel de "servidor": ele confere cada convite e cada jogada. Se o professor vai para outra aba, fecha o painel ou o computador dele dorme, os convites e as jogadas param, e nenhuma tela avisa. Isso explica parte do P4. | 🔴 (status: mostrar "🎮 jogos online: ligados e funcionando" no painel e um aviso na tela do aluno quando cair) |
+| **P19** | **Botões ativos fora da hora** (lista no MAPA, parte 2B). **Conferido clicando em 02/12:** (a) **antes do ▶️ Iniciar**, 🎤 Aula ao vivo abre dizendo "🚦 Sala de espera · 2 de 5 entraram" (conta quem só abriu o portal), e deixa 🎬 vídeo, 📖 leitura e 🏁 largada: o professor começa a leitura e **os alunos não veem nada**, sem aviso. 🎡 Roleta e 🔓 Liberar também respondem. O 🏁 Finalizar do alto abre a janela, mas o "Sim" fica apagado (esse já está certo). (b) **Com a Aula ao vivo aberta**, os botões 🎬 e 📖 das Ferramentas ficam por baixo da janela (não atrapalham). (c) **Depois da largada**, 🎤 Aula ao vivo reabre como "Sala de espera", com 🏁 Dar a largada de novo, e 📖 Começar pela leitura puxa os alunos de dentro da tarefa, sem perguntar (ao fechar, eles voltam à tarefa). (d) **Dia de prova ligado:** ver P23. | 🔴 ✔ conferido |
+| **P21** | **Os jogos online entre os alunos só funcionam com o painel do professor aberto na aba 🎤 Aula.** O painel faz o papel de "servidor": ele confere cada convite e cada jogada. Se o professor vai para outra aba, fecha o painel ou o computador dele dorme, os convites e as jogadas param, e nenhuma tela avisa. Isso explica parte do P4. | 🔴 **Conferido em 02/12:** com o professor na aba 🏫 Turmas, o convite não chega ao colega, e quem chamou fica "📨 Esperando Fulano responder…" para sempre (o chamado de 30 s não vence, porque quem conta o tempo é o painel). (status: mostrar "🎮 jogos online: ligados e funcionando" no painel e um aviso na tela do aluno quando cair) |
+| **P22** | **Aluno trocado de turma (🔀 Mudar de turma) com o portal aberto continua na turma antiga** até sair e entrar com o código novo: não recebe a tela cheia, a sala de espera nem a aula da turma nova. O aviso do painel não pede para ele sair e entrar (só o da série pede). Explica parte do P2. | 🔴 (achado em 02/12, simulador) |
+| **P23** | **Dia de prova ligado não aparece na aba 🎤 Aula.** Quem está fazendo a prova aparece na sala de espera como "ainda não entrou", e 🎤 Aula ao vivo, 🎬 vídeo, 🏁 largada, 🎡 roleta, 🎉 interações e 🎲 Praça continuam ligados: o vídeo começa e toca para ninguém, sem aviso. | 🔴 (achado em 02/12, simulador) |
+| **P24** | **Dois "mostrar a nota" na aba 📝 Prova, com nomes parecidos e regras diferentes:** "📊 Mostrar a nota ao terminar" (Dia de prova, vale na hora) e "Mostrar a nota no fim da aula" (aula avaliativa, congela no ▶️ Iniciar). O aviso "valem para a próxima aula avaliativa" existe, mas só no pé da gaveta, e nenhuma aba mostra **quais regras valem na aula de hoje** (nem a 🎤 Aula nem a 📝 Prova dizem que a aula avaliativa está rodando). Junta com P6 e P7. | 🔴 (achado em 02/12) |
+| **P25** | **A pílula "🎵 toque para ligar a música" fica por cima dos nomes** da lista "✅ Já entraram" da sala de espera, no painel. | 🟡 (achado em 02/12) |
+| **P26** | **⚙️ Configurar › 📅 Ano letivo:** o "📅 Começar o ano 2027" (desativa todos os alunos) fica junto das funções do dia a dia, protegido só por uma confirmação. | 🟡 (achado em 02/12) |
 | **P20** | **Restos de código antigo sem uso** (as telas antigas da leitura guiada). Não atrapalham o professor, mas confundem quem mexe no código. | 🟡 |
 
 ## 3. Ainda falta levantar (antes de fechar a fila)
-- [ ] Abrir cada gaveta no simulador, em cada momento da aula, e conferir o P19 clicando.
-- [ ] **Lado do aluno:** o que ele vê em cada momento (sala de espera, jogos, convites, cartas, avisos por cima, nota). Isso inclui o P4.
-- [ ] Abas 📒 Diário, 📝 Prova e ⚙️ Configurar, gaveta por gaveta.
-- [ ] Casos especiais: aula dupla, agregados, aluno de outra turma, 1 tela × 2 telas, aluno que sai e volta (inclui o P2).
-- [ ] O professor acrescenta o que lembrar.
+- [x] Abrir cada gaveta no simulador, em cada momento da aula, e conferir o P19 clicando (02/12: antes de iniciar, sala de espera, vídeo, leitura, depois da largada, aula avaliativa, dia de prova) → P19 conferido, P23 e P24 novos.
+- [x] **Lado do aluno** (02/12): sala de espera (4 cartões), Praça e convites (P4, P21), vídeo e leitura por cima (ok), faixa da aula avaliativa ("📝 Aula avaliativa vale a nota do bimestre · ⏰ termina às…", ok), prova (vai sozinho para a prova, ok). Modo Helena: os roteiros dela passam; falta só o P11.
+- [x] Abas 📒 Diário, 📝 Prova e ⚙️ Configurar, gaveta por gaveta (02/12) → P24 e P26. Obs.: as "⚙️ Regras do 📆 Remarcar" ficam dentro da janela 📆 Remarcar (o MAPA foi corrigido).
+- [x] Casos especiais (02/12): 1 tela e 2 telas ✅, aula dupla (revisão junto) ✅, agregado na aula ✅, aluno de outra turma ✅, 🎟️ só hoje ✅, aluno que sai e volta ✅ (volta na leitura; depois da largada volta à missão), tela cheia de outra turma e de agregado ✅ → caso novo P22.
+- [ ] O professor acrescenta o que lembrar e responde: os agregados de hoje entraram pelo 🎒 do painel ou sozinhos? (P2)
 
-## 4. Fila (✅ aprovada pelo professor em 02/12/2026, 19h42)
+## 4. Fila
+### 4.1 Fila final proposta (02/12/2026, 21h) — ⏳ esperando o professor aprovar
+1. **P10 + P9 + P7 + P6 + P24 + P23:** o **painel de status da aula**, sempre à vista: aula iniciada? · 📝 avaliativa e com quais regras **de hoje** · 📝 dia de prova · 🖥️ tela cheia · 🏁 largada · quem está dentro (e quem está na prova) · modos ligados.
+2. **P1 + P18 + P22:** o 🎟️ **Aluno visitante**, e o 🔀 Mudar de turma passa a levar o aluno na hora (ou avisa "peça para sair e entrar").
+3. **P2:** a tela cheia (com a resposta do professor sobre os agregados).
+4. **P8 + P14 + P19:** os botões que não combinam com o momento ficam **opacos, dizendo o porquê** (antes do Iniciar, depois da largada, dia de prova).
+5. **P12 + P13:** uma porta só para vídeo e leitura, e uma roleta só.
+6. **P4 + P21:** o passo a passo do jogo online e o aviso quando o painel não está "servindo" os jogos.
+7. **P11, P15, P17, P16, P25, P26, P20:** o restante, nessa ordem.
+
+### 4.2 Fila anterior (✅ aprovada pelo professor em 02/12/2026, 19h42)
 > **Princípio aprovado:** pode haver botões repetidos em lugares diferentes, **desde que cada um mostre claramente se a função está ligada ou desligada**. Esse é o problema central de agora. O princípio virou regra no `PADRAO-DE-QUALIDADE.md`.
 
 1. **P10 + P9 + P7 + P6:** o **painel de status da aula**, que mostra o que está valendo agora. Resolve o "não sei se está contando".

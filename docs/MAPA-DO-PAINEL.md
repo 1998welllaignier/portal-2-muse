@@ -14,7 +14,7 @@
 | Grupo | Botões |
 |---|---|
 | **Abas** | 🎤 Aula · 🏫 Turmas · 📒 Diário · 🗺️ Panorama · 📝 Prova · ⚙️ Configurar |
-| **Botões da aula** | ▶️ Iniciar aula · 📆 Remarcar · 🏁 Finalizar · 🔴 Ao vivo · 🏆 Placar |
+| **Botões da aula** | ▶️ Iniciar aula (escondido na aba 🎤 Aula: lá ele fica só na 📌 Missão de hoje) · 📆 Remarcar · 🏁 Finalizar · 🔴 Ao vivo · 🏆 Placar |
 | **Só ícone (consulta)** | 🔎 Procurar aluno · 📅 Minha semana · 🔑 Códigos · 🕘 Horários · 🔔 Datas de hoje · ❓ Ajuda da aba · 👤 Sair |
 
 ### 1.2 Aba 🎤 Aula (de cima para baixo)
@@ -64,7 +64,7 @@
   - 🧭 Como avaliar (Prova / Aula avaliativa / Só tarefas / Decidir depois) · 📝 Regras da aula avaliativa (gaveta)
   - 📽️ Modo prova (tela do projetor, música, +5 min, mostrar nota) · 📝 Ligar o Dia de prova · 📆 Mudar o dia da prova · ⚔️ Revanche · 🚂 Revisão rápida
   - Recuperação por aluno · 📝 Atividade de recuperação · 3 alternativas (🧩)
-- **⚙️ Configurar:** 📥 Importar alunos · 📅 Ano letivo e aulas (bimestre, "tarefas só depois de Iniciar", ano novo) · 🎨 Tema (📚 Leitura obrigatória) · ⚙️ Regras do 📆 Remarcar
+- **⚙️ Configurar:** 📥 Importar alunos · 📅 Ano letivo e aulas (bimestre, "tarefas só depois de Iniciar", ano novo) · 🎨 Tema (📚 Leitura obrigatória). As ⚙️ Regras do 📆 Remarcar ficam dentro da janela 📆 Remarcar (conferido em 02/12)
 
 ---
 
@@ -89,7 +89,7 @@
    **Nenhum deles faz o que o professor precisa** (ver a parte 4).
 
 ### B. Botões ativos quando não deveriam
-> Levantado pela leitura do código. Na próxima etapa, cada linha é conferida clicando no simulador da aula, antes de mudar qualquer coisa.
+> Levantado pela leitura do código e **conferido clicando no simulador em 02/12/2026** (detalhes no P19, P23 e P24 de `docs/PROBLEMAS-DO-PAINEL.md`). Só a linha "Turma sem aula hoje" não foi conferida.
 
 | Situação | O que continua clicável e não devia | Comportamento ideal |
 |---|---|---|
