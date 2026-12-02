@@ -78,7 +78,7 @@
   async function estado(s) {
     if (!s || !s.nuvem || !(s.alunoIds || []).length || !P.nuvem || !P.nuvem.app) return null;
     const k = s.alunoIds.join("+") + "|" + s.turma + "|" + s.entrou;
-    if (memo.k === k) return memo.v;
+    if (memo.k === k && Date.now() - (memo.em || 0) < 60000) return memo.v;   // 02/12/2026: relê a cada minuto (o professor liga o modo com o aluno já dentro)
     let mapa = {};
     try { const turmas = [...new Set([s.turma, ...(s.turmasAlunos || [])].filter(Boolean))];
       for (const t of turmas) { const sn = await P.nuvem.app(0).db.collection("config").doc("liberar_" + t).get(); if (sn.exists) Object.assign(mapa, sn.data().helena || {}); } } catch (e) { mapa = {}; }
@@ -94,7 +94,7 @@
       if (s.alunoIds.length > 1 && !outros.length) { const nomes = s.alunoIds.map((_, j) => primeiro(s.nomes[j]) || "colega");
         v = { idx: i, nome: nomes.join(" e "), nomes, dupla: false, solo: true, juntas: true, colega: "" }; }
     }
-    memo = { k, v }; return v;
+    memo = { k, v, em: Date.now() }; return v;
   }
   function limpar() { memo = { k: "", v: null }; }
 
