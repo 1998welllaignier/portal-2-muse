@@ -647,7 +647,9 @@
     const fechar = () => { const du = cx.classList.contains("rl-duelo"); cx.remove(); if (du) publicar({ girando: false, id: null, nome: null }); }; cx.querySelector(".rl-x").onclick = fechar;   // 🎙️ fechou no meio do duelo: some das telas
     const area = cx.querySelector(".rl-area"), bts = cx.querySelector(".rl-bts"), info = cx.querySelector(".rl-info");
     const online = () => { const prog = getProg(), agora = Date.now();
-      return alunos.filter(a => { const d = prog.find(p => p.tipo === "sessao" && p.alunoId === a.id); const pg = d && msT(d.ping); return pg && agora - pg < 180000; }); };
+      return alunos.filter(a => { const d = prog.find(p => p.tipo === "sessao" && p.alunoId === a.id); const pg = d && msT(d.ping); if (pg && agora - pg < 180000) return true;
+        /* 02/12/2026 (8º B): como na 🚦 sala de espera, quem tem "entrada" hoje também entra na roleta (o sinal da sessão às vezes não chega) */
+        const hj = N.hoje(); return prog.some(p => p.tipo === "entrada" && p.alunoId === a.id && p.dias && p.dias[hj]); }); };
     const CORES = ["#ef4444", "#f59e0b", "#22c55e", "#3b82f6", "#a855f7", "#ec4899", "#14b8a6", "#f97316", "#84cc16", "#6366f1"];
     const curto = n => P.podio.nomeCurto(n);
     function desenha(lista, ang) {
