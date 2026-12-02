@@ -674,6 +674,7 @@
       if (nova === antes) return;
       P.agAula = nova;
       try { P.palco && P.palco.ouvir(s); P.sala && P.sala.ouvir(s); ouvirRoleta(s); ouvirRei(s); ouvirPodio(s); } catch (e) {}
+      try { P.telaSync && P.telaSync(); } catch (e) {}   // 🖥️ tela cheia da aula em que foi incluído (02/12/2026)
       const dia = P.nuvem.hoje(), k = "portalJK:agIn:" + dia + ":" + (nova || antes);
       if (nova) {
         let ja = false; try { ja = !!sessionStorage.getItem(k); sessionStorage.setItem(k, "1"); } catch (e) {}
@@ -964,12 +965,15 @@
          tela cheia obrigatória da turma onde está assistindo, só a da turma dele. Agora vale a da turma dele OU a da turma da aula. */
       const liga = {}, uns = {}, recalc = () => { telaOn = Object.values(liga).some(Boolean); telaEstava = emTelaCheia(); checarTela(); };
       const ouvir = tid => { if (!tid || uns[tid]) return; uns[tid] = db.collection("config").doc("tela_" + tid).onSnapshot(sn => { const d = sn.exists ? sn.data() : {}; liga[tid] = !!(d.cheia && d.dia === P.nuvem.hoje()); recalc(); }, () => {}); };
+      // 🎒 02/12/2026 (relato do professor): o AGREGADO incluído na aula de uma turma (P.agAula) também obedece à tela cheia dela
+      let outras = new Set();
+      const sync = () => { const quer = new Set([s.turma, P.agAula, ...outras].filter(Boolean));
+        Object.keys(uns).forEach(tid => { if (!quer.has(tid)) { uns[tid](); delete uns[tid]; delete liga[tid]; } });
+        quer.forEach(ouvir); recalc(); };
       const unLib = db.collection("config").doc("liberar_" + s.turma).onSnapshot(sn => { const L = sn.exists ? sn.data() : {}, c = L.casa || {}; tcCasa = (s.alunoIds || []).length > 0 && (s.alunoIds || []).every(id => c[id]);
-        const outras = new Set((s.alunoIds || []).map(id => (L.outra || {})[id]).filter(x => x && x !== s.turma));
-        Object.keys(uns).forEach(tid => { if (tid !== s.turma && !outras.has(tid)) { uns[tid](); delete uns[tid]; delete liga[tid]; } });
-        outras.forEach(ouvir); recalc(); }, () => {});
-      ouvir(s.turma);
-      telaUnsub = () => { unLib(); Object.values(uns).forEach(f => f()); };
+        outras = new Set((s.alunoIds || []).map(id => (L.outra || {})[id]).filter(x => x && x !== s.turma)); sync(); }, () => {});
+      P.telaSync = sync; sync();
+      telaUnsub = () => { unLib(); P.telaSync = null; Object.values(uns).forEach(f => f()); };
     } catch (e) {}
     if (!telaIv) { telaIv = setInterval(checarTela, 1500); ["fullscreenchange", "resize"].forEach(ev => addEventListener(ev, () => { contarSaida(); checarTela(); })); addEventListener("hashchange", checarTela); }
   }
