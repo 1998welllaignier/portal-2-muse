@@ -45,3 +45,11 @@ MG_CHROME=/usr/bin/google-chrome MG_GPU_ARGS="--no-sandbox" node harness/render.
 ## Vídeo "8 ferramentas" (03/12/2026)
 - Vídeo de estudo do professor, de 1 min 59 s, com a voz do Charon: os 8 repositórios, cada um com o que é e um exemplo. A fala e o script de montagem estão em `video-8-ferramentas/`; os exemplos nossos são `v8-karaoke/` e `v8-aquarela/`.
 - O crivo apontou 2 diferenças que não são erro de fala: o Whisper escreveu "700" em números, e "Laignier" saiu com outra grafia. O professor ouve e confere a pronúncia do nome.
+
+## Próximo teste aprovado (03/12/2026): recriar o vídeo do 6º ano 2027 M2
+- O vídeo é "Entrada, processamento e saída: a viagem do dois mais três", com 3 min 26 s e 15 cenas.
+- O roteiro fica o mesmo, com o mesmo áudio. O áudio está no computador de casa do professor, em `Downloads\Videos-Missoes-2027\vozes-gemini-parte2.zip`, dentro do zip: `2027-6ano-m2/voz/voz_gemini.mp3` e `cortes.json` (cortes das cenas).
+- O roteiro e as cenas atuais estão em `ferramentas/video2d/2027-6ano-m2/`.
+- Estilos a testar: o isométrico (o computador por dentro vira uma cidadezinha, e o "2 + 3" viaja do teclado ao processador e à tela), o adesivo (cartões entrada/processamento/saída) e a Lara com emoções atuadas.
+- O professor compara antes × depois e decide o que vira padrão.
+- Atenção: o `duracao.txt` da pasta `2027-6ano-m2` é de um rascunho antigo (72 s) e não vale.
