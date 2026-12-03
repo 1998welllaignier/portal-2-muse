@@ -326,6 +326,7 @@
     ["hoje", "palco", "tela", "prova"].forEach(k => SA.unsubs.push(c.doc(k + "_" + tid).onSnapshot(sn => { SA.d[k] = sn.exists ? sn.data() : null; ok(); }, erro)));
     SA.unsubs.push(c.doc("geral").onSnapshot(sn => { const g = sn.exists ? sn.data() : {}; SA.d.geral = g; SA.cfg = Object.assign({}, SA_PADRAO, g.statusAula || {}); ok(); }, erro));
     SA.unsubs.push(db().collection(DIARIO).doc(tid).onSnapshot(sn => { SA.T = sn.exists ? sn.data() : {}; ok(); }, erro));
+    if (P.foraAula) P.foraAula.ouvir(tid, saPintar);   // 🚪 quem foi tirado da aula
     // 👥 só os registros leves de "estou aqui" (sessão, palco e prova ao vivo), não o progresso inteiro da turma
     participantes(t).then(r => { if (SA.tid !== tid) return; SA.parts = r;
       r.turmasProg.forEach(id => ["sessao", "palco", "provavivo"].forEach(tp => SA.unsubs.push(db().collection("progresso").where("turma", "==", id).where("tipo", "==", tp)
@@ -367,10 +368,11 @@
     if (SA.parts) {
       const al = SA.parts.alunos.filter(a => !a.casa), pr = Object.values(SA.prog).flat();
       const onIds = new Set(pr.filter(p => (p.tipo === "sessao" || (p.tipo === "palco" && p.dia === hoje)) && agora - saMs(p.ping) < 180000).map(p => p.alunoId));
-      const on = al.filter(a => onIds.has(a.id)), vis = on.filter(a => a.visitante).length;
+      const foraIds = P.foraAula ? P.foraAula.ids(t.id) : new Set(), nFora = al.filter(a => foraIds.has(a.id)).length;   // 🚪 tirados da aula
+      const on = al.filter(a => onIds.has(a.id) && !foraIds.has(a.id)), vis = on.filter(a => a.visitante).length;
       if (provaOn) { const v = pr.filter(p => p.tipo === "provavivo" && p.dia === hoje && al.some(a => a.id === p.alunoId)), ent = v.filter(p => p.enviada).length;
         S.push({ k: "dentro", c: v.length ? "on" : "off", txt: `👥 Na prova: ${v.length} · entregaram: ${ent}`, ir: [prova, ".pp-prova-st"] }); }
-      else S.push({ k: "dentro", c: on.length ? "on" : "off", txt: `👥 Dentro agora: ${on.length} de ${al.length}${vis ? ` · ${vis} de fora` : ""}`, ir: [aula, "#pp-barra-aula"], tit: "Conta quem está com o portal aberto agora (os 🎒 agregados e os alunos de outra turma entram como \"de fora\")" });
+      else S.push({ k: "dentro", c: on.length ? "on" : "off", txt: `👥 Dentro agora: ${on.length} de ${al.length - nFora}${vis ? ` · ${vis} de outra turma` : ""}${nFora ? ` · 🚪 ${nFora} fora da aula` : ""}`, ir: [aula, "#pp-barra-aula"], tit: "Conta quem está com o portal aberto agora (os 🎒 agregados e os alunos de outra turma aparecem como \"de outra turma\"; os 🚪 tirados da aula não contam)" });
       const hel = SA.parts.alunos.filter(a => a.modoHelena).length;
       S.push({ k: "helena", c: hel ? "on" : "off", txt: hel ? `🌟 Modo Helena: ${hel} ${hel === 1 ? "aluno" : "alunos"}` : "🌟 Modo Helena: ninguém", ir: ["#/painel", ""], tit: "Liga na ficha do aluno, na aba 🏫 Turmas" });
     } else S.push({ k: "dentro", c: "off", txt: "👥 Dentro agora: contando…", ir: [aula, "#pp-barra-aula"] });
@@ -452,9 +454,81 @@
     dlg.querySelector("#st-padrao").onclick = () => { dlg.close(); saGuardar(Object.assign({}, SA_PADRAO)); };
     dlg.showModal();
   }
+  /* ============================================================
+     🚪 TIRAR O ALUNO DA AULA (03/12/2026; P27 de docs/PROBLEMAS-DO-PAINEL.md, pedido do professor)
+     Caso típico: o aluno precisa ir embora (ou se comporta mal) no meio da 📖 leitura guiada. Tirado, ele:
+       - deixa de ser esperado nas perguntas da leitura e sai do "entraram", do "não respondeu" e da roleta;
+       - fica com os pontos que já fez;
+       - na tela dele (decisão do professor, 03/12): 🚶 foi embora = tela parada com "Você saiu da aula";
+         ⚠️ comportamento e 📌 outro motivo = as tarefas travam até o professor trazer de volta.
+     Na ✅ Chamada o professor decide na hora: presente (saiu mais cedo) ou falta; fica a anotação "🚪 saiu às…".
+     "↩️ Trazer de volta" desfaz tudo (a chamada volta para o automático). No dia seguinte, tudo volta ao normal sozinho.
+     Dados: config/hoje_<turma da aula>.fora = { alunoId: { dia, motivo: "embora"|"comportamento"|"outro", em, nome, chamada } }
+            prof/diario/turmas/<turma>/aulas/<dia>.saidas = { alunoId: { motivo, em } } (+ presencas, se for da turma)
+     Controle: config/geral.foraAula = { liga (botões 🚪 aparecem), motivo (pergunta o motivo; desligado = "foi embora") }.
+     ============================================================ */
+  const FORA_MOT = { embora: "🚶 Foi embora (precisou sair)", comportamento: "⚠️ Comportamento", outro: "📌 Outro motivo" };
+  const FORA = { docs: {}, uns: {}, cbs: new Set(), cfg: { liga: true, motivo: true } };
+  P.foraAula = {
+    MOT: FORA_MOT, cfg: () => FORA.cfg,
+    /* começa a ouvir a lista de quem está fora (uma escuta por turma, compartilhada pelo palco, pela sala de espera e pelo quadro) */
+    ouvir(tid, cb) { if (cb) FORA.cbs.add(cb);
+      if (!FORA.cfgUn) FORA.cfgUn = db().collection("config").doc("geral").onSnapshot(sn => { FORA.cfg = Object.assign({ liga: true, motivo: true }, ((sn.exists ? sn.data() : {}) || {}).foraAula || {}); FORA.cbs.forEach(f => { try { f(); } catch (e) {} }); }, () => {});
+      if (!FORA.uns[tid]) FORA.uns[tid] = db().collection("config").doc("hoje_" + tid).onSnapshot(sn => { FORA.docs[tid] = ((sn.exists ? sn.data() : {}) || {}).fora || {}; FORA.cbs.forEach(f => { try { f(); } catch (e) {} }); }, () => {});
+      return () => cb && FORA.cbs.delete(cb); },
+    lista(tid) { const hj = N.hoje(), f = FORA.docs[tid] || {}; const r = {}; Object.keys(f).forEach(id => { if (f[id] && f[id].dia === hj) r[id] = f[id]; }); return r; },
+    ids(tid) { return new Set(Object.keys(this.lista(tid))); },
+    async perguntar(t, a) {
+      const daTurma = a.turma === t.id && !a.visitante, curto = esc((a.nome || "").split(" ").slice(0, 2).join(" ")), pedeMot = FORA.cfg.motivo !== false;
+      const dlg = h(`<dialog class="pp-dlg pp-fora-dlg"><form method="dialog"><h2>🚪 Tirar ${curto} da aula?</h2>
+        <p class="ajuda">O painel para de esperar a resposta ${a.sexo === "F" ? "dela" : "dele"} na leitura e ${a.sexo === "F" ? "ela" : "ele"} sai da contagem da aula e da roleta. Os pontos já feitos continuam. Dá para trazer de volta.</p>
+        ${pedeMot ? `<fieldset><legend>Motivo</legend>${Object.keys(FORA_MOT).map((k, i) => `<label class="pp-fora-op"><input type="radio" name="mot" value="${k}" ${i ? "" : "checked"}> ${FORA_MOT[k]}<br><small>${k === "embora" ? "A tela fica parada com “Você saiu da aula”." : "As tarefas travam até você trazer de volta."}</small></label>`).join("")}</fieldset>` : ""}
+        ${daTurma ? `<fieldset><legend>Na ✅ Chamada de hoje</legend><label class="pp-fora-op"><input type="radio" name="ch" value="P" checked> ✅ Presente (saiu mais cedo)</label><label class="pp-fora-op"><input type="radio" name="ch" value="F"> ❌ Falta</label></fieldset>`
+          : `<p class="ajuda">${a.agregado ? "🎒 Agregado" : "🏫 Aluno de outra turma"}: não entra na chamada desta turma.</p>`}
+        <p class="row-btns"><button class="btn btn-ok" value="ok">🚪 Tirar da aula</button><button class="btn btn-sec" value="x">Cancelar</button></p></form></dialog>`);
+      document.body.appendChild(dlg);
+      const res = await new Promise(r => { dlg.addEventListener("close", () => { const v = dlg.returnValue === "ok" ? { mot: pedeMot ? dlg.querySelector('[name="mot"]:checked').value : "embora", ch: daTurma ? dlg.querySelector('[name="ch"]:checked').value : "" } : null; dlg.remove(); r(v); }); dlg.showModal(); });
+      if (!res) return false;
+      const hj = N.hoje(), em = Date.now();
+      try {
+        await db().collection("config").doc("hoje_" + t.id).set({ fora: { [a.id]: { dia: hj, motivo: res.mot, em, nome: (a.nome || "").split(" ")[0], chamada: res.ch || "" } } }, { merge: true });
+        const pt = { data: hj, saidas: { [a.id]: { motivo: res.mot, em } } }; if (res.ch) pt.presencas = { [a.id]: res.ch };
+        await db().collection(DIARIO + "/" + t.id + "/aulas").doc(hj).set(pt, { merge: true }).catch(e => console.warn("diário: saída", e));
+        toast(`🚪 ${(a.nome || "").split(" ")[0]} saiu da aula${res.ch ? ` · chamada: ${res.ch === "P" ? "presente" : "falta"}` : ""}. Para desfazer: ↩️ Trazer de volta.`);
+        return true;
+      } catch (e) { P.aviso("Não deu para tirar da aula: " + (e.message || e)); return false; }
+    },
+    async voltar(t, id) {
+      const hj = N.hoje(), x = this.lista(t.id)[id] || {};
+      try { await db().collection("config").doc("hoje_" + t.id).set({ fora: { [id]: null } }, { merge: true });
+        const pt = { saidas: { [id]: null } }; if (x.chamada) pt.presencas = { [id]: null };   // a chamada volta para o automático
+        await db().collection(DIARIO + "/" + t.id + "/aulas").doc(hj).set(pt, { merge: true }).catch(() => {});
+        toast(`↩️ ${x.nome || "O aluno"} voltou para a aula.`); } catch (e) { P.aviso("Não deu para trazer de volta: " + (e.message || e)); }
+    },
+    async ajustes() {
+      const c = FORA.cfg, dlg = h(`<dialog class="pp-dlg pp-fora-dlg"><form method="dialog"><h2>⚙️ 🚪 Tirar o aluno da aula</h2>
+        <p><label><input type="checkbox" id="fo-liga" ${c.liga !== false ? "checked" : ""}> Mostrar o botão 🚪 ao lado de cada aluno (⭐ padrão: ligado)</label></p>
+        <p><label><input type="checkbox" id="fo-mot" ${c.motivo !== false ? "checked" : ""}> Perguntar o motivo (⭐ padrão: ligado; desligado, vale “🚶 foi embora”)</label></p>
+        <p class="row-btns"><button class="btn btn-ok" value="ok">💾 Salvar</button><button class="btn btn-sec" value="x">Fechar</button></p></form></dialog>`);
+      document.body.appendChild(dlg); dlg.addEventListener("close", async () => { if (dlg.returnValue === "ok") { const v = { liga: dlg.querySelector("#fo-liga").checked, motivo: dlg.querySelector("#fo-mot").checked };
+        try { await db().collection("config").doc("geral").set({ foraAula: v }, { merge: true }); toast("⚙️ 🚪 Ajuste salvo."); } catch (e) { P.aviso("Não deu para salvar: " + (e.message || e)); } } dlg.remove(); });
+      dlg.showModal();
+    },
+    /* bloco "🚪 Fora da aula" (para o palco e a sala de espera): lista com ↩️ Trazer de volta e o ⚙️ */
+    bloco(tid) { const L = this.lista(tid), ids = Object.keys(L);
+      return `<div class="pp-fora-bloco"><p class="pp-fora-t">🚪 Fora da aula (${ids.length}) <button type="button" class="pp-fora-cfg" data-fora-cfg title="⚙️ Ajustar o botão 🚪 Tirar da aula" aria-label="Ajustar o botão Tirar da aula">⚙️</button></p>${ids.length ? ids.map(id => { const x = L[id];
+        return `<p class="pp-fora-l"><span>${esc(x.nome || "")} · ${esc((FORA_MOT[x.motivo] || "").replace(/ \(.*\)/, ""))} · ${new Date(x.em).toTimeString().slice(0, 5)}</span><button type="button" class="btn btn-sec btn-peq" data-fora-volta="${esc(id)}">↩️ Trazer de volta</button></p>`; }).join("") : `<p class="ajuda">ninguém</p>`}</div>`; },
+    /* liga os cliques dos botões 🚪 / ↩️ / ⚙️ de um quadro (delegação: vale também depois de redesenhar) */
+    ligar(box, t, achar) { if (box._fora) return; box._fora = 1;
+      box.addEventListener("click", ev => { const b = ev.target.closest("[data-fora-tirar],[data-fora-volta],[data-fora-cfg]"); if (!b || !box.contains(b)) return; ev.preventDefault(); ev.stopPropagation();
+        if (b.dataset.foraCfg != null) return this.ajustes();
+        if (b.dataset.foraVolta) return this.voltar(t, b.dataset.foraVolta);
+        const a = achar(b.dataset.foraTirar); if (a) this.perguntar(t, a); }); }
+  };
   /* ❓ quadro "Para que serve e como usar" de cada aba (fica fechado; o professor abre quando quiser) */
   const AJUDA = {
     aula: ["Use durante a aula, projetando ou no seu computador.", [
+      "<b>🚪 Tirar o aluno da aula</b> (botão 🚪 ao lado do nome, na 🎤 Aula ao vivo › 👥 A turma agora e na 🚦 Sala de espera): para quem precisa ir embora ou por comportamento. O painel para de esperar a resposta dele na leitura e ele sai da contagem e da roleta (os pontos já feitos continuam). Motivo: 🚶 foi embora = a tela dele fica parada com “Você saiu da aula”; ⚠️ comportamento ou 📌 outro = as tarefas dele travam. Na hora você escolhe a ✅ Chamada (presente ou falta), e fica a anotação “🚪 saiu às…”. ↩️ Trazer de volta desfaz tudo; no dia seguinte volta ao normal sozinho. ⚙️ (no bloco 🚪 Fora da aula): mostrar ou esconder o botão e perguntar ou não o motivo.",
       "<b>📊 Status da aula</b> (quadrinho logo abaixo dos botões do alto, em todas as abas): mostra o que está valendo <b>agora</b> na turma escolhida: ▶️ aula iniciada · 🚦 sala de espera, 🎬 vídeo ou 📖 leitura no telão · 🏁 largada · 📝 valendo nota (aula avaliativa ou dia de prova) · 🖥️ tela cheia · 👥 quem está dentro · 🎲 Praça · 🌟 Modo Helena · 🧭 avaliação do bimestre. Embaixo vêm os avisos quando algo não combina (ex.: leitura no telão sem ▶️ Iniciar) e as regras da aula avaliativa <b>de hoje</b>. Ele só mostra: tocar num sinal leva ao lugar onde aquilo se liga. ⚙️ escolhe os sinais, deixa numa linha só ou esconde (⭐ padrão: tudo, aberto). Na 🎤 Aula ao vivo com 2 telas, aparece também no seu lado.",
       "<b>📆 Remarcar</b> (botão amarelo na barra do topo): muda <b>qualquer aula de qualquer turma</b> para outro dia e horário, até em dia sem aula da turma (ex.: sexta). Escolha a turma, <b>qual aula</b> (a lista mostra as aulas da turma, inclusive as que caíram em feriado), o que a aula vai ter, o <b>novo dia</b> e o <b>horário</b> (⭐ o da turma). Ela vai com tudo: 📝 avaliação (o dia da avaliação muda junto), sem revisão rápida, a missão já escolhida e um 📣 aviso para os alunos. Dá para fazer o mesmo para <b>outras turmas</b> de uma vez. No dia novo, o ▶️ Iniciar a aula abre sozinho no horário novo, já preenchido. Na mesma janela, a lista <b>📆 Aulas remarcadas</b> tem ✏️ Mudar e ↩️ Desfazer (volta tudo ao normal). Regras em ⚙️ Regras do 📆 Remarcar aula (ligar/desligar o aviso, marcar as outras turmas, abrir o Iniciar sozinho).",
       "<b>🎒 Agregados</b> (botão na barra da turma): depois do ▶️ Iniciar aula, se tiver agregado no portal o painel pergunta sozinho se quer incluir; quem chegar no meio da aula aparece numa faixa com <b>✔ Incluir na aula</b>. O agregado incluído participa como aluno da turma (sala de espera, vídeo, leitura guiada, roleta, placar e pódio), <b>sem diário, sem nota e sem prova</b>, e a tela dele entra na aula em até 15 segundos. Vale só nesta aula: quando ela acaba, ele volta às missões da série dele.",
@@ -804,8 +878,9 @@
     document.body.appendChild(cx);
     const fechar = () => { const du = cx.classList.contains("rl-duelo"); cx.remove(); if (du) publicar({ girando: false, id: null, nome: null }); }; cx.querySelector(".rl-x").onclick = fechar;   // 🎙️ fechou no meio do duelo: some das telas
     const area = cx.querySelector(".rl-area"), bts = cx.querySelector(".rl-bts"), info = cx.querySelector(".rl-info");
-    const online = () => { const prog = getProg(), agora = Date.now();
-      return alunos.filter(a => { const d = prog.find(p => p.tipo === "sessao" && p.alunoId === a.id); const pg = d && msT(d.ping); if (pg && agora - pg < 180000) return true;
+    if (P.foraAula) P.foraAula.ouvir(t.id);
+    const online = () => { const prog = getProg(), agora = Date.now(), fora = P.foraAula ? P.foraAula.ids(t.id) : new Set();   // 🚪 quem foi tirado da aula não entra na roleta
+      return alunos.filter(a => { if (fora.has(a.id)) return false; const d = prog.find(p => p.tipo === "sessao" && p.alunoId === a.id); const pg = d && msT(d.ping); if (pg && agora - pg < 180000) return true;
         /* 02/12/2026 (8º B): como na 🚦 sala de espera, quem tem "entrada" hoje também entra na roleta (o sinal da sessão às vezes não chega) */
         const hj = N.hoje(); return prog.some(p => p.tipo === "entrada" && p.alunoId === a.id && p.dias && p.dias[hj]); }); };
     const CORES = ["#ef4444", "#f59e0b", "#22c55e", "#3b82f6", "#a855f7", "#ec4899", "#14b8a6", "#f97316", "#84cc16", "#6366f1"];
@@ -3139,7 +3214,8 @@
         <p class="ajuda">⚡ = veio do portal (o aluno entrou com o código, concluiu o Básico, completou o Desafio ou o Turbo). Toque para corrigir: o que você marca vale mais que o automático. Quem não entrou no portal fica com falta; se ele veio e não entrou, toque em <b>P</b>.</p>
         ${carinhasDoDia(dia)}
         <ul class="pp-cham">${alunos.map((a, i) => { const p = pres(dia, a.id), c = carimbo(dia, a.id), x = extra(dia, a.id), pa = parcial(dia, a.id) && !c.v, fr = freq(a.id);
-          return `<li><span class="n">${i + 1}</span><span class="nm">${nomeA(a)}<br><small>${fr.pct == null ? "sem registros" : fr.pct + "% de presença"}</small></span>
+          const sd = ((aulas[dia] || {}).saidas || {})[a.id];   // 🚪 tirado da aula pelo painel (03/12/2026)
+          return `<li><span class="n">${i + 1}</span><span class="nm">${nomeA(a)}<br><small>${fr.pct == null ? "sem registros" : fr.pct + "% de presença"}</small>${sd ? `<br><small class="pp-saiu">🚪 saiu da aula às ${new Date(sd.em).toTimeString().slice(0, 5)} · ${esc(((P.foraAula && P.foraAula.MOT[sd.motivo]) || "").replace(/ \(.*\)/, ""))}</small>` : ""}</span>
             <span class="seg">${["P", "F", "J"].map(v => `<button type="button" data-pres="${a.id}" data-v="${v}" aria-pressed="${p.v === v}" class="${p.v === v && p.auto ? "auto" : ""}" title="${{ P: "Presente", F: "Falta", J: "Falta justificada" }[v]}">${p.v === v && p.auto && v === "P" ? "⚡P" : v}</button>`).join("")}</span>
             <button type="button" class="stamp ${c.auto ? "auto" : ""} ${pa ? "part" : ""}" data-car="${a.id}" aria-pressed="${c.v > 0 || pa}">${c.v === 2 ? "✓✓ Básico ×2" : c.v ? (c.auto ? "⚡ " : "✓ ") + "Básico" : pa ? "◐ Parcial" : "Básico"}</button>
             <button type="button" class="stamp x ${x.auto ? "auto" : ""}" data-ext="${a.id}" aria-pressed="${x.v > 0}">${x.v ? (x.auto ? "⚡" : "") + "★".repeat(x.v) : "☆"} Desafio/Turbo</button></li>`; }).join("")}</ul>

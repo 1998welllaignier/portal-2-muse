@@ -464,6 +464,8 @@
       <button type="button" class="pc-fab" hidden>👥 A turma</button></div>`);
     document.body.appendChild(cx);
     const st = montarPalco(cx.querySelector(".pc-area-p")), vbox = cx.querySelector(".pc-video-p"), lado = cx.querySelector(".pc-lado"), stEl = cx.querySelector(".pc-st"), bts = cx.querySelector(".pc-bts"), rel = cx.querySelector(".pc-rel"), fab = cx.querySelector(".pc-fab");
+    if (P.foraAula) { P.foraAula.ouvir(t.id, () => { if (!cx.isConnected) return; try { relatorio(); contar(); } catch (e) {} });   // 🚪 tirar o aluno da aula
+      P.foraAula.ligar(rel, t, id => ctx.alunos.find(a => a.id === id)); }
     fab.hidden = doisTelas;
     const medirBarra = () => { if (!doisTelas) cx.style.setProperty("--pc-bar", lado.offsetHeight + "px"); };
     try { new ResizeObserver(medirBarra).observe(lado); } catch (e) {} fab.onclick = () => { abrirTurma = !abrirTurma; cx.classList.toggle("pc-turma-aberta", abrirTurma); fab.textContent = abrirTurma ? "✕ Fechar a turma" : "👥 A turma"; relatorio(); };
@@ -494,7 +496,8 @@
     function sairUnload() { try { const o = publico(); o.momento = "espera"; alvo.forEach(id => db().collection("config").doc("palco_" + id).set(o)); } catch (e) {} }
 
     /* ---- quem está online e respostas ---- */
-    const online = () => { const pr = ctx.getProg(), ag = Date.now(); return ctx.alunos.filter(a => { const s2 = pr.find(p => p.tipo === "sessao" && p.alunoId === a.id); if (s2 && ag - ms(s2.ping) < 180000) return true;
+    const foraIds = () => P.foraAula ? P.foraAula.ids(t.id) : new Set();   // 🚪 tirados da aula pelo professor (03/12/2026): não são esperados nem contados
+    const online = () => { const pr = ctx.getProg(), ag = Date.now(), fo = foraIds(); return ctx.alunos.filter(a => { if (fo.has(a.id)) return false; const s2 = pr.find(p => p.tipo === "sessao" && p.alunoId === a.id); if (s2 && ag - ms(s2.ping) < 180000) return true;
       /* 02/12/2026 (8º B): o aluno que está acompanhando o palco (ping do doc "palco") também conta como "entrou" — antes a tabela dizia "0 de 32 entraram · 8 acompanhando" e o 🎡 sorteio ficava sem ninguém */
       const pp = pr.find(p => p.tipo === "palco" && p.alunoId === a.id && p.dia === hoje()); if (pp && ag - ms(pp.ping) < 180000) return true;
       /* e, como na 🚦 sala de espera do painel, quem tem "entrada" hoje (o sinal da sessão às vezes não chega) */
@@ -813,14 +816,15 @@
     function relatorio() {   // 👥 a turma agora
       if (!doisTelas && !abrirTurma) return;
       const pr = ctx.getProg(), on = new Set(online().map(a => a.id)), sl = M && M.slides[d.slide], perg = d.momento === "leitura" && sl && sl.t === "pergunta", k = d.sessao + "_" + d.slide;
-      const linhas = ctx.alunos.map(a => { const p = docP(a.id), s2 = pr.find(x => x.tipo === "sessao" && x.alunoId === a.id), tl = pr.find(x => x.tipo === "tela" && x.alunoId === a.id);
+      const fo = foraIds(), tirar = P.foraAula && P.foraAula.cfg().liga !== false;
+      const linhas = ctx.alunos.filter(a => !fo.has(a.id)).map(a => { const p = docP(a.id), s2 = pr.find(x => x.tipo === "sessao" && x.alunoId === a.id), tl = pr.find(x => x.tipo === "tela" && x.alunoId === a.id);
         const pc = s2 && /^PC\d+$/.test(s2.pc || "") ? s2.pc.slice(2) : "", junto = !!(p && p.momento === d.momento && Date.now() - ms(p.ping) < 45000), r = p && p.resp ? p.resp[k] : undefined;
         const leuA = Object.values(d.lidos).some(x => x && x.id === a.id), saiu = tl && tl.saidas && tl.saidas[hoje()] ? tl.saidas[hoje()] : 0;
         return { a, on: on.has(a.id), pc, junto, r, leuA, saiu, falhou: p && p.falhou, xp: d.xp[a.id] || 0 }; }).sort((x, y) => (y.on - x.on) || x.a.nome.localeCompare(y.a.nome, "pt-BR"));
       const nOn = linhas.filter(x => x.on).length, nJ = linhas.filter(x => x.junto).length, falhas = linhas.filter(x => x.falhou && d.momento === "video");
-      rel.innerHTML = `<p class="pc-rel-t">👥 A turma agora</p><div class="pc-num"><span>✅ <b>${nOn}</b> de ${ctx.alunos.length} entraram</span>${d.momento !== "espera" ? `<span>👀 <b>${nJ}</b> acompanhando</span>` : ""}${perg ? `<span>✋ <b>${(d.perg && d.perg.resp) || 0}</b> responderam</span>` : ""}${falhas.length ? `<span class="alerta">😕 vídeo não abriu: ${falhas.map(x => esc(nomeCurto(x.a.nome))).join(", ")}</span>` : ""}</div>
-        <table class="pc-tab"><thead><tr><th>Aluno</th><th>PC</th><th>Agora</th>${perg ? "<th>Resp.</th>" : ""}<th>XP</th></tr></thead><tbody>${linhas.map(x => `<tr class="${x.on ? "" : "fora"}"><td>${esc(nomeCurto(x.a.nome))}${x.leuA ? " 🎤" : ""}</td><td>${x.pc ? "💻 " + x.pc : "–"}</td>
-          <td>${!x.on ? "⚪ não entrou" : d.momento === "espera" ? "🟢 na sala de espera" : x.falhou && d.momento === "video" ? "😕 vídeo não abriu" : x.junto ? "🟢 acompanhando" : "🟡 abrindo…"}${x.saiu ? ` <small>🖥️ saiu ${x.saiu}×</small>` : ""}</td>${perg ? `<td>${x.r == null ? "…" : d.perg && d.perg.revelada ? (x.r === sl.q.certa ? "✅" : "❌") : "✔"}</td>` : ""}<td>${x.xp ? "⭐ +" + x.xp : ""}</td></tr>`).join("")}</tbody></table>`;
+      rel.innerHTML = `<p class="pc-rel-t">👥 A turma agora</p><div class="pc-num"><span>✅ <b>${nOn}</b> de ${linhas.length} entraram</span>${fo.size ? `<span>🚪 <b>${fo.size}</b> fora da aula</span>` : ""}${d.momento !== "espera" ? `<span>👀 <b>${nJ}</b> acompanhando</span>` : ""}${perg ? `<span>✋ <b>${(d.perg && d.perg.resp) || 0}</b> responderam</span>` : ""}${falhas.length ? `<span class="alerta">😕 vídeo não abriu: ${falhas.map(x => esc(nomeCurto(x.a.nome))).join(", ")}</span>` : ""}</div>
+        <table class="pc-tab"><thead><tr><th>Aluno</th><th>PC</th><th>Agora</th>${perg ? "<th>Resp.</th>" : ""}<th>XP</th>${tirar ? "<th></th>" : ""}</tr></thead><tbody>${linhas.map(x => `<tr class="${x.on ? "" : "fora"}"><td>${esc(nomeCurto(x.a.nome))}${x.leuA ? " 🎤" : ""}</td><td>${x.pc ? "💻 " + x.pc : "–"}</td>
+          <td>${!x.on ? "⚪ não entrou" : d.momento === "espera" ? "🟢 na sala de espera" : x.falhou && d.momento === "video" ? "😕 vídeo não abriu" : x.junto ? "🟢 acompanhando" : "🟡 abrindo…"}${x.saiu ? ` <small>🖥️ saiu ${x.saiu}×</small>` : ""}</td>${perg ? `<td>${x.r == null ? "…" : d.perg && d.perg.revelada ? (x.r === sl.q.certa ? "✅" : "❌") : "✔"}</td>` : ""}<td>${x.xp ? "⭐ +" + x.xp : ""}</td>${tirar ? `<td><button type="button" class="pc-tirar" data-fora-tirar="${esc(x.a.id)}" title="🚪 Tirar ${esc(nomeCurto(x.a.nome))} da aula (foi embora, comportamento…)" aria-label="Tirar ${esc(nomeCurto(x.a.nome))} da aula">🚪</button></td>` : ""}</tr>`).join("")}</tbody></table>${P.foraAula ? P.foraAula.bloco(t.id) : ""}`;
     }
     aberto = { ir, fechar, restaurar, minimizar, d: () => d, cx, pintar };
     Promise.all([tr, avP.catch(() => {})]).then(() => { if (op.momento && op.momento !== "espera") ir(op.momento, op); });

@@ -15,6 +15,7 @@
 |---|---|
 | **Abas** | 🎤 Aula · 🏫 Turmas · 📒 Diário · 🗺️ Panorama · 📝 Prova · ⚙️ Configurar |
 | **📊 Status da aula** (03/12/2026) | Quadrinho dentro da barra fixa, em todas as abas: o que está valendo agora na turma escolhida; tocar num sinal leva ao lugar onde ele se controla; ⚙️ escolhe os sinais, numa linha só ou esconder |
+| **🚪 Tirar da aula** (03/12/2026) | Botão 🚪 ao lado do nome na 🎤 Aula ao vivo (👥 A turma agora) e na 🚦 Sala de espera; bloco "🚪 Fora da aula" com ↩️ Trazer de volta e ⚙️ (também depois da largada, na caixa da Sala de espera) |
 | **Botões da aula** | ▶️ Iniciar aula (escondido na aba 🎤 Aula: lá ele fica só na 📌 Missão de hoje) · 📆 Remarcar · 🏁 Finalizar · 🔴 Ao vivo · 🏆 Placar |
 | **Só ícone (consulta)** | 🔎 Procurar aluno · 📅 Minha semana · 🔑 Códigos · 🕘 Horários · 🔔 Datas de hoje · ❓ Ajuda da aba · 👤 Sair |
 

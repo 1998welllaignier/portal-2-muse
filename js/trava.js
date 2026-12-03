@@ -110,6 +110,8 @@
       if (s.serie === "5" && melhor.tAula !== s.turma && melhor.t) visita(s, melhor.tAula, d);
       return melhor;
     },
+    /* 🚪 turma da aula que vale agora para esta sessão (usa o mesmo cache de 60 s da trava) — para o aviso de "tirado da aula" */
+    async turmaDaAula(s) { const lib = await cfg("liberar_" + s.turma); return (await this.aulaDe(s, lib)).tAula || s.turma; },
     /* {aberta:true} ou {aberta:false, fechada, horarios:[texto], hoje:{mid,titulo}} */
     /* 🏠🔓 Reposição em casa (25/11/2026, pedido do professor): o professor libera VÁRIAS missões que o aluno perdeu
        (config/liberar_<turma>.repo = { alunoId: { mids: ["m1","m2"], ate: ms } }). Ele faz essas missões de casa, na hora
@@ -185,6 +187,10 @@
       // liberado só para ele: se o professor escolheu a missão, só ela (e a missão de hoje da turma) abre (12/11/2026)
       // 24/11/2026 (aluno liberado continuava bloqueado): a liberação individual vem ANTES da turma "🔒 fechada"
       // (aula finalizada), da sala de espera e da aula não iniciada — o professor liberou ESTE aluno de propósito
+      // 🚪 tirado da aula pelo professor (03/12/2026, config/hoje_<turma da aula>.fora): as tarefas travam até ele trazer de volta
+      //    (vem antes da liberação individual: o professor tirou ESTE aluno de propósito). Em dupla, só trava se os dois saíram.
+      { const hj = N().hoje(), fo = h && h.dia === hj ? h.fora : null;
+        if (fo && ids.length && ids.every(id => fo[id] && fo[id].dia === hj)) return { aberta: false, foraAula: fo[ids[0]].motivo || "outro" }; }
       const lib1 = ids.filter(id => ((lib.alunos || {})[id] || 0) > ms);
       if (lib1.length) {
         const so = lib1.map(id => (lib.alunosMissao || {})[id]).filter(Boolean);

@@ -3706,3 +3706,22 @@ button.jogos5-cta{width:100%;font:inherit;cursor:pointer;text-align:left;margin-
   .pp-st-s { font-size: .78rem; padding: 4px 9px; }
   .pp-st-b { min-height: 36px; min-width: 36px; }
 }
+
+/* 🚪 TIRAR O ALUNO DA AULA (03/12/2026): botões no painel e a tela do aluno que foi embora */
+.pc-tirar, .es-tirar { border: 1px solid transparent; background: transparent; cursor: pointer; font-size: 1rem; line-height: 1; padding: 2px 4px; border-radius: 6px; }
+.pc-tirar:hover, .es-tirar:hover, .pc-tirar:focus-visible, .es-tirar:focus-visible { background: #fee2e2; border-color: #fca5a5; }
+.es-tirar { margin-left: 4px; font-size: .85rem; }
+.pp-fora-bloco { margin-top: 8px; padding: 6px 8px; border: 1px dashed #fca5a5; border-radius: 10px; background: #fff7f7; color: #7f1d1d; font-size: .85rem; }
+.pc-lado .pp-fora-bloco { background: rgba(255, 255, 255, .06); color: inherit; border-color: rgba(252, 165, 165, .6); }
+.pp-fora-t { margin: 0 0 4px; font-weight: 700; display: flex; align-items: center; gap: 6px; }
+.pp-fora-cfg { border: 0; background: transparent; cursor: pointer; font-size: .9rem; padding: 2px 4px; }
+.pp-fora-l { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin: 3px 0; flex-wrap: wrap; }
+.pp-fora-bloco .ajuda { margin: 0; color: inherit; opacity: .8; }
+.pp-fora-op { display: block; padding: 4px 0; }
+.pp-fora-dlg fieldset { border: 1px solid var(--linha); border-radius: 10px; margin: 8px 0; }
+.pp-saiu { color: #b42318; font-weight: 700; }
+.fora-cobre { position: fixed; inset: 0; z-index: 2147483000; background: rgba(15, 23, 42, .92); display: flex; align-items: center; justify-content: center; padding: 16px; }
+.fora-caixa { background: #fff; color: #1d2233; border-radius: 18px; padding: 28px 32px; max-width: 520px; text-align: center; box-shadow: 0 10px 40px rgba(0, 0, 0, .35); }
+.fora-caixa h2 { margin: 4px 0 10px; font-size: 1.6rem; }
+.fora-ic { font-size: 3.4rem; margin: 0; }
+.fora-ate { font-weight: 700; font-size: 1.15rem; }
