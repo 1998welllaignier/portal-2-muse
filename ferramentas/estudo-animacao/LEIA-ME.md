@@ -1,0 +1,43 @@
+# 🎨 Estudo de animação em código (começou em 03/12/2026)
+
+> O professor viu um reel com 8 repositórios do GitHub que mostram vídeos feitos pelo Claude escrevendo código, sem modelo de vídeo, e pediu para ter todos à mão.
+> **Nada daqui entra nos vídeos oficiais sem a aprovação dele.** As regras dos vídeos continuam em `docs/PADRAO-VIDEOS-2D.md`.
+
+## Os 8 repositórios (todos com licença aberta; conferidos em 03/12/2026)
+
+| Repositório | O que tem | Para nós |
+|---|---|---|
+| `Vincentwei1021/mg-styles-15` | 15 estilos de *motion graphics* (animação de formas, textos e ícones), cada um com prompt, código e um renderizador que transforma a página em vídeo (`harness/render.mjs`) | ⭐ É o que usamos nos testes. O renderizador funciona aqui. |
+| `lemomo-ai/lemo-opuscar` | 99 estilos de filme em 15 categorias, cada um com prompt e demonstração | Ideias de estilos de abertura, vinheta e transição |
+| `JohnHeibel/ClaudeAnimationBase` | Kit para animar personagem: 31 emoções "atuadas", traço de pincel e um guia de animação (`ANIMATION_GUIDE.md`) | ⭐ Usar a **técnica** nos nossos personagens. Nunca usar o boneco dele, que é mascote de marca. |
+| `JohnHeibel/PDoomVideo` | Código do videoclipe que deu origem ao kit acima | Referência |
+| `mexicat/pdoom-video` | Outro videoclipe da mesma música, feito em código, com letra sincronizada estilo karaokê | Referência para legenda sincronizada |
+| `joeseesun/opus-video-prompts` | 18 prompts completos e 54 casos | Biblioteca de prompts |
+| `yihui-dev/awesome-opus5-5-videos` | Mais de 700 prompts de vídeos virais | Biblioteca de prompts |
+| `athemeroy/awesome-claude-5-5-videos` | Guia de campo para fazer vídeo com o Claude | Leitura |
+
+**Para baixar de novo em qualquer conversa** (rápido e quase sem gasto de limite):
+```
+git clone --depth 1 --filter=blob:limit=8m https://github.com/<repositório>.git
+```
+Para renderizar com o `mg-styles-15`, use estes comandos, trocando `<pasta>` pela pasta da demonstração:
+```
+npm install
+MG_CHROME=/usr/bin/google-chrome MG_GPU_ARGS="--no-sandbox" node harness/render.mjs demos/<pasta> --noaudio --workers 4
+```
+
+## Testes já feitos (o código está nesta pasta; para renderizar, copie a pasta para `mg-styles-15/demos/`)
+1. `pt-dentro-pc/`: estilo **adesivo explicativo** ("O que tem DENTRO do computador?", 10 s). Professor: gostou.
+2. `pt-cidade-teclado/`: estilo **isométrico 2.5D** ("Cidade Teclado", 10 s). Professor: "isso ficou bom".
+3. `cronobo-emocoes/`: o **Cronobô atuando 3 emoções** (confuso → tive uma ideia! → feliz, 7 s), com a técnica do ClaudeAnimationBase:
+   - **antecipação:** encolhe e aperta os olhos antes de mudar;
+   - **reação:** estica, dá um pulinho e se acomoda com "passa e volta";
+   - **movimento próprio de cada emoção**, sem nunca parar;
+   - **enfeite que salta** na troca (❓, 💡, ⭐).
+
+   O `cronobo.js` foi copiado do vídeo do 9º (`ferramentas/video2d/especial-ia-9ano/cenas.js`).
+
+## Próximos passos (esperando o professor)
+- Escolher em quais vídeos usar cada estilo. Adesivo e isométrico podem conviver, cada um para um tipo de assunto.
+- Montar uma **folha de emoções** do Cronobô e dos outros personagens, como a do kit.
+- Testar o som feito em código, que o `mg-styles-15` faz com um `audio.py` em cada filme.

@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<style>html,body{margin:0;background:#EEEAF8}canvas{display:block}</style></head>
+<body><canvas id="c" width="1920" height="1080"></canvas>
+<script>
+/* Exemplo de 10 s no estilo "Isométrico 2.5D" (mg-styles-15): a CIDADE TECLADO, para o Prof. Welington Laignier.
+   Canvas 2D com projeção isométrica 2:1 feita à mão; cada quadro é função pura do tempo t. */
+const W = 1920, H = 1080, c = document.getElementById("c"), g = c.getContext("2d");
+window.DEMO = { width: W, height: H, fps: 30, duration: 10 };
+const F = "Inter Display, Inter, sans-serif";
+const cl = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), lerp = (a, b, k) => a + (b - a) * k;
+const eio = k => k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2, eout = k => 1 - Math.pow(1 - k, 3);
+const back = k => { const s = 2.2; k -= 1; return k * k * ((s + 1) * k + s) + 1; };
+const seg = (t, a, b) => cl((t - a) / (b - a));
+const rnd = n => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };   // aleatório com semente
+
+/* paleta pastel de estúdio */
+const BG = "#EEEAF8", CHAO = "#D9D2F4", CHAO_L = "#B7AAE6", CHAO_R = "#A396DB", TINTA = "#3B2F6B";
+const BAIRROS = { L: ["#C9F0DE", "#9FD9BF", "#86C7AB"], N: ["#CFE6FF", "#A8CBF2", "#90B6E3"], E: ["#FFD9C4", "#F5B79A", "#E6A385"] };
+
+/* projeção: célula (i, j) e altura h (px) → tela */
+const TW = 128, TH = 64;
+const P = (i, j, h = 0) => [(i - j) * TW / 2, (i + j) * TH / 2 - h];
+function poly(pts, fill) { g.beginPath(); pts.forEach(([x, y], k) => k ? g.lineTo(x, y) : g.moveTo(x, y)); g.closePath(); g.fillStyle = fill; g.fill(); }
+/* caixa isométrica: canto (i, j), tamanho (a × b células), altura h; cores [topo, esquerda, direita] */
+function caixa(i, j, a, b, h, cor, z0 = 0) {
+  const A = P(i, j + b, z0), B = P(i + a, j + b, z0), C = P(i + a, j, z0);
+  const At = P(i, j + b, z0 + h), Bt = P(i + a, j + b, z0 + h), Ct = P(i + a, j, z0 + h), Dt = P(i, j, z0 + h);
+  poly([A, B, Bt, At], cor[1]); poly([B, C, Ct, Bt], cor[2]); poly([Dt, Ct, Bt, At], cor[0]);
+}
+/* escrever "deitado" no plano do chão (texto em espaço isométrico) */
+function noChao(i, j, h, txt, size, peso, cor, al = "center") {
+  const [x, y] = P(i, j, h); g.save(); g.translate(x, y);
+  g.transform(TW / 2 / 64, TH / 2 / 64, -TW / 2 / 64, TH / 2 / 64, 0, 0);   // eixo i e eixo j viram as direções do papel
+  g.rotate(0); g.font = `${peso} ${size}px ${F}`; g.fillStyle = cor; g.textAlign = al; g.textBaseline = "middle";
+  g.fillText(txt, 0, 0); g.restore();
+}
+
+/* o teclado: 3 fileiras de letras + a Avenida Espaço */
+const FILAS = ["QWERTYUIOP", "ASDFGHJKL", "ZXCVBNM"];
+const TECLAS = [];
+FILAS.forEach((f, r) => [...f].forEach((ch, k) => TECLAS.push({ i: k + r * 0.5, j: r * 1.15, ch, tipo: "L" })));
+TECLAS.push({ i: 2.5, j: 3 * 1.15, ch: "", tipo: "E", larg: 5.2 });   // barra de espaço
+TECLAS.forEach(k => { k.d = Math.hypot(k.i - 4.5, k.j - 1.6); k.alt = 34 + rnd(k.i * 3 + k.j) * 34; if (k.tipo === "E") k.alt = 22; });
+
+/* câmera: deslizes paralelos (sem girar) + afastamento no fim */
+const CAM = [[0, 250, 230, 1.25], [2.0, 240, 215, 1.18], [5.0, 170, 205, 1.32], [7.6, 330, 290, 1.30], [8.8, 200, 280, 0.90], [10, 200, 278, 0.92]];
+function cam(t) { for (let n = 0; n < CAM.length - 1; n++) { const [t0, x0, y0, z0] = CAM[n], [t1, x1, y1, z1] = CAM[n + 1];
+  if (t <= t1) { const k = eio(seg(t, t0, t1)); return [lerp(x0, x1, k), lerp(y0, y1, k), lerp(z0, z1, k)]; } } const l = CAM.at(-1); return [l[1], l[2], l[3]]; }
+
+/* nuvens do primeiro plano (paralaxe 0.6 da câmera) */
+function nuvens(t, cx) { g.save(); g.globalAlpha = 0.55;
+  [[200, 140, 1.0], [1500, 900, 1.3], [1750, 220, 0.8]].forEach(([x, y, s], n) => { const px = x - cx * 0.6 + Math.sin(t * .6 + n) * 10;
+    g.fillStyle = "#FFFFFF"; [[0, 0, 60], [55, -18, 48], [105, 4, 40], [-48, 8, 36]].forEach(([dx, dy, r]) => { g.beginPath(); g.arc(px + dx * s, y + dy * s, r * s, 0, 7); g.fill(); }); });
+  g.restore(); }
+
+window.renderAt = async t => {
+  g.setTransform(1, 0, 0, 1, 0, 0);
+  const grd = g.createLinearGradient(0, 0, 0, H); grd.addColorStop(0, "#F4F1FB"); grd.addColorStop(1, "#E3DDF5"); g.fillStyle = grd; g.fillRect(0, 0, W, H);
+  const [cx, cy, z] = cam(t);
+  g.setTransform(z, 0, 0, z, W / 2 - cx * z, H / 2 - cy * z);
+
+  /* 1 · o chão nasce em onda a partir do centro (0 → 1.8 s): cada ladrilho cai com um pulinho */
+  const piso = [];
+  for (let i = -1; i < 11; i++) for (let j = -2; j < 5; j++) piso.push([i, j, Math.hypot(i - 4.5, j - 1.6)]);
+  piso.sort((a, b) => (a[0] + a[1]) - (b[0] + b[1]));
+  for (const [i, j, d] of piso) { const k = seg(t, 0.05 + d * 0.11, 0.5 + d * 0.11); if (k <= 0) continue;
+    const queda = (1 - back(k)) * 90; g.globalAlpha = cl(k * 3);
+    caixa(i, j, 1, 1, 16, (i + j) % 2 ? [CHAO, CHAO_L, CHAO_R] : ["#DED8F6", CHAO_L, CHAO_R], -16 + queda); }
+  g.globalAlpha = 1;
+
+  /* placas dos bairros deitadas no chão */
+  const kp = seg(t, 3.6, 4.4);
+  if (kp > 0) { g.globalAlpha = eout(kp);
+    noChao(4.6, -1.0, 0, "Bairro das Letras", 34, 800, TINTA);
+    noChao(5.1, 4.55, 0, "Avenida Espaço", 34, 800, "#C0583A"); g.globalAlpha = 1; }
+
+  /* 2 · os prédios-tecla CRESCEM (2.0 → 5.0 s): base, paredes sobem com "passa e volta", o topo fecha, a letra acende */
+  const ord = TECLAS.slice().sort((a, b) => (a.i + a.j) - (b.i + b.j));
+  for (const k of ord) {
+    const t0 = 1.9 + k.d * 0.28, kk = seg(t, t0, t0 + 0.55); if (kk <= 0) continue;
+    const h = k.alt * back(kk), cor = BAIRROS[k.tipo];
+    const a = k.larg || 0.82, b = 0.82;
+    caixa(k.i + 0.09, k.j + 0.09, a, b, Math.max(2, h), cor);
+    const kl = seg(t, t0 + 0.35, t0 + 0.6);
+    if (k.ch && kl > 0) { g.globalAlpha = kl; noChao(k.i + 0.5, k.j + 0.5, h, k.ch, 30, 800, TINTA); g.globalAlpha = 1; }
+    // janelinhas que acendem em sequência na parede da direita
+    const kw = seg(t, t0 + 0.5, t0 + 1.4);
+    if (k.ch && kw > 0) for (let n = 0; n < 2; n++) { if (kw < (n + 1) / 2) break;
+      const [x, y] = P(k.i + 0.91, k.j + 0.3 + n * 0.32, h * 0.55); g.fillStyle = "#FFF6C9"; g.beginPath();
+      g.moveTo(x, y); g.lineTo(x + 10, y - 5); g.lineTo(x + 10, y - 17); g.lineTo(x, y - 12); g.closePath(); g.fill(); }
+  }
+
+  /* 3 · vida na cidade (5.0 → 8.0 s): carrinho anda na Avenida Espaço; "pacotes de letra" voam até a tela */
+  const kc = seg(t, 4.6, 8.6);
+  if (kc > 0) { const av = TECLAS.at(-1), u = av.i + 0.3 + (av.larg - 0.6) * eio(kc);
+    caixa(u, av.j + 0.32, 0.42, 0.22, 16, ["#FF7A59", "#E85F3F", "#D04C2E"], av.alt + 1);
+    caixa(u + 0.08, av.j + 0.35, 0.2, 0.16, 12, ["#CFE6FF", "#A8CBF2", "#90B6E3"], av.alt + 17); }
+  // monitor em cima de um "morro" à direita: o destino das letras digitadas
+  const km = back(seg(t, 4.4, 5.0));
+  if (km > 0) { caixa(10.1, 4.0, 0.5, 0.5, 30 * km, ["#E9E4FA", "#C9BFEF", "#B6AAE6"]);
+    const [mx, my] = P(10.35, 4.25, 30 * km + 8); g.save(); g.translate(mx, my - 70 * km);
+    g.fillStyle = "#2E2652"; g.beginPath(); g.roundRect(-95 * km, -60 * km, 190 * km, 120 * km, 12); g.fill();
+    g.fillStyle = "#F4F1FB"; g.beginPath(); g.roundRect(-82 * km, -48 * km, 164 * km, 96 * km, 8); g.fill();
+    const txtT = "OLÁ!".slice(0, [6.7, 7.1, 7.5, 7.9].filter(x => t >= x).length);   // cada letra aparece quando a bolinha chega
+    g.fillStyle = TINTA; g.font = `900 ${46 * km}px ${F}`; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(txtT + (t % .5 < .25 && t < 8.6 ? "|" : ""), 0, 2);
+    g.restore(); }
+  // as letras O, L, A saem dos seus prédios e voam até o monitor (momento herói, ~6.0–7.6 s)
+  [["O", 6.0], ["L", 6.4], ["A", 6.8], ["!", 7.2]].forEach(([ch, t0]) => { const kf = seg(t, t0, t0 + 0.7); if (kf <= 0 || kf >= 1) return;
+    const k = TECLAS.find(x => x.ch === ch) || TECLAS.find(x => x.ch === "P");
+    const [x0, y0] = P(k.i + 0.5, k.j + 0.5, k.alt + 10), [x1, y1] = P(10.35, 4.25, 110);
+    const e = eio(kf), x = lerp(x0, x1, e), y = lerp(y0, y1, e) - Math.sin(e * Math.PI) * 160;
+    g.fillStyle = "#FF7A59"; g.beginPath(); g.arc(x, y, 30, 0, 7); g.fill();
+    g.fillStyle = "#FFF"; g.font = `900 34px ${F}`; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(ch, x, y + 1); });
+
+  /* 4 · afastamento: a ilha flutua no vazio; o título é escrito NO PLANO isométrico (8.6 → 10 s) */
+  const kt = seg(t, 8.5, 9.2);
+  if (kt > 0) { g.globalAlpha = eout(kt);
+    noChao(0.2, 6.1, 0, "CIDADE TECLADO", 92 + 6 * Math.sin(t * 3) * 0, 900, TINTA, "left");
+    g.globalAlpha = eout(seg(t, 8.9, 9.5)); noChao(0.2, 7.15, 0, "Prof. Welington Laignier · Portal da Informática", 32, 600, "#6B5FA0", "left");
+    g.globalAlpha = 1; }
+
+  g.setTransform(1, 0, 0, 1, 0, 0); nuvens(t, cx);
+};
+document.fonts.ready.then(() => { window.renderAt(0); window.__ready = true; });
+</script></body></html>

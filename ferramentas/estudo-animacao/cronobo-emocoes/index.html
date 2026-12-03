@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<style>html,body{margin:0;background:#0d1631}canvas{display:block}</style></head>
+<body><canvas id="c" width="1920" height="1080"></canvas>
+<script>
+/* Teste: o Cronobô "atuando" 3 emoções (confuso → ideia → feliz), com a técnica do kit ClaudeAnimationBase
+   (antecipação + reação + acomodação com "passa e volta" + movimento próprio de cada emoção), sem usar o personagem do kit. */
+const c = document.getElementById("c"), g = c.getContext("2d");
+const F = "Inter Display, Inter, sans-serif";
+window.DEMO = { width: 1920, height: 1080, fps: 30, duration: 7 };
+const cl = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), lerp = (a, b, k) => a + (b - a) * k;
+const seg = (t, a, b) => cl((t - a) / (b - a)), eout = k => 1 - Math.pow(1 - k, 3);
+const back = k => { const s = 2.4; k -= 1; return k * k * ((s + 1) * k + s) + 1; };
+function rr(x, y, w, h, r) { g.beginPath(); g.roundRect(x, y, w, h, r); }
+</script>
+<script src="cronobo.js"></script>
+<script>
+/* ── a "partitura" das emoções: [tempo, emoção] ── */
+const KEYS = [[0, "confuso"], [2.5, "ideia"], [4.5, "feliz"]];
+const NOMES = { confuso: "confuso", ideia: "tive uma ideia!", feliz: "feliz" };
+function estado(t) {
+  let i = 0; for (let n = 0; n < KEYS.length; n++) if (t >= KEYS[n][0]) i = n;
+  const nxt = KEYS[i + 1], tc = KEYS[i][0];
+  const ant = nxt ? seg(t, nxt[0] - 0.28, nxt[0]) : 0;          // ANTECIPAÇÃO: encolhe e aperta os olhos antes de mudar
+  const take = i > 0 ? seg(t, tc, tc + 0.5) : 1;                 // REAÇÃO: estica, dá um pulinho e se acomoda
+  return { emo: KEYS[i][1], ant, take, desde: t - tc };
+}
+
+/* rosto novo desenhado por cima da tela do Cronobô (a tela fica em -62,-356 · 124×92) */
+function rosto(emo, t, aperta) {
+  g.fillStyle = "#0b1226"; rr(-62, -356, 124, 92, 24); g.fill();
+  const py = -318, by = py + 34; g.strokeStyle = g.fillStyle = "#67e8f9"; g.lineCap = "round"; g.lineWidth = 7;
+  const sq = 1 - 0.85 * aperta;                                   // olhos apertando na antecipação
+  if (emo === "confuso") {
+    g.beginPath(); g.ellipse(-25, py, 12, 15 * sq, 0, 0, 7); g.fill();                 // um olho aberto
+    g.beginPath(); g.moveTo(14, py + 2); g.lineTo(38, py - 3); g.stroke();              // o outro "desconfiado"
+    g.lineWidth = 5; g.beginPath(); for (let x = -16; x <= 16; x += 2) g.lineTo(x, by + Math.sin(x * .35 + t * 4) * 4); g.stroke();  // boca ondulada
+  } else if (emo === "ideia") {
+    const r = 16 * (1 + 0.08 * Math.sin(t * 9));
+    g.beginPath(); g.ellipse(-25, py, r, r * 1.1 * sq, 0, 0, 7); g.ellipse(25, py, r, r * 1.1 * sq, 0, 0, 7); g.fill();
+    g.fillStyle = "#fff"; g.beginPath(); g.arc(-20, py - 6, 5, 0, 7); g.arc(30, py - 6, 5, 0, 7); g.fill();
+    g.fillStyle = "#67e8f9"; g.beginPath(); g.ellipse(0, by, 10, 9, 0, 0, 7); g.fill();     // boquinha de "Ohh!"
+  } else {
+    g.beginPath(); g.arc(-25, py + 6, 13, Math.PI, 0); g.stroke(); g.beginPath(); g.arc(25, py + 6, 13, Math.PI, 0); g.stroke();
+    g.beginPath(); g.arc(0, by - 10, 18, .15 * Math.PI, .85 * Math.PI); g.fill();          // sorrisão
+  }
+}
+/* enfeite de cada emoção, que "salta" na troca */
+function enfeite(e, t, pop) {
+  if (pop <= 0) return; const s = back(pop);
+  g.save(); g.translate(96, -440); g.scale(s, s);
+  if (e === "confuso") { g.rotate(Math.sin(t * 2) * .15); g.fillStyle = "#93c5fd"; g.strokeStyle = "#14213d"; g.lineWidth = 6; g.font = `900 110px ${F}`; g.textAlign = "center"; g.textBaseline = "middle"; g.strokeText("?", 0, 0); g.fillText("?", 0, 0); }
+  else if (e === "ideia") { g.translate(-96, -40); const brilho = 0.6 + 0.4 * Math.sin(t * 10);
+    const rg = g.createRadialGradient(0, 0, 0, 0, 0, 120); rg.addColorStop(0, `rgba(253,224,71,${.55 * brilho})`); rg.addColorStop(1, "rgba(253,224,71,0)"); g.fillStyle = rg; g.beginPath(); g.arc(0, 0, 120, 0, 7); g.fill();
+    g.strokeStyle = "#facc15"; g.lineWidth = 7; for (let i = 0; i < 8; i++) { const a = i / 8 * Math.PI * 2 - Math.PI / 2; if (Math.abs(Math.sin(a)) > .95 && Math.sin(a) > 0) continue;
+      g.beginPath(); g.moveTo(Math.cos(a) * 62, Math.sin(a) * 62); g.lineTo(Math.cos(a) * (82 + 6 * brilho), Math.sin(a) * (82 + 6 * brilho)); g.stroke(); }
+    emo("💡", 0, 0, 96); }
+  else { for (let i = 0; i < 4; i++) { const a = t * 2 + i * 1.6, x = Math.cos(a) * 90 - 96, y = Math.sin(a * 1.3) * 40 + 20;
+      g.save(); g.translate(x, y); g.rotate(a); g.fillStyle = "#fde047"; g.beginPath(); for (let k = 0; k < 10; k++) { const r = k % 2 ? 9 : 22; g.lineTo(Math.cos(k * Math.PI / 5) * r, Math.sin(k * Math.PI / 5) * r); } g.closePath(); g.fill(); g.restore(); } }
+  g.restore();
+}
+
+window.renderAt = async t => {
+  g.setTransform(1, 0, 0, 1, 0, 0);
+  const bg = g.createLinearGradient(0, 0, 0, 1080); bg.addColorStop(0, "#16224a"); bg.addColorStop(1, "#0d1631"); g.fillStyle = bg; g.fillRect(0, 0, 1920, 1080);
+  g.fillStyle = "#0a1028"; g.fillRect(0, 820, 1920, 260);                                       // chão
+  const luz = g.createRadialGradient(960, 820, 0, 960, 820, 520); luz.addColorStop(0, "rgba(103,232,249,.18)"); luz.addColorStop(1, "rgba(103,232,249,0)"); g.fillStyle = luz; g.fillRect(0, 300, 1920, 780);
+
+  const E = estado(t);
+  /* movimento próprio de cada emoção (nunca fica parado) */
+  let dy = 0, rot = 0, sx = 1, sy = 1, bE = .25, bD = -.25;
+  if (E.emo === "confuso") { rot = Math.sin(t * 1.6) * .06; dy = Math.sin(t * 3.2) * 4; bE = .9 + Math.sin(t * 1.6) * .1; bD = -.25; }   // cabeça balançando, mão "coçando"
+  if (E.emo === "ideia") { dy = -8 - Math.abs(Math.sin(t * 7)) * 8; bD = -2.6 + Math.sin(t * 8) * .12; bE = .3; }                        // dedinho para cima
+  if (E.emo === "feliz") { const h = Math.abs(Math.sin(t * Math.PI * 2.2)); dy = -h * 34; sy = 1 + (h - .5) * .06; sx = 1 / sy; bE = 2.5 + Math.sin(t * 9) * .3; bD = -2.5 - Math.sin(t * 9) * .3; }  // pulinhos, bracos para cima
+  /* antecipação (encolhe) e reação (estica, pula, acomoda com passa e volta) */
+  sy *= 1 - 0.09 * eout(E.ant); sx *= 1 + 0.06 * eout(E.ant);
+  if (E.take < 1) { const k = E.take, pulo = Math.sin(k * Math.PI) * 70, est = Math.sin(k * Math.PI * 2.2) * Math.pow(1 - k, 1.5) * .16;
+    dy -= pulo; sy *= 1 + est; sx *= 1 - est * .6; }
+
+  g.save(); g.translate(960, 880 + dy); g.rotate(rot); g.scale(1.25 * sx, 1.25 * sy);
+  cronobo(0, 0, 1, t, { parado: true, pecas: 8, bracoE: bE, bracoD: bD });
+  rosto(E.emo, t, Math.max(E.ant, E.take < 1 ? 1 - seg(E.take, 0, .25) : 0));
+  enfeite(E.emo, t, seg(E.desde, 0.05, 0.45));
+  g.restore();
+
+  /* rótulo da emoção (como na folha de emoções) */
+  const kr = seg(E.desde, 0.1, 0.5); g.globalAlpha = eout(kr);
+  g.fillStyle = "#e0f2fe"; g.font = `800 64px ${F}`; g.textAlign = "center"; g.fillText(NOMES[E.emo], 960, 990 + 20 * (1 - eout(kr)));
+  g.globalAlpha = 1;
+  g.fillStyle = "rgba(224,242,254,.55)"; g.font = `600 30px ${F}`; g.fillText("Teste de emoções · Cronobô · Prof. Welington Laignier", 960, 1060);
+};
+document.fonts.ready.then(() => { window.renderAt(0); window.__ready = true; });
+</script></body></html>

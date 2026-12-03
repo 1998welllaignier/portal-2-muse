@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<style>html,body{margin:0;background:#E9EEF2}canvas{display:block}</style></head>
+<body><canvas id="c" width="1920" height="1080"></canvas>
+<script>
+/* Exemplo de 10 s no estilo "Sticker Explainer" (mg-styles-15), em português, para o Prof. Welington Laignier.
+   Tudo desenhado em código: cada quadro é função pura do tempo t (window.renderAt). */
+const W = 1920, H = 1080, c = document.getElementById("c"), g = c.getContext("2d");
+window.DEMO = { width: W, height: H, fps: 30, duration: 10 };
+const BG = "#E9EEF2", SLATE = "#2F3A4A", MUTED = "#6B7A8C", ACC = "#FF5A36", BLUE = "#3B82C4", GREEN = "#2E9E6B", WHITE = "#FFFFFF";
+const F = "Inter Display, Inter, sans-serif";
+const cl = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const lerp = (a, b, k) => a + (b - a) * k;
+const eio = k => k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;          // ease in-out cubic
+const eout = k => 1 - Math.pow(1 - k, 3);
+const back = k => { const s = 1.70158 * 1.4; k = k - 1; return k * k * ((s + 1) * k + s) + 1; };  // pequeno "passa e volta"
+const seg = (t, a, b) => cl((t - a) / (b - a));
+
+/* ── câmera: uma viagem contínua por uma tela gigante (x, y do centro e zoom) ── */
+const CAM = [ // [tempo, x, y, zoom]
+  [0.0, 960, 560, 1.00], [1.6, 960, 540, 1.00], [3.0, 1480, 620, 0.88], [5.6, 1520, 620, 0.90],
+  [6.6, 2020, 1720, 0.95], [8.2, 2020, 1720, 0.95], [9.0, 1700, 1250, 0.42], [10, 1700, 1250, 0.43]];
+function cam(t) {
+  for (let i = 0; i < CAM.length - 1; i++) { const [t0, x0, y0, z0] = CAM[i], [t1, x1, y1, z1] = CAM[i + 1];
+    if (t <= t1) { const k = eio(seg(t, t0, t1)); return [lerp(x0, x1, k), lerp(y0, y1, k), lerp(z0, z1, k)]; } }
+  const l = CAM[CAM.length - 1]; return [l[1], l[2], l[3]];
+}
+
+/* ── "adesivo": a forma ganha borda branca grossa e sombra macia ── */
+function sticker(draw, x, y, s, rot) {
+  g.save(); g.translate(x, y); g.rotate(rot || 0); g.scale(s, s);
+  g.save(); g.shadowColor = "rgba(30,45,60,.28)"; g.shadowBlur = 26; g.shadowOffsetY = 12;
+  g.lineJoin = "round"; g.strokeStyle = WHITE; g.lineWidth = 22; draw(true); g.restore();
+  draw(false); g.restore();
+}
+function rr(x, y, w, h, r) { g.beginPath(); g.roundRect(x, y, w, h, r); }
+
+/* peças (desenhadas centradas em 0,0) */
+function gabinete(out) { rr(-150, -230, 300, 460, 26); if (out) return g.stroke();
+  g.fillStyle = SLATE; g.fill(); rr(-118, -196, 236, 120, 12); g.fillStyle = "#3E4B5E"; g.fill();
+  for (let i = 0; i < 5; i++) { rr(-110, 10 + i * 30, 220, 12, 6); g.fillStyle = "#435167"; g.fill(); }
+  g.beginPath(); g.arc(0, -136, 22, 0, 7); g.fillStyle = ACC; g.fill(); g.beginPath(); g.arc(0, -136, 12, 0, 7); g.fillStyle = "#FFD3C7"; g.fill(); }
+function cpu(out) { rr(-95, -95, 190, 190, 18); if (out) return g.stroke();
+  g.fillStyle = "#C9D3DD"; for (let i = 0; i < 7; i++) { const p = -72 + i * 24; g.fillRect(p - 5, -118, 10, 23); g.fillRect(p - 5, 95, 10, 23); g.fillRect(-118, p - 5, 23, 10); g.fillRect(95, p - 5, 23, 10); }
+  rr(-95, -95, 190, 190, 18); g.fillStyle = "#56657A"; g.fill(); rr(-62, -62, 124, 124, 10); g.fillStyle = "#B9C5D1"; g.fill();
+  g.fillStyle = SLATE; g.font = `800 40px ${F}`; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText("CPU", 0, 2); }
+function ram(out) { rr(-210, -48, 420, 96, 12); if (out) return g.stroke();
+  g.fillStyle = GREEN; g.fill(); for (let i = 0; i < 6; i++) { rr(-188 + i * 64, -30, 50, 44, 6); g.fillStyle = "#1F2A36"; g.fill(); }
+  g.fillStyle = "#E8C15A"; for (let i = 0; i < 30; i++) g.fillRect(-196 + i * 13.3, 30, 8, 18); g.clearRect; }
+function ssd(out) { rr(-170, -105, 340, 210, 16); if (out) return g.stroke();
+  g.fillStyle = BLUE; g.fill(); rr(-140, -70, 200, 60, 8); g.fillStyle = "#E6F0FA"; g.fill();
+  g.fillStyle = SLATE; g.font = `800 34px ${F}`; g.textAlign = "left"; g.textBaseline = "middle"; g.fillText("SSD", -126, -40);
+  rr(80, -70, 56, 140, 8); g.fillStyle = "#2D6AA3"; g.fill(); }
+
+/* cada peça: onde nasce (dentro do gabinete) → onde para; rótulo com a analogia */
+const PECAS = [
+  { d: cpu,  t: 2.2, x: 1250, y: 300, nome: "Processador (CPU)", ana: "o CÉREBRO: faz as contas", lx: 1420, ly: 210 },
+  { d: ram,  t: 2.6, x: 1290, y: 640, nome: "Memória RAM", ana: "a MESA: o que está aberto agora", lx: 1530, ly: 600 },
+  { d: ssd,  t: 3.0, x: 1230, y: 940, nome: "SSD", ana: "o ARMÁRIO: guarda tudo, mesmo desligado", lx: 1440, ly: 880 }];
+
+function txt(s, x, y, size, w, col, al) { g.font = `${w} ${size}px ${F}`; g.fillStyle = col; g.textAlign = al || "left"; g.textBaseline = "alphabetic"; g.fillText(s, x, y); }
+function typed(s, k) { return s.slice(0, Math.round(s.length * cl(k))); }
+
+/* fundo: grade fina da "mesa de trabalho" */
+function grade() { g.strokeStyle = "rgba(47,58,74,.07)"; g.lineWidth = 2;
+  for (let x = -2000; x < 5000; x += 80) { g.beginPath(); g.moveTo(x, -2000); g.lineTo(x, 4000); g.stroke(); }
+  for (let y = -2000; y < 4000; y += 80) { g.beginPath(); g.moveTo(-2000, y); g.lineTo(5000, y); g.stroke(); } }
+
+window.renderAt = async t => {
+  g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = BG; g.fillRect(0, 0, W, H);
+  const [cx, cy, z] = cam(t); g.setTransform(z, 0, 0, z, W / 2 - cx * z, H / 2 - cy * z); grade();
+
+  /* 1 · gancho: a pergunta + o gabinete cai como adesivo (0 → 1.6 s) */
+  const kq = seg(t, 0.05, 0.6);
+  g.globalAlpha = cl(1 - seg(t, 2.2, 2.8));
+  txt("O que tem", 160, 300, 92, 600, MUTED);
+  txt("DENTRO", 160, 455, 150 * (0.85 + 0.15 * back(kq)), 900, ACC);
+  txt("do computador?", 160, 570, 92, 800, SLATE);
+  g.globalAlpha = 1;
+  const kg = seg(t, 0.25, 1.0), gy = lerp(-300, 560, back(kg)), gr = lerp(-0.25, -0.05, eout(kg));
+  const gx = lerp(1120, 760, eio(seg(t, 2.0, 3.0)));
+  sticker(gabinete, gx, gy, 1.0, gr);
+
+  /* 2 · as peças saem do gabinete, com linhas-guia e rótulos (2.2 → 5.6 s) */
+  for (const p of PECAS) {
+    const k = seg(t, p.t, p.t + 0.7); if (k <= 0) continue;
+    const kk = back(k), x = lerp(gx, p.x, kk), y = lerp(560, p.y, kk);
+    sticker(p.d, x, y, lerp(0.3, 1, eout(k)), lerp(0.4, 0, eout(k)));
+    const kl = seg(t, p.t + 0.5, p.t + 1.1);
+    if (kl > 0) { // linha-guia que cresce
+      const ax = p.x + 230, ex = lerp(ax, p.lx - 20, eout(kl));
+      g.strokeStyle = SLATE; g.lineWidth = 4; g.beginPath(); g.moveTo(ax - 30, p.y); g.lineTo(ex, p.y); g.lineTo(ex, p.ly + 20); g.stroke();
+      g.beginPath(); g.arc(ax - 30, p.y, 9, 0, 7); g.fillStyle = ACC; g.fill();
+      txt(typed(p.nome, seg(t, p.t + 0.8, p.t + 1.3)), p.lx, p.ly, 58, 800, SLATE);
+      txt(typed(p.ana, seg(t, p.t + 1.0, p.t + 1.8)), p.lx, p.ly + 62, 40, 500, MUTED);
+    }
+  }
+
+  /* 3 · momento herói: a "linha do caminho" do arquivo: armário → mesa → cérebro (6.6 → 8.2 s) */
+  const kh = seg(t, 5.9, 6.9);
+  if (kh > 0) {
+    const bx = 1700, by = 1650;
+    const passos = [["🗄️", "SSD", "guarda"], ["🗂️", "RAM", "abre"], ["🧠", "CPU", "pensa"]];
+    passos.forEach((p, i) => { const ki = back(seg(t, 6.0 + i * 0.35, 6.6 + i * 0.35)); if (ki <= 0) return;
+      const x = bx + i * 320;
+      sticker(o => { rr(-120, -120, 240, 240, 36); if (o) return g.stroke(); g.fillStyle = i === 2 ? ACC : (i === 1 ? GREEN : BLUE); g.fill();
+        g.font = `110px "Noto Color Emoji", sans-serif`; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(p[0], 0, 6); }, x, by, ki, 0);
+      txt(p[1], x, by + 200, 64, 900, SLATE, "center"); txt(p[2], x, by + 258, 44, 500, MUTED, "center");
+      if (i < 2) { const ka = seg(t, 6.4 + i * 0.35, 6.8 + i * 0.35); if (ka > 0) {
+        const x0 = x + 150, x1 = lerp(x0, x + 170 + 0, 1) ; g.strokeStyle = ACC; g.lineWidth = 12; g.lineCap = "round";
+        g.beginPath(); g.moveTo(x0, by); g.lineTo(lerp(x0, x + 170, eout(ka)), by); g.stroke();
+        if (ka > .8) { g.beginPath(); g.moveTo(x + 150, by - 18); g.lineTo(x + 175, by); g.lineTo(x + 150, by + 18); g.stroke(); } } }
+    });
+    txt(typed("O caminho de todo arquivo que você abre:", seg(t, 6.4, 7.2)), 1420, 1440, 46, 600, SLATE);
+  }
+
+  /* 4 · cartão final, à moda "título grande + legenda pequena" (8.4 → 10 s), na tela, por cima da viagem */
+  const kf = seg(t, 8.4, 9.1);
+  if (kf > 0) { g.setTransform(1, 0, 0, 1, 0, 0);
+    g.globalAlpha = 0.93 * eout(kf); g.fillStyle = BG; g.fillRect(0, 0, W, H); g.globalAlpha = 1;
+    const k2 = eout(seg(t, 8.6, 9.3));
+    g.globalAlpha = eout(kf); txt("3 peças.", 150, 430 - 50 * (1 - eout(kf)), 200, 900, SLATE);
+    g.globalAlpha = k2; txt("1 computador.", 150, 640 - 50 * (1 - k2), 200, 900, ACC);
+    g.fillStyle = ACC; g.globalAlpha = eout(seg(t, 9.0, 9.5)); g.fillRect(156, 712, 560 * eout(seg(t, 9.0, 9.6)), 10);
+    txt("Prof. Welington Laignier · Portal da Informática", 156, 812, 52, 600, MUTED);
+    g.globalAlpha = 1; }
+};
+document.fonts.ready.then(() => { window.renderAt(0); window.__ready = true; });
+</script></body></html>
