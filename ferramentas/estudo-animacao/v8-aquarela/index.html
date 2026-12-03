@@ -1,0 +1,32 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#f3ead8}</style></head><body>
+<canvas id="c" width="1280" height="720"></canvas><script>
+/* Exemplo NOSSO no estilo "pintado com pincel e aquarela digitais": a paisagem é pintada pincelada por pincelada. */
+const c=document.getElementById("c"),g=c.getContext("2d"),F="Inter Display, Inter, sans-serif";
+window.DEMO={width:1280,height:720,fps:30,duration:13};
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)), rnd=n=>{const x=Math.sin(n*127.1+311.7)*43758.5453;return x-Math.floor(x);};
+// cada pincelada: [início, cor, pontos do caminho, largura]
+const P=[];
+function faixa(t0,cor,y0,amp,larg,n,sem){for(let k=0;k<n;k++){const pts=[];for(let i=0;i<=24;i++){const x=-40+i*56;pts.push([x,y0+k*larg*0.55+Math.sin(i*0.45+sem)*amp+rnd(i+k*31+sem)*10]);}P.push([t0+k*0.18,cor,pts,larg]);}}
+faixa(0.3,"#9cc8e8",90,18,70,5,1);           // céu
+faixa(1.4,"#f6c177",300,10,40,2,2);          // brilho do pôr do sol
+faixa(2.4,"#7fa66b",380,40,60,3,3);          // morros de trás
+faixa(3.6,"#4f7d4a",470,30,70,3,5);          // morros da frente
+faixa(4.8,"#c99a6b",600,12,60,2,7);          // caminho de terra
+function pincel(pts,larg,k,cor,sem){ // pinta só até a fração k do caminho, com borda irregular e várias camadas transparentes
+  const n=Math.max(2,Math.floor(pts.length*k)); for(let cam=0;cam<4;cam++){g.globalAlpha=0.22; g.strokeStyle=cor; g.lineCap="round"; g.lineJoin="round";
+    g.lineWidth=larg*(0.7+0.3*rnd(cam+sem)); g.beginPath(); for(let i=0;i<n;i++){const [x,y]=pts[i]; const j=(rnd(i*7+cam*13+sem)-0.5)*larg*0.25; i?g.lineTo(x,y+j):g.moveTo(x,y+j);} g.stroke();}
+  g.globalAlpha=1;}
+window.renderAt=async t=>{
+  g.fillStyle="#f3ead8"; g.fillRect(0,0,1280,720);
+  for(let i=0;i<600;i++){g.fillStyle=`rgba(120,90,60,${0.04*rnd(i)})`;g.fillRect(rnd(i*3)*1280,rnd(i*5)*720,2,2);} // textura do papel
+  P.forEach(([t0,cor,pts,larg],n)=>{const k=cl((t-t0)/0.9); if(k>0) pincel(pts,larg,k,cor,n);});
+  // sol: pintado em círculos que crescem
+  const ks=cl((t-1.0)/1.2); if(ks>0){for(let i=0;i<5;i++){g.globalAlpha=0.25;g.fillStyle="#f28c4b";g.beginPath();g.arc(930+rnd(i)*8,250+rnd(i+3)*8,70*ks*(0.8+0.05*i),0,7);g.fill();}g.globalAlpha=1;}
+  // árvores pintadas por último, com o traço "tremendo" levemente (linha viva)
+  [[260,470],[350,490],[1050,455]].forEach(([x,y],i)=>{const k=cl((t-6.0-i*0.4)/0.8); if(k<=0)return; const b=Math.sin(t*6+i)*1.5;
+    g.strokeStyle="#3b2a1e";g.lineWidth=7;g.lineCap="round";g.beginPath();g.moveTo(x,y);g.lineTo(x+b,y-90*k);g.stroke();
+    for(let c2=0;c2<5;c2++){g.globalAlpha=0.3;g.fillStyle="#2f5e3a";g.beginPath();g.arc(x+b+(rnd(c2+i*9)-.5)*40,y-100*k-(rnd(c2+i)*30),45*k,0,7);g.fill();} g.globalAlpha=1;});
+  g.font=`700 26px ${F}`; g.textAlign="center"; g.fillStyle="rgba(59,42,30,.7)"; g.fillText("exemplo nosso · no estilo pincel e aquarela",640,690);
+};
+document.fonts.ready.then(()=>{renderAt(0);window.__ready=true;});
+</script></body></html>

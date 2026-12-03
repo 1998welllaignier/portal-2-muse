@@ -1,0 +1,19 @@
+Oito ferramentas do GitHub para fazer vídeos com o Claude escrevendo código. Vamos ver o que cada uma faz!
+
+Um: Lemo Opuscar. É um cardápio com noventa e nove estilos de filme. Você escolhe um estilo, conta a sua história, e o Claude faz o filme inteiro em código.
+
+Dois: M G Styles quinze. São quinze estilos de motion graphics: animação de formas, ícones e textos. Cada estilo vem com o filme, o pedido usado e o código completo.
+
+Três: Claude Animation Base. Um kit para dar vida a personagens: trinta e uma emoções atuadas. Antes de mudar de emoção, o personagem encolhe, reage e se acomoda, como nos desenhos animados.
+
+Quatro: Opus Video Prompts. Uma coleção de pedidos prontos. Prompt é o texto que a gente escreve para a inteligência artificial. Aqui, é só copiar e adaptar.
+
+Cinco: Awesome Opus Videos. Uma galeria com mais de setecentos vídeos que fizeram sucesso, cada um com o pedido que o criador usou.
+
+Seis: Awesome Claude Videos. Um manual de campo: ensina o caminho completo, do roteiro ao vídeo pronto, com testes e dicas.
+
+Sete: P Doom Video. Um videoclipe feito só com código, em 4K, com a letra acendendo palavra por palavra, no ritmo da música, como no karaokê.
+
+Oito: P Doom Video, do John Heibel. Outro videoclipe da mesma música, todo pintado com pincel e aquarela digitais. Foi dele que nasceu o kit de emoções.
+
+Ferramentas para aprender a fazer vídeos cada vez melhores. Prof. Welington Laignier.

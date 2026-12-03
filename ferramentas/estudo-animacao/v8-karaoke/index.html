@@ -1,0 +1,25 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#0b0820}</style></head><body>
+<canvas id="c" width="1280" height="720"></canvas><script>
+/* Exemplo NOSSO no estilo "videoclipe em código com letra estilo karaokê" (não usa a música nem a letra do pdoom-video). */
+const c=document.getElementById("c"),g=c.getContext("2d"),F="Inter Display, Inter, sans-serif";
+window.DEMO={width:1280,height:720,fps:30,duration:13};
+const BPM=112, B=60/BPM, cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const VERSOS=[["Cada","palavra","acende"],["no","tempo","da","batida,"],["tudo","feito","em","código!"]];
+window.renderAt=async t=>{
+  const beat=t/B, fase=beat%1, pulso=Math.exp(-fase*5);
+  const gr=g.createLinearGradient(0,0,1280,720); gr.addColorStop(0,"#1a0b3d"); gr.addColorStop(1,"#3b0b4f"); g.fillStyle=gr; g.fillRect(0,0,1280,720);
+  // anéis que pulsam na batida
+  for(let i=0;i<5;i++){const r=((beat*0.5+i/5)%1)*700; g.strokeStyle=`rgba(255,79,216,${0.35*(1-r/700)})`; g.lineWidth=4; g.beginPath(); g.arc(640,360,r,0,7); g.stroke();}
+  // equalizador
+  for(let i=0;i<40;i++){const h=20+Math.abs(Math.sin(i*1.7+beat*Math.PI))*90*(0.5+pulso*0.5); g.fillStyle=`hsla(${280+i*2},90%,65%,.55)`; g.fillRect(i*32+4,700-h,24,h);}
+  // letra: cada verso dura 4 batidas; cada palavra acende na sua batida
+  const v=Math.floor(beat/4)%VERSOS.length, b0=beat-Math.floor(beat/4)*4, ws=VERSOS[v];
+  g.font=`900 84px ${F}`; g.textBaseline="middle"; const esp=26, larg=ws.map(w=>g.measureText(w).width); let x=640-(larg.reduce((a,b)=>a+b,0)+esp*(ws.length-1))/2;
+  ws.forEach((w,i)=>{const acesa=b0>=i*(4/ws.length); const k=cl((b0-i*(4/ws.length))*4);
+    g.save(); g.translate(x+larg[i]/2,330-(acesa?10*Math.exp(-k*3):0)); const s=acesa?1+0.12*Math.exp(-k*4):1; g.scale(s,s);
+    g.fillStyle=acesa?"#fff":"rgba(255,255,255,.28)"; if(acesa){g.shadowColor="#ff4fd8";g.shadowBlur=30*pulso+10;}
+    g.textAlign="center"; g.fillText(w,0,0); g.restore(); x+=larg[i]+esp;});
+  g.font=`700 26px ${F}`; g.textAlign="center"; g.fillStyle="rgba(255,255,255,.6)"; g.fillText("exemplo nosso · no estilo de um videoclipe feito em código",640,90);
+};
+document.fonts.ready.then(()=>{renderAt(0);window.__ready=true;});
+</script></body></html>

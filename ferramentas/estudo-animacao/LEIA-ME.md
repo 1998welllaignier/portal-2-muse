@@ -41,3 +41,7 @@ MG_CHROME=/usr/bin/google-chrome MG_GPU_ARGS="--no-sandbox" node harness/render.
 - Escolher em quais vídeos usar cada estilo. Adesivo e isométrico podem conviver, cada um para um tipo de assunto.
 - Montar uma **folha de emoções** do Cronobô e dos outros personagens, como a do kit.
 - Testar o som feito em código, que o `mg-styles-15` faz com um `audio.py` em cada filme.
+
+## Vídeo "8 ferramentas" (03/12/2026)
+- Vídeo de estudo do professor, de 1 min 59 s, com a voz do Charon: os 8 repositórios, cada um com o que é e um exemplo. A fala e o script de montagem estão em `video-8-ferramentas/`; os exemplos nossos são `v8-karaoke/` e `v8-aquarela/`.
+- O crivo apontou 2 diferenças que não são erro de fala: o Whisper escreveu "700" em números, e "Laignier" saiu com outra grafia. O professor ouve e confere a pronúncia do nome.
