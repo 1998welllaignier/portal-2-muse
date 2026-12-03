@@ -3672,3 +3672,37 @@ button.jogos5-cta{width:100%;font:inherit;cursor:pointer;text-align:left;margin-
   .pp-rm-lista td { border: 0; padding: 2px 4px; }
   .pp-rm-linha input { max-width: 100%; }
 }
+
+/* 📊 PAINEL DE STATUS DA AULA (03/12/2026): dentro da barra fixa do painel, em todas as abas (js/painel.js › saMontar) */
+.pp-status { flex: 1 1 100%; order: 9; box-sizing: border-box; border-top: 1px solid var(--linha); padding: 6px 0 2px; font-size: .84rem; }
+.pp-st-cab { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 0 0 4px; }
+.pp-st-tit { font-size: .85rem; color: var(--tinta); }
+.pp-st-bts { display: inline-flex; gap: 4px; }
+.pp-st-b { border: 1px solid var(--linha); background: var(--papel); border-radius: 8px; padding: 2px 8px; cursor: pointer; font: inherit; min-height: 28px; }
+.pp-st-sinais { display: flex; flex-wrap: wrap; gap: 4px 6px; }
+.pp-st-s { border: 1px solid transparent; border-radius: 999px; padding: 3px 10px; font: inherit; font-size: .8rem; font-weight: 700; cursor: pointer; line-height: 1.3; }
+.pp-st-s.on { background: var(--ok-bg); color: var(--ok); border-color: #b7e2c4; }
+.pp-st-s.off { background: #f1f5f9; color: #475569; border-color: #e2e8f0; }
+.pp-st-s.nota { background: #fff3c4; color: #7a4f00; border-color: #f2d27a; }
+.pp-st-s.prova { background: var(--erro-bg); color: var(--erro); border-color: #f4b9b2; }
+.pp-st-s.info { background: var(--info-bg); color: #1e4f99; border-color: #c7d9f7; }
+.pp-st-s.aviso { background: var(--aviso-bg); color: #8a5a00; border-color: #f2d27a; }
+.pp-st-alertas { display: grid; gap: 4px; margin-top: 5px; }
+.pp-st-a { text-align: left; border-radius: 8px; padding: 4px 10px; font: inherit; font-size: .8rem; cursor: pointer; border: 1px solid; }
+.pp-st-a.nota { background: #fff8dc; color: #6b4500; border-color: #f2d27a; }
+.pp-st-a.prova { background: var(--erro-bg); color: var(--erro); border-color: #f4b9b2; font-weight: 700; }
+.pp-st-ajuda { margin-top: 6px; background: var(--info-bg); border-radius: 8px; padding: 6px 10px; }
+.pp-st-ajuda p { margin: 2px 0; }
+.pp-status.mini .pp-st-cab { margin: 0; }
+.pp-status.mini { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
+.pp-status.mini .pp-st-cab { flex: 0 0 auto; }
+.pp-status.escondido { padding: 2px 0; border-top: 0; }
+.pp-st-volta { font-size: .78rem; }
+.pp-st-pisca { outline: 3px solid #f59e0b; outline-offset: 3px; border-radius: 8px; transition: outline-color .4s; }
+.pp-st-dlg fieldset { border: 1px solid var(--linha); border-radius: 10px; }
+.pp-st-op { display: block; padding: 3px 0; }
+.pc-lado .pp-st-palco { margin: 0 0 8px; padding: 6px 8px; border: 1px solid var(--linha); border-radius: 10px; background: var(--papel); }
+@media (max-width: 640px) {
+  .pp-st-s { font-size: .78rem; padding: 4px 9px; }
+  .pp-st-b { min-height: 36px; min-width: 36px; }
+}

@@ -280,7 +280,7 @@
      TELAS
      ============================================================ */
   let mountFn;
-  const tela = html => { const r = mountFn(`<section class="tela painel-prof">${html}</section>`); medirTopo(); return r; };
+  const tela = html => { const r = mountFn(`<section class="tela painel-prof">${html}</section>`); try { saMontar(); } catch (e) { console.warn("status da aula", e); } medirTopo(); return r; };
   /* a barra do painel fica fixa logo abaixo da barra escura do portal; mede a altura dela (muda com a largura da tela) */
   function medirTopo() { try { const tb = document.getElementById("topbar"), pt = document.querySelector(".pp-topo"), st = document.documentElement.style;
     st.setProperty("--pp-top", (tb && getComputedStyle(tb).position === "sticky" ? tb.offsetHeight : 0) + "px");
@@ -296,9 +296,166 @@
       <button class="btn btn-peq pp-ini-btn" id="pp-ini" type="button" title="Iniciar uma aula agora (abre as tarefas da turma)">▶️ Iniciar aula</button><button class="btn btn-peq pp-rm-btn" id="pp-remarcar" type="button" title="📆 Remarcar qualquer aula de qualquer turma para outro dia e horário (também sexta)">📆 Remarcar</button><button class="btn btn-peq pp-fim-btn" id="pp-fim" type="button" title="Finaliza a aula agora: fecha as tarefas e mostra o pódio">🏁 Finalizar</button><button class="btn btn-peq pp-vivo-btn" id="pp-vivo" type="button" title="Painel ao vivo da turma">🔴 Ao vivo</button><button class="btn btn-peq pp-placar-btn" id="pp-placar" type="button" title="Abre numa aba nova, para deixar no projetor">🏆 Placar</button>
       <span class="pp-icones"><button class="btn btn-peq pp-ic" id="pp-busca" type="button" title="🔎 Procurar um aluno (em todas as turmas) e abrir a ficha dele" aria-label="Procurar aluno">🔎</button><button class="btn btn-peq pp-ic" id="pp-semana" type="button" title="📅 Minha semana: as aulas de segunda a quinta, com a missão de cada turma e o que falta registrar" aria-label="Minha semana">📅</button><button class="btn btn-peq pp-ic" id="pp-cod" type="button" title="🔑 Códigos dos alunos (para quem esqueceu)" aria-label="Códigos">🔑</button><button class="btn btn-peq pp-ic" id="pp-hor" type="button" title="🕘 Horários da sala de informática" aria-label="Horários">🕘</button><button class="btn btn-peq pp-ic pp-sino" id="pp-sino" type="button" title="🔔 Datas de hoje: abre de novo as datas e lembretes do dia, inclusive os que você deixou para ver depois" aria-label="Datas de hoje">🔔<span class="pp-sino-n" id="pp-sino-n" hidden></span></button>${ajudaAba(ativo)}<details class="pp-conta"><summary class="btn btn-peq pp-ic" title="Conta: ${esc(u.email)}" aria-label="Conta">👤</summary><div class="pp-conta-c"><b>${esc(cat().professor)}</b><span class="pp-email">${esc(u.email)}</span><button class="btn btn-sec btn-peq" id="pp-sair" type="button">Sair do painel</button></div></details></span>
     </div></div>`;
+  /* ============================================================
+     📊 PAINEL DE STATUS DA AULA (03/12/2026; P6, P7, P9, P10, P23 e P24 de docs/PROBLEMAS-DO-PAINEL.md)
+     Um quadrinho dentro da barra fixa do painel, em TODAS as abas, que mostra o que está valendo AGORA na turma escolhida.
+     Só MOSTRA (não liga nem desliga nada): tocar num sinal leva ao lugar onde ele se controla.
+     Controle (⚙️ no próprio quadrinho; config/geral.statusAula = { mostrar, mini, ocultos: [sinais] }): mostrar ou esconder
+     o quadro, quais sinais aparecem e aberto ou numa linha só. Padrão: mostrar tudo, aberto.
+     Na 🎤 Aula ao vivo com 2 telas, uma cópia aparece no lado do professor. Com 1 tela, não: o palco vai para o projetor
+     e os alunos veriam o quadro.
+     ============================================================ */
+  const SA_SINAIS = [["aula", "▶️ Aula iniciada"], ["momento", "🚦 Momento da aula (sala de espera, vídeo, leitura)"], ["largada", "🏁 Largada"],
+    ["nota", "📝 Valendo nota (aula avaliativa ou dia de prova)"], ["tela", "🖥️ Tela cheia"], ["dentro", "👥 Quem está dentro"],
+    ["praca", "🎲 Praça das Mesas"], ["helena", "🌟 Modo Helena"], ["avaliacao", "🧭 Avaliação do bimestre"]];
+  const SA_PADRAO = { mostrar: true, mini: false, ocultos: [] };
+  const SA = { tid: null, unsubs: [], d: {}, cfg: Object.assign({}, SA_PADRAO), parts: null, prog: {}, T: null, box: null, iv: null, ajuda: false };
+  const saMs = v => !v ? 0 : v.toMillis ? v.toMillis() : v.seconds ? v.seconds * 1000 : +v || 0;
+  const saHm = ms => new Date(ms).toLocaleTimeString("pt-BR", { timeZone: "America/Sao_Paulo", hour: "2-digit", minute: "2-digit" });
+  function saParar() { SA.unsubs.forEach(u => { try { u(); } catch (e) {} }); SA.unsubs = []; SA.d = {}; SA.parts = null; SA.prog = {}; SA.T = null; }
+  function saTurmaAtual() {
+    const turmas = turmasDeAula(), tem = id => id && turmas.some(x => x.id === id);
+    const sel = document.querySelector(".painel-prof .pp-barra #sel"); if (sel && tem(sel.value)) return sel.value;
+    const m = location.hash.match(/^#\/painel\/[a-z]+\/([^/]+)/); if (m && tem(m[1])) return m[1];
+    const g = ss.get("painel:turma"); if (tem(g)) return g;
+    const a = turmaDaHora(turmas); return a ? a.id : (turmas[0] || {}).id || null;
+  }
+  function saLigar(tid) {
+    saParar(); SA.tid = tid; const t = turmasDeAula().find(x => x.id === tid); if (!t) return;
+    const c = db().collection("config"), ok = () => saPintar(), erro = () => {};
+    ["hoje", "palco", "tela", "prova"].forEach(k => SA.unsubs.push(c.doc(k + "_" + tid).onSnapshot(sn => { SA.d[k] = sn.exists ? sn.data() : null; ok(); }, erro)));
+    SA.unsubs.push(c.doc("geral").onSnapshot(sn => { const g = sn.exists ? sn.data() : {}; SA.d.geral = g; SA.cfg = Object.assign({}, SA_PADRAO, g.statusAula || {}); ok(); }, erro));
+    SA.unsubs.push(db().collection(DIARIO).doc(tid).onSnapshot(sn => { SA.T = sn.exists ? sn.data() : {}; ok(); }, erro));
+    // 👥 só os registros leves de "estou aqui" (sessão, palco e prova ao vivo), não o progresso inteiro da turma
+    participantes(t).then(r => { if (SA.tid !== tid) return; SA.parts = r;
+      r.turmasProg.forEach(id => ["sessao", "palco", "provavivo"].forEach(tp => SA.unsubs.push(db().collection("progresso").where("turma", "==", id).where("tipo", "==", tp)
+        .onSnapshot(q => { SA.prog[id + "|" + tp] = q.docs.map(d => d.data()); ok(); }, erro))));
+      ok(); }).catch(e => console.warn("status: participantes", e));
+  }
+  function saMontar() {
+    const topo = document.querySelector(".painel-prof .pp-topo"); if (!topo) return;
+    const tid = saTurmaAtual(); if (!tid) return;
+    if (tid !== SA.tid) saLigar(tid);
+    if (!SA.box) { SA.box = document.createElement("section"); SA.box.className = "pp-status"; SA.box.setAttribute("aria-label", "Status da aula agora"); SA.box.addEventListener("click", saClique); }
+    topo.appendChild(SA.box);
+    if (!SA.iv) SA.iv = setInterval(() => { try { if (SA.box && SA.box.isConnected) saPintar(); else saPalco(); } catch (e) {} }, 5000);
+    saPintar();
+  }
+  /* o que está valendo agora: lista de sinais { k, c: on|off|nota|prova|info|aviso, txt, ir: [rota, alvo], tit } e de alertas */
+  function saEstado() {
+    const t = turmasDeAula().find(x => x.id === SA.tid); if (!t) return null;
+    const hoje = N.hoje(), agora = Date.now(), H = SA.d.hoje || {}, PL = SA.d.palco || {}, TL = SA.d.tela || {}, PV = SA.d.prova || {}, g = SA.d.geral || {};
+    const ini = H.dia === hoje && H.iniciadaDia === hoje;
+    const aula = "#/painel/aula/" + t.id, prova = "#/painel/prova/" + t.id, naAula = /^#\/painel\/aula(\/|$)/.test(location.hash);
+    const vivo = PL.dia === hoje && (PL.momento === "video" || PL.momento === "leitura") ? PL.momento : "";
+    const AV = H.dia === hoje && H.avaliativa && H.avaliativa.dia === hoje ? H.avaliativa : null;
+    const provaOn = !!(PV.aberta && PV.dia === hoje && (!PV.ate || PV.ate > agora));
+    const S = [], A = [];
+    S.push({ k: "aula", c: ini ? "on" : "off", txt: ini ? `▶️ Aula: iniciada${H.iniciadaEm ? " às " + saHm(saMs(H.iniciadaEm)) : ""}` : "▶️ Aula: não iniciada", ir: [aula, "#pp-barra-aula"], tit: "O ▶️ Iniciar a aula fica na 📌 Missão de hoje, na aba 🎤 Aula" });
+    S.push(vivo ? { k: "momento", c: "on", txt: vivo === "video" ? "🎬 No telão: vídeo" : "📖 No telão: leitura guiada", ir: [aula, "#pp-ferr"], tit: "Aberto pela 🎤 Aula ao vivo" }
+      : ini && H.espera && !H.largadaEm ? { k: "momento", c: "on", txt: "🚦 Sala de espera: aberta", ir: [aula, "#pp-barra-aula"], tit: "Os alunos esperam na sala de espera até a 🏁 largada" }
+      : { k: "momento", c: "off", txt: "🚦 Telão: nada no ar", ir: [aula, "#pp-ferr"], tit: "Vídeo e leitura guiada começam pela 🎤 Aula ao vivo" });
+    S.push(!ini ? { k: "largada", c: "off", txt: "🏁 Largada: ainda não", ir: [aula, "#pp-barra-aula"] }
+      : !H.espera ? { k: "largada", c: "on", txt: "🏁 Sem sala de espera: tarefas abertas", ir: [aula, "#pp-barra-aula"] }
+      : H.largadaEm ? { k: "largada", c: "on", txt: "🏁 Largada: dada às " + saHm(saMs(H.largadaEm)), ir: [aula, "#pp-barra-aula"] }
+      : { k: "largada", c: "off", txt: "🏁 Largada: ainda não", ir: [aula, "#pp-barra-aula"], tit: "As tarefas abrem na 🏁 largada" });
+    S.push(provaOn ? { k: "nota", c: "prova", txt: "📝 Dia de prova: ligado" + (PV.ate ? " até " + saHm(PV.ate) : ""), ir: [prova, ".pp-prova-st"] }
+      : AV ? { k: "nota", c: "nota", txt: "📝 Valendo nota: aula avaliativa" + (AV.fimMs ? " até " + saHm(AV.fimMs) : ""), ir: [prova, ".pp-avaliar"] }
+      : { k: "nota", c: "off", txt: "📝 Valendo nota: não", ir: [prova, ".pp-avaliar"] });
+    const cheia = !!(TL.cheia && TL.dia === hoje);
+    S.push({ k: "tela", c: cheia ? "on" : "off", txt: cheia ? "🖥️ Tela cheia: exigida" : "🖥️ Tela cheia: não exigida", ir: [aula, "#tc-bt"], tit: "Liga e desliga em 🖥️ Tela cheia dos alunos, na aba 🎤 Aula" });
+    if (SA.parts) {
+      const al = SA.parts.alunos.filter(a => !a.casa), pr = Object.values(SA.prog).flat();
+      const onIds = new Set(pr.filter(p => (p.tipo === "sessao" || (p.tipo === "palco" && p.dia === hoje)) && agora - saMs(p.ping) < 180000).map(p => p.alunoId));
+      const on = al.filter(a => onIds.has(a.id)), vis = on.filter(a => a.visitante).length;
+      if (provaOn) { const v = pr.filter(p => p.tipo === "provavivo" && p.dia === hoje && al.some(a => a.id === p.alunoId)), ent = v.filter(p => p.enviada).length;
+        S.push({ k: "dentro", c: v.length ? "on" : "off", txt: `👥 Na prova: ${v.length} · entregaram: ${ent}`, ir: [prova, ".pp-prova-st"] }); }
+      else S.push({ k: "dentro", c: on.length ? "on" : "off", txt: `👥 Dentro agora: ${on.length} de ${al.length}${vis ? ` · ${vis} de fora` : ""}`, ir: [aula, "#pp-barra-aula"], tit: "Conta quem está com o portal aberto agora (os 🎒 agregados e os alunos de outra turma entram como \"de fora\")" });
+      const hel = SA.parts.alunos.filter(a => a.modoHelena).length;
+      S.push({ k: "helena", c: hel ? "on" : "off", txt: hel ? `🌟 Modo Helena: ${hel} ${hel === 1 ? "aluno" : "alunos"}` : "🌟 Modo Helena: ninguém", ir: ["#/painel", ""], tit: "Liga na ficha do aluno, na aba 🏫 Turmas" });
+    } else S.push({ k: "dentro", c: "off", txt: "👥 Dentro agora: contando…", ir: [aula, "#pp-barra-aula"] });
+    const pc = P.juntos && P.juntos.cfgPraca ? P.juntos.cfgPraca(g.praca) : { liga: true };
+    S.push(pc.liga === false ? { k: "praca", c: "off", txt: "🎲 Praça: desligada", ir: [aula, "#pp-barra-aula"] }
+      : ini && !naAula ? { k: "praca", c: "aviso", txt: "🎲 Praça: ligada, mas parada", ir: [aula, "#pp-barra-aula"], tit: "Os jogos online da Praça só funcionam com a aba 🎤 Aula aberta neste computador" }
+      : { k: "praca", c: ini ? "on" : "off", txt: ini ? "🎲 Praça: ligada" : "🎲 Praça: ligada (abre com a aula)", ir: [aula, "#pp-barra-aula"] });
+    try { const T = SA.T || {}, modo = modoAvaliar(T), dia = diaAvaliacao(t, T);
+      S.push({ k: "avaliacao", c: dia === hoje ? "nota" : "info", txt: `🧭 Avaliação do bimestre: ${rotModoAv(modo)}${dia && modo !== "tarefas" ? ` · ${dia === hoje ? "HOJE" : semana(dia) + " " + dataBR(dia).slice(0, 5)}` : ""}`, ir: [prova, ".pp-avaliar"], tit: "Troca em 📝 Prova › 🧭 Como avaliar este bimestre?" });
+      if (dia === hoje && modo === "prova" && ini && !provaOn) A.push({ c: "nota", txt: "📝 Hoje é o dia da prova desta turma, e o 📝 Dia de prova ainda não foi ligado.", ir: [prova, ".pp-prova-st"] });
+      if (dia === hoje && modo === "aula" && ini && !AV) A.push({ c: "nota", txt: "📝 Hoje é a aula avaliativa desta turma, mas esta aula foi iniciada sem a caixinha “📝 Esta aula é a AVALIAÇÃO”.", ir: [aula, "#pp-barra-aula"] });
+    } catch (e) {}
+    if (vivo && !ini) A.push({ c: "prova", txt: `⚠️ O telão está ${vivo === "video" ? "passando o vídeo" : "na leitura guiada"}, mas a aula não foi iniciada: os alunos não veem nada. Toque em ▶️ Iniciar a aula.`, ir: [aula, "#pp-barra-aula"] });
+    if (AV) { const R = AV.regras || {}, av = [R.avisoIni && "aviso no início", R.faixa && "faixa fixa", R.aviso15 && "aviso 15 min antes", R.avisoFim && "aviso no fim"].filter(Boolean);
+      A.push({ c: "nota", txt: `📝 Regras desta aula avaliativa (valem desde o ▶️ Iniciar; mudar a gaveta agora não muda esta aula): nota no fim ${R.mostrarNota ? "aparece na hora" : "só no 📒 Boletim, à meia-noite"}${av.length ? " · " + av.join(" · ") : " · sem avisos"}${AV.pesoFinal != null ? ` · 🏆 Grande final ${AV.pesoFinal}%` : ""}${AV.fimMs ? " · termina às " + saHm(AV.fimMs) : ""}.`, ir: [prova, ".pp-avaliar"] }); }
+    if (provaOn) A.push({ c: "prova", txt: "📝 Dia de prova ligado: quem está na prova não aparece na sala de espera e não vê vídeo, leitura nem roleta.", ir: [prova, ".pp-prova-st"] });
+    return { t, S: S.filter(x => !(SA.cfg.ocultos || []).includes(x.k)), A };
+  }
+  function saHtml(e, mini, copia) {
+    const sinal = x => `<button type="button" class="pp-st-s ${x.c}" data-st-ir="${esc(x.ir.join("|"))}" ${x.tit ? `title="${esc(x.tit)}"` : ""}>${esc(x.txt)}</button>`;
+    const MINI = ["aula", "momento", "nota", "dentro"];
+    const S = mini ? e.S.filter(x => MINI.includes(x.k)) : e.S;
+    return `<div class="pp-st-cab"><b class="pp-st-tit">📊 ${esc(rotuloTurma(e.t.id))} · agora</b>${copia ? "" : `<span class="pp-st-bts">
+        <button type="button" class="pp-st-b" data-st="cfg" title="⚙️ Ajustar o quadro: quais sinais aparecem, aberto ou numa linha só, esconder" aria-label="Ajustar o quadro de status">⚙️</button>
+        <button type="button" class="pp-st-b" data-st="ajuda" title="❓ O que é este quadro" aria-label="Ajuda do quadro de status">❓</button>
+        <button type="button" class="pp-st-b" data-st="mini" title="${mini ? "Abrir o quadro inteiro" : "Deixar o quadro numa linha só"}" aria-label="${mini ? "Abrir o quadro" : "Diminuir o quadro"}">${mini ? "▾" : "▴"}</button></span>`}</div>
+      <div class="pp-st-sinais">${S.map(sinal).join("")}${mini && e.A.length ? `<button type="button" class="pp-st-s aviso" data-st="mini">⚠️ ${e.A.length} ${e.A.length === 1 ? "aviso" : "avisos"}</button>` : ""}</div>
+      ${!mini && e.A.length ? `<div class="pp-st-alertas">${e.A.map(a => `<button type="button" class="pp-st-a ${a.c}" data-st-ir="${esc(a.ir.join("|"))}">${esc(a.txt)}</button>`).join("")}</div>` : ""}
+      ${SA.ajuda && !copia ? `<div class="pp-st-ajuda"><p><b>📊 Status da aula</b>: mostra o que está valendo <b>agora</b> na turma escolhida. Ele só mostra; tocar num sinal leva ao lugar onde aquilo se liga ou desliga.</p>
+        <p>🟢 verde = ligado · ⚪ cinza = desligado · 🟡 amarelo = valendo nota ou atenção · 🔴 vermelho = dia de prova ou algo que não combina com o momento.</p>
+        <p>⚙️ escolhe quais sinais aparecem, deixa o quadro numa linha só ou esconde. Na 🎤 Aula ao vivo com 2 telas, ele aparece também no seu lado; com 1 tela não, porque essa tela vai para o projetor.</p></div>` : ""}`;
+  }
+  function saPintar() {
+    saPalco();
+    if (!SA.box || !SA.box.isConnected) return;
+    if (SA.cfg.mostrar === false) { SA.box._html = ""; SA.box.className = "pp-status escondido"; SA.box.innerHTML = `<button type="button" class="pp-st-b pp-st-volta" data-st="mostrar" title="Mostrar de novo o quadro de status da aula">📊 Mostrar o status da aula</button>`; medirTopo(); return; }
+    const e = saEstado(); if (!e) { SA.box.innerHTML = ""; return; }
+    const html = saHtml(e, !!SA.cfg.mini, false);
+    if (html !== SA.box._html) { SA.box._html = html; SA.box.className = "pp-status" + (SA.cfg.mini ? " mini" : ""); SA.box.innerHTML = html; medirTopo(); }
+  }
+  /* 🎤 Aula ao vivo com 2 telas: cópia sem botões no lado do professor (com 1 tela o palco vai para o projetor) */
+  function saPalco() {
+    const lado = document.querySelector(".pc-prof.pc-dois .pc-lado"), velho = document.querySelector(".pc-prof .pp-status");
+    if (!lado || SA.cfg.mostrar === false || !SA.tid) { if (velho) velho.remove(); return; }
+    let cx = lado.querySelector(".pp-status"); const e = saEstado(); if (!e) return;
+    if (!cx) { cx = document.createElement("section"); cx.className = "pp-status pp-st-palco mini"; cx.addEventListener("click", saClique); lado.prepend(cx); }
+    const html = saHtml(e, true, true); if (html !== cx._html) { cx._html = html; cx.innerHTML = html; }
+  }
+  async function saGuardar(x) {
+    SA.cfg = Object.assign({}, SA.cfg, x); saPintar();
+    try { await db().collection("config").doc("geral").set({ statusAula: SA.cfg }, { merge: true }); } catch (err) { P.aviso("Não deu para guardar o ajuste do quadro: " + (err.message || err)); }
+  }
+  function saClique(ev) {
+    const b = ev.target.closest("button"); if (!b || b.closest(".pc-prof")) return;   // dentro da Aula ao vivo o quadro só mostra
+    const st = b.dataset.st;
+    if (st === "mini") return saGuardar({ mini: !SA.cfg.mini });
+    if (st === "mostrar") return saGuardar({ mostrar: true });
+    if (st === "ajuda") { SA.ajuda = !SA.ajuda; SA.box._html = ""; return saPintar(); }
+    if (st === "cfg") return saAjustes();
+    if (b.dataset.stIr) {
+      const [rota, alvo] = b.dataset.stIr.split("|");
+      const ir = () => { const el = alvo && document.querySelector(".painel-prof " + alvo); if (!el) return false; if (el.tagName === "DETAILS") el.open = true; el.scrollIntoView({ behavior: "smooth", block: "start" }); el.classList.add("pp-st-pisca"); setTimeout(() => el.classList.remove("pp-st-pisca"), 2200); return true; };
+      if (location.hash.split("?")[0] === rota || (rota === "#/painel" && location.hash === "#/painel")) { ir(); return; }
+      location.hash = rota; let n = 0; const tenta = () => { if (ir() || ++n > 12) return; setTimeout(tenta, 400); }; setTimeout(tenta, 600);
+    }
+  }
+  function saAjustes() {
+    const c = SA.cfg, dlg = h(`<dialog class="pp-dlg pp-st-dlg"><form method="dialog"><h2>⚙️ Quadro de status da aula</h2>
+      <p class="ajuda">Mostra o que está valendo agora na turma escolhida, em todas as abas do painel. Vale para todos os seus computadores.</p>
+      <p><label><input type="checkbox" id="st-mostrar" ${c.mostrar !== false ? "checked" : ""}> 📊 Mostrar o quadro <small>(⭐ padrão: ligado)</small></label></p>
+      <p><label><input type="radio" name="st-mini" value="0" ${!c.mini ? "checked" : ""}> Aberto, com todos os sinais e avisos <small>(⭐ padrão)</small></label><br>
+        <label><input type="radio" name="st-mini" value="1" ${c.mini ? "checked" : ""}> Numa linha só (aula, momento, nota e quem está dentro)</label></p>
+      <fieldset><legend>Sinais que aparecem <small>(⭐ padrão: todos)</small></legend>${SA_SINAIS.map(([k, r]) => `<label class="pp-st-op"><input type="checkbox" data-sk="${k}" ${(c.ocultos || []).includes(k) ? "" : "checked"}> ${esc(r)}</label>`).join("")}</fieldset>
+      <p class="row-btns"><button class="btn btn-ok" value="ok">💾 Salvar</button><button class="btn btn-sec" type="button" id="st-padrao">⭐ Voltar ao padrão</button><button class="btn btn-sec" value="x">Fechar</button></p></form></dialog>`);
+    document.body.appendChild(dlg); dlg.addEventListener("close", () => {
+      if (dlg.returnValue === "ok") saGuardar({ mostrar: dlg.querySelector("#st-mostrar").checked, mini: dlg.querySelector('[name="st-mini"]:checked').value === "1",
+        ocultos: [...dlg.querySelectorAll("[data-sk]")].filter(x => !x.checked).map(x => x.dataset.sk) });
+      dlg.remove(); });
+    dlg.querySelector("#st-padrao").onclick = () => { dlg.close(); saGuardar(Object.assign({}, SA_PADRAO)); };
+    dlg.showModal();
+  }
   /* ❓ quadro "Para que serve e como usar" de cada aba (fica fechado; o professor abre quando quiser) */
   const AJUDA = {
     aula: ["Use durante a aula, projetando ou no seu computador.", [
+      "<b>📊 Status da aula</b> (quadrinho logo abaixo dos botões do alto, em todas as abas): mostra o que está valendo <b>agora</b> na turma escolhida: ▶️ aula iniciada · 🚦 sala de espera, 🎬 vídeo ou 📖 leitura no telão · 🏁 largada · 📝 valendo nota (aula avaliativa ou dia de prova) · 🖥️ tela cheia · 👥 quem está dentro · 🎲 Praça · 🌟 Modo Helena · 🧭 avaliação do bimestre. Embaixo vêm os avisos quando algo não combina (ex.: leitura no telão sem ▶️ Iniciar) e as regras da aula avaliativa <b>de hoje</b>. Ele só mostra: tocar num sinal leva ao lugar onde aquilo se liga. ⚙️ escolhe os sinais, deixa numa linha só ou esconde (⭐ padrão: tudo, aberto). Na 🎤 Aula ao vivo com 2 telas, aparece também no seu lado.",
       "<b>📆 Remarcar</b> (botão amarelo na barra do topo): muda <b>qualquer aula de qualquer turma</b> para outro dia e horário, até em dia sem aula da turma (ex.: sexta). Escolha a turma, <b>qual aula</b> (a lista mostra as aulas da turma, inclusive as que caíram em feriado), o que a aula vai ter, o <b>novo dia</b> e o <b>horário</b> (⭐ o da turma). Ela vai com tudo: 📝 avaliação (o dia da avaliação muda junto), sem revisão rápida, a missão já escolhida e um 📣 aviso para os alunos. Dá para fazer o mesmo para <b>outras turmas</b> de uma vez. No dia novo, o ▶️ Iniciar a aula abre sozinho no horário novo, já preenchido. Na mesma janela, a lista <b>📆 Aulas remarcadas</b> tem ✏️ Mudar e ↩️ Desfazer (volta tudo ao normal). Regras em ⚙️ Regras do 📆 Remarcar aula (ligar/desligar o aviso, marcar as outras turmas, abrir o Iniciar sozinho).",
       "<b>🎒 Agregados</b> (botão na barra da turma): depois do ▶️ Iniciar aula, se tiver agregado no portal o painel pergunta sozinho se quer incluir; quem chegar no meio da aula aparece numa faixa com <b>✔ Incluir na aula</b>. O agregado incluído participa como aluno da turma (sala de espera, vídeo, leitura guiada, roleta, placar e pódio), <b>sem diário, sem nota e sem prova</b>, e a tela dele entra na aula em até 15 segundos. Vale só nesta aula: quando ela acaba, ele volta às missões da série dele.",
       "<b>✏️ Pincel e ⬜ Quadro branco</b>: os botões redondos no canto direito (nesta aba, na 👀 apostila do aluno e no 🎬 modo apresentação). ✏️ = riscar, sublinhar, passar marca-texto, formas, texto, laser e carimbos <b>por cima da página</b> (os riscos acompanham a rolagem; 🖱️ Mouse deixa a página clicável de novo; ⇄ muda a barra de lugar; Ctrl+Z desfaz). ⬜ = quadro branco em tela cheia, com fundos (branco, quadriculado, pautado, lousa verde), páginas, colar imagem (Ctrl+V) e 💾 salvar em imagem. Espelhando a tela, os alunos veem tudo.",
@@ -344,6 +501,7 @@
       "<b>A missão de cada aula</b> vem, nesta ordem: 📌 a Missão de hoje escolhida no painel; ⚡ a missão que a maioria dos alunos abriu no portal naquele dia; 📅 o cronograma (só quando não há outra informação).",
       "Toque no cartão para abrir a ✅ Chamada daquele dia (a lista de quem veio fica lá). A 📝 Prova usa este mesmo histórico para marcar as missões já dadas."]],
     prova: ["A avaliação do bimestre: a prova feita no portal ou a 📝 aula avaliativa.", [
+      "<b>📊 Status da aula</b> (quadrinho no alto): o sinal 🧭 mostra como esta turma vai ser avaliada e o dia; 📝 mostra se a aula avaliativa ou o dia de prova está valendo agora, com as regras <b>desta</b> aula (as da gaveta 📝 Regras valem para a próxima).",
       "<b>🧭 Como avaliar este bimestre?</b> (no topo desta aba, por turma): 📝 Prova · 📝 Aula avaliativa · 📘 Só tarefas · ⭐ Decidir depois (vale a prova). Dá para mudar até a hora da aula e aplicar a mesma escolha à série toda. Faltando 7 dias ou menos para a avaliação e ainda em “Decidir depois”, aparece um lembrete.",
       "<b>📝 Aula avaliativa</b>: no dia da avaliação, o ▶️ Iniciar aula já vem com a caixinha “📝 Esta aula é a AVALIAÇÃO do bimestre” marcada (dá para marcar em qualquer aula). O aluno vê um aviso no início, uma faixa roxa fixa, um lembrete 15 min antes do fim e “Avaliação entregue” quando termina o Básico. A nota (0 a 10) vem das atividades com correção automática do 🟢 Básico (certa de primeira = 100%; cada erro tira um pouco, até 25%; não feita = 0); com 🏆 Grande final, ele vale o peso escolhido (⭐ 50%). No boletim vale a metade (até 5,0), no lugar da prova. Ler em voz alta, roleta, votos e rapidez não contam. 📽️ Abrir a tela da aula avaliativa no projetor: horário do fim, tempo restante e quantos terminaram (sem nomes).",
       "<b>📝 Regras da aula avaliativa</b> (gaveta): peso do 🏆 Grande final, mostrar a nota no fim da aula (⭐ não: sai no 📒 Boletim à meia-noite), os 4 avisos e quem faltou (⭐ faz a prova do portal na 2ª chamada, ou 🏠 refaz a mesma aula em casa).",

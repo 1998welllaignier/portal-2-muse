@@ -97,6 +97,7 @@ Detalhes técnicos: `AGENTS.md` (checklist do bimestre), `docs/PADRAO-ATIVIDADES
 - O que não combina com o que está ligado fica **opaco, sem clique**. Ao tocar, diz o porquê. Exemplo: "🔒 Feche a leitura antes de dar a largada".
 - O que só vale a partir da próxima aula diz isso na hora. Exemplo: as regras da avaliativa congelam no ▶️ Iniciar.
 - Nome técnico: **visibilidade do status do sistema** (1ª heurística de Nielsen) e **prevenção de erros** (5ª heurística).
+- **📊 Quadro de status da aula (03/12/2026):** fica no alto do painel, em todas as abas, e mostra o que está valendo agora (aula, momento, largada, nota, tela cheia, quem está dentro, Praça, Modo Helena, avaliação do bimestre). **Toda função nova que muda o que vale na aula ganha um sinal nesse quadro**, lendo o mesmo registro dos botões (código: `saEstado` em `js/painel.js`).
 - A lista de problemas e a fila de correção estão em `docs/PROBLEMAS-DO-PAINEL.md`.
 
 ## 🏝️ REGRA: cada série é uma ilha (30/11/2026, pedido do professor)
