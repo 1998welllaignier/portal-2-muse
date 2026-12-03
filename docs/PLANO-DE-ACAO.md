@@ -7,6 +7,10 @@
 ### 🏭 Da 🏭 Produção 2.0 (anotado em 30/11/2026, 23h)
 - **Ter 01/12 à noite:** mandar ao professor 2 listas: **✅ funcionalidades no ar** (o que já funciona) e **🗓️ fila dos próximos dias e meses** (a partir desta lista única).
 - **Vídeos de 2027 sem estourar o limite (preocupação do professor, 30/11):** (1) biblioteca de personagens e cenários **por apostila**, desenhada uma vez e reaproveitada em todas as missões; (2) produção em **lotes** (roteiros juntos → vozes juntas → montagem em fila); (3) roteiro aprovado já com a lista de conferência (🧭 regra do jogo no começo + 🔁 revisão no fim) para não refazer; (4) **medir** o tempo/gasto do próximo vídeo de missão e mostrar ao professor; se passar de ~1h30 de trabalho do Claude, ajustar o método; (5) vídeo grande em **conversa nova** (conversa pesada gasta mais limite).
+- **Guardado para depois (03/12/2026, pedido do professor):** 3 repositórios do GitHub com animação feita pelo Claude em código, vistos num reel. Estudar e propor o que vale trazer para o padrão dos vídeos, sem mudar nada antes da aprovação dele. Primeiro passo: um exemplo curtinho, de uns 10 segundos.
+  - `lemomo-ai/lemo-opuscar`: 99 estilos de filme
+  - `Vincentwei1021/mg-styles-15`: 15 estilos de *motion graphics*, o mais parecido com o nosso `video2d`
+  - `JohnHeibel/ClaudeAnimationBase`: 31 emoções atuadas e traço de pincel, para deixar o Cronobô mais expressivo. Aproveitar só a técnica, nunca o personagem do kit, que é mascote de marca.
 - **Guardado para um dia:** a história “aventura” do 6º da aula de IA (vídeo: `ferramentas/video2d/especial-ia-6ano-guardado-aventura`, roteiro e voz prontos; apostila: `ferramentas/aula_especial/ia-6ano-guardado-aventura`).
 
 ### 🥇 1º DA FILA — 📸 Painel que lê menos + 📅 Minha semana com a aula remarcada (pedido do professor, 30/11/2026, 21h32: "no começo da fila")
