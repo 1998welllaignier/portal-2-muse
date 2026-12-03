@@ -48,6 +48,7 @@
 | **P24** | **Dois "mostrar a nota" na aba 📝 Prova, com nomes parecidos e regras diferentes:** "📊 Mostrar a nota ao terminar" (Dia de prova, vale na hora) e "Mostrar a nota no fim da aula" (aula avaliativa, congela no ▶️ Iniciar). O aviso "valem para a próxima aula avaliativa" existe, mas só no pé da gaveta, e nenhuma aba mostra **quais regras valem na aula de hoje** (nem a 🎤 Aula nem a 📝 Prova dizem que a aula avaliativa está rodando). Junta com P6 e P7. | 🔴 (achado em 02/12) |
 | **P25** | **A pílula "🎵 toque para ligar a música" fica por cima dos nomes** da lista "✅ Já entraram" da sala de espera, no painel. | 🟡 (achado em 02/12) |
 | **P26** | **⚙️ Configurar › 📅 Ano letivo:** o "📅 Começar o ano 2027" (desativa todos os alunos) fica junto das funções do dia a dia, protegido só por uma confirmação. | 🟡 (achado em 02/12) |
+| **P27** | **Não há como tirar um aluno da aula** (pedido do professor, 02/12). Caso típico: o aluno precisa ir embora (ou se comporta mal) durante a 📖 leitura guiada, que é a hora de responder as perguntas. O painel conta como "online" quem teve entrada hoje, então **continua esperando a resposta dele** (a certa só aparece sozinha quando todos respondem; hoje o jeito é tocar em "✅ Mostrar a resposta agora" a cada pergunta), e ele **continua contando** na aula (quem entrou, ⏰ não respondeu, placar). Precisa de um botão 🚪 **Tirar da aula**: para de esperar e de contar, com motivo (foi embora / comportamento / outro), e dá para trazer de volta. | 🔴 (pedido em 02/12) |
 | **P20** | **Restos de código antigo sem uso** (as telas antigas da leitura guiada). Não atrapalham o professor, mas confundem quem mexe no código. | 🟡 |
 
 ## 3. Ainda falta levantar (antes de fechar a fila)
@@ -58,14 +59,15 @@
 - [ ] O professor acrescenta o que lembrar e responde: os agregados de hoje entraram pelo 🎒 do painel ou sozinhos? (P2)
 
 ## 4. Fila
-### 4.1 Fila final proposta (02/12/2026, 21h) — ⏳ esperando o professor aprovar
-1. **P10 + P9 + P7 + P6 + P24 + P23:** o **painel de status da aula**, sempre à vista: aula iniciada? · 📝 avaliativa e com quais regras **de hoje** · 📝 dia de prova · 🖥️ tela cheia · 🏁 largada · quem está dentro (e quem está na prova) · modos ligados.
-2. **P1 + P18 + P22:** o 🎟️ **Aluno visitante**, e o 🔀 Mudar de turma passa a levar o aluno na hora (ou avisa "peça para sair e entrar").
-3. **P2:** a tela cheia (com a resposta do professor sobre os agregados).
-4. **P8 + P14 + P19:** os botões que não combinam com o momento ficam **opacos, dizendo o porquê** (antes do Iniciar, depois da largada, dia de prova).
-5. **P12 + P13:** uma porta só para vídeo e leitura, e uma roleta só.
-6. **P4 + P21:** o passo a passo do jogo online e o aviso quando o painel não está "servindo" os jogos.
-7. **P11, P15, P17, P16, P25, P26, P20:** o restante, nessa ordem.
+### 4.1 Fila final (✅ aprovada pelo professor em 02/12/2026, 22h10, com o P27 incluído por ele)
+1. **P10 + P9 + P7 + P6 + P24 + P23:** o 📊 **painel de status da aula**, sempre à vista: aula iniciada? · 📝 avaliativa e com quais regras **de hoje** · 📝 dia de prova · 🖥️ tela cheia · 🏁 largada · quem está dentro (e quem está na prova) · modos ligados. ⏳ em andamento: desenho mostrado ao professor.
+2. **P27:** 🚪 **Tirar o aluno da aula** (para de esperar a resposta dele na leitura e de contar na aula; dá para trazer de volta). Entra aqui porque trava toda leitura guiada em que alguém sai, e o painel de status já mostra "quem está dentro".
+3. **P1 + P18 + P22:** o 🎟️ **Aluno visitante**, e o 🔀 Mudar de turma passa a levar o aluno na hora (ou avisa "peça para sair e entrar").
+4. **P2:** a tela cheia (com a resposta do professor sobre os agregados).
+5. **P8 + P14 + P19:** os botões que não combinam com o momento ficam **opacos, dizendo o porquê**.
+6. **P12 + P13:** uma porta só para vídeo e leitura, e uma roleta só.
+7. **P4 + P21:** o passo a passo do jogo online e o aviso quando o painel não está "servindo" os jogos.
+8. **P11, P15, P17, P16, P25, P26, P20:** o restante, nessa ordem.
 
 ### 4.2 Fila anterior (✅ aprovada pelo professor em 02/12/2026, 19h42)
 > **Princípio aprovado:** pode haver botões repetidos em lugares diferentes, **desde que cada um mostre claramente se a função está ligada ou desligada**. Esse é o problema central de agora. O princípio virou regra no `PADRAO-DE-QUALIDADE.md`.
