@@ -16,7 +16,7 @@
   // turmas: [{ id, nome, aula: { dia, ini }, serie: { id, nome } }] (o painel manda todasTurmas())
   function html(turmas, modo) {
     const cat = P.catalogo || {}, mono = modo === "mono";
-    const H = turmas.filter(t => t.aula && t.aula.ini && !t.livre && !t.arquivada).map(t => ({ t, dia: t.aula.dia, i: hm(t.aula.ini) }));
+    const H = turmas.filter(t => t.aula && t.aula.ini && !t.livre && !t.arquivada && !t.teste).map(t => ({ t, dia: t.aula.dia, i: hm(t.aula.ini) }));
     const dias = [...new Set(H.map(x => x.dia))].sort((a, b) => a - b);
     const inis = [...new Set(H.map(x => x.i))].sort((a, b) => a - b);
     const series = [...new Map(H.map(x => [x.t.serie.id, x.t.serie])).values()].sort((a, b) => String(a.id).localeCompare(String(b.id)));
