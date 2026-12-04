@@ -111,6 +111,8 @@
       return melhor;
     },
     /* 🚪 turma da aula que vale agora para esta sessão (usa o mesmo cache de 60 s da trava) — para o aviso de "tirado da aula" */
+    /* 🔀 registro de liberações da turma da sessão (mesmo cache de 60 s) — para o aviso de "mudou de turma" (04/12/2026) */
+    async lib(s) { return cfg("liberar_" + s.turma); },
     async turmaDaAula(s) { const lib = await cfg("liberar_" + s.turma); return (await this.aulaDe(s, lib)).tAula || s.turma; },
     /* {aberta:true} ou {aberta:false, fechada, horarios:[texto], hoje:{mid,titulo}} */
     /* 🏠🔓 Reposição em casa (25/11/2026, pedido do professor): o professor libera VÁRIAS missões que o aluno perdeu

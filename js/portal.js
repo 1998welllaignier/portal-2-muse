@@ -696,11 +696,39 @@
   async function foraChecar() {
     const s = sess.get(); if (!s || !s.nuvem || s.prof || !P.trava || !P.trava.turmaDaAula || !(s.alunoIds || []).length || foraRodando) return;
     foraRodando = true;
-    try { const tA = await P.trava.turmaDaAula(s).catch(() => s.turma);
+    try { if (await mudouChecar(s)) return;
+      const tA = await P.trava.turmaDaAula(s).catch(() => s.turma);
       if (tA === foraTurma) return;
       if (foraUn) { try { foraUn(); } catch (e) {} } foraTurma = tA;
       foraUn = P.nuvem.app(0).db.collection("config").doc("hoje_" + tA).onSnapshot(sn => foraAplicar(sn.exists ? sn.data() : {}), () => {});
     } finally { foraRodando = false; }
+  }
+  /* 🔀 MUDOU DE TURMA COM O PORTAL ABERTO (04/12/2026; P22): o painel grava config/liberar_<turma antiga>.mudou = { alunoId: { turma, em, mesmoCodigo } }.
+     Com o mesmo código, o portal troca a sessão sozinho (sessoes/<uid> com o acesso novo) e recarrega na turma nova: tela cheia, sala de espera,
+     aula e progresso passam a ser da turma nova. Com código novo (ou em dupla), aparece o aviso para sair e entrar de novo. */
+  let mudouFeito = false;
+  async function mudouChecar(s) {
+    if (mudouFeito || !P.trava.lib) return false;
+    const lib = await P.trava.lib(s).catch(() => null), m = lib && lib.mudou ? s.alunoIds.map(id => lib.mudou[id]).filter(Boolean) : [];
+    const x = m.find(y => y.turma && y.turma !== s.turma); if (!x) return false;   // (sem comparar horários: os relógios dos PCs podem diferir; o painel apaga o aviso velho)
+    mudouFeito = true; const nova = x.turma, nomeN = (turma(nova) || {}).nome || nova;
+    if (s.alunoIds.length === 1 && x.mesmoCodigo !== false) try {
+      const ap0 = P.nuvem.app(0); await ap0.pronto; const db0 = ap0.db, uid = ap0.auth.currentUser && ap0.auth.currentUser.uid;
+      const sx = uid && await db0.collection("sessoes").doc(uid).get(), cod = sx && sx.exists ? String(sx.data().acessoId || "").split("_").pop() : "";
+      const info = cod && await P.nuvem.conferirCodigo(0, nova, cod);
+      if (info && info.alunoId === s.alunoIds[0]) {
+        await P.nuvem.confirmar(0, info, nova);
+        const seT = cat().series.find(y => y.turmas.some(z => z.id === nova));
+        sess.set(Object.assign({}, s, { turma: nova, serie: (turma(nova) || {}).livre ? (info.serie || s.serie) : (seT && !seT.agregados ? seT.id : s.serie) }));
+        try { sessionStorage.setItem("portalJK:mudouAviso", nomeN); } catch (e) {}
+        location.replace("#/apostilas"); location.reload(); return true;
+      }
+    } catch (e) { console.warn("mudou de turma", e); }
+    document.body.appendChild(h(`<div class="fora-cobre" role="alertdialog" aria-label="Você mudou de turma"><div class="fora-caixa"><p class="fora-ic">🔀</p>
+      <h2>Você agora é do ${esc(nomeN)}</h2><p>O professor mudou a sua turma. Para continuar, saia e entre de novo escolhendo o <b>${esc(nomeN)}</b>${x.mesmoCodigo === false ? " e o <b>código novo</b> que o professor passar" : ""}.</p>
+      <p><button class="btn btn-grande" type="button" id="mudou-sair">🚪 Sair e entrar de novo</button></p></div></div>`));
+    const bs = document.getElementById("mudou-sair"); if (bs) bs.onclick = () => { document.querySelectorAll(".fora-cobre").forEach(y => y.remove()); sair(); };
+    return true;
   }
   function foraAplicar(hd) {
     const s = sess.get(); if (!s || !(s.alunoIds || []).length) return;
@@ -1057,6 +1085,7 @@
     try { P.palco && P.palco.ouvir(sess.get()); } catch (e) {}   // 🎤 23/11/2026: a Aula ao vivo (vídeo e leitura guiada) num registro só
     try { if (P.agEh(sess.get())) { agChecar(); if (!agIv) agIv = setInterval(agChecar, 15000); } } catch (e) {}
     try { foraChecar(); if (!foraIv) foraIv = setInterval(foraChecar, 15000); } catch (e) {}   // 🚪 tirado da aula pelo professor
+    try { const mv = sessionStorage.getItem("portalJK:mudouAviso"); if (mv) { sessionStorage.removeItem("portalJK:mudouAviso"); setTimeout(() => toast(`🔀 Pronto! Agora você é do ${mv}.`), 800); } } catch (e) {}
     clearInterval(relogioIv);
     const tick = () => {
       const el = document.getElementById("tb-relogio"); if (!el) return clearInterval(relogioIv);
@@ -1600,7 +1629,9 @@
     if (!s) return telaSerie(a.serie, "#/missao/" + aid + "/" + mid);
     // 🎒 agregado incluído na aula de uma turma: a apostila da aula dela abre (mesmo sendo de outra série) e a trava de uma missão por vez não vale
     const hAG = P.agEh(s) && P.trava ? await P.trava.hoje(s).catch(() => null) : null, naAulaAG = !!(hAG && (hAG.aid === aid || hAG.aid === a.base));
-    if (s.serie !== a.serie && (s.serie !== "5" || P.agEh(s)) && !naAulaAG) { toast("Esta apostila é de outra série."); location.hash = "#/apostilas"; return; }   // 🎒 o 5º ano faz a apostila da turma em que está assistindo à aula (25/11/2026); nos Agregados, só a da série dele
+    // 🎟️ visitante de outra série (04/12/2026, P1): a apostila da aula que ele está visitando hoje também abre
+    let naAulaV = false; if (s.serie !== a.serie && !naAulaAG && P.trava) { const hV = await P.trava.hoje(s).catch(() => null); naAulaV = !!(hV && (hV.aid === aid || hV.aid === a.base)); }
+    if (s.serie !== a.serie && (s.serie !== "5" || P.agEh(s)) && !naAulaAG && !naAulaV) { toast("Esta apostila é de outra série."); location.hash = "#/apostilas"; return; }   // 🎒 o 5º ano faz a apostila da turma em que está assistindo à aula (25/11/2026); nos Agregados, só a da série dele
     await carregar(aid);
     await restaurarNuvem(aid);
     // 🎒 Agregados: uma missão por vez (a que começou e ainda não terminou o Básico)

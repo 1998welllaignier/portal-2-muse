@@ -137,7 +137,7 @@
 - Ficam escondidos na ficha e pedem para digitar o código da turma.
 - O professor tem usado 🎒 Agregado com nome temporário. Com isso o aluno perde o histórico dele, e a presença não fica registrada.
 
-**Proposta (aguardando aprovação):**
+**Feito em 04/12/2026 (versão 20261204a), sem a opção de nota e com a presença na turma dele ainda por decidir:**
 1. **Onde fica:** um botão **🎟️ Chegou aluno de outra turma** na própria 🚦 Sala de espera, ao lado da lista de quem entrou.
 2. **Como funciona:** busca por nome em todas as turmas e séries → toque no aluno → ele entra **nesta aula, só hoje**. Recebe a sala de espera, o vídeo ao vivo, a leitura, a roleta, o placar e as tarefas da missão desta turma. Amanhã volta sozinho para a turma dele.
 3. **Registro, escolhido na hora com 1 toque:**

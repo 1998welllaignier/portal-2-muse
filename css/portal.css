@@ -3725,3 +3725,12 @@ button.jogos5-cta{width:100%;font:inherit;cursor:pointer;text-align:left;margin-
 .fora-caixa h2 { margin: 4px 0 10px; font-size: 1.6rem; }
 .fora-ic { font-size: 3.4rem; margin: 0; }
 .fora-ate { font-weight: 700; font-size: 1.15rem; }
+
+/* 🎟️ ALUNO VISITANTE (04/12/2026) */
+.es-vis { margin: 8px 0 0; }
+.pp-vis-lista { display: grid; gap: 4px; max-height: 50vh; overflow: auto; }
+.pp-vis-al { text-align: left; border: 1px solid var(--linha); background: var(--papel); border-radius: 10px; padding: 8px 10px; cursor: pointer; font: inherit; display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.pp-vis-al:hover:not(:disabled) { border-color: #93c5fd; background: var(--info-bg); }
+.pp-vis-al:disabled { opacity: .6; cursor: default; }
+.pp-vis-al span { color: #475569; font-size: .85rem; }
+.pp-visitas-dia { margin: 4px 0 8px; padding: 6px 10px; background: var(--info-bg); border-radius: 8px; font-size: .9rem; }

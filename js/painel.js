@@ -312,7 +312,7 @@
   const SA = { tid: null, unsubs: [], d: {}, cfg: Object.assign({}, SA_PADRAO), parts: null, prog: {}, T: null, box: null, iv: null, ajuda: false };
   const saMs = v => !v ? 0 : v.toMillis ? v.toMillis() : v.seconds ? v.seconds * 1000 : +v || 0;
   const saHm = ms => new Date(ms).toLocaleTimeString("pt-BR", { timeZone: "America/Sao_Paulo", hour: "2-digit", minute: "2-digit" });
-  function saParar() { SA.unsubs.forEach(u => { try { u(); } catch (e) {} }); SA.unsubs = []; SA.d = {}; SA.parts = null; SA.prog = {}; SA.T = null; }
+  function saParar() { SA.unsubs.forEach(u => { try { u(); } catch (e) {} }); SA.unsubs = []; SA.d = {}; SA.parts = null; SA.prog = {}; SA.T = null; SA.agSes = []; }
   function saTurmaAtual() {
     const turmas = turmasDeAula(), tem = id => id && turmas.some(x => x.id === id);
     const sel = document.querySelector(".painel-prof .pp-barra #sel"); if (sel && tem(sel.value)) return sel.value;
@@ -327,6 +327,8 @@
     SA.unsubs.push(c.doc("geral").onSnapshot(sn => { const g = sn.exists ? sn.data() : {}; SA.d.geral = g; SA.cfg = Object.assign({}, SA_PADRAO, g.statusAula || {}); ok(); }, erro));
     SA.unsubs.push(db().collection(DIARIO).doc(tid).onSnapshot(sn => { SA.T = sn.exists ? sn.data() : {}; ok(); }, erro));
     if (P.foraAula) P.foraAula.ouvir(tid, saPintar);   // 🚪 quem foi tirado da aula
+    // 🎒 agregados com o portal aberto (para avisar quem não foi incluído nesta aula e por isso fica sem a tela cheia; P2, 04/12/2026)
+    if (!t.livre) SA.unsubs.push(db().collection("progresso").where("turma", "==", "AG").where("tipo", "==", "sessao").onSnapshot(q => { SA.agSes = q.docs.map(d => d.data()); ok(); }, erro));
     // 👥 só os registros leves de "estou aqui" (sessão, palco e prova ao vivo), não o progresso inteiro da turma
     participantes(t).then(r => { if (SA.tid !== tid) return; SA.parts = r;
       r.turmasProg.forEach(id => ["sessao", "palco", "provavivo"].forEach(tp => SA.unsubs.push(db().collection("progresso").where("turma", "==", id).where("tipo", "==", tp)
@@ -389,6 +391,8 @@
     if (AV) { const R = AV.regras || {}, av = [R.avisoIni && "aviso no início", R.faixa && "faixa fixa", R.aviso15 && "aviso 15 min antes", R.avisoFim && "aviso no fim"].filter(Boolean);
       A.push({ c: "nota", txt: `📝 Regras desta aula avaliativa (valem desde o ▶️ Iniciar; mudar a gaveta agora não muda esta aula): nota no fim ${R.mostrarNota ? "aparece na hora" : "só no 📒 Boletim, à meia-noite"}${av.length ? " · " + av.join(" · ") : " · sem avisos"}${AV.pesoFinal != null ? ` · 🏆 Grande final ${AV.pesoFinal}%` : ""}${AV.fimMs ? " · termina às " + saHm(AV.fimMs) : ""}.`, ir: [prova, ".pp-avaliar"] }); }
     if (provaOn) A.push({ c: "prova", txt: "📝 Dia de prova ligado: quem está na prova não aparece na sala de espera e não vê vídeo, leitura nem roleta.", ir: [prova, ".pp-prova-st"] });
+    if (ini && !t.livre) { const dentroAG = new Set(H.agregados || []), agFora = (SA.agSes || []).filter(x => agora - saMs(x.ping) < 180000 && !dentroAG.has(x.alunoId));
+      if (agFora.length) A.push({ c: "nota", txt: `🎒 ${agFora.length === 1 ? "1 agregado está" : agFora.length + " agregados estão"} com o portal aberto, mas fora desta aula${cheia ? ": não recebe a 🖥️ tela cheia" : ""}. Toque para incluir pelo 🎒 Agregados.`, ir: [aula, ".pp-ag-bt"] }); }
     return { t, S: S.filter(x => !(SA.cfg.ocultos || []).includes(x.k)), A };
   }
   function saHtml(e, mini, copia) {
@@ -473,7 +477,7 @@
     MOT: FORA_MOT, cfg: () => FORA.cfg,
     /* começa a ouvir a lista de quem está fora (uma escuta por turma, compartilhada pelo palco, pela sala de espera e pelo quadro) */
     ouvir(tid, cb) { if (cb) FORA.cbs.add(cb);
-      if (!FORA.cfgUn) FORA.cfgUn = db().collection("config").doc("geral").onSnapshot(sn => { FORA.cfg = Object.assign({ liga: true, motivo: true }, ((sn.exists ? sn.data() : {}) || {}).foraAula || {}); FORA.cbs.forEach(f => { try { f(); } catch (e) {} }); }, () => {});
+      if (!FORA.cfgUn) FORA.cfgUn = db().collection("config").doc("geral").onSnapshot(sn => { const gx = (sn.exists ? sn.data() : {}) || {}; FORA.cfg = Object.assign({ liga: true, motivo: true }, gx.foraAula || {}); FORA.vis = gx.visitante || {}; FORA.cbs.forEach(f => { try { f(); } catch (e) {} }); }, () => {});
       if (!FORA.uns[tid]) FORA.uns[tid] = db().collection("config").doc("hoje_" + tid).onSnapshot(sn => { FORA.docs[tid] = ((sn.exists ? sn.data() : {}) || {}).fora || {}; FORA.cbs.forEach(f => { try { f(); } catch (e) {} }); }, () => {});
       return () => cb && FORA.cbs.delete(cb); },
     lista(tid) { const hj = N.hoje(), f = FORA.docs[tid] || {}; const r = {}; Object.keys(f).forEach(id => { if (f[id] && f[id].dia === hj) r[id] = f[id]; }); return r; },
@@ -506,12 +510,13 @@
         toast(`↩️ ${x.nome || "O aluno"} voltou para a aula.`); } catch (e) { P.aviso("Não deu para trazer de volta: " + (e.message || e)); }
     },
     async ajustes() {
-      const c = FORA.cfg, dlg = h(`<dialog class="pp-dlg pp-fora-dlg"><form method="dialog"><h2>⚙️ 🚪 Tirar o aluno da aula</h2>
+      const c = FORA.cfg, dlg = h(`<dialog class="pp-dlg pp-fora-dlg"><form method="dialog"><h2>⚙️ 🚪 Tirar da aula e 🎟️ visitante</h2>
         <p><label><input type="checkbox" id="fo-liga" ${c.liga !== false ? "checked" : ""}> Mostrar o botão 🚪 ao lado de cada aluno (⭐ padrão: ligado)</label></p>
         <p><label><input type="checkbox" id="fo-mot" ${c.motivo !== false ? "checked" : ""}> Perguntar o motivo (⭐ padrão: ligado; desligado, vale “🚶 foi embora”)</label></p>
+        <p><label><input type="checkbox" id="fo-vis" ${(FORA.vis || {}).liga !== false ? "checked" : ""}> Mostrar o botão 🎟️ Chegou aluno de outra turma, na Sala de espera (⭐ padrão: ligado)</label></p>
         <p class="row-btns"><button class="btn btn-ok" value="ok">💾 Salvar</button><button class="btn btn-sec" value="x">Fechar</button></p></form></dialog>`);
       document.body.appendChild(dlg); dlg.addEventListener("close", async () => { if (dlg.returnValue === "ok") { const v = { liga: dlg.querySelector("#fo-liga").checked, motivo: dlg.querySelector("#fo-mot").checked };
-        try { await db().collection("config").doc("geral").set({ foraAula: v }, { merge: true }); toast("⚙️ 🚪 Ajuste salvo."); } catch (e) { P.aviso("Não deu para salvar: " + (e.message || e)); } } dlg.remove(); });
+        try { await db().collection("config").doc("geral").set({ foraAula: v, visitante: { liga: dlg.querySelector("#fo-vis").checked } }, { merge: true }); toast("⚙️ Ajuste salvo."); } catch (e) { P.aviso("Não deu para salvar: " + (e.message || e)); } } dlg.remove(); });
       dlg.showModal();
     },
     /* bloco "🚪 Fora da aula" (para o palco e a sala de espera): lista com ↩️ Trazer de volta e o ⚙️ */
@@ -525,9 +530,55 @@
         if (b.dataset.foraVolta) return this.voltar(t, b.dataset.foraVolta);
         const a = achar(b.dataset.foraTirar); if (a) this.perguntar(t, a); }); }
   };
+  /* ============================================================
+     🎟️ ALUNO VISITANTE (04/12/2026; P1 e P18 de docs/PROBLEMAS-DO-PAINEL.md; proposta na parte 4 do MAPA-DO-PAINEL)
+     Chegou à sala um aluno de outra turma, de qualquer série: o botão "🎟️ Chegou aluno de outra turma" (na caixa da 🚦 Sala de espera)
+     busca pelo nome em todas as turmas e põe o aluno NESTA aula, só hoje. Ele recebe a sala de espera, o vídeo e a leitura ao vivo,
+     a roleta, o placar e as tarefas desta turma; amanhã volta sozinho para a turma dele. Usa o mesmo caminho do 🎟️ Só hoje da ficha
+     (config/liberar_<turma dele>.outra + alunos/<id>.outraTurma/outraSoHoje). A visita fica anotada na aula desta turma
+     (prof/diario/turmas/<esta turma>/aulas/<dia>.visitantes) e aparece na ✅ Chamada. Tirar da aula: o botão 🚪.
+     Presença no diário da turma dele: NÃO marca sozinho (num dia sem aula daquela turma, o diário daria falta para os outros).
+     Controle: config/geral.visitante = { liga } (⭐ padrão: ligado) — no ⚙️ do bloco 🚪 Fora da aula (e na própria janela).
+     ============================================================ */
+  let VIS_CACHE = null;
+  P.visitante = {
+    liga: () => !((FORA.vis || {}).liga === false),   // config/geral.visitante, lido junto com o ⚙️ do 🚪 (P.foraAula)
+    async abrir(t) {
+      const dlg = h(`<dialog class="pp-dlg pp-vis-dlg"><form method="dialog"><h2>🎟️ Chegou aluno de outra turma</h2>
+        <p class="ajuda">Ele entra <b>nesta aula do ${esc(nomeTurma(t.id))}, só hoje</b>: sala de espera, vídeo e leitura ao vivo, roleta e tarefas. Amanhã volta sozinho para a turma dele.</p>
+        <p><input type="search" id="vis-busca" placeholder="Digite o nome do aluno" autocomplete="off" style="width:100%"></p>
+        <div id="vis-lista" class="pp-vis-lista"><p class="ajuda">Carregando os alunos…</p></div>
+        <p class="row-btns"><button class="btn btn-sec" value="x">Fechar</button><button class="btn btn-sec" type="button" id="vis-cfg" title="⚙️ Mostrar ou esconder este botão e o 🚪 Tirar da aula">⚙️</button></p></form></dialog>`);
+      let feito = false, fim; const pronto = new Promise(r => fim = r);
+      document.body.appendChild(dlg); dlg.addEventListener("close", () => { dlg.remove(); fim(feito); }); dlg.showModal();
+      const lista = dlg.querySelector("#vis-lista"), busca = dlg.querySelector("#vis-busca");
+      dlg.querySelector("#vis-cfg").onclick = async () => { dlg.close(); P.foraAula.ajustes(); };
+      try { if (!VIS_CACHE || Date.now() - VIS_CACHE.t > 300000) { const q = await db().collection("alunos").get(); VIS_CACHE = { t: Date.now(), v: q.docs.map(d => ({ id: d.id, ...d.data() })).filter(a => a.ativo !== false && !a.teste) }; } }
+      catch (e) { lista.innerHTML = `<p class="erro">Não deu para carregar os alunos: ${esc(e.message || e)}</p>`; return pronto; }
+      const sem = x => String(x || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+      const pintar = () => { const q = sem(busca.value.trim());
+        const r = VIS_CACHE.v.filter(a => a.turma !== t.id && (!q || sem(a.nome).includes(q))).sort((x, y) => x.nome.localeCompare(y.nome, "pt-BR")).slice(0, q ? 30 : 0);
+        lista.innerHTML = !q ? `<p class="ajuda">Digite pelo menos uma parte do nome.</p>` : r.length ? r.map(a => { const vis = a.outraTurma === t.id && a.outraSoHoje === P.nuvem.hoje();
+          return `<button type="button" class="pp-vis-al" data-vis="${esc(a.id)}" ${vis ? "disabled" : ""}><b>${esc(a.nome)}</b> <span>${esc(nomeTurma(a.turma))}${a.turma === "AG" ? " · 🎒 use o 🎒 Incluir agregado" : ""}${vis ? " · ✅ já está nesta aula" : ""}</span></button>`; }).join("") : `<p class="ajuda">Ninguém com esse nome. Se ele ainda não tem cadastro, cadastre na turma dele (🏫 Turmas).</p>`; };
+      busca.oninput = pintar; pintar(); busca.focus();
+      lista.onclick = async ev => { const b = ev.target.closest("[data-vis]"); if (!b || b.disabled) return; const a = VIS_CACHE.v.find(x => x.id === b.dataset.vis); if (!a) return;
+        if (a.turma === "AG") { await P.aviso("Este aluno é dos 🎒 Agregados: use o botão 🎒 Incluir agregado, na aba 🎤 Aula."); return; }
+        const tA = todasTurmas().find(y => y.id === a.turma), mesma = tA && tA.serie && t.serie && tA.serie.id === t.serie.id;
+        if (!await P.confirmar(`Pôr ${a.nome} (${nomeTurma(a.turma)}) na aula do ${nomeTurma(t.id)}, só hoje?\n\n${mesma ? "É da mesma série: as tarefas que ele fizer contam na turma dele (é a mesma apostila)." : "É de outra série: ele faz as tarefas desta aula como participação; elas não entram nas notas da turma dele."}\n\nA visita fica anotada na ✅ Chamada desta aula. A presença no diário da turma dele não muda.`, "🎟️ Pôr na aula")) return;
+        try { const hj = P.nuvem.hoje();
+          await db().collection("config").doc("liberar_" + a.turma).set({ outra: { [a.id]: t.id } }, { merge: true });
+          await db().collection("alunos").doc(a.id).update({ outraTurma: t.id, outraSoHoje: hj });
+          await db().collection(DIARIO + "/" + t.id + "/aulas").doc(hj).set({ data: hj, visitantes: { [a.id]: { turma: a.turma, nome: a.nome.split(" ").slice(0, 2).join(" "), em: Date.now() } } }, { merge: true }).catch(() => {});
+          a.outraTurma = t.id; a.outraSoHoje = hj; feito = true; dlg.close();
+          await P.aviso(`Pronto! ${a.nome} está na aula do ${nomeTurma(t.id)} hoje.\n\nNo computador dele: entre com o código dele (pode escolher a turma ${nomeTurma(t.id)} ou a dele). Se ele já estiver no portal, a aula aparece em até 1 minuto (ou aperte F5).\nAmanhã ele volta sozinho para a turma dele.`);
+        } catch (e) { P.aviso("Não deu para pôr na aula: " + (e.message || e)); } };
+      return pronto;
+    }
+  };
   /* ❓ quadro "Para que serve e como usar" de cada aba (fica fechado; o professor abre quando quiser) */
   const AJUDA = {
     aula: ["Use durante a aula, projetando ou no seu computador.", [
+      "<b>🎟️ Chegou aluno de outra turma</b> (na caixa da 🚦 Sala de espera): busca pelo nome em <b>todas as turmas e séries</b> e põe o aluno nesta aula, <b>só hoje</b> (sala de espera, vídeo e leitura ao vivo, roleta e tarefas). Amanhã ele volta sozinho para a turma dele. A visita aparece na ✅ Chamada desta aula. Mesma série: as tarefas contam na turma dele; outra série: valem como participação. A presença no diário da turma dele não muda. Para tirar: 🚪. ⚙️ no bloco 🚪 Fora da aula mostra ou esconde o botão.",
       "<b>🚪 Tirar o aluno da aula</b> (botão 🚪 ao lado do nome, na 🎤 Aula ao vivo › 👥 A turma agora e na 🚦 Sala de espera): para quem precisa ir embora ou por comportamento. O painel para de esperar a resposta dele na leitura e ele sai da contagem e da roleta (os pontos já feitos continuam). Motivo: 🚶 foi embora = a tela dele fica parada com “Você saiu da aula”; ⚠️ comportamento ou 📌 outro = as tarefas dele travam. Na hora você escolhe a ✅ Chamada (presente ou falta), e fica a anotação “🚪 saiu às…”. ↩️ Trazer de volta desfaz tudo; no dia seguinte volta ao normal sozinho. ⚙️ (no bloco 🚪 Fora da aula): mostrar ou esconder o botão e perguntar ou não o motivo.",
       "<b>📊 Status da aula</b> (quadrinho logo abaixo dos botões do alto, em todas as abas): mostra o que está valendo <b>agora</b> na turma escolhida: ▶️ aula iniciada · 🚦 sala de espera, 🎬 vídeo ou 📖 leitura no telão · 🏁 largada · 📝 valendo nota (aula avaliativa ou dia de prova) · 🖥️ tela cheia · 👥 quem está dentro · 🎲 Praça · 🌟 Modo Helena · 🧭 avaliação do bimestre. Embaixo vêm os avisos quando algo não combina (ex.: leitura no telão sem ▶️ Iniciar) e as regras da aula avaliativa <b>de hoje</b>. Ele só mostra: tocar num sinal leva ao lugar onde aquilo se liga. ⚙️ escolhe os sinais, deixa numa linha só ou esconde (⭐ padrão: tudo, aberto). Na 🎤 Aula ao vivo com 2 telas, aparece também no seu lado.",
       "<b>📆 Remarcar</b> (botão amarelo na barra do topo): muda <b>qualquer aula de qualquer turma</b> para outro dia e horário, até em dia sem aula da turma (ex.: sexta). Escolha a turma, <b>qual aula</b> (a lista mostra as aulas da turma, inclusive as que caíram em feriado), o que a aula vai ter, o <b>novo dia</b> e o <b>horário</b> (⭐ o da turma). Ela vai com tudo: 📝 avaliação (o dia da avaliação muda junto), sem revisão rápida, a missão já escolhida e um 📣 aviso para os alunos. Dá para fazer o mesmo para <b>outras turmas</b> de uma vez. No dia novo, o ▶️ Iniciar a aula abre sozinho no horário novo, já preenchido. Na mesma janela, a lista <b>📆 Aulas remarcadas</b> tem ✏️ Mudar e ↩️ Desfazer (volta tudo ao normal). Regras em ⚙️ Regras do 📆 Remarcar aula (ligar/desligar o aviso, marcar as outras turmas, abrir o Iniciar sozinho).",
@@ -1961,8 +2012,12 @@
             const nt = opc.find(y => y.id.toLowerCase() === String(r || "").trim().toLowerCase()); if (!nt) { if (r) await P.aviso("Turma não encontrada."); return; }
             // 🎒 para os Agregados: escolhe a série dele e tenta manter o mesmo código
             let sx = ""; if (nt.livre) { sx = await perguntarSerie(a.nome); if (!sx) return; }
-            const c = await novoCodigo(a, nt.id, nt.livre ? { serie: sx, mesmoCodigo: true } : {});
-            await P.aviso(`${a.nome} agora está ${nt.livre ? "nos" : "no"} ${nomeTurma(nt.id)}${sx ? " (" + (cat().series.find(y => y.id === sx) || {}).nome + ")" : ""}. ${String(c) === String(a.codigo) ? "O código continua o mesmo: " : "Novo código: "}${c}. O histórico continua guardado.`);
+            // 🔀 04/12/2026 (P22): tenta manter o mesmo código em qualquer turma, e avisa o portal do aluno (config/liberar_<turma antiga>.mudou)
+            //    para ele ir para a turma nova sozinho, sem sair e entrar (antes ficava na turma antiga: sem tela cheia, sem sala de espera)
+            const c = await novoCodigo(a, nt.id, nt.livre ? { serie: sx, mesmoCodigo: true } : { mesmoCodigo: true });
+            await db().collection("config").doc("liberar_" + a.turma).set({ mudou: { [a.id]: { turma: nt.id, em: Date.now(), mesmoCodigo: String(c) === String(a.codigo) } } }, { merge: true }).catch(e => console.warn("mudou", e));
+            await db().collection("config").doc("liberar_" + nt.id).set({ mudou: { [a.id]: null } }, { merge: true }).catch(() => {});   // apaga um aviso velho (se ele já foi desta turma)
+            await P.aviso(`${a.nome} agora está ${nt.livre ? "nos" : "no"} ${nomeTurma(nt.id)}${sx ? " (" + (cat().series.find(y => y.id === sx) || {}).nome + ")" : ""}. ${String(c) === String(a.codigo) ? "O código continua o mesmo: " : "Novo código: "}${c}. O histórico continua guardado.\n\n${String(c) === String(a.codigo) ? "Se estiver com o portal aberto, ele vai para a turma nova sozinho em até 1 minuto." : "Se estiver com o portal aberto, aparece para ele o aviso de sair e entrar com o código novo."}`);
           }
           if (x === "serie") { const sx = await perguntarSerie(a.nome); if (!sx || sx === a.serie) return; await mudarSerieAG(a, sx);
             await P.aviso(`Pronto! ${a.nome} agora faz as missões do ${(cat().series.find(y => y.id === sx) || {}).nome}. O código continua o mesmo; se estiver no portal, peça para sair e entrar de novo.`); }
@@ -2094,8 +2149,8 @@
               await db().collection("alunos").doc(a.id).update({ lembreteFamilia: o.trim() });
               await P.aviso(`Pronto! Toda vez que a aula de ${a.nome} terminar (no 🏁 Finalizar aula ou no fim do horário), o painel avisa na hora. Se o painel estiver fechado, o aviso aparece quando você entrar.`); }
           }
-          if (x === "hoje1") {   // 🎟️ visita de um dia (02/12/2026)
-            const opc = todasTurmas().filter(y => y.id !== a.turma && y.serie.id === (todasTurmas().find(z => z.id === a.turma) || { serie: {} }).serie.id);
+          if (x === "hoje1") {   // 🎟️ visita de um dia (02/12/2026); 04/12/2026 (P1): qualquer turma e série, igual ao 🎟️ da Sala de espera
+            const opc = todasTurmas().filter(y => y.id !== a.turma && !y.livre);
             const sugT = (() => { try { const m = /#\/painel\/(?:aula|turmas)\/([^/?]+)/.exec(location.hash); return m && opc.some(y => y.id === m[1]) ? m[1] : ""; } catch (e) { return ""; } })();
             const r = await P.perguntar(`${a.nome} vai assistir SÓ HOJE à aula de qual turma? (vídeo ao vivo, sala de espera e tarefas dessa aula; amanhã volta sozinho para a turma dele, e a presença e as notas continuam na turma dele)\nDigite o código: ${opc.map(y => y.id + " (" + rotuloTurma(y.id) + ")").join(", ")}`, sugT);
             if (r === null || !r.trim()) return; const nt = opc.find(y => y.id.toLowerCase() === r.trim().toLowerCase());
@@ -3213,6 +3268,7 @@
         ${semAula(aulas[dia]) ? "" : `<p class="pp-cont"><span>✅ ${cnt.P} presente${cnt.P === 1 ? "" : "s"}</span> <span>❌ ${cnt.F} falta${cnt.F === 1 ? "" : "s"}</span> <span>📝 ${cnt.J} justificada${cnt.J === 1 ? "" : "s"}</span></p>
         <p class="ajuda">⚡ = veio do portal (o aluno entrou com o código, concluiu o Básico, completou o Desafio ou o Turbo). Toque para corrigir: o que você marca vale mais que o automático. Quem não entrou no portal fica com falta; se ele veio e não entrou, toque em <b>P</b>.</p>
         ${carinhasDoDia(dia)}
+        ${(() => { const vs = Object.values((aulas[dia] || {}).visitantes || {}).filter(v => v && v.nome); return vs.length ? `<p class="pp-visitas-dia">🎟️ Visitantes nesta aula: ${vs.map(v => `<b>${esc(v.nome)}</b> (${esc(nomeTurma(v.turma))})`).join(", ")}</p>` : ""; })()}
         <ul class="pp-cham">${alunos.map((a, i) => { const p = pres(dia, a.id), c = carimbo(dia, a.id), x = extra(dia, a.id), pa = parcial(dia, a.id) && !c.v, fr = freq(a.id);
           const sd = ((aulas[dia] || {}).saidas || {})[a.id];   // 🚪 tirado da aula pelo painel (03/12/2026)
           return `<li><span class="n">${i + 1}</span><span class="nm">${nomeA(a)}<br><small>${fr.pct == null ? "sem registros" : fr.pct + "% de presença"}</small>${sd ? `<br><small class="pp-saiu">🚪 saiu da aula às ${new Date(sd.em).toTimeString().slice(0, 5)} · ${esc(((P.foraAula && P.foraAula.MOT[sd.motivo]) || "").replace(/ \(.*\)/, ""))}</small>` : ""}</span>

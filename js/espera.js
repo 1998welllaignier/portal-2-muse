@@ -495,6 +495,7 @@
   function painel(depoisDe, ctx) {
     const { t, C, ap, rotulo } = ctx, db = N().app(0).db, hRef = db.collection("config").doc("hoje_" + t.id);
     const box = document.createElement("div"); box.className = "painel es-prof"; box.hidden = true; depoisDe.after(box);
+    box.addEventListener("click", ev => { if (ev.target.closest("[data-vis-abrir]") && P.visitante) { ev.preventDefault(); P.visitante.abrir(t).then(ok => { if (ok) setTimeout(() => window.dispatchEvent(new HashChangeEvent("hashchange")), 600); }); } });   // redesenha a aba para o visitante entrar nas listas
     if (P.foraAula) { P.foraAula.ligar(box, t, id => alunos.find(a => a.id === id)); P.foraAula.ouvir(t.id, () => { if (box.isConnected) try { desenhar(); } catch (e) {} }); }   // 🚪 tirar o aluno da aula
     let h = {}, alunos = [], prog = [], desligar = null;
     const carteiro = P.juntos ? P.juntos.carteiro(t.id) : null;   // 🎮 sala ao vivo (Etapa 0): o painel confere e repassa as interações dos alunos
@@ -603,7 +604,9 @@
       box.hidden = false;
       // 🎲 depois da largada (ou aula sem sala de espera): ficam só as gavetas da Praça das Mesas, para quem terminou o Básico
       // 🚪 depois da largada (ou sem sala de espera) a lista de quem foi tirado da aula continua aqui, com ↩️ Trazer de volta
-      const blocoFora = () => P.foraAula && P.foraAula.ids(t.id).size ? P.foraAula.bloco(t.id) : "";
+      const blocoFora = () => (P.foraAula && P.foraAula.ids(t.id).size ? P.foraAula.bloco(t.id) : "") + btVis();
+      // 🎟️ aluno de outra turma (qualquer série) entra nesta aula, só hoje (04/12/2026, P1)
+      const btVis = () => P.visitante && P.visitante.liga() ? `<p class="es-vis"><button type="button" class="btn btn-sec btn-peq" data-vis-abrir>🎟️ Chegou aluno de outra turma</button></p>` : "";
       if (!h.espera) { box.className = "painel es-prof dada"; box.innerHTML = `<p>🎲 <b>Praça das Mesas · ${esc(rotulo)}</b></p>${blocoFora()}${gavetasPraca()}`; ligarGavetas(); return; }
       if (h.largadaEm) { box.className = "painel es-prof dada"; box.innerHTML = `<p>🏁 <b>Largada dada às ${fmt(h.largadaEm)}.</b> As tarefas estão abertas para a turma.</p>${blocoFora()}${gavetasPraca()}`; ligarGavetas(); return; }
       const ent = new Set(prog.filter(p => p.tipo === "entrada" && p.dias && p.dias[d]).map(p => p.alunoId));
@@ -622,7 +625,7 @@
         <div class="es-prof-listas">
           <div><p class="es-prof-t">✅ Já entraram (${dentro.length})</p><p class="es-chips">${dentro.length ? dentro.map(a => `<span class="es-chip ok">${nome(a)}${pe[a.id] ? ` <small>${pe[a.id]} pts</small>` : ""}${tirar ? `<button type="button" class="es-tirar" data-fora-tirar="${esc(a.id)}" title="🚪 Tirar da aula" aria-label="Tirar ${nome(a)} da aula">🚪</button>` : ""}</span>`).join("") : `<span class="ajuda">ninguém ainda</span>`}</p></div>
           <div><p class="es-prof-t">⏳ Ainda não entraram (${fora.length})</p><p class="es-chips">${fora.length ? fora.map(a => `<span class="es-chip">${nome(a)}</span>`).join("") : `<span class="ajuda">todo mundo entrou 🎉</span>`}</p></div></div>
-        ${P.foraAula && (tirados.size || tirar) ? P.foraAula.bloco(t.id) : ""}
+        ${btVis()}${P.foraAula && (tirados.size || tirar) ? P.foraAula.bloco(t.id) : ""}
         ${(() => { const JE = P.jogosEspera; if (!JE) return ""; const lib = JE.liberados(), prox = JE.proximos();
           return `${gavetaAviso()}${gavetasLobby()}<details class="es-prof-jogos es-gav" data-g="sozinho"><summary>🌳 Jogos de sozinho (Banquinho): <b>${lib.length}</b> liberados${prox[0] ? ` · próximo: ${esc(prox[0].ic + " " + prox[0].nome)} em ${prox[0].estreia.slice(8, 10)}/${prox[0].estreia.slice(5, 7)}/${prox[0].estreia.slice(0, 4)}` : ""}</summary>
             <p class="ajuda">Os jogos estreiam sozinhos, pelo calendário. Se quiser, solte um antes da hora:</p>
