@@ -1,5 +1,7 @@
-"""Gera window.FALA (início de cada palavra, no tempo local da cena) e injeta no video.html.
-uso: python3 fala_sync.py <pasta> [PA=0.9]
+"""🎬 Animação em código: tempo de cada palavra da voz → <pasta>/palavras.js (FALAS, TEMPOS, CORTES, FIM).
+uso: python3 tempos.py <pasta_do_video>   (precisa de <pasta>/falas.txt, <pasta>/voz/voz.mp3 e <pasta>/voz/cortes.json)
+Cópia do ferramentas/video2d/fala_sync.py (mesmo método), mas grava os tempos em segundos ABSOLUTOS do áudio.
+--- texto original do fala_sync.py ---
 
 Versão 2 (16/11/2026): o tempo de cada palavra vem dos NÚCLEOS DE SÍLABA detectados na própria voz
 (picos de energia na faixa da fala). Assim a legenda e as placas acompanham a velocidade real do narrador,
@@ -96,6 +98,8 @@ for k, p in enumerate(par):
     W[k] = [round(t - (mids[k - 1] - PA / 2 if k > 0 else 0), 3) for t in tw]
 for k, p in enumerate(par): assert len(W[k]) == len(p.split()), (k, len(W[k]), len(p.split()))
 ABS = [[round(t + (mids[k - 1] - PA / 2 if k > 0 else 0), 3) for t in W[k]] for k in range(len(par))]; json.dump(ABS, open(f"{pasta}/palavras.json", "w"))
+open(f"{pasta}/palavras.js", "w").write("window.FALAS=" + json.dumps(par, ensure_ascii=False) + ";\nwindow.TEMPOS=" + json.dumps(ABS) + ";\nwindow.CORTES=" + json.dumps(cortes) + ";\nwindow.FIM=" + str(round(END, 3)) + ";\n")
+print("palavras.js gravado:", len(par), "cenas,", sum(len(a) for a in ABS), "palavras, fim", round(END, 3), "s")
 r = np.abs(np.array(rel)) if rel else np.array([0])
 print(f"FALA ok · núcleos {len(NUC)} · frases ancoradas {len(rel)} · ajuste médio {r.mean():.2f}s, máx {r.max():.2f}s")
 # conferência: toda pausa de 0,25 s ou mais dentro de um parágrafo deve cair numa troca de frase

@@ -156,6 +156,13 @@ Aviso = vídeo curto em que o **Prof. Welington em desenho** (o mesmo do pixel d
 - O `verificador.py` reconhece sozinho a pasta `aviso-*` e aplica estas regras (`avisos_regras()`).
 - **🔁 Fluxo de um aviso novo (combinado com o professor em 30/11/2026):** (1) ele explica o recado e para quais séries; (2) o Claude escreve o roteiro e ele aprova; (3) o Claude monta o vídeo, passa no verificador, sobe no YouTube (Não listado, para crianças) e entrega numa pasta nova do Downloads; (4) o Claude deixa configurado no painel (🎤 Aula › 🚦 Sala de espera › **📢 Aviso da semana**: códigos dos vídeos, texto da faixa do lobby e data final). Na aula é automático: a faixa aparece no lobby, o 🎬 Começar pelo vídeo toca o aviso e depois o vídeo da aula, e tudo some sozinho depois da data final. O professor pode ajustar sozinho na mesma gaveta.
 
+## 🎨 Animação em código e o cardápio de estilos (03/12/2026, aprovado pelo professor: "que salto gigantesco… ficou muito melhor")
+- A partir do teste antes × depois do 6º ano 2027 · M2, os vídeos podem ser feitos com a **animação em código** (`ferramentas/animacao/`): personagem com emoções atuadas (antecipação, reação e acomodação; nunca parado), **isométrico 2.5D** para lugares e caminhos e **adesivo explicativo** (cartões com borda branca, câmera passeando numa tela grande) para conceitos, listas e etapas.
+- **Quem escolhe o estilo de cada cena é o Claude**, como diretor de arte, pela régua de `docs/CARDAPIO-ANIMACAO.md` (tipo de cena → estilo). O professor aprova só o **mapa do vídeo** (uma linha por cena) e o resultado. Estilo usado pela primeira vez → amostra de 20–30 s antes.
+- Toda conversa de vídeo segue a skill **"diretor-de-animacao"**. Todas as regras deste documento continuam valendo (voz, crivo, legenda, sem congelar, termo em inglês, regra do jogo, nome do professor, cada série é uma ilha, vídeo reaproveitável).
+- Montagem e conferências num comando: `bash ferramentas/animacao/montar.sh <pasta> [--vinheta …]` (verificador de legenda/selo/etapa, freezedetect, telas pretas, volume e folha de contato).
+- Vídeo feito assim **não substitui** o vídeo atual no portal nem no YouTube sem o "sim" do professor; quando for troca, entregar o **antes × depois**.
+
 ## 📌 Regras do professor sobre vídeos (trazidas da memória do Claude em 28/11/2026, para a memória ficar mais leve)
 
 - **📁 Entrega no computador do professor (30/11/2026):** tudo o que vai para a pasta Downloads dele vai **numa pasta nova, só daquela entrega**, com nome bem claro: `SUBIR <dd-mm> - <o que é> (<título>)`, por exemplo `SUBIR 30-11 - Video aula IA 7o ano (Quem inventou a IA)`. Nunca misturar arquivo novo com coisa antiga numa pasta que já existe.

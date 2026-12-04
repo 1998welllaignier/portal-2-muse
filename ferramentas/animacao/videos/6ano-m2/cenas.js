@@ -1,5 +1,7 @@
 /* ============================ CENAS ============================ */
 const CENAS = [];
+const LARA = { camisa: "#8b5cf6", cabelo: "#5a2e17", tipo: "longo", enfeite: "estrela" };
+const lara = (x, y, s, P, t, parte, pernas) => personagem(LARA, x, y, s, P, t, parte, pernas);
 
 /* ---------- peças da sala (cena 1) ---------- */
 function teclas(x, y, w, h, t, aperta) { // teclado em perspectiva sobre a mesa
@@ -67,14 +69,14 @@ CENAS[1] = { chip: "O MISTÉRIO",
     const [cx, cy, z] = camAt(t, [[INI[1], 960, 540, 1], [wt(1, "digitou"), 1010, 560, 1.12], [wt(1, "calculadora"), 830, 520, 1.25], [t5 - .2, 720, 470, 1.42],
       [tA - .25, 760, 470, 1.42], [tA + .35, 1240, 400, 1.75], [tM + .1, 1240, 410, 1.7], [tM + .9, 990, 470, 1.18], [tV, 1010, 470, 1.2], [tC - .1, 940, 470, 1.25], [INI[2] - .02, 700, 425, 9, "in"]]);
     aplicaCam(cx, cy, z, t, t > tC ? 0 : 1); sala(t, cx, cy);
-    const P = laraPose(t, [[INI[1], "foco"], [tA - .05, "surpresa"], [tM - .05, "curiosa"], [tV - .05, "animada"]]);
+    const P = pose(t, [[INI[1], "foco"], [tA - .05, "surpresa"], [tM - .05, "curiosa"], [tV - .05, "animada"]]);
     const digitando = (t > wt(1, "digitou") - .2 && t < wt(1, "três") + .35) || (t > wt(1, "num") - .1 && t < wt(1, "num") + .3);
     P.tecla = P.emo === "foco" ? (digitando ? 1 : .12) : 0;
     if (t > tP - .05 && t < tP + .4) { const k = seg(t, tP - .05, tP + .4); P.olho *= Math.abs(Math.cos(k * Math.PI)); } // "num piscar de olhos": ela pisca bem devagar
     lara(1290, 668, 1.05, P, t, "corpo");
     mesa(t);
     const kp = seg(t, tC + .55, INI[2] - .3);
-    monitor(t, (x0, y0, w, h) => { calculadora(t, x0, y0, w, h); if (kp > 0) { g.globalAlpha = kp; portal(t, x0, y0, w, h, kp); g.globalAlpha = 1; } });
+    monitor(t, (x0, y0, w, h) => { if (kp < .98) { g.globalAlpha = 1 - kp; calculadora(t, x0, y0, w, h); g.globalAlpha = 1; } if (kp > 0) { g.globalAlpha = kp; portal(t, x0, y0, w, h, kp); g.globalAlpha = 1; } });
     const tecs = [[1, 9, wt(1, "dois")], [0, 10, wt(1, "mais")], [1, 10, wt(1, "três")], [2, 11, wt(1, "num")]];
     teclas(1290, 698, 420, 56, t, (r, q) => tecs.some(([rr2, qq, th]) => rr2 === r && qq === q && t >= th && t < th + .25) || (digitando && hash(r * 13 + q + Math.floor(t * 9)) > .93));
     g.fillStyle = "#e2e8f0"; g.strokeStyle = NAVY; g.lineWidth = 4; g.beginPath(); g.ellipse(1560, 700, 34, 22, 0, 0, 7); g.fill(); g.stroke(); // mouse
@@ -83,7 +85,7 @@ CENAS[1] = { chip: "O MISTÉRIO",
     g.save(); g.translate(-(cx - 960) * .25, 0); g.fillStyle = "#ef4444"; g.strokeStyle = NAVY; g.lineWidth = 5; rr(1700, 610, 90, 110, 12); g.fill(); g.stroke();
     [["#3b82f6", -20, -.2], [YEL, 10, .1], ["#22c55e", 34, .25]].forEach(([c2, dx, r]) => { g.save(); g.translate(1745 + dx, 615); g.rotate(r + Math.sin(t * 2 + dx) * .03); g.fillStyle = c2; rr(-7, -110, 14, 110, 4); g.fill(); g.stroke(); g.restore(); }); g.restore();
     // conceito "2 + 3 = 5" e as marcas de emoção
-    palavra("2 + 3 = 5", 700, 175, seg(t, t5 + .05, t5 + .45) * (1 - seg(t, tA + .2, tA + .5)), 96);
+    palavra("2 + 3 = 5", 700, 175, seg(t, t5 + .05, t5 + .45) * (1 - seg(t, tA - .55, tA - .3)), 96);
     const hx = 1290, hy = 668 - 292 * 1.05;
     marca("!", hx + 150, hy - 120, seg(t, tA + .05, tA + .35) * (1 - seg(t, tM - .2, tM)), t);
     marca("?", hx + 150, hy - 120, seg(t, tM + .1, tM + .4) * (1 - seg(t, tV - .2, tV)), t);
@@ -101,7 +103,6 @@ const PREDIOS = [ // centro (ci, cj), tamanho (a, b), altura, cores [topo, esq, 
   { id: "ram", ci: 3, cj: 6.5, a: 3.2, b: 1, h: 26, cor: ["#5eead4", "#14b8a6", "#0f766e"], nome: "MESA RAM", lab: [-430, 380], lcor: "#0e7490" },
   { id: "dep", ci: 7.6, cj: 4, a: 2.2, b: 2, h: 64, cor: ["#fcd34d", "#f59e0b", "#b45309"], nome: "DEPÓSITO", lab: [430, 470], lcor: "#b45309" }];
 const CAPAC = [[-1, 1], [0, 8.5], [10.5, 5], [12, -1], [6, 8], [2, -3.5], [11, -5], [-1.5, 5.5], [9.5, 1.6], [1, 1.2]];
-function engr(x, y, r, a, cor) { g.save(); g.translate(x, y); g.scale(1, .5); g.rotate(a); g.fillStyle = cor; for (let i = 0; i < 10; i++) { g.save(); g.rotate(i * Math.PI / 5); g.fillRect(-r * .14, -r * 1.2, r * .28, r * .4); g.restore(); } g.beginPath(); g.arc(0, 0, r, 0, 7); g.fill(); g.fillStyle = "rgba(0,0,0,.25)"; g.beginPath(); g.arc(0, 0, r * .35, 0, 7); g.fill(); g.restore(); }
 function predio(p, t, kh) {
   const i = p.ci - p.a / 2, j = p.cj - p.b / 2, h = Math.max(2, p.h * kh);
   if (p.id === "sai") { // o telão: base e um monitor gigante em pé
@@ -124,24 +125,13 @@ function predio(p, t, kh) {
     caixaI(i + .45, j + .45, p.a - .9, p.b - .9, 10, ["#ddd6fe", "#a78bfa", "#7c3aed"], h);
     noChao(p.ci, p.cj, h + 10, "CPU", 44, 900, "#4c1d95");
     const [x1, y1] = IP(i + p.a * .8, j + p.b * .2, h + 30), [x2, y2] = IP(i + p.a * .25, j + p.b * .8, h + 26);
-    engr(x1, y1, 22, t * 2.2, "#f5f3ff"); engr(x2, y2, 16, -t * 3, "#ede9fe");
+    engrI(x1, y1, 22, t * 2.2, "#f5f3ff"); engrI(x2, y2, 16, -t * 3, "#ede9fe");
     for (let n = 0; n < 3; n++) { const f = (t * .6 + n / 3) % 1, [x, y] = IP(i + .4, j + .4, h + 18); g.fillStyle = `rgba(255,255,255,${.7 * (1 - f)})`; g.beginPath(); g.arc(x + f * 20, y - f * 90, 8 + f * 14, 0, 7); g.fill(); } // fumacinha
   }
   if (p.id === "ram") { for (let n = 0; n < 5; n++) caixaI(i + .2 + n * .6, j + .25, .45, .5, 8, ["#1f2937", "#111827", "#030712"], h);
     for (let n = 0; n < 14; n++) { const [x, y] = IP(i + .1 + n * .22, j + p.b, 3); g.fillStyle = "#facc15"; g.fillRect(x - 3, y - 12, 6, 10); } }
   if (p.id === "dep") { caixaI(i + .3, j + .2, .7, .6, 14, ["#d6a36a", "#b07a3c", "#8a5a26"], h); caixaI(i + 1.1, j + .9, .7, .6, 22, ["#d6a36a", "#b07a3c", "#8a5a26"], h);
     const port = [IP(i + .7, j + p.b, 0), IP(i + 1.5, j + p.b, 0), IP(i + 1.5, j + p.b, 38), IP(i + .7, j + p.b, 38)]; poly(port, "#78350f"); }
-}
-function capacitor(i, j, t, n) { const [x, y] = IP(i, j); g.fillStyle = "rgba(0,0,0,.18)"; g.beginPath(); g.ellipse(x + 6, y + 3, 22, 11, 0, 0, 7); g.fill();
-  const cor = n % 2 ? "#2563eb" : "#111827"; g.fillStyle = cor; g.fillRect(x - 18, y - 52, 36, 52); g.beginPath(); g.ellipse(x, y, 18, 9, 0, 0, Math.PI); g.fill();
-  g.fillStyle = n % 2 ? "#93c5fd" : "#6b7280"; g.beginPath(); g.ellipse(x, y - 52, 18, 9, 0, 0, 7); g.fill(); g.strokeStyle = "rgba(255,255,255,.6)"; g.lineWidth = 2; g.beginPath(); g.moveTo(x - 7, y - 54); g.lineTo(x + 7, y - 50); g.stroke();
-  g.fillStyle = n % 2 ? "#bfdbfe" : "#9ca3af"; g.fillRect(x + 8, y - 46, 5, 40); }
-function trilhaI(pts, cor, lw) { g.strokeStyle = cor; g.lineWidth = lw; g.lineCap = "round"; g.lineJoin = "round"; g.beginPath(); pts.forEach(([i, j], k) => { const [x, y] = IP(i, j); k ? g.lineTo(x, y) : g.moveTo(x, y); }); g.stroke(); }
-function pulsos(pts, t, vel, cor, n) { // dados viajando pelas trilhas (nunca param)
-  const L = []; let tot = 0; for (let k = 0; k < pts.length - 1; k++) { const d = Math.hypot(pts[k + 1][0] - pts[k][0], pts[k + 1][1] - pts[k][1]); L.push(d); tot += d; }
-  for (let m = 0; m < n; m++) { let f = ((t * vel + m / n) % 1) * tot, k = 0; while (k < L.length - 1 && f > L[k]) { f -= L[k]; k++; }
-    const u = f / L[k], i = lerp(pts[k][0], pts[k + 1][0], u), j = lerp(pts[k][1], pts[k + 1][1], u), [x, y] = IP(i, j);
-    const rg = g.createRadialGradient(x, y, 0, x, y, 18); rg.addColorStop(0, cor); rg.addColorStop(1, "rgba(255,255,255,0)"); g.fillStyle = rg; g.beginPath(); g.arc(x, y, 18, 0, 7); g.fill(); g.fillStyle = "#fff"; g.beginPath(); g.arc(x, y, 4, 0, 7); g.fill(); }
 }
 const ROTA = [[1, 4], [4.5, .5], [8, -3]];
 function cidade(t, kSobe, extra) {
@@ -198,11 +188,6 @@ function cartaoDes(C, t, fora, carimbo) {
   g.save(); g.translate(w / 2 - 76, -h / 2 + 86); if (carimbo > 0) { const z = back(cl(carimbo)); g.scale(z, z); g.rotate(-.2); g.fillStyle = "#fff"; g.beginPath(); g.arc(0, 0, 50, 0, 7); g.fill(); g.strokeStyle = "#16a34a"; g.lineWidth = 12; g.lineCap = "round"; g.beginPath(); g.moveTo(-22, 0); g.lineTo(-6, 18); g.lineTo(26, -20); g.stroke(); }
   else { g.setLineDash([10, 10]); g.strokeStyle = "rgba(255,255,255,.85)"; g.lineWidth = 5; g.beginPath(); g.arc(0, 0, 46, 0, 7); g.stroke(); } g.restore();
 }
-function bilhete(x, y, t, s) { g.save(); g.translate(x, y + Math.sin(t * 3) * 10); g.rotate(-.08 + Math.sin(t * 1.7) * .04); g.scale(s || 1, s || 1);
-  g.save(); g.shadowColor = "rgba(30,45,60,.3)"; g.shadowBlur = 24; g.shadowOffsetY = 10; g.fillStyle = "#fff"; rr(-168, -88, 336, 176, 34); g.fill(); g.restore();
-  g.fillStyle = YEL; rr(-150, -70, 300, 140, 24); g.fill(); g.strokeStyle = NAVY; g.lineWidth = 5; g.stroke();
-  g.setLineDash([8, 8]); g.beginPath(); g.moveTo(70, -62); g.lineTo(70, 62); g.stroke(); g.setLineDash([]);
-  txt("2 + 3", -36, 4, 64, 900, NAVY); txt("➜", 110, 2, 48, 900, NAVY); g.restore(); }
 function telaGrande(t, cam, ks, carimbos) { // ks[n] = quando o cartão n "cola"
   g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = "#e9eef4"; g.fillRect(0, 0, W, H);
   const [x, y, z] = cam; aplicaCam(x, y, z, t);
@@ -211,9 +196,9 @@ function telaGrande(t, cam, ks, carimbos) { // ks[n] = quando o cartão n "cola"
   CART.forEach((C, n) => { if (n === 0) return; const k = seg(t, ks[n] - .2, ks[n] + .3); if (k <= 0) return; g.save(); g.setLineDash([24, 18]); g.lineDashOffset = -t * 50; g.strokeStyle = NAVY; g.lineWidth = 10; g.lineCap = "round";
     const x0 = CART[n - 1].x + 440, x1 = lerp(x0, C.x - 450, eout(k)); g.beginPath(); g.moveTo(x0, 0); g.lineTo(x1, 0); g.stroke(); g.setLineDash([]); if (k > .9) { g.fillStyle = NAVY; g.beginPath(); g.moveTo(x1 + 30, 0); g.lineTo(x1 - 6, -26); g.lineTo(x1 - 6, 26); g.fill(); } g.restore(); });
   CART.forEach((C, n) => { // vaga tracejada esperando o cartão (a regra do jogo: 3 paradas)
-    g.save(); g.setLineDash([22, 16]); g.strokeStyle = "rgba(30,42,74,.35)"; g.lineWidth = 6; rr(C.x - 410, -300, 820, 600, 48); g.stroke(); txt(C.n, C.x, 0, 160, 900, "rgba(30,42,74,.12)"); g.restore();
+    g.save(); g.setLineDash([22, 16]); g.strokeStyle = "rgba(30,42,74,.35)"; g.lineWidth = 6; rr(C.x - 410, -300, 820, 600, 48); g.stroke(); g.globalAlpha = .12; txt(C.n, C.x, 0, 160, 900, NAVY); g.restore();
     adesivo(fora => cartaoDes(C, t, fora, carimbos ? carimbos[n] : 0), C.x, 0, 1, [-.03, .02, -.02][n], seg(t, ks[n], ks[n] + .45)); });
-  bilhete(-640, -40, t, 1);
+  bilhete(-640, -40, t, 1, "2 + 3");
 }
 
 /* ---------- cena 2: a cidade e as 3 etapas ---------- */
@@ -227,7 +212,7 @@ CENAS[2] = { chip: "A CIDADE COMPUTADOR",
     if (wipe < 1) {
       const cam = camAt(t, [[INI[2], 224, 120, 2.6], [tSobe + .2, 224, 170, 1.15, "out"], [tCada - .1, 224, 190, .95], [tCada + 1.4, 300, 180, .97], [wt(2, "celular") - .2, 224, 140, .86], [tE, 300, 140, .9]]);
       g.setTransform(1, 0, 0, 1, 0, 0); aplicaCam(cam[0], cam[1], cam[2], t);
-      const P = laraPose(t, [[INI[2], "maravilhada"]]);
+      const P = pose(t, [[INI[2], "maravilhada"]]);
       cidade(t, (n, p) => back(seg(t, tSobe + Math.hypot(p.ci - 4.5, p.cj - 1.5) * .08, tSobe + .55 + Math.hypot(p.ci - 4.5, p.cj - 1.5) * .08)),
         [[10.6, () => { const [x, y] = IP(5.2, 5.4); lara(x, y - 34, .2, P, t, null, { passo: 0 }); }]]);
       PREDIOS.forEach((p, n) => rotulo(p, seg(t, tCada + n * .26, tCada + n * .26 + .4)));
@@ -247,14 +232,4 @@ CENAS[2] = { chip: "A CIDADE COMPUTADOR",
 /* cenas 3 a 14: virão depois da aprovação da amostra */
 for (let k = 3; k < NC; k++) CENAS[k] = { chip: "", draw(t) { g.fillStyle = "#0b1a3a"; g.fillRect(0, 0, W, H); txt("cena " + k, 960, 500, 60, 800, "#fff"); } };
 
-/* ============================ quadro ============================ */
-window.renderAt = async t => {
-  t = Math.min(t, FIM - .001);
-  let k = 0; for (let i = 0; i < NC; i++) if (t >= INI[i]) k = i;
-  g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.setLineDash([]);
-  CENAS[k].draw(t);
-  g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.setLineDash([]);
-  etapa(t, CENAS[k].chip, INI[k] + .15);
-  selo(t); legenda(t);
-};
-window.listaSons = () => { const s = []; CENAS.forEach(C => C.sons && C.sons().forEach(x => s.push(x))); return s.sort((a, b) => a[0] - b[0]); };
+iniciarVideo(CENAS);
