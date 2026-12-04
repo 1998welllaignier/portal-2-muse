@@ -2831,6 +2831,11 @@ body.pc-travado { overflow: hidden; }
 .pc-area-t { position: absolute; inset: 8px; } .pc-area-t[hidden] { display: none; }
 .pc-ativar { position: fixed; z-index: 10100; left: 50%; top: 50%; transform: translate(-50%, -50%); background: #2563eb; color: #fff; border: 0; border-radius: 24px; padding: 30px 46px; display: flex; flex-direction: column; gap: 6px; font-size: 22px; box-shadow: 0 12px 40px rgba(0,0,0,.5); cursor: pointer; }
 .pc-ativar b { font-size: 34px; } .pc-ativar small { opacity: .8; font-size: 16px; } .pc-ativar[hidden] { display: none; }
+/* 🖥️ P33: depois do primeiro clique, só um botãozinho no canto para voltar à tela cheia */
+.pc-ativar i { display: none; font-style: normal; }
+.pc-ativar.mini { left: auto; top: auto; right: 14px; bottom: 14px; transform: none; padding: 8px 14px; border-radius: 12px; font-size: 15px; opacity: .55; box-shadow: 0 4px 14px rgba(0,0,0,.4); }
+.pc-ativar.mini:hover { opacity: 1; }
+.pc-ativar.mini b, .pc-ativar.mini span, .pc-ativar.mini small { display: none; } .pc-ativar.mini i { display: inline; }
 .es-prof-acao .es-aovivo { margin-right: 8px; }
 .pc-tab, .pc-tab thead, .pc-tab tbody, .pc-tab tr, .pc-tab th, .pc-tab td { background: transparent !important; color: #e5e7eb; }
 .pc-tab th { color: #94a3b8; font-weight: 700; }
@@ -3710,6 +3715,8 @@ button.jogos5-cta{width:100%;font:inherit;cursor:pointer;text-align:left;margin-
 .pp-st-dlg fieldset { border: 1px solid var(--linha); border-radius: 10px; }
 .pp-st-op { display: block; padding: 3px 0; }
 .pc-lado .pp-st-palco { margin: 0 0 8px; padding: 6px 8px; border: 1px solid var(--linha); border-radius: 10px; background: var(--papel); }
+/* 📊 P34 (04/12/2026): na coluna da Aula ao vivo (2 telas) a cópia do quadro crescia e virava uma caixa branca enorme quase vazia; agora fica do tamanho do conteúdo */
+.pc-dois .pc-lado .pp-st-palco { flex: 0 0 auto; }
 @media (max-width: 640px) {
   .pp-st-s { font-size: .78rem; padding: 4px 9px; }
   .pp-st-b { min-height: 36px; min-width: 36px; }

@@ -297,7 +297,8 @@
     /* 🏟️ LOBBY "ARENA CÉU" (28/11/2026, estilo A1 escolhido pelo professor): avatar no pedestal com raios, nome, botão de
        trocar o visual, pontos da sala de espera em destaque (quanto mais pontos, mais perto do pódio), dias no portal, jornada
        das missões, botões dizendo quanto vale cada um e a faixa dos colegas que já entraram (publicada pelo painel). */
-    const tAula0 = (h && h._turma) || s.turma, rot = /^\d[A-Z]$/.test(tAula0) ? tAula0[0] + "º " + tAula0[1] : tAula0;
+    const tAula0 = (h && h._turma) || s.turma, tCat = ((P.catalogo && P.catalogo.series) || []).flatMap(x => x.turmas || []).find(x => x.id === tAula0),   // 🏷️ P38 (04/12/2026): o nome do catálogo ("🧪 9º Teste"), não "9º T"
+      rot = tCat && tCat.nome && !tCat.livre ? tCat.nome : /^\d[A-Z]$/.test(tAula0) ? tAula0[0] + "º " + tAula0[1] : tAula0;
     const avsSess = ((P.sess.get() || {}).avatares || []).slice();
     const el = mount(`<section class="tela es-tela es-lobby">
       <div class="es-arena">

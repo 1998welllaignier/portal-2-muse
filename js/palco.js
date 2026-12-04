@@ -376,11 +376,15 @@
   async function telao(mount, turma) {
     document.body.classList.add("modo-telao");
     const el = mount(`<section class="pc-telao"><div class="pc-area pc-area-t"></div><div class="pc-video pc-video-t" hidden></div>
-      <button type="button" class="pc-ativar"><b>👆 Clique aqui uma vez</b><span>para a tela cheia e o som do vídeo</span><small>(depois, é só arrastar esta janela para o projetor)</small></button></section>`);
+      <button type="button" class="pc-ativar"><b>👆 Clique aqui uma vez</b><span>para a tela cheia e o som do vídeo</span><small>(depois, é só arrastar esta janela para o projetor)</small><i>⛶ Tela cheia</i></button></section>`);
     const st = montarPalco(el.querySelector(".pc-area-t")), vbox = el.querySelector(".pc-video-t"), at = el.querySelector(".pc-ativar");
     let ativo = false, d = null, M = null, player = null, vid = null, chave = "", offT = 0;
     const vinTelao = () => { if (!P.vinheta) return; const vn = d && d.vinheta; if (vn && vn.tipo === d.momento) P.vinheta.mostrar(el, vn, () => Date.now() + offT, { som: true }); else P.vinheta.parar(el); };   // 🔊 o som da vinheta sai AQUI (mesma janela do som do vídeo)
-    const pinta = () => { at.hidden = ativo && (!!document.fullscreenElement || matchMedia("(display-mode: fullscreen)").matches || innerHeight >= screen.height - 4); };
+    /* 🖥️ P33 (04/12/2026): o aviso grande "Clique aqui uma vez" aparece SÓ na primeira vez (ele libera o som). Se depois a janela
+       sair da tela cheia (o navegador tira quando você clica em outra janela na MESMA tela; no projetor, que é outra tela, ela fica),
+       aparece só um botãozinho "⛶ Tela cheia" no canto, sem cobrir o vídeo nem a leitura. */
+    const cheia = () => !!document.fullscreenElement || matchMedia("(display-mode: fullscreen)").matches || innerHeight >= screen.height - 4;
+    const pinta = () => { const ok = cheia(); at.hidden = ativo && ok; at.classList.toggle("mini", ativo && !ok); };
     at.onclick = () => { ativo = true; (document.documentElement.requestFullscreen ? document.documentElement.requestFullscreen() : Promise.reject()).catch(() => {}).finally(() => setTimeout(pinta, 300));
       if (player) try { player.unMute(); player.setVolume(100); } catch (e) {} relatar(); };
     addEventListener("fullscreenchange", pinta); addEventListener("resize", pinta); pinta();
@@ -538,7 +542,8 @@
     function publicarVideo(v) {   // v: { estado, pos } do player mestre (aqui ou no projetor)
       if (!d.video) return; const novo = { vid: d.video.vid, titulo: d.video.titulo, estado: v.estado, pos: v.pos || 0, emMs: agora() };
       const k = novo.estado + "|" + Math.round(novo.pos); const deriva = d.video.estado === "play" && novo.estado === "play" ? Math.abs(esperado(d.video) - novo.pos) : 99;
-      if (k === ultPub || (novo.estado === d.video.estado && deriva < 0.6)) return; ultPub = k; d.video = novo; salvar(true);
+      if (k === ultPub || (novo.estado === d.video.estado && deriva < 0.6)) return; ultPub = k; const fimAntes = d.video.estado === "fim"; d.video = novo; salvar(true);
+      if ((novo.estado === "fim") !== fimAntes) pintar();   // 🏁 P37: o botão da largada aparece quando o vídeo acaba
     }
     const tocandoAgora = () => doisTelas ? !!(telaoInfo && telaoInfo.v && telaoInfo.v.estado === "play" && Date.now() - telaoInfo.em < 3000) : !!(mestre && mestre.getPlayerState && mestre.getPlayerState() === 1);
     const ivMus = setInterval(() => { if (!cx.isConnected) return clearInterval(ivMus); if (d.momento === "video" && tocandoAgora() && P.musica) P.musica.abafar(2500); }, 1000);
@@ -790,6 +795,8 @@
         if (doisTelas) B.push(["", "📽️ Abrir a janela do projetor", garantirTelao]);
         if (M && M.rev && d.voltaSlide != null) B.push(["pc-g pc-azul", "🤔 Ir para as perguntas da estação", () => ir("leitura"), "Também acontece sozinho quando o vídeo acaba"]);
         else B.push(["pc-azul", "📖 Ir para a leitura", () => ir("leitura")]);
+        { const e2 = estadoMestre(), acabou = (d.video && d.video.estado === "fim") || (e2 && e2.dur > 0 && e2.pos >= e2.dur - 3);
+          if (acabou && !(M && M.rev) && ctx.largadaFim !== false) B.push(["pc-g pc-largada", "🏁 Dar a largada (fecha o vídeo e começa a missão)", largada, "O mesmo que fechar o vídeo e dar a largada na sala de espera, de uma vez"]); }   // 🏁 P37
         B.push(["", "📚 Vídeo de outra missão", outraMissao]);
         B.push(["", "🔗 Trocar por outro link", colarLink]);
         B.push(["pc-mini", "⬇ Ir ao painel", minimizar, "O vídeo continua; volte pelo botão 🎤 no alto da tela"]);
@@ -817,6 +824,8 @@
         if (M.rev) B.push(["", autoLigado() ? "🤖 Automático: ligado (toque para manual)" : "✋ Manual (toque para automático)", () => trocarAuto(!autoLigado()), "Automático: a estação abre o vídeo sozinha e, depois da resposta, passa para a próxima. Manual: você passa pelo Próximo ▶"]);
         B.push(["pc-nav", "◀ Anterior", () => irSlide(d.slide - 1)]);
         B.push(["pc-nav pc-g pc-azul", d.slide < N() - 1 ? "Próximo ▶" : "🏁 Fim do texto: voltar à sala de espera", () => d.slide < N() - 1 ? irSlide(d.slide + 1) : ir("espera")]);
+        // 🏁 P37 (04/12/2026): no último slide, a largada direto daqui (fecha a leitura e larga, sem os alunos ficarem soltos na sala de espera)
+        if (!M.rev && d.slide >= N() - 1 && ctx.largadaFim !== false) B.push(["pc-g pc-largada", "🏁 Dar a largada (fecha a leitura e começa a missão)", largada, "O mesmo que fechar a leitura e dar a largada na sala de espera, de uma vez"]);
         B.push(["pc-ferr", "✏️ Riscar", () => P.lousa && P.lousa.ferramenta && P.lousa.ferramenta("pincel"), "O risco aparece no projetor e nos computadores dos alunos"]);
         B.push(["pc-ferr", "🔴 Laser", () => P.lousa && P.lousa.ferramenta && P.lousa.ferramenta("laser")]);
         B.push(["pc-ferr", "🧽 Apagar riscos", () => P.lousa && P.lousa.limparPincel && P.lousa.limparPincel()]);
