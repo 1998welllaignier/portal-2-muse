@@ -570,7 +570,7 @@
     // 📢 gaveta do aviso da semana (faixa no lobby + vídeo do aviso antes do vídeo da aula)
     const gavetaAviso = () => { if (!P.avisoSemana) return ""; const c = P.avisoSemana.cfg(geral.aviso), vale = P.avisoSemana.vale(c), tocou = P.avisoSemana.tocado(h), pd = P.avisoSemana.PADRAO;
       const op = (k, v, n) => `<button type="button" class="es-pc-op${c[k] === v ? " on" : ""}" data-av="${k}" data-v='${JSON.stringify(v)}'>${n}${pd[k] === v ? " ⭐" : ""}</button>`;
-      return gav("aviso", "📢 Aviso da semana", !c.liga ? "desligado" : !vale ? `encerrado (valia até ${c.ate.split("-").reverse().join("/")})` : tocou ? `✅ o vídeo do aviso já passou hoje (${fmt(h.avisoEm)}); a faixa saiu do lobby` : `faixa no lobby até tocar o aviso · vale até ${c.ate.split("-").reverse().join("/")}`,
+      return gav("aviso", "📣 Avisos para os alunos · 📢 da semana", !c.liga ? "desligado" : !vale ? `encerrado (valia até ${c.ate.split("-").reverse().join("/")})` : tocou ? `✅ o vídeo do aviso já passou hoje (${fmt(h.avisoEm)}); a faixa saiu do lobby` : `faixa no lobby até tocar o aviso · vale até ${c.ate.split("-").reverse().join("/")}`,
         `<p class="ajuda">A faixa aparece no lobby (tela dos alunos e projetor) até você tocar o vídeo do aviso. Com "vídeo antes" ligado, o 🎬 Começar pelo vídeo passa primeiro o aviso e, quando ele acaba, o vídeo da aula começa sozinho. ⭐ = padrão.</p>
         <div class="es-pc-lin"><span>📢 Aviso</span>${op("liga", true, "Ligado")}${op("liga", false, "Desligado")}</div>
         <div class="es-pc-lin"><span>🎬 Vídeo do aviso antes do vídeo da aula</span>${op("video", true, "Sim")}${op("video", false, "Não")}</div>
@@ -578,6 +578,7 @@
         <div class="es-pc-lin"><span>✏️ Texto da faixa</span><input type="text" class="es-av-in es-av-txt" data-k="faixa" value="${esc(c.faixa)}" maxlength="160"></div>
         <div class="es-pc-lin"><span>✏️ Texto do 9º ano</span><input type="text" class="es-av-in es-av-txt" data-k="faixa9" value="${esc(c.faixa9)}" maxlength="160"></div>
         <div class="es-pc-lin"><span>🎬 Vídeo (6º ao 8º) · 9º ano</span><input type="text" class="es-av-in" data-k="vid" value="${esc(c.vid)}" maxlength="11" size="12"><input type="text" class="es-av-in" data-k="vid9" value="${esc(c.vid9)}" maxlength="11" size="12"><small>código do YouTube (11 letras)</small></div>
+        <p class="es-chips"><button type="button" class="btn btn-sec btn-peq es-av-outros" title="Avisos de uma vez: para todos, só presenciais, só os de casa ou um aluno, com data para sumir">📣 Outros avisos (uma vez, por data, para um aluno)</button></p>
         <p class="es-chips"><button type="button" class="btn btn-sec btn-peq es-av-salvar">💾 Salvar textos, data e vídeos</button>${tocou ? `<button type="button" class="btn btn-sec btn-peq es-av-volta">↩ Mostrar a faixa de novo nesta turma</button>` : ""}</p>`); };
     const salvarAviso = async mud => { const c = Object.assign(P.avisoSemana.cfg(geral.aviso), mud); geral.aviso = c; await db.collection("config").doc("geral").set({ aviso: c }, { merge: true }).catch(() => {}); desenhar(); };
     const salvarPraca = async mud => { const c = Object.assign(pracaCfg(), mud); geral.praca = c;
@@ -587,6 +588,7 @@
       box.querySelectorAll("[data-pc]").forEach(b => b.onclick = () => { const k = b.dataset.pc, v = JSON.parse(b.dataset.v); b.disabled = true;
         salvarPraca({ [k]: v }).then(() => P.toast && P.toast("🎲 Praça das Mesas: " + (OPC.find(o => o[0] === k) || [])[1] + " → " + b.textContent.replace(" ⭐", ""))); });
       box.querySelectorAll("[data-av]").forEach(b => b.onclick = () => { b.disabled = true; salvarAviso({ [b.dataset.av]: JSON.parse(b.dataset.v) }).then(() => P.toast && P.toast("📢 Aviso da semana: salvo")); });
+      const avO = box.querySelector(".es-av-outros"); if (avO) avO.onclick = () => P.avisosAlunos && P.avisosAlunos(t, alunos.filter(a => a.turma === t.id));   // 📣 P16 (04/12/2026)
       const avS = box.querySelector(".es-av-salvar"); if (avS) avS.onclick = () => { const m = {}; box.querySelectorAll(".es-av-in").forEach(i => { m[i.dataset.k] = i.value.trim(); });
         if ((m.vid && !/^[\w-]{11}$/.test(m.vid)) || (m.vid9 && !/^[\w-]{11}$/.test(m.vid9))) return P.toast && P.toast("O código do vídeo do YouTube tem 11 letras (ex.: GWDywagN63s).");
         avS.disabled = true; salvarAviso(m).then(() => P.toast && P.toast("📢 Aviso da semana: textos salvos")); };

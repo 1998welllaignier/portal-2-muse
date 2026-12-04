@@ -3753,3 +3753,8 @@ body:has(.painel-prof) .mus-bt { padding: 6px 10px; }
 .pp-ficha-raro { margin: 10px 0 4px; border: 1px solid var(--linha); border-radius: 10px; padding: 4px 10px; }
 .pp-ficha-raro > summary { cursor: pointer; font-weight: 700; color: #475569; padding: 4px 0; }
 .pp-ficha-vis { margin: 6px 0; padding: 6px 10px; background: var(--info-bg); border-radius: 8px; font-size: .9rem; }
+/* 🔔 P16 (04/12/2026): "Para mim hoje" junta recados, o que falar à turma e o atalho das datas */
+.pp-paramim > summary { cursor: pointer; padding: 2px 0; }
+.pp-paramim .pp-recados, .pp-paramim .pp-avisos { margin: 8px 0 0; box-shadow: none; }
+.pp-pm-bts { margin: 8px 0 0; display: flex; gap: 6px; flex-wrap: wrap; }
+.pp-av-semana { background: var(--info-bg); border-radius: 8px; padding: 6px 10px; }
