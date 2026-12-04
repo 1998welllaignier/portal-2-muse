@@ -3752,3 +3752,4 @@ body:has(.painel-prof) .mus-bt { padding: 6px 10px; }
 .pp-ficha-g { margin: 10px 0 4px; font-weight: 800; color: #334155; }
 .pp-ficha-raro { margin: 10px 0 4px; border: 1px solid var(--linha); border-radius: 10px; padding: 4px 10px; }
 .pp-ficha-raro > summary { cursor: pointer; font-weight: 700; color: #475569; padding: 4px 0; }
+.pp-ficha-vis { margin: 6px 0; padding: 6px 10px; background: var(--info-bg); border-radius: 8px; font-size: .9rem; }
