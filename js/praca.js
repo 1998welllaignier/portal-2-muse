@@ -108,7 +108,7 @@
             <div class="pr-bts">${aguardo ? `<p class="pr-aguardo">📨 Esperando ${esc(aguardo.n)} responder…</p>` : ""}
               ${eS && eS !== eu ? `<button type="button" class="btn btn-ok pr-sentar" ${ok ? "" : "disabled"}>🪑 Sentar com ${esc(nomeQ(eS))}</button>` : eS === eu ? `<button type="button" class="btn btn-sec pr-levantar">✕ Parar de esperar</button>` : `<button type="button" class="btn btn-ok pr-sentar" ${ok ? "" : "disabled"}>🪑 Sentar e esperar um parceiro</button>`}
               <button type="button" class="btn pr-chamar" ${ok && alvo && !aguardo ? "" : "disabled"}>📨 ${alvo ? "Chamar " + esc((colegas.find(x => x.id === alvo) || {}).n || "") : "Chamar um colega"}</button>
-              ${alvo ? "" : `<small>👉 Toque num colega <b>livre</b> da lista para chamar.</small>`}</div></div>` : ""}
+              ${alvo ? "" : `<p class="pr-passos">👉 <b>Para jogar com um colega:</b> 1️⃣ escolha a mesa · 2️⃣ toque no <b>nome de um colega livre</b> na lista ao lado · 3️⃣ toque em <b>📨 Chamar</b> e espere ele aceitar.</p>`}</div></div>` : ""}
         </div>
         <aside class="pr-col"><span class="pr-selo roxo">Colegas na praça · ${colegas.length}</span>
           <div class="pr-lista">${colegas.length ? colegas.map(x => `<button type="button" class="pr-cl${alvo === x.id ? " sel" : ""}" data-c="${esc(x.id)}" ${x.s === "livre" ? "" : "disabled"}><span class="pr-av">${avSvg(x.av, 46)}</span><b>${esc(x.n)}</b><span class="pr-st ${corSt[x.s][0]}">${esc(x.txt)}</span></button>`).join("") : `<p class="pr-vazio">Ninguém mais na praça ainda. Chame os colegas! 😉</p>`}</div>
@@ -124,7 +124,12 @@
       const ch = corpo.querySelector(".pr-chamar"); if (ch) ch.onclick = () => { const c = colegas.find(x => x.id === alvo); if (!c || !aberta()) return;
         T.enviar("convite", { para: c.id, jogo: escolhida }); aguardo = { id: c.id, n: c.n, jogo: escolhida };
         feed(`📨 Você chamou <b>${esc(c.n)}</b> para a mesa ${esc(mesaDef(escolhida).da)}. Esperando a resposta…`);
-        setTimeout(() => { if (aguardo && aguardo.id === c.id) { aguardo = null; feed(`⏳ <b>${esc(c.n)}</b> não respondeu a tempo. Tente outro colega!`); pintar(); } }, J.ESPERA_CONVITE + 2000); alvo = null; pintar(); };
+        // 📡 P21 (04/12/2026): quem leva o convite é o painel do professor (o "servidor"); se ele parou de responder há mais de 1 min,
+        //    o convite não chega — avisa logo, em vez de deixar "Esperando…" sem explicação
+        const semServ = () => Date.now() - ((st.praca && st.praca.vivoEm) || 0) > 65000;
+        const msgServ = `📡 O convite não chegou até <b>${esc(c.n)}</b>: o computador do professor não está levando os jogos agora (ele precisa deixar o painel na aba 🎤 Aula). Avise o professor e tente de novo.`;
+        if (semServ()) setTimeout(() => { if (aguardo && aguardo.id === c.id) { aguardo = null; feed(msgServ); pintar(); } }, 8000);
+        setTimeout(() => { if (aguardo && aguardo.id === c.id) { aguardo = null; feed(semServ() ? msgServ : `⏳ <b>${esc(c.n)}</b> não respondeu a tempo. Tente outro colega!`); pintar(); } }, J.ESPERA_CONVITE + 2000); alvo = null; pintar(); };
       const dd = corpo.querySelector(".pr-dnd"); dd.onclick = () => { dnd = !dnd; presenca(); P.toast && P.toast(dnd ? "🔕 Ninguém vai te chamar agora. Você ainda pode chamar e sentar nas mesas." : "🔔 Os colegas podem te chamar de novo."); pintar(); };
     }
 

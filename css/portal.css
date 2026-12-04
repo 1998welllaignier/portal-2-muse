@@ -3734,3 +3734,21 @@ button.jogos5-cta{width:100%;font:inherit;cursor:pointer;text-align:left;margin-
 .pp-vis-al:disabled { opacity: .6; cursor: default; }
 .pp-vis-al span { color: #475569; font-size: .85rem; }
 .pp-visitas-dia { margin: 4px 0 8px; padding: 6px 10px; background: var(--info-bg); border-radius: 8px; font-size: .9rem; }
+
+/* 🚦 BOTÕES FORA DA HORA (04/12/2026): opacos, com o porquê na dica e ao tocar (js/painel.js › fhAplicar) */
+.fh-off { opacity: .45; filter: grayscale(.6); }
+.fh-off:hover, .fh-off:focus-visible { opacity: .75; }
+/* 🎲 Praça (04/12/2026, P4): passo a passo do convite bem visível */
+.pr-passos { margin: 8px 0 0; padding: 8px 10px; background: #fff8dc; border: 1px solid #f2d27a; border-radius: 10px; font-size: .95rem; color: #5b3d00; }
+/* 🎵 P25 (04/12/2026): no painel do professor, a pílula da música fica só com o ícone (antes cobria os nomes da sala de espera)
+   e a página ganha uma folga embaixo, para nada ficar escondido atrás dela */
+body:has(.painel-prof) .mus-bt small { display: none; }
+body:has(.painel-prof) .mus-bt { padding: 6px 10px; }
+.painel-prof { padding-bottom: 72px; }
+/* ⚠️ P26 (04/12/2026): ações que não têm volta ficam numa gaveta vermelha fechada */
+.pp-perigo { border: 2px dashed #f4b9b2; border-radius: 12px; padding: 6px 12px; background: #fff7f7; margin: 8px 0; }
+.pp-perigo > summary { cursor: pointer; font-weight: 800; color: #b42318; }
+/* 🗂️ P17 (04/12/2026): ficha do aluno em grupos */
+.pp-ficha-g { margin: 10px 0 4px; font-weight: 800; color: #334155; }
+.pp-ficha-raro { margin: 10px 0 4px; border: 1px solid var(--linha); border-radius: 10px; padding: 4px 10px; }
+.pp-ficha-raro > summary { cursor: pointer; font-weight: 700; color: #475569; padding: 4px 0; }

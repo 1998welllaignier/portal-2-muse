@@ -312,7 +312,7 @@
   const SA = { tid: null, unsubs: [], d: {}, cfg: Object.assign({}, SA_PADRAO), parts: null, prog: {}, T: null, box: null, iv: null, ajuda: false };
   const saMs = v => !v ? 0 : v.toMillis ? v.toMillis() : v.seconds ? v.seconds * 1000 : +v || 0;
   const saHm = ms => new Date(ms).toLocaleTimeString("pt-BR", { timeZone: "America/Sao_Paulo", hour: "2-digit", minute: "2-digit" });
-  function saParar() { SA.unsubs.forEach(u => { try { u(); } catch (e) {} }); SA.unsubs = []; SA.d = {}; SA.parts = null; SA.prog = {}; SA.T = null; SA.agSes = []; }
+  function saParar() { SA.unsubs.forEach(u => { try { u(); } catch (e) {} }); SA.unsubs = []; SA.d = {}; SA.parts = null; SA.prog = {}; SA.T = null; SA.agSes = []; SA.hel = {}; }
   function saTurmaAtual() {
     const turmas = turmasDeAula(), tem = id => id && turmas.some(x => x.id === id);
     const sel = document.querySelector(".painel-prof .pp-barra #sel"); if (sel && tem(sel.value)) return sel.value;
@@ -333,6 +333,9 @@
     participantes(t).then(r => { if (SA.tid !== tid) return; SA.parts = r;
       r.turmasProg.forEach(id => ["sessao", "palco", "provavivo"].forEach(tp => SA.unsubs.push(db().collection("progresso").where("turma", "==", id).where("tipo", "==", tp)
         .onSnapshot(q => { SA.prog[id + "|" + tp] = q.docs.map(d => d.data()); ok(); }, erro))));
+      // 🌟 P11 (04/12/2026): Modo Helena ao vivo — as cartas respondidas hoje (ficam no progresso da missão, marcadas com hz)
+      SA.hel = {}; r.alunos.filter(a => a.modoHelena).forEach(a => SA.unsubs.push(db().collection("progresso").where("alunoId", "==", a.id)
+        .onSnapshot(q => { SA.hel[a.id] = q.docs.map(d => d.data()); ok(); }, erro)));
       ok(); }).catch(e => console.warn("status: participantes", e));
   }
   function saMontar() {
@@ -375,8 +378,11 @@
       if (provaOn) { const v = pr.filter(p => p.tipo === "provavivo" && p.dia === hoje && al.some(a => a.id === p.alunoId)), ent = v.filter(p => p.enviada).length;
         S.push({ k: "dentro", c: v.length ? "on" : "off", txt: `👥 Na prova: ${v.length} · entregaram: ${ent}`, ir: [prova, ".pp-prova-st"] }); }
       else S.push({ k: "dentro", c: on.length ? "on" : "off", txt: `👥 Dentro agora: ${on.length} de ${al.length - nFora}${vis ? ` · ${vis} de outra turma` : ""}${nFora ? ` · 🚪 ${nFora} fora da aula` : ""}`, ir: [aula, "#pp-barra-aula"], tit: "Conta quem está com o portal aberto agora (os 🎒 agregados e os alunos de outra turma aparecem como \"de outra turma\"; os 🚪 tirados da aula não contam)" });
-      const hel = SA.parts.alunos.filter(a => a.modoHelena).length;
-      S.push({ k: "helena", c: hel ? "on" : "off", txt: hel ? `🌟 Modo Helena: ${hel} ${hel === 1 ? "aluno" : "alunos"}` : "🌟 Modo Helena: ninguém", ir: ["#/painel", ""], tit: "Liga na ficha do aluno, na aba 🏫 Turmas" });
+      const helA = SA.parts.alunos.filter(a => a.modoHelena), d0 = new Date(hoje + "T00:00:00").getTime();
+      const helTxt = helA.map(a => { const cs = (SA.hel && SA.hel[a.id] || []).flatMap(p => Object.values(p.atv || {}).filter(x => x && x.hz && x.quando >= d0));
+        const ult = cs.reduce((m, x) => Math.max(m, x.quando || 0), 0);
+        return `${(a.nome || "").split(" ")[0]}${onIds.has(a.id) ? " 🟢" : ""}: ${cs.length} ${cs.length === 1 ? "carta" : "cartas"} hoje${ult ? " (última " + saHm(ult) + ")" : ""}`; });
+      S.push({ k: "helena", c: helA.length ? "on" : "off", txt: helA.length ? `🌟 Modo Helena · ${helTxt.join(" · ")}` : "🌟 Modo Helena: ninguém", ir: ["#/painel", ""], tit: "Cartas da Vez da Helena respondidas hoje (🟢 = com o portal aberto agora). Liga na ficha do aluno, na aba 🏫 Turmas" });
     } else S.push({ k: "dentro", c: "off", txt: "👥 Dentro agora: contando…", ir: [aula, "#pp-barra-aula"] });
     const pc = P.juntos && P.juntos.cfgPraca ? P.juntos.cfgPraca(g.praca) : { liga: true };
     S.push(pc.liga === false ? { k: "praca", c: "off", txt: "🎲 Praça: desligada", ir: [aula, "#pp-barra-aula"] }
@@ -410,13 +416,55 @@
         <p>⚙️ escolhe quais sinais aparecem, deixa o quadro numa linha só ou esconde. Na 🎤 Aula ao vivo com 2 telas, ele aparece também no seu lado; com 1 tela não, porque essa tela vai para o projetor.</p></div>` : ""}`;
   }
   function saPintar() {
-    saPalco();
+    saPalco(); try { fhAplicar(); } catch (e) {}
     if (!SA.box || !SA.box.isConnected) return;
     if (SA.cfg.mostrar === false) { SA.box._html = ""; SA.box.className = "pp-status escondido"; SA.box.innerHTML = `<button type="button" class="pp-st-b pp-st-volta" data-st="mostrar" title="Mostrar de novo o quadro de status da aula">📊 Mostrar o status da aula</button>`; medirTopo(); return; }
     const e = saEstado(); if (!e) { SA.box.innerHTML = ""; return; }
     const html = saHtml(e, !!SA.cfg.mini, false);
     if (html !== SA.box._html) { SA.box._html = html; SA.box.className = "pp-status" + (SA.cfg.mini ? " mini" : ""); SA.box.innerHTML = html; medirTopo(); }
   }
+  /* ============================================================
+     🚦 BOTÕES FORA DA HORA (04/12/2026; item 5 da fila: P8, P14 e P19 de docs/PROBLEMAS-DO-PAINEL.md)
+     O botão que não combina com o momento da aula fica OPACO e diz o porquê (na dica e ao tocar). Ele continua funcionando:
+     ao tocar, o painel explica e pergunta "Usar mesmo assim?". Lê o mesmo estado do 📊 quadro de status (SA), da turma escolhida.
+       - aula não iniciada → 🎤 Aula ao vivo, 🎬 Vídeo, 📖 Leitura, 🎡 Roleta, 🔓 Liberar a turma agora, 🏁 Dar a largada, Começar pelo vídeo/leitura
+       - 📝 dia de prova ligado → os mesmos (quem está na prova não vê nada disso)
+       - 🏁 largada já dada → 🏁 Dar a largada (de novo) e Começar pelo vídeo/leitura (tira os alunos da tarefa)
+     Controle: config/geral.foraHora = { liga } (⭐ padrão: ligado), no ⚙️ do 📊 quadro de status.
+     ============================================================ */
+  function fhMotivos() {
+    const t = turmasDeAula().find(x => x.id === SA.tid); if (!t || SA.cfg.foraHora === false) return {};
+    const hoje = N.hoje(), agora = Date.now(), H = SA.d.hoje || {}, PV = SA.d.prova || {};
+    if (!SA.d.hoje && SA.d.hoje !== null) return {};   // ainda lendo
+    const ini = H.dia === hoje && H.iniciadaDia === hoje, provaOn = !!(PV.aberta && PV.dia === hoje && (!PV.ate || PV.ate > agora));
+    const M = {}, todos = (txt, ks) => ks.forEach(k => { if (!M[k]) M[k] = txt; });
+    const telao = ["aovivo", "video", "leitura", "roleta", "largada", "comecar"];
+    if (provaOn) todos("📝 Hoje é dia de prova nesta turma: quem está fazendo a prova não vê o telão, a roleta nem a largada.", telao);
+    if (!ini) { todos("▶️ A aula ainda não foi iniciada: os alunos não veem o telão e continuam com as tarefas fechadas. Inicie pela 📌 Missão de hoje.", telao);
+      M.liberar = "▶️ A aula ainda não foi iniciada: isto abre as tarefas direto, sem a 🚦 sala de espera. O caminho normal é ▶️ Iniciar a aula."; }
+    else if (H.espera && H.largadaEm) { const hm = saHm(saMs(H.largadaEm));
+      if (!M.largada) M.largada = `🏁 A largada já foi dada às ${hm}: as tarefas já estão abertas.`;
+      if (!M.comecar) M.comecar = `🏁 A largada já foi dada às ${hm}: isto tira os alunos da tarefa e leva todos para o telão.`; }
+    return M;
+  }
+  const FH_PALCO = [[/Dar a largada/, "largada"], [/Começar pel[oa]/, "comecar"]];
+  function fhAplicar() {
+    const M = fhMotivos();
+    document.querySelectorAll(".painel-prof .pc-b, .painel-prof .es-prof button, .pc-prof .pc-b").forEach(b => { if (b.dataset.fh) return; const r = FH_PALCO.find(([re]) => re.test(b.textContent)); if (r) b.dataset.fh = r[1]; });
+    // 🚪 item 6 da fila (P12, 04/12/2026): uma porta só — 🎬 Vídeo e 📖 Leitura das Ferramentas eram atalhos para dentro da 🎤 Aula ao vivo;
+    //    ficam escondidos (⭐ padrão) e voltam no ⚙️ do 📊 quadro de status (config/geral.statusAula.atalhos)
+    document.querySelectorAll('.pp-cx-bts [data-fh="video"], .pp-cx-bts [data-fh="leitura"]').forEach(b => { b.hidden = SA.cfg.atalhos !== true; });
+    document.querySelectorAll("[data-fh]").forEach(b => { const m = M[b.dataset.fh] || "";
+      if ((b.dataset.fhPorque || "") === m) return;
+      if (b.dataset.fhTit == null) b.dataset.fhTit = b.title || "";
+      if (m) { b.dataset.fhPorque = m; b.classList.add("fh-off"); b.title = "🚦 " + m + " (toque para usar mesmo assim)"; }
+      else { delete b.dataset.fhPorque; b.classList.remove("fh-off"); b.title = b.dataset.fhTit || ""; } });
+  }
+  document.addEventListener("click", ev => {
+    const b = ev.target.closest && ev.target.closest("[data-fh-porque]"); if (!b || b._fhOk || !b.closest(".painel-prof, .pc-prof")) return;
+    ev.preventDefault(); ev.stopImmediatePropagation();
+    P.confirmar(b.dataset.fhPorque + "\n\nUsar mesmo assim?", "Usar mesmo assim").then(ok => { if (!ok) return; b._fhOk = true; try { b.click(); } finally { b._fhOk = false; } });
+  }, true);
   /* 🎤 Aula ao vivo com 2 telas: cópia sem botões no lado do professor (com 1 tela o palco vai para o projetor) */
   function saPalco() {
     const lado = document.querySelector(".pc-prof.pc-dois .pc-lado"), velho = document.querySelector(".pc-prof .pp-status");
@@ -449,10 +497,13 @@
       <p><label><input type="checkbox" id="st-mostrar" ${c.mostrar !== false ? "checked" : ""}> 📊 Mostrar o quadro <small>(⭐ padrão: ligado)</small></label></p>
       <p><label><input type="radio" name="st-mini" value="0" ${!c.mini ? "checked" : ""}> Aberto, com todos os sinais e avisos <small>(⭐ padrão)</small></label><br>
         <label><input type="radio" name="st-mini" value="1" ${c.mini ? "checked" : ""}> Numa linha só (aula, momento, nota e quem está dentro)</label></p>
-      <fieldset><legend>Sinais que aparecem <small>(⭐ padrão: todos)</small></legend>${SA_SINAIS.map(([k, r]) => `<label class="pp-st-op"><input type="checkbox" data-sk="${k}" ${(c.ocultos || []).includes(k) ? "" : "checked"}> ${esc(r)}</label>`).join("")}</fieldset>
+      <fieldset><legend>Painel da aula</legend>
+      <p><label><input type="checkbox" id="st-fh" ${c.foraHora !== false ? "checked" : ""}> 🚦 Deixar opacos os botões fora da hora, com o porquê (⭐ padrão: ligado)</label></p>
+      <p><label><input type="checkbox" id="st-at" ${c.atalhos === true ? "checked" : ""}> 🎬 📖 Mostrar os atalhos Vídeo e Leitura nas 🧰 Ferramentas (⭐ padrão: desligado; os dois ficam dentro da 🎤 Aula ao vivo)</label></p></fieldset>
+            <fieldset><legend>Sinais que aparecem <small>(⭐ padrão: todos)</small></legend>${SA_SINAIS.map(([k, r]) => `<label class="pp-st-op"><input type="checkbox" data-sk="${k}" ${(c.ocultos || []).includes(k) ? "" : "checked"}> ${esc(r)}</label>`).join("")}</fieldset>
       <p class="row-btns"><button class="btn btn-ok" value="ok">💾 Salvar</button><button class="btn btn-sec" type="button" id="st-padrao">⭐ Voltar ao padrão</button><button class="btn btn-sec" value="x">Fechar</button></p></form></dialog>`);
     document.body.appendChild(dlg); dlg.addEventListener("close", () => {
-      if (dlg.returnValue === "ok") saGuardar({ mostrar: dlg.querySelector("#st-mostrar").checked, mini: dlg.querySelector('[name="st-mini"]:checked').value === "1",
+      if (dlg.returnValue === "ok") saGuardar({ foraHora: dlg.querySelector("#st-fh").checked, atalhos: dlg.querySelector("#st-at").checked, mostrar: dlg.querySelector("#st-mostrar").checked, mini: dlg.querySelector('[name="st-mini"]:checked').value === "1",
         ocultos: [...dlg.querySelectorAll("[data-sk]")].filter(x => !x.checked).map(x => x.dataset.sk) });
       dlg.remove(); });
     dlg.querySelector("#st-padrao").onclick = () => { dlg.close(); saGuardar(Object.assign({}, SA_PADRAO)); };
@@ -578,6 +629,7 @@
   /* ❓ quadro "Para que serve e como usar" de cada aba (fica fechado; o professor abre quando quiser) */
   const AJUDA = {
     aula: ["Use durante a aula, projetando ou no seu computador.", [
+      "<b>🎤 Uma porta só para o telão</b>: vídeo e leitura guiada começam pela 🎤 Aula ao vivo (Começar pelo vídeo / Começar pela leitura). Os atalhos 🎬 e 📖 das Ferramentas podem voltar no ⚙️ do 📊 quadro de status. A 🎡 Roleta das Ferramentas e a de dentro da Aula ao vivo são <b>a mesma roleta</b> (mesmos alunos, mesmo sorteio). <b>🚦 Botão opaco</b> = não combina com o momento (aula não iniciada, dia de prova, largada já dada): ao tocar, o painel diz o porquê e pergunta se quer usar mesmo assim.",
       "<b>🎟️ Chegou aluno de outra turma</b> (na caixa da 🚦 Sala de espera): busca pelo nome em <b>todas as turmas e séries</b> e põe o aluno nesta aula, <b>só hoje</b> (sala de espera, vídeo e leitura ao vivo, roleta e tarefas). Amanhã ele volta sozinho para a turma dele. A visita aparece na ✅ Chamada desta aula. Mesma série: as tarefas contam na turma dele; outra série: valem como participação. A presença no diário da turma dele não muda. Para tirar: 🚪. ⚙️ no bloco 🚪 Fora da aula mostra ou esconde o botão.",
       "<b>🚪 Tirar o aluno da aula</b> (botão 🚪 ao lado do nome, na 🎤 Aula ao vivo › 👥 A turma agora e na 🚦 Sala de espera): para quem precisa ir embora ou por comportamento. O painel para de esperar a resposta dele na leitura e ele sai da contagem e da roleta (os pontos já feitos continuam). Motivo: 🚶 foi embora = a tela dele fica parada com “Você saiu da aula”; ⚠️ comportamento ou 📌 outro = as tarefas dele travam. Na hora você escolhe a ✅ Chamada (presente ou falta), e fica a anotação “🚪 saiu às…”. ↩️ Trazer de volta desfaz tudo; no dia seguinte volta ao normal sozinho. ⚙️ (no bloco 🚪 Fora da aula): mostrar ou esconder o botão e perguntar ou não o motivo.",
       "<b>📊 Status da aula</b> (quadrinho logo abaixo dos botões do alto, em todas as abas): mostra o que está valendo <b>agora</b> na turma escolhida: ▶️ aula iniciada · 🚦 sala de espera, 🎬 vídeo ou 📖 leitura no telão · 🏁 largada · 📝 valendo nota (aula avaliativa ou dia de prova) · 🖥️ tela cheia · 👥 quem está dentro · 🎲 Praça · 🌟 Modo Helena · 🧭 avaliação do bimestre. Embaixo vêm os avisos quando algo não combina (ex.: leitura no telão sem ▶️ Iniciar) e as regras da aula avaliativa <b>de hoje</b>. Ele só mostra: tocar num sinal leva ao lugar onde aquilo se liga. ⚙️ escolhe os sinais, deixa numa linha só ou esconde (⭐ padrão: tudo, aberto). Na 🎤 Aula ao vivo com 2 telas, aparece também no seu lado.",
@@ -1976,27 +2028,31 @@
     function menuAluno(a) {
       const dlg = h(`<dialog class="pp-dlg"><form method="dialog"><h2>${a.atipico ? "🧩 " : ""}${a.teste ? "🧪 " : ""}${a.emCasa ? "🏠 " : ""}${esc(a.nome)}</h2>${a.emCasa ? `<p class="pp-casa">🏠 <strong>Estuda em casa</strong>${a.emCasaObs ? ": " + esc(a.emCasaObs) : ""}${casaLivreAtivo(a) ? " · 🚀 todas as missões abertas, uma por dia (neste ano)" : ""}. Faz as missões <strong>em casa, pelo portal</strong>: o que ele fizer fica registrado nas missões, no placar e no relatório. No 📒 Diário, a presença dele é J automática.</p>` : ""}<p>${esc(nomeTurma(a.turma))} · código <strong>${esc(a.codigo)}</strong> · ${a.ativo ? "ativo" : "desativado"}${a.outraTurma ? ` · também frequenta a aula do ${esc(nomeTurma(a.outraTurma))}` : ""}</p>
         ${(sx => sx ? `<div class="pp-sx"><span class="pp-sx-ic">${sx.v === "f" ? "👧" : "👦"}</span><span><b>${sx.v === "f" ? "Menina" : "Menino"}</b><br><small>${sx.por === "professor" ? "marcado por você" : `respondido ${sx.v === "f" ? "pela aluna" : "pelo aluno"}${sx.em ? " em " + new Date(sx.em).toLocaleDateString("pt-BR") : ""}`}</small></span></div>` : `<div class="pp-sx falta"><span class="pp-sx-ic">🙋</span><span><b>Ainda não respondeu menino/menina</b><br><small>Responde sozinho na próxima vez que entrar, ou marque aqui embaixo.</small></span></div>`)(sexoDe(a))}
-        <div class="pp-dlg-btns">
+        <!-- 🗂️ P17 (04/12/2026): os 18 botões da ficha agrupados — dia a dia em cima; apoio e perfil; cadastro (raro) numa gaveta fechada -->
+        <p class="pp-ficha-g">📅 Dia a dia</p><div class="pp-dlg-btns">
           <a class="btn" href="#/painel/relatorio/${esc(a.id)}">📄 Relatório do aluno (PDF)</a>
-          <button class="btn btn-sec" value="cod" type="button" data-x="cod">🔑 Gerar novo código</button>
-          <button class="btn btn-sec" value="nome" type="button" data-x="nome">✏️ Corrigir nome</button>
-          <button class="btn btn-sec" type="button" data-x="sexo">↔️ Corrigir: é menino ou menina?${(sx => sx ? ` (hoje: ${sx.v === "f" ? "👧 Menina" : "👦 Menino"})` : " (ainda não respondeu)")(sexoDe(a))}</button>
-          <button class="btn btn-sec" type="button" data-x="turma">🔀 Mudar de turma</button>
-          ${(P.turma(a.turma) || {}).livre ? `<button class="btn btn-sec" type="button" data-x="serie">🎓 Mudar a série (Agregados) · hoje: ${esc((cat().series.find(y => y.id === a.serie) || { nome: "sem série" }).nome)}</button>` : ""}
+          <button class="btn btn-sec" type="button" data-x="libera">🔓 Liberar as tarefas fora do horário (só este aluno: 1 h, 2 h, 3 h, o dia…)</button>
+          <button class="btn btn-sec" type="button" data-x="hoje1">🎟️ Só hoje: assistir à aula de outra turma (desfaz sozinho amanhã)</button>
+          <button class="btn btn-sec" type="button" data-x="familia">${a.lembreteFamilia ? "🎬 Desligar o lembrete da família (no fim de cada aula)" : "🎬 Lembrar de mandar o relatório/vídeo à família no fim de cada aula"}</button>
+        </div><p class="pp-ficha-g">🧩 Apoio e perfil</p><div class="pp-dlg-btns">
           <button class="btn btn-sec" type="button" data-x="atipico">${a.atipico ? "🧩 Tirar a marcação de aluno atípico" : "🧩 Marcar como aluno atípico (tem PEI)"}</button>
           ${a.atipico ? `<button class="btn btn-sec" type="button" data-x="apoio">📝 Apoios na aula (só você vê)</button>` : ""}
           <button class="btn btn-sec" type="button" data-x="trilha">${a.trilha ? "👣 Tirar a Trilha Passo a Passo" : "👣 Usar a Trilha Passo a Passo (apostila diferenciada)"}</button>
           <button class="btn btn-sec" type="button" data-x="helena">${a.modoHelena ? "🌟 Tirar o Modo Helena" : "🌟 Usar o Modo Helena (Vez da Helena: cartas de um toque em dupla e trilha própria sozinho)"}</button>
           <button class="btn btn-sec" type="button" data-x="casa">${a.emCasa ? "🏠 Tirar “estuda em casa”" : "🏠 Marcar: estuda em casa (pelo portal)"}</button>
           ${a.emCasa ? `<button class="btn btn-sec" type="button" data-x="casalivre">${casaLivreAtivo(a) ? "📅 Voltar à liberação semanal (uma missão nova por semana)" : "🚀 Abrir todas as missões já, uma por dia (começou com o bimestre quase no fim)"}</button>` : ""}
-          <button class="btn btn-sec" type="button" data-x="teste">${a.teste ? "🧪 Voltar a ser aluno comum" : "🧪 Marcar como aluno de teste (não conta na presença, no diário, nas notas e nos relatórios)"}</button>
-          <button class="btn btn-sec" type="button" data-x="libera">🔓 Liberar as tarefas fora do horário (só este aluno: 1 h, 2 h, 3 h, o dia…)</button>
-          <!-- 🧍 "Deixar montar o avatar de novo" saiu em 01/12/2026 (obsoleto, pergunta do professor): o aluno troca o visual sozinho no lobby (🎨 Trocar meu visual) e menino/menina tem o botão ↔️ Corrigir acima -->
-          <button class="btn btn-sec" type="button" data-x="temas">🎉 Refazer a janela do tema (curiosidades + desafio do relógio)</button>
-          <button class="btn btn-sec" type="button" data-x="hoje1">🎟️ Só hoje: assistir à aula de outra turma (desfaz sozinho amanhã)</button>
+          <button class="btn btn-sec" type="button" data-x="sexo">↔️ Corrigir: é menino ou menina?${(sx => sx ? ` (hoje: ${sx.v === "f" ? "👧 Menina" : "👦 Menino"})` : " (ainda não respondeu)")(sexoDe(a))}</button>
+        </div><details class="pp-ficha-raro"><summary>🛠️ Cadastro e casos raros (código, nome, turma, desativar…)</summary><div class="pp-dlg-btns">
+          <button class="btn btn-sec" value="cod" type="button" data-x="cod">🔑 Gerar novo código</button>
+          <button class="btn btn-sec" value="nome" type="button" data-x="nome">✏️ Corrigir nome</button>
+          <button class="btn btn-sec" type="button" data-x="turma">🔀 Mudar de turma</button>
+          ${(P.turma(a.turma) || {}).livre ? `<button class="btn btn-sec" type="button" data-x="serie">🎓 Mudar a série (Agregados) · hoje: ${esc((cat().series.find(y => y.id === a.serie) || { nome: "sem série" }).nome)}</button>` : ""}
           <button class="btn btn-sec" type="button" data-x="outra">🏫 Frequenta a aula de outra turma (sempre)</button>
-          <button class="btn btn-sec" type="button" data-x="familia">${a.lembreteFamilia ? "🎬 Desligar o lembrete da família (no fim de cada aula)" : "🎬 Lembrar de mandar o relatório/vídeo à família no fim de cada aula"}</button>
+          <button class="btn btn-sec" type="button" data-x="temas">🎉 Refazer a janela do tema (curiosidades + desafio do relógio)</button>
+          <button class="btn btn-sec" type="button" data-x="teste">${a.teste ? "🧪 Voltar a ser aluno comum" : "🧪 Marcar como aluno de teste (não conta na presença, no diário, nas notas e nos relatórios)"}</button>
+          <!-- 🧍 "Deixar montar o avatar de novo" saiu em 01/12/2026 (obsoleto, pergunta do professor): o aluno troca o visual sozinho no lobby (🎨 Trocar meu visual) e menino/menina tem o botão ↔️ Corrigir acima -->
           <button class="btn btn-sec" type="button" data-x="ativo">${a.ativo ? "⛔ Desativar (saiu da escola)" : "✅ Reativar"}</button>
+        </div></details><div class="pp-dlg-btns">
           <button class="btn" value="x">Fechar</button></div></form></dialog>`);
       document.body.appendChild(dlg); dlg.showModal();
       dlg.addEventListener("close", () => dlg.remove());
@@ -3775,7 +3831,7 @@
       // ⚙️ 14/11/2026: não é mais um quadro separado; vira a linha "Se precisar" dentro do quadro da Missão de hoje
       const box = document.createElement("div"); box.className = "pp-trava pp-emerg";
       box.innerHTML = `<span>🚨 Se precisar:</span> <span class="st">${st}</span>
-        ${g.travaHorario || modoAula ? `<button class="btn btn-sec btn-peq" type="button" data-tr="lib">🔓 Liberar a turma agora</button><button class="btn btn-sec btn-peq" type="button" data-tr="fecha">🔒 Fechar agora</button>${lib.ate > ag || lib.fechadaAte > ag ? `<button class="btn btn-sec btn-peq" type="button" data-tr="normal">↩️ Voltar ao horário normal</button>` : ""}` : `<a class="btn btn-sec btn-peq" href="#/painel/ano">Ligar a trava</a>`}`;
+        ${g.travaHorario || modoAula ? `<button class="btn btn-sec btn-peq" type="button" data-tr="lib" data-fh="liberar">🔓 Liberar a turma agora</button><button class="btn btn-sec btn-peq" type="button" data-tr="fecha">🔒 Fechar agora</button>${lib.ate > ag || lib.fechadaAte > ag ? `<button class="btn btn-sec btn-peq" type="button" data-tr="normal">↩️ Voltar ao horário normal</button>` : ""}` : `<a class="btn btn-sec btn-peq" href="#/painel/ano">Ligar a trava</a>`}`;
       (el.querySelector(".pp-hoje") || el.querySelector(".pp-barra")).appendChild(box);
       const ref = db().collection("config").doc("liberar_" + t.id);
       box.querySelectorAll("[data-tr]").forEach(b => b.onclick = async () => {
@@ -3839,7 +3895,8 @@
       const it = T.find(x => x[1] === aberta); cxPain.querySelector(".pp-cx-cab b").textContent = it ? it[2] : "";
       if (!aberta) cxPain.querySelectorAll("iframe").forEach(f => { const s = f.src; f.src = "about:blank"; f.src = s; });   // fechou a gaveta: o vídeo para de tocar
     };
-    bts.innerHTML = ""; T.forEach(([tipo, x, rot, dica]) => { const b = document.createElement("button"); b.type = "button"; b.className = "pp-cx-b" + (tipo === "gav" ? " gav" : ""); b.title = dica;
+    const FH_K = { "🎤 Aula ao vivo": "aovivo", "🎬 Vídeo": "video", "📖 Leitura guiada": "leitura", "🎡 Roleta": "roleta" };   // 🚦 botões fora da hora (04/12/2026)
+    bts.innerHTML = ""; T.forEach(([tipo, x, rot, dica]) => { const b = document.createElement("button"); b.type = "button"; b.className = "pp-cx-b" + (tipo === "gav" ? " gav" : ""); b.title = dica; if (FH_K[rot]) { b.dataset.fh = FH_K[rot]; b.dataset.fhTit = dica; if ((rot === "🎬 Vídeo" || rot === "📖 Leitura guiada") && SA.cfg.atalhos !== true) b.hidden = true; }
       b.textContent = rot + (tipo === "gav" ? " ▾" : ""); if (tipo === "gav") { b.dataset.gav = x; b.setAttribute("aria-expanded", "false"); b.onclick = () => abrir(x); } else b.onclick = x; bts.appendChild(b); });
     cxPain.querySelector(".pp-cx-x").onclick = () => abrir(aberta);
     el.querySelectorAll(".pp-cx-mover").forEach(b => bts.appendChild(b));   // 👀 apostila do aluno, 📋 cartaz e 🖥️ tela cheia também moram na barra (23/11/2026)
@@ -3970,10 +4027,12 @@
   /* -------- Ano letivo: virada de ano -------- */
   async function telaAno(u) {
     const cfg = await config();
+    // ⚠️ P26 (04/12/2026): a virada de ano (desativa todos os alunos) fica numa gaveta fechada e vermelha, longe do dia a dia
     const el = tela(topo(u, "config") + subConfig("ano") + `<div class="painel"><h2>Ano letivo atual: ${esc(cfg.ano)}</h2>
+      <details class="pp-perigo"><summary>⚠️ Virada de ano letivo (só no começo do ano: desativa todos os alunos)</summary>
       <p>No começo de cada ano letivo:</p><ol><li>Clique em <strong>Começar novo ano</strong>: todos os alunos ativos são desativados (os códigos param de funcionar), mas o histórico fica guardado.</li>
       <li>Importe as listas novas em <a href="#/painel/importar">⚙️ Configurações › 📥 Importar alunos</a>.</li><li>Imprima os cartões com os códigos novos.</li></ol>
-      <div class="row-btns"><button class="btn" id="novo" type="button">📅 Começar o ano ${esc(cfg.ano + 1)}</button></div>
+      <div class="row-btns"><button class="btn" id="novo" type="button">📅 Começar o ano ${esc(cfg.ano + 1)}</button></div></details>
       <p class="ajuda">👣 Quem usava a Trilha Passo a Passo e 🧩 os alunos atípicos voltam já marcados quando você importa as listas do ano novo (o 9º ano sai da escola e fica fora do relatório; quem repetir volta marcado igual). Confira no relatório abaixo.</p></div>
       <div class="painel" id="heranca"><h2>👣🧩 Marcações do ano passado</h2><p class="ajuda">Carregando…</p></div>
       <div class="painel"><h2>🗓️ Bimestre em uso</h2>

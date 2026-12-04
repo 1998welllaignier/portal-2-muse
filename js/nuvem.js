@@ -138,7 +138,11 @@
     const chave = s.alunoIds.join("+") + s.entrou; if (vigia && vigia.chave === chave) return;
     if (vigia) vigia.parar();
     // o sinal só é renovado se o código ainda é deste navegador (transação): um computador que voltou do "sono" não toma de volta
-    const unsubs = [], ping = () => s.alunoIds.forEach((id, i) => { const u = app(i).auth.currentUser; if (!u) return; const db = app(i).db, ref = db.collection("progresso").doc(id + "_sessao");
+    // 📡 P15 (04/12/2026): logo depois de recarregar, o login anônimo ainda não voltou (currentUser = null) e o primeiro sinal
+    //    era pulado — o "estou aqui" só chegava 1 minuto depois. Agora tenta de novo a cada 3 s até o login voltar (até 10 vezes).
+    let tentativas = 0;
+    const unsubs = [], ping = () => s.alunoIds.forEach((id, i) => { const u = app(i).auth.currentUser;
+      if (!u) { if (tentativas++ < 10) setTimeout(() => { if (vigia && vigia.chave === chave) ping(); }, 3000); return; } const db = app(i).db, ref = db.collection("progresso").doc(id + "_sessao");
       db.runTransaction(async t => { const sn = await t.get(ref), d = sn.exists ? sn.data() : {};
         if (d.uid && d.uid !== u.uid) return false;
         t.set(ref, { alunoId: id, turma: s.turma, tipo: "sessao", uid: u.uid, ping: N.FV.serverTimestamp(), pc: pcId() }, { merge: true }); return true;
