@@ -63,3 +63,15 @@ O teste do 6º M2 aprovou a técnica ("que salto gigantesco"). Agora: régua em 
   - **Sem** violência e **sem** marca de jogo.
   - Se for usar lugares reais de Curionópolis, conferir com o professor antes.
 - **Teste:** `pixel-cidade/` é um sobrevoo de 10 s em pixel art (320×180 ampliado 6×) de uma cidadezinha **genérica**. Tem a placa do lugar digitando, as luzes acendendo, os carros, a bandeira tremulando e o reflexo no lago.
+
+## Para avaliar em 2027: 3D (04/12/2026, pedido do professor)
+- **three.js** (biblioteca em JavaScript que desenha 3D no navegador): caminho para uma "cidade digital" em 3D dentro do portal. **Antes de adotar, testar o peso nos computadores da sala**, que têm Windows 10/11 e máquinas mais fracas.
+- **Blender + Claude (Blender MCP, grátis):** para criar personagens 3D, como o Cronobô em 3D. Precisa do Blender instalado no computador de casa. O caminho visto no reel "Faz um Prompt" foi:
+  1. gerar uma imagem de referência, de preferência em "pose T";
+  2. transformar a imagem em 3D (Hunyuan3D-2);
+  3. o Claude pinta e coloca o esqueleto (*rig*);
+  4. reaproveitar uma animação feita à mão (*retargeting*).
+- **Custo de cada ferramenta:**
+  - **Dinheiro:** todas são grátis.
+  - **Limite do Claude:** o 3D gasta bem mais que o 2D, porque exige muitas idas e vindas.
+  - **Peso no computador:** renderizar vídeo 3D pesa no computador que faz o vídeo, e um jogo 3D pesa no computador do aluno.
