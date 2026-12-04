@@ -2436,6 +2436,10 @@ body.simc-travado { overflow: hidden; }
 /* 🎡 Roleta da leitura (dentro do placar ao vivo, 20/11/2026) */
 .pl-rol-bt{background:#a855f7;color:#fff;border-color:#a855f7}
 .rl-cobre{position:fixed;inset:0;z-index:9500;background:rgba(15,23,42,.72);display:flex;align-items:center;justify-content:center;padding:16px}
+/* 🎡 P35 (04/12/2026): na Aula ao vivo com 2 telas, a roleta ocupa só a área à esquerda da coluna do painel (antes ficava cortada atrás dela) */
+body.pc-aberto.pc-2t .rl-cobre{right:42%}
+body.pc-aberto.pc-2t .rl-caixa{width:min(760px,100%);padding:16px 18px 14px}
+body.pc-aberto.pc-2t .rl-roda{width:min(440px,62vh,100%)}
 .rl-caixa{position:relative;background:#fff;border-radius:26px;padding:20px 28px 18px;width:min(760px,96vw);max-height:96vh;overflow:auto;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.45)}
 .rl-caixa h2{margin:0;font-size:2rem}.rl-sub{margin:2px 0 8px;color:#475569;font-size:1.1rem}
 .rl-x{position:absolute;right:14px;top:14px;border:0;background:#e2e8f0;border-radius:10px;padding:8px 12px;font-weight:800;cursor:pointer}
@@ -3608,6 +3612,10 @@ button.jogos5-cta{width:100%;font:inherit;cursor:pointer;text-align:left;margin-
 .du-cx .du-palco{border-radius:0;min-height:0;padding-bottom:100px}
 .du-top{padding:20px 26px 10px}.du-top h2{margin:0;font-size:clamp(1.5rem,3.6vw,2.4rem)}.du-top p{margin:6px 0 0;font-size:clamp(1rem,2vw,1.3rem)}
 .du-ve .du-rodas{padding-bottom:18px}
+/* ⚔️ P36 (04/12/2026): na tela do aluno as rodas do duelo ficavam uma embaixo da outra e a 2ª saía da tela; agora cabem lado a lado */
+.du-ve .du-rodas{flex-wrap:nowrap;gap:clamp(12px,3vw,40px)}
+.du-ve .du-roda .rl-roda,.du-ve .du-roda .rl-roda-viva{width:min(42vh,420px,44vw)!important}
+.du-ve .du-rodas.n3 .du-roda .rl-roda,.du-ve .du-rodas.n3 .du-roda .rl-roda-viva{width:min(34vh,290px,29vw)!important}
 .du-ops{display:flex;flex-wrap:wrap;gap:16px;justify-content:center;padding:8px 20px 14px}
 .du-op{position:relative;width:clamp(150px,24vw,240px);height:clamp(150px,22vw,200px);border:0;border-radius:24px;color:#fff;font-weight:900;font-size:clamp(1.1rem,2.2vw,1.6rem);display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 8px 0 rgba(0,0,0,.25);cursor:pointer;transition:transform .12s}
 .du-op:hover:not(:disabled){transform:translateY(-4px)}.du-op:disabled{cursor:default;opacity:.35}.du-op.sel{opacity:1;outline:7px solid #fde047;transform:translateY(-4px)}
@@ -3753,6 +3761,7 @@ body:has(.painel-prof) .mus-bt { padding: 6px 10px; }
 .pp-ficha-raro { margin: 10px 0 4px; border: 1px solid var(--linha); border-radius: 10px; padding: 4px 10px; }
 .pp-ficha-raro > summary { cursor: pointer; font-weight: 700; color: #475569; padding: 4px 0; }
 .pp-ficha-vis { margin: 6px 0; padding: 6px 10px; background: var(--info-bg); border-radius: 8px; font-size: .9rem; }
+.pp-ficha-oc { margin: 6px 0; padding: 6px 10px; background: #fff4e5; border-left: 4px solid #f59e0b; border-radius: 8px; font-size: .9rem; }
 /* 🔔 P16 (04/12/2026): "Para mim hoje" junta recados, o que falar à turma e o atalho das datas */
 .pp-paramim > summary { cursor: pointer; padding: 2px 0; }
 .pp-paramim .pp-recados, .pp-paramim .pp-avisos { margin: 8px 0 0; box-shadow: none; }

@@ -733,10 +733,14 @@
   function foraAplicar(hd) {
     const s = sess.get(); if (!s || !(s.alunoIds || []).length) return;
     const hj = P.nuvem.hoje(), fo = hd && hd.dia === hj ? (hd.fora || {}) : {}, todos = s.alunoIds.every(id => fo[id] && fo[id].dia === hj);
-    const mot = todos ? (fo[s.alunoIds[0]].motivo || "outro") : "";
-    if (mot === foraEstado) return; const antes = foraEstado; foraEstado = mot;
+    const x0 = todos ? fo[s.alunoIds[0]] : null, mot = x0 ? (x0.motivo || "outro") : "";
+    const parar = mot === "embora" || (mot === "comportamento" && x0.tela);   // ⚠️ P32 (04/12): retirado da sala por comportamento = tela parada também
+    const est = mot + (parar ? "|t" : "");
+    if (est === foraEstado) return; const antes = foraEstado; foraEstado = est;
     document.querySelectorAll(".fora-cobre").forEach(x => x.remove());
-    if (mot === "embora") document.body.appendChild(h(`<div class="fora-cobre" role="alertdialog" aria-label="Você saiu da aula"><div class="fora-caixa"><p class="fora-ic">🚪</p>
+    if (parar && mot === "comportamento") document.body.appendChild(h(`<div class="fora-cobre" role="alertdialog" aria-label="Você saiu da aula"><div class="fora-caixa"><p class="fora-ic">🚪</p>
+      <h2>Você saiu da aula de hoje</h2><p>O professor pediu que você saísse da sala. O que você já fez continua salvo.</p></div></div>`));
+    else if (parar) document.body.appendChild(h(`<div class="fora-cobre" role="alertdialog" aria-label="Você saiu da aula"><div class="fora-caixa"><p class="fora-ic">🚪</p>
       <h2>Você saiu da aula de hoje</h2><p>O professor marcou a sua saída. O que você já fez continua salvo.</p><p class="fora-ate">👋 Até a próxima aula!</p></div></div>`));
     try { P.trava.limpar(); } catch (e) {}
     if (!mot && antes) toast("↩️ O professor trouxe você de volta para a aula!");

@@ -445,6 +445,14 @@
       video: null, slide: 0, leitor: null, leu: false, termo: null, perg: null, xp: {}, lidos: {}, perguntas: {},
       rev: mid === "rv" && (ctx.revisa || []).length && tremLigado() ? { ms: ctx.revisa.slice(), n: perguntasPorEstacao() } : null };
     let telaoInfo = null, jan = ctx.jan || null, mestre = null, abrirTurma = false, inicioLeitura = 0;
+    /* ↩️ P29 (04/12/2026): apertar F5 fechava a Aula ao vivo e os alunos voltavam para a sala de espera (isso continua: com o
+       painel fechado, ninguém fica preso numa tela parada). Agora o ponto onde parou fica guardado nesta aba (sessionStorage,
+       só sobrevive ao F5, não a fechar a aba) por 20 min, e na sala de espera aparece "↩️ Continuar de onde parou".
+       Controle: ⚙️ do 📊 quadro de status › "↩️ Continuar de onde parou" (config/geral.statusAula.retomar; ⭐ padrão: ligado). */
+    const RK = "pc-retomar-" + t.id, retomarLigado = () => ctx.retomar !== false;
+    let RET = null, retX = null;
+    try { const r = JSON.parse(sessionStorage.getItem(RK) || "null"); sessionStorage.removeItem(RK);
+      if (r && r.d && r.d.dia === hoje() && Date.now() - r.em < 20 * 60000 && r.d.aid === aid && r.d.mid === mid && (r.d.momento === "leitura" || r.d.momento === "video") && retomarLigado()) RET = r.d; } catch (e) {}
     /* 📢 aviso da semana (30/11/2026, decisão do professor): passa logo depois do lobby e antes do vídeo da aula; o 🎬 Começar
        pelo vídeo toca primeiro o aviso e, quando ele acaba, o vídeo da aula começa sozinho. Controle: js/espera.js (gaveta 📢). */
     let AV = null;
@@ -456,7 +464,7 @@
     const marcarAviso = () => { if (!AV || AV.feito) return; AV.feito = true; d.aviso = null;
       alvo.forEach(tt => db().collection("config").doc("hoje_" + tt).set({ avisoEm: Date.now() }, { merge: true }).catch(() => {})); };
     const tr = P.leitura && P.leitura.trechos ? material(aid, mid, d.rev).then(m => { M = m; d.titulo = semTags(m.T.titulo); pintar(); }) : Promise.resolve();
-    document.body.classList.add("pc-aberto");
+    document.body.classList.add("pc-aberto"); document.body.classList.toggle("pc-2t", doisTelas);   // 🎡 P35: na 2 telas, a roleta fica à esquerda da coluna do painel
     const cx = h(`<div class="pc-prof ${doisTelas ? "pc-dois" : "pc-um"}" role="dialog" aria-label="Aula ao vivo">
       <div class="pc-palco-prof"><div class="pc-area pc-area-p"></div><div class="pc-video pc-video-p" hidden></div></div>
       <aside class="pc-lado"><div class="pc-topo"><h2>🎤 Aula ao vivo · ${esc(ctx.nomeTurma || t.id)}</h2><span class="pc-modo">${doisTelas ? "🖥️📽️ 2 telas" : "🖥️ 1 tela"}</span></div>
@@ -493,7 +501,8 @@
     const hb = setInterval(() => { if (!cx.isConnected) return clearInterval(hb); salvar(true); }, 20000);
     const ivOn = setInterval(() => { if (!cx.isConnected) return clearInterval(ivOn); contar(); if (!doisTelas || d.momento !== "video") relatorio(); }, 2000);
     addEventListener("beforeunload", sairUnload);
-    function sairUnload() { try { const o = publico(); o.momento = "espera"; alvo.forEach(id => db().collection("config").doc("palco_" + id).set(o)); } catch (e) {} }
+    function sairUnload() { try { if (d.momento === "leitura" || d.momento === "video") sessionStorage.setItem(RK, JSON.stringify({ em: Date.now(), d })); } catch (e) {}
+      try { const o = publico(); o.momento = "espera"; alvo.forEach(id => db().collection("config").doc("palco_" + id).set(o)); } catch (e) {} }
 
     /* ---- quem está online e respostas ---- */
     const foraIds = () => P.foraAula ? P.foraAula.ids(t.id) : new Set();   // 🚪 tirados da aula pelo professor (03/12/2026): não são esperados nem contados
@@ -573,6 +582,11 @@
       if (doisTelas && etapa && !telaoAtivo()) { pend = { momento, o2 }; restaurar(); garantirTelao(); pintar(); return; }
       pend = null; irAgora(momento, o2, etapa);
     }
+    function retomar() { const r = RET; RET = null; if (!r) return pintar();
+      ["sessao", "xp", "lidos", "perguntas", "voltaSlide", "_viuVideo"].forEach(k => { if (r[k] != null) d[k] = r[k]; });   // as respostas dos alunos usam a mesma sessão
+      P.leituraAtual = { turmas: alvo, sessao: d.sessao };
+      if (r.momento === "leitura") { retX = { slide: r.slide, leitor: r.leitor, leu: r.leu, perg: r.perg }; ir("leitura"); }
+      else ir("video", r.video && r.video.vid ? { vid: r.video.vid, nome: r.video.titulo } : {}); }
     function vinhetaLocal() {   // na tela do professor também (com som só na 1 tela: na 2 telas o som sai do projetor)
       const host = cx.querySelector(".pc-palco-prof"); if (!P.vinheta) return;
       if (vinAtiva()) { P.vinheta.mostrar(host, d.vinheta, agora, { som: !doisTelas }); clearTimeout(tVin); tVin = setTimeout(pintar, d.vinheta.em + d.vinheta.dur - agora() + 150); }
@@ -592,7 +606,7 @@
         d.video = { vid: v.id, titulo: v.nome, estado: "pause", pos: 0, emMs: agora() }; ultPub = "";
         if (doisTelas) garantirTelao(); }
       const trem = !!(M && M.rev), volta = trem && momento === "leitura" && d.momento === "video" && d.voltaSlide != null;
-      if (momento === "leitura" && d.momento !== "leitura") { if (volta) { d.slide = Math.min(d.voltaSlide, N() - 1); d.voltaSlide = null; d.perg = null; d.termo = null; const s2 = M.slides[d.slide]; if (s2 && s2.t === "pergunta" && !doisTelas && P.sons && P.sons.pergunta) setTimeout(() => { try { P.sons.pergunta(); } catch (e) {} }, 300); } else { d.slide = 0; d.leitor = null; d.leu = false; d.perg = null; d.termo = null; inicioLeitura = Date.now(); } }
+      if (momento === "leitura" && d.momento !== "leitura") { if (volta) { d.slide = Math.min(d.voltaSlide, N() - 1); d.voltaSlide = null; d.perg = null; d.termo = null; const s2 = M.slides[d.slide]; if (s2 && s2.t === "pergunta" && !doisTelas && P.sons && P.sons.pergunta) setTimeout(() => { try { P.sons.pergunta(); } catch (e) {} }, 300); } else if (retX) { d.slide = Math.min(retX.slide || 0, Math.max(0, N() - 1)); d.leitor = retX.leitor || null; d.leu = !!retX.leu; d.perg = retX.perg || null; d.termo = null; retX = null; inicioLeitura = Date.now(); } else { d.slide = 0; d.leitor = null; d.leu = false; d.perg = null; d.termo = null; inicioLeitura = Date.now(); } }
       if (momento === "video") d._fimAuto = false;
       if (trem && d.momento !== "espera" && momento !== "espera") etapa = false;   // 🚂 entre a estação e as perguntas, sem vinhetinha (só na primeira vez)
       if (momento !== "video" && mestre) { try { mestre.destroy(); } catch (e) {} mestre = null; vbox.innerHTML = ""; }
@@ -687,7 +701,7 @@
       if (P.lousa && P.lousa.fechar && P.lousa.estado && P.lousa.estado().modo) P.lousa.fechar();
       if (BC) BC.removeEventListener("message", onBC); removeEventListener("beforeunload", sairUnload);
       if (jan && !jan.closed) try { jan.close(); } catch (e) {}
-      P.leituraAtual = null; document.body.classList.remove("pc-aberto", "pc-mini"); if (pilula) pilula.remove(); cx.remove(); aberto = null;
+      P.leituraAtual = null; document.body.classList.remove("pc-aberto", "pc-mini", "pc-2t"); if (pilula) pilula.remove(); cx.remove(); aberto = null;
     }
 
     /* ---- 🔗 qualquer vídeo do YouTube (colar o link), em sincronia, como antes no 📡 Transmitir ---- */
@@ -743,6 +757,9 @@
       const B = [];   // [classe, rótulo, ação, dica]
       if (vinAtiva()) B.push(["pc-g pc-amarelo", "⏭ Pular vinheta", pularVinheta, d.momento === "video" ? "O vídeo começa agora" : "Vai direto para o primeiro trecho"]);
       if (d.momento === "espera") {
+        if (RET) { const r = RET, lt = r.momento === "leitura";
+          B.push(["pc-g pc-amarelo", lt ? `↩️ Continuar a leitura de onde parou${M ? ` (slide ${(r.slide || 0) + 1} de ${N()})` : ""}` : `↩️ Voltar ao vídeo (${esc((r.video && r.video.titulo) || "vídeo")})`, () => retomar(), "A aula ao vivo fechou (F5 ou a página recarregou): volta para onde estava, com os pontos e as respostas de antes"]);
+          B.push(["", "✕ Não, começar do zero", () => { RET = null; pintar(); }]); }
         const comAviso = AV && AV.video && !AV.feito;
         B.push(["pc-g pc-verde", comAviso ? "🎬 Começar pelo vídeo (antes, o 📢 aviso)" : "🎬 Começar pelo vídeo", () => { d._viuVideo = true; ir("video"); }, comAviso ? "Primeiro o vídeo do aviso da semana; quando ele acabar, o vídeo da aula começa sozinho" : vids.length ? vids[0].nome : "Esta missão não tem vídeo"]);
         if (AV && AV.vid && !AV.feito) B.push(["", "📢 Tocar só o aviso", () => { marcarAviso(); ir("video", { vid: AV.vid, nome: "📢 Aviso da semana" }); }, "O vídeo do aviso da semana; a faixa sai do lobby"]);
