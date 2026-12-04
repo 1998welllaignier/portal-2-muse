@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<style>
+html,body{margin:0;background:#1b1430;overflow:hidden}
+#c{position:absolute;left:0;top:0;width:1920px;height:1080px;image-rendering:pixelated}
+#placa{position:absolute;left:0;top:96px;padding:22px 40px 22px 48px;background:rgba(20,16,30,.78);color:#f5ecd9;font-family:"DejaVu Sans Mono",monospace;opacity:0}
+#placa b{display:block;font-size:52px;letter-spacing:2px;font-weight:700}
+#placa span{display:block;font-size:30px;color:#cbb994;margin-top:8px;letter-spacing:1px}
+#pular{position:absolute;right:56px;top:96px;padding:14px 22px;background:rgba(20,16,30,.78);color:#cbb994;font-family:"DejaVu Sans Mono",monospace;font-size:26px;border-radius:10px}
+#pular i{font-style:normal;margin-left:14px;padding:4px 10px;border:2px solid #cbb994;border-radius:6px;color:#f5ecd9}
+</style></head>
+<body><canvas id="c" width="320" height="180"></canvas>
+<div id="placa"><b id="p1"></b><span id="p2"></span></div>
+<div id="pular">Pular <i>Esc</i></div>
+<script>
+/* Teste de 10 s: sobrevoo em PIXEL ART de uma cidadezinha GENÉRICA (não é um lugar real) ao fim da tarde,
+   com cena de abertura, placa do lugar e luzes se acendendo. Tudo desenhado em baixa resolução (320×180)
+   e ampliado 6× sem suavizar, para o pixel aparecer. */
+const c = document.getElementById("c"), g = c.getContext("2d"); g.imageSmoothingEnabled = false;
+window.DEMO = { width: 1920, height: 1080, fps: 30, duration: 10 };
+const cl = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), lerp = (a, b, k) => a + (b - a) * k;
+const eio = k => k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2, seg = (t, a, b) => cl((t - a) / (b - a));
+const rnd = n => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+
+/* mapa 28×28: 0 grama · 1 rua · 2 lago · 3 casa · 4 escola · 5 praça · 6 árvore */
+const N = 28, M = [];
+for (let i = 0; i < N; i++) { M.push([]); for (let j = 0; j < N; j++) {
+  let v = 0; if (i % 7 === 0 || j % 7 === 0) v = 1;
+  else if (i > 8 && i < 13 && j > 15 && j < 27 && !(j % 7 === 0)) v = 2;                 // lago comprido
+  else if (i > 15 && i < 20 && j > 8 && j < 13) v = 4;                                   // escola
+  else if (i > 1 && i < 6 && j > 8 && j < 13) v = 5;                                     // praça
+  else v = rnd(i * 31 + j * 7) < 0.55 ? 3 : (rnd(i + j * 13) < 0.5 ? 6 : 0);
+  M[i].push(v); } }
+const TW = 16, TH = 8;
+const P = (i, j, h = 0) => [(i - j) * TW / 2, (i + j) * TH / 2 - h];
+function losango(x, y, cor) { g.fillStyle = cor; g.beginPath(); g.moveTo(x, y); g.lineTo(x + TW / 2, y + TH / 2); g.lineTo(x, y + TH); g.lineTo(x - TW / 2, y + TH / 2); g.closePath(); g.fill(); }
+function caixa(i, j, h, topo, esq, dir, a = 0.8) {
+  const o = (1 - a) / 2, A = P(i + o, j + o + a), B = P(i + o + a, j + o + a), C = P(i + o + a, j + o), D = P(i + o, j + o);
+  const pol = (pts, cor) => { g.fillStyle = cor; g.beginPath(); pts.forEach(([x, y], k) => k ? g.lineTo(x, y) : g.moveTo(x, y)); g.closePath(); g.fill(); };
+  pol([A, B, [B[0], B[1] - h], [A[0], A[1] - h]], esq); pol([B, C, [C[0], C[1] - h], [B[0], B[1] - h]], dir);
+  pol([[D[0], D[1] - h], [C[0], C[1] - h], [B[0], B[1] - h], [A[0], A[1] - h]], topo);
+}
+/* luz do fim de tarde: cores esquentam e escurecem com o tempo */
+function tom(hex, k) { const n = parseInt(hex.slice(1), 16); let r = n >> 16, gg = n >> 8 & 255, b = n & 255;
+  r = r * (1 - .35 * k) + 40 * k; gg = gg * (1 - .45 * k) + 10 * k; b = b * (1 - .3 * k) + 40 * k; return `rgb(${r | 0},${gg | 0},${b | 0})`; }
+
+window.renderAt = async t => {
+  const noite = 0.2 + 0.75 * seg(t, 1, 9.5);                 // vai escurecendo
+  const sky = g.createLinearGradient(0, 0, 0, 180); sky.addColorStop(0, tom("#f2a65a", noite * .6)); sky.addColorStop(1, tom("#7a4a6e", noite)); g.fillStyle = sky; g.fillRect(0, 0, 320, 180);
+  /* câmera: sobrevoa na diagonal, com movimento travado em pixels inteiros */
+  const k = eio(seg(t, 0, 10)), [cx, cy] = [lerp(-60, 55, k), lerp(52, 112, k)];
+  g.save(); g.translate(Math.round(160 - cx), Math.round(95 - cy));
+  for (let s = 0; s < 2 * N; s++) for (let i = 0; i < N; i++) { const j = s - i; if (j < 0 || j >= N) continue;
+    const v = M[i][j], [x, y] = P(i, j);
+    const chao = { 0: "#6fa24a", 1: "#4b4a55", 2: "#2d4f8a", 3: "#7fb055", 4: "#c9bfa8", 5: "#d9c79a", 6: "#6fa24a" }[v];
+    losango(x, y, tom(chao, noite));
+    if (v === 1 && (i % 7 === 0) !== (j % 7 === 0) && (i + j) % 2) { g.fillStyle = tom("#d8d2a0", noite); g.fillRect(x - 1, y + 3, 2, 1); }   // faixa da rua
+    if (v === 2) { const brilho = (rnd(i * 3 + j) + t * .3) % 1; if (brilho < .18) { g.fillStyle = `rgba(255,210,120,${.35 + .4 * seg(t, 3, 6)})`; g.fillRect(x - 2, y + 3, 4, 1); } }  // reflexo das luzes na água
+    if (v === 3) { const h = 6 + (rnd(i * 5 + j) * 5 | 0);
+      caixa(i, j, h, tom(rnd(i + j) < .5 ? "#d9643a" : "#e07b43", noite), tom("#efe3c8", noite), tom("#cdbd9c", noite));
+      if (t > 3 + rnd(i * 7 + j * 3) * 4) { const [wx, wy] = P(i + .9, j + .5, h * .5); g.fillStyle = "#ffd77a"; g.fillRect(wx - 1, wy - 1, 2, 2); } }   // janelas acendendo
+    if (v === 4 && i === 16 && j === 9) { caixa(16, 9, 12, tom("#e8e2d2", noite), tom("#b9b19c", noite), tom("#a39a84", noite), 3.8);
+      const [fx, fy] = P(18, 11, 12); g.fillStyle = "#3b3b3b"; g.fillRect(fx, fy - 16, 1, 16);
+      g.fillStyle = "#2e9e4f"; g.fillRect(fx + 1, fy - 16 + (Math.sin(t * 8) > 0 ? 0 : 1), 7, 5); g.fillStyle = "#f2d43a"; g.fillRect(fx + 3, fy - 15, 3, 3); }  // bandeira tremulando
+    if (v === 5) { if ((i + j) % 3 === 0) { const [bx, by] = P(i + .5, j + .5); g.fillStyle = tom("#8a6a4a", noite); g.fillRect(bx - 2, by - 1, 4, 1); }
+      if (i === 4 && j === 11) { const [lx, ly] = P(4.5, 11.5); g.fillStyle = "#555"; g.fillRect(lx, ly - 10, 1, 10); if (t > 2.5) { g.fillStyle = "rgba(255,220,140,.9)"; g.fillRect(lx - 1, ly - 12, 3, 2); g.fillStyle = "rgba(255,220,140,.12)"; g.beginPath(); g.arc(lx, ly - 4, 10, 0, 7); g.fill(); } } }
+    if (v === 6) { const [tx, ty] = P(i + .5, j + .5); g.fillStyle = tom("#5a3b22", noite); g.fillRect(tx, ty - 4, 1, 4); g.fillStyle = tom("#3f7a35", noite); g.fillRect(tx - 3, ty - 9, 7, 5); g.fillRect(tx - 2, ty - 11, 5, 2); }
+  }
+  /* carrinhos andando nas ruas, com farol depois que escurece */
+  for (let n = 0; n < 9; n++) { const lin = (n % 4) * 7, dir = n % 2, u = ((t * (1.4 + rnd(n) * .8) + rnd(n * 9) * N) % N);
+    const [x, y] = dir ? P(lin + .5, u, 2) : P(u, lin + .5, 2); const cor = ["#e04a3a", "#3a7be0", "#f2d43a", "#eeeeee"][n % 4];
+    g.fillStyle = tom(cor, noite * .5); g.fillRect(Math.round(x) - 3, Math.round(y) - 1, 6, 3); g.fillStyle = "#1c1c24"; g.fillRect(Math.round(x) - 2, Math.round(y) - 2, 4, 1);
+    if (t > 4) { g.fillStyle = "rgba(255,240,180,.9)"; g.fillRect(Math.round(x) + (dir ? -4 : 3), Math.round(y), 1, 1); } }
+  g.restore();
+  /* vinheta escura nas bordas */
+  const vg = g.createRadialGradient(160, 90, 80, 160, 90, 200); vg.addColorStop(0, "rgba(0,0,0,0)"); vg.addColorStop(1, `rgba(20,10,30,${.35 + .2 * noite})`); g.fillStyle = vg; g.fillRect(0, 0, 320, 180);
+
+  /* placa do lugar (cena de abertura) */
+  const kp = seg(t, 0.6, 1.2), ks = 1 - seg(t, 8.6, 9.3);
+  document.getElementById("placa").style.opacity = Math.min(kp, ks);
+  document.getElementById("placa").style.transform = `translateX(${-40 * (1 - kp)}px)`;
+  const L1 = "Praça da Escola", L2 = "Cidade digital · fim de tarde";
+  document.getElementById("p1").textContent = L1.slice(0, Math.round(L1.length * seg(t, 1.0, 2.2)));
+  document.getElementById("p2").textContent = L2.slice(0, Math.round(L2.length * seg(t, 2.0, 3.4)));
+};
+window.renderAt(0); window.__ready = true;
+</script></body></html>

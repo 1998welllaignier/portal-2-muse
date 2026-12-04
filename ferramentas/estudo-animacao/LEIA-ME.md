@@ -56,3 +56,10 @@ O teste do 6º M2 aprovou a técnica ("que salto gigantesco"). Agora: régua em 
 - Estilos a testar: o isométrico (o computador por dentro vira uma cidadezinha, e o "2 + 3" viaja do teclado ao processador e à tela), o adesivo (cartões entrada/processamento/saída) e a Lara com emoções atuadas.
 - O professor compara antes × depois e decide o que vira padrão.
 - Atenção: o `duracao.txt` da pasta `2027-6ano-m2` é de um rascunho antigo (72 s) e não vale.
+
+## Ideia para 2027: "cidade digital" em mundo aberto (04/12/2026)
+- **Referência:** uma reportagem da Gazeta Carajás (reel de 04/12/2026) sobre um jogo de alunos de ADS da Faculdade Serra Dourada (Canaã dos Carajás, prof. Matheus S. D. Araujo). É um jogo "ao estilo GTA", em pixel art e visão isométrica, com a cidade real como cenário: o Lago da Prefeitura, com cena de abertura, placa do lugar ("fim de tarde") e botão Pular/Esc.
+- **Ideia para o portal:** o lobby ou as missões viram um mapa de **mundo aberto** de uma cidade, com lugares que guardam missões (escola: rede; banco: golpe do Pix; prefeitura: dados pessoais), aproveitando a **educação baseada no lugar**.
+  - **Sem** violência e **sem** marca de jogo.
+  - Se for usar lugares reais de Curionópolis, conferir com o professor antes.
+- **Teste:** `pixel-cidade/` é um sobrevoo de 10 s em pixel art (320×180 ampliado 6×) de uma cidadezinha **genérica**. Tem a placa do lugar digitando, as luzes acendendo, os carros, a bandeira tremulando e o reflexo no lago.

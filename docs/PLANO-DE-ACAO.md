@@ -11,6 +11,7 @@
   - `lemomo-ai/lemo-opuscar`: 99 estilos de filme
   - `Vincentwei1021/mg-styles-15`: 15 estilos de *motion graphics*, o mais parecido com o nosso `video2d`
   - `JohnHeibel/ClaudeAnimationBase`: 31 emoções atuadas e traço de pincel, para deixar o Cronobô mais expressivo. Aproveitar só a técnica, nunca o personagem do kit, que é mascote de marca.
+- **Ideia para 2027 (04/12/2026):** uma **"cidade digital" em mundo aberto**, em pixel art e visão isométrica: os lugares da cidade guardam as missões. A inspiração foi o jogo dos alunos da Faculdade Serra Dourada sobre Canaã dos Carajás. Detalhes e o teste em `ferramentas/estudo-animacao/LEIA-ME.md`. Junto entra a ideia de um **simulador de montar a rede** (roteador, switch, cabos e Wi-Fi) para o 8º e o 9º.
 - **Guardado para um dia:** a história “aventura” do 6º da aula de IA (vídeo: `ferramentas/video2d/especial-ia-6ano-guardado-aventura`, roteiro e voz prontos; apostila: `ferramentas/aula_especial/ia-6ano-guardado-aventura`).
 
 ### 🥇 1º DA FILA — 📸 Painel que lê menos + 📅 Minha semana com a aula remarcada (pedido do professor, 30/11/2026, 21h32: "no começo da fila")
