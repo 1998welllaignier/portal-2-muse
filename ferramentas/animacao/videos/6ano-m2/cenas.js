@@ -57,8 +57,6 @@ function portal(t, x0, y0, w, h, k) { // o "túnel" de trilhas que leva para den
   for (let i = 0; i < 26; i++) { const a = i * 2.4, f = ((hash(i) + t * .7) % 1); g.fillStyle = `rgba(255,255,255,${f * k})`; g.beginPath(); g.arc(cx + Math.cos(a) * f * w * .7, cy + Math.sin(a) * f * h * .7, 2 + 4 * f, 0, 7); g.fill(); }
 }
 
-/* cena 0: abertura (será feita depois da aprovação da amostra) */
-CENAS[0] = { chip: "", draw(t) { g.fillStyle = "#0b1a3a"; g.fillRect(0, 0, W, H); } };
 
 /* ---------- cena 1: o mistério do 2 + 3 (a Lara atua) ---------- */
 CENAS[1] = { chip: "O MISTÉRIO",
@@ -112,7 +110,7 @@ function predio(p, t, kh) {
       const tela = [IP(i + .14, j + p.b, 72), IP(i + p.a - .14, j + p.b, 72), IP(i + p.a - .14, j + p.b, 44 + hh), IP(i + .14, j + p.b, 44 + hh)];
       const lig = .6 + .4 * Math.sin(t * 3); poly(tela, `rgba(34,197,94,${.55 + .25 * lig})`);
       if (window.TELAO5 && t >= window.TELAO5) { g.save(); const [x, y] = IP(p.ci, j + p.b, 58 + hh / 2); g.translate(x, y); g.transform(1, .5, 0, 1, 0, 0); g.scale(back(seg(t, window.TELAO5, window.TELAO5 + .4)), back(seg(t, window.TELAO5, window.TELAO5 + .4)));
-        txt("5", 0, 0, 110, 900, "#fff"); g.restore(); } }
+        const mm = g.getTransform(); g.globalAlpha = zonaLivre(mm.e, mm.f, 60 * mm.a, 60 * mm.a); txt("5", 0, 0, 110, 900, "#fff"); g.restore(); } }
     return; }
   caixaI(i, j, p.a, p.b, h, p.cor);
   if (kh < .7) return;
@@ -154,7 +152,8 @@ function cidade(t, kSobe, extra) {
   if (extra) extra.forEach(e => obj.push(e));
   obj.sort((a, b) => a[0] - b[0]).forEach(o => o[1]());
 }
-function rotulo(p, k) { adesivo(fora => { g.font = `800 34px ${F}`; const w = g.measureText(p.nome).width + 50; rr(-w / 2, -32, w, 64, 32); if (fora) return g.stroke(); g.fillStyle = p.lcor; g.fill(); txt(p.nome, 0, 2, 34, 800, "#fff"); }, p.lab[0], p.lab[1], 1, 0, k); }
+const ZONA_HUD = { x1: 640, x2: 1280, y1: 80, y2: 280 };
+function rotulo(p, k) { const m = g.getTransform(), sx = m.a * p.lab[0] + m.e, sy = m.d * p.lab[1] + m.f; g.font = `800 34px ${F}`; const hw = (g.measureText(p.nome).width + 76) / 2 * m.a; const kz = zonaLivre(sx, sy, hw, 40 * m.a, window.HUD_ON ? [ZONA_HUD] : null); if (k <= 0 || kz <= .02) return; g.save(); g.globalAlpha = kz; adesivo(fora => { g.font = `800 34px ${F}`; const w = g.measureText(p.nome).width + 50; rr(-w / 2, -32, w, 64, 32); if (fora) return g.stroke(); g.fillStyle = p.lcor; g.fill(); txt(p.nome, 0, 2, 34, 800, "#fff"); }, p.lab[0], p.lab[1], 1, 0, k);  g.restore(); }
 
 /* adesivos de "todo computador" */
 function celularDes(fora) { rr(-70, -120, 140, 240, 26); if (fora) return g.stroke(); g.fillStyle = NAVY; g.fill(); g.fillStyle = "#60a5fa"; rr(-56, -100, 112, 184, 12); g.fill();
@@ -188,7 +187,7 @@ function cartaoDes(C, t, fora, carimbo) {
   g.save(); g.translate(w / 2 - 76, -h / 2 + 86); if (carimbo > 0) { const z = back(cl(carimbo)); g.scale(z, z); g.rotate(-.2); g.fillStyle = "#fff"; g.beginPath(); g.arc(0, 0, 50, 0, 7); g.fill(); g.strokeStyle = "#16a34a"; g.lineWidth = 12; g.lineCap = "round"; g.beginPath(); g.moveTo(-22, 0); g.lineTo(-6, 18); g.lineTo(26, -20); g.stroke(); }
   else { g.setLineDash([10, 10]); g.strokeStyle = "rgba(255,255,255,.85)"; g.lineWidth = 5; g.beginPath(); g.arc(0, 0, 46, 0, 7); g.stroke(); } g.restore();
 }
-function telaGrande(t, cam, ks, carimbos) { // ks[n] = quando o cartão n "cola"
+function telaGrande(t, cam, ks, carimbos, semBilhete) { // ks[n] = quando o cartão n "cola"
   g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = "#e9eef4"; g.fillRect(0, 0, W, H);
   const [x, y, z] = cam; aplicaCam(x, y, z, t);
   g.strokeStyle = "rgba(47,58,74,.08)"; g.lineWidth = 2; for (let gx = -1600; gx < 4200; gx += 80) { g.beginPath(); g.moveTo(gx, -1400); g.lineTo(gx, 1400); g.stroke(); } for (let gy = -1400; gy < 1400; gy += 80) { g.beginPath(); g.moveTo(-1600, gy); g.lineTo(4200, gy); g.stroke(); }
@@ -198,7 +197,7 @@ function telaGrande(t, cam, ks, carimbos) { // ks[n] = quando o cartão n "cola"
   CART.forEach((C, n) => { // vaga tracejada esperando o cartão (a regra do jogo: 3 paradas)
     g.save(); g.setLineDash([22, 16]); g.strokeStyle = "rgba(30,42,74,.35)"; g.lineWidth = 6; rr(C.x - 410, -300, 820, 600, 48); g.stroke(); g.globalAlpha = .12; txt(C.n, C.x, 0, 160, 900, NAVY); g.restore();
     adesivo(fora => cartaoDes(C, t, fora, carimbos ? carimbos[n] : 0), C.x, 0, 1, [-.03, .02, -.02][n], seg(t, ks[n], ks[n] + .45)); });
-  bilhete(-640, -40, t, 1, "2 + 3");
+  if (!semBilhete) bilhete(-640, -40, t, 1, "2 + 3");
 }
 
 /* ---------- cena 2: a cidade e as 3 etapas ---------- */
@@ -229,7 +228,3 @@ CENAS[2] = { chip: "A CIDADE COMPUTADOR",
     }
   } };
 
-/* cenas 3 a 14: virão depois da aprovação da amostra */
-for (let k = 3; k < NC; k++) CENAS[k] = { chip: "", draw(t) { g.fillStyle = "#0b1a3a"; g.fillRect(0, 0, W, H); txt("cena " + k, 960, 500, 60, 800, "#fff"); } };
-
-iniciarVideo(CENAS);

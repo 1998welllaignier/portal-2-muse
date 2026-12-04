@@ -95,6 +95,14 @@ Cada ficha diz quando usar, quando **não** usar, a **assinatura** (o que tem de
 ### 4.5 Termo em inglês — pronto (`termoIngles`)
 - Regra do professor (30/11/2026): a voz diz o termo **em inglês**, depois em português e depois explica. Na tela: o termo grande em amarelo, "= tradução" (só quando faz sentido) e uma linha de explicação, colando na palavra em que a voz diz o termo.
 
+### 4.5.1 Todo termo e toda sigla explicados na própria voz (regra do professor, 03/12/2026)
+Ao aprovar o mapa do 6º M2, o professor lembrou: **nos próximos vídeos, cada termo tem de ser explicado sempre**. Por isso, já no **roteiro**, antes de gerar a voz:
+- **Sigla:** a voz diz a sigla, o que cada letra significa (em inglês, com pronúncia de inglês, quando a sigla vem do inglês), a tradução e para que serve. Ex.: "CPU, *Central Processing Unit*, a unidade central de processamento: o cérebro que faz as contas".
+- **Termo em inglês:** em inglês → em português (quando a tradução faz sentido) → a explicação (regra 🇺🇸 do `PADRAO-VIDEOS-2D.md`).
+- A placa da tela (`termoIngles`) mostra **o que a voz disse**: nunca uma informação que só aparece escrita.
+- Conferir o significado de cada sigla em fonte confiável (Regra de ouro 1).
+O mapa ganha uma coluna mental: "que termo aparece aqui e onde ele é explicado?". Se um termo não tem explicação na fala, o roteiro volta para ajuste **antes** da voz.
+
 ### 4.6 A construir (quando o assunto pedir) — referências já baixadas
 | Estilo | Para | Onde aprender (só a técnica, nunca copiar desenhos) |
 |---|---|---|
@@ -199,4 +207,5 @@ Um agente separado, que **não fez** o vídeo, olha a folha de contato e os quad
 ---
 
 ## 9. Histórico
+- **03/12/2026 (noite):** vídeo completo do 6º M2 pela régua (15 cenas): 0 congelamentos (o atual tinha 49), verificador sem ❌. Aprendido: (1) rótulos e nomes de peça somem com suavidade perto do selo, da etapa e da legenda (`zonaLivre`), em vez de ficar embaixo; (2) na tela grande, as peças precisam de escala ~1,3–1,5 (antes ficaram pequenas demais); (3) o que fica atrás de um túnel/portal vai sumindo junto (não só coberto), senão o verificador acusa. Júri independente (notas 6–7, "melhor que o antigo, e com folga") → consertos aplicados: tarja da legenda **opaca** (`#141a2e`) e palavras ainda não ditas em `#c9d1e0`; nada de texto menor que ~20 px na tela (o painel de progresso virou 3 pílulas legíveis); placa de sigla fica na tela até a explicação acabar (≥ 4 s); objeto que está sendo falado fica acima da legenda; título que sai some esmaecendo (não encolhe até virar um ponto); confete atrás do texto; limitador do som em −1,4 dB. Ponto que não dava para consertar sem refazer a voz: o termo em inglês dito na fala (regra 4.5.1, já valendo para os próximos).
 - **03/12/2026:** criado. Primeiro vídeo: 6º ano 2027 · M2 (amostra das cenas 1 e 2 aprovada no antes × depois).

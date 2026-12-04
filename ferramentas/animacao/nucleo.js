@@ -100,11 +100,11 @@ function legenda(t) {
   const a = cl(seg(t, pedaco[0].t - .18, pedaco[0].t - .02)) * cl(seg(t, fimP + .001, fimP - .12));
   g.save(); g.globalAlpha = a; g.font = `700 50px ${F}`;
   const esp = g.measureText(" ").width, ws = pedaco.map(w => g.measureText(w.s).width), tot = ws.reduce((x, y) => x + y, 0) + esp * (ws.length - 1);
-  g.fillStyle = "rgba(14,20,40,.80)"; rr(960 - tot / 2 - 34, 968, tot + 68, 84, 26); g.fill();
+  g.fillStyle = "#141a2e"; rr(960 - tot / 2 - 34, 968, tot + 68, 84, 26); g.fill();
   if (a > .3) window.__leg = { x1: 960 - tot / 2 - 34, x2: 960 + tot / 2 + 34, y1: 968, y2: 1052 };
   let x = 960 - tot / 2; g.textBaseline = "middle"; g.textAlign = "left";
   pedaco.forEach((w, i) => { const dito = t >= w.t - .04, prox = i < pedaco.length - 1 ? pedaco[i + 1].t : w.t + .45, agora = dito && t < prox;
-    g.fillStyle = agora ? YEL : dito ? "#ffffff" : "rgba(255,255,255,.45)";
+    g.fillStyle = agora ? YEL : dito ? "#ffffff" : "#c9d1e0";
     if (agora) { const p = 1 + .07 * Math.sin(Math.PI * seg(t, w.t - .04, w.t + .16)); g.save(); g.translate(x + ws[i] / 2, 1010); g.scale(p, p); g.textAlign = "center"; g.fillText(w.s, 0, 2); g.restore(); }
     else g.fillText(w.s, x, 1012);
     x += ws[i] + esp; });
@@ -132,12 +132,21 @@ function palavra(s, x, y, k, tam, rot) {
   g.font = `900 ${tam || 110}px ${F}`; g.textAlign = "center"; g.textBaseline = "middle"; g.lineJoin = "round";
   g.lineWidth = (tam || 110) * .2; g.strokeStyle = NAVY; g.strokeText(s, 0, 0); g.fillStyle = YEL; g.fillText(s, 0, 0); g.restore();
 }
+/** 0..1: quanto um rótulo (centro sx, sy na TELA, meia largura hw, meia altura hh) está longe do selo, da etapa,
+ *  da faixa da legenda e das bordas. Multiplique a opacidade do rótulo por isso: ele some com suavidade em vez de
+ *  ficar embaixo de algo (extras: retângulos {x1,x2,y1,y2} a evitar, ex.: um painel fixo do vídeo). */
+function zonaLivre(sx, sy, hw, hh, extras) {
+  const Z = [{ x1: W - 540, x2: W + 400, y1: -400, y2: 130 }, { x1: -400, x2: 540, y1: -400, y2: 112 }, { x1: -400, x2: W + 400, y1: LIMITE_LEGENDA, y2: H + 400 },
+    { x1: -400, x2: 20, y1: -400, y2: H + 400 }, { x1: W - 20, x2: W + 400, y1: -400, y2: H + 400 }].concat(extras || []);
+  let f = 1; for (const z of Z) { const dx = Math.max(z.x1 - (sx + hw), (sx - hw) - z.x2, 0), dy = Math.max(z.y1 - (sy + hh), (sy - hh) - z.y2, 0); f = Math.min(f, cl(Math.max(dx, dy) / 50)); }
+  return f;
+}
 /* termo em inglês: o termo grande (como a voz fala, em inglês), a tradução embaixo e uma linha de explicação */
 function termoIngles(ing, pt, expl, x, y, k, s) {
-  adesivo(fora => { g.font = `900 92px ${F}`; const w = Math.max(g.measureText(ing).width + 120, 760); rr(-w / 2, -150, w, 300, 44); if (fora) return g.stroke();
+  adesivo(fora => { g.font = `900 92px ${F}`; let w = Math.max(g.measureText(ing).width + 160, 760); g.font = `800 50px ${F}`; w = Math.max(w, g.measureText("= " + pt).width + 80); g.font = `800 40px ${F}`; w = Math.max(w, g.measureText(expl || "").width + 80); rr(-w / 2, -150, w, 300, 44); if (fora) return g.stroke();
     g.fillStyle = "#1d4ed8"; g.fill(); g.fillStyle = "rgba(255,255,255,.14)"; rr(-w / 2 + 16, -134, w - 32, 132, 32); g.fill();
     txt("🇺🇸", -w / 2 + 66, -78, 52, 400, "#fff"); g.save(); g.translate(30, -72); g.font = `900 92px ${F}`; g.textAlign = "center"; g.textBaseline = "middle"; g.lineJoin = "round"; g.lineWidth = 18; g.strokeStyle = NAVY; g.strokeText(ing, 0, 0); g.fillStyle = YEL; g.fillText(ing, 0, 0); g.restore();
-    txt(pt ? "= " + pt : "", 0, 30, 50, 800, "#fff"); if (expl) txt(expl, 0, 100, 34, 700, "#dbeafe"); }, x, y, s || 1, -.02, k);
+    txt(pt ? "= " + pt : "", 0, 30, 50, 800, "#fff"); if (expl) txt(expl, 0, 100, 40, 800, "#fde68a"); }, x, y, s || 1, -.02, k);
 }
 /* balão de fala branco */
 function balao(s, x, y, k, lado) {
