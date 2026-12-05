@@ -13,12 +13,12 @@
   const P = window.PORTAL = window.PORTAL || {};
 
   const CONFIG = {
-    apiKey: "AIzaSyCc3PtZ_gnHJgzwHR55xD3VcnCImTYvtBk",
-    authDomain: "portal-da-informatica.firebaseapp.com",
-    projectId: "portal-da-informatica",
-    storageBucket: "portal-da-informatica.firebasestorage.app",
-    messagingSenderId: "826782703812",
-    appId: "1:826782703812:web:d97d4da2a86970fc1ce991"
+    apiKey: "AIzaSyCRHlp_un6k4KVjdfpJxWTV9-N5jhjL238",
+    authDomain: "portal-2-muse.firebaseapp.com",
+    projectId: "portal-2-muse",
+    storageBucket: "portal-2-muse.firebasestorage.app",
+    messagingSenderId: "592706619676",
+    appId: "1:592706619676:web:7fbb537c9137ac5b3752d9"
   };
   const EMAIL_PROFESSOR = "professorwelingtonlaignier@gmail.com";
 
