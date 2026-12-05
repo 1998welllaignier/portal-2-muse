@@ -3496,6 +3496,24 @@ body.hz-aberta .cx-bt,body.hz-aberta .cx-caixa{z-index:9001}body.hz-aberta .cx-b
 .pr-ppt-b{display:flex;flex-direction:column;align-items:center;gap:2px;width:120px;padding:10px;border:4px solid #1d1d3a;border-radius:16px;background:#fff;box-shadow:4px 4px 0 #1d1d3a;font:inherit;font-weight:800;cursor:pointer}
 .pr-ppt-b span{font-size:3.2rem}.pr-ppt-b:disabled{opacity:.55;cursor:default}.pr-ppt-b.escolhida{opacity:1;background:#dcfce7;outline:4px solid #22c55e}
 .pr-ppt-seg{font-weight:700;color:#475569;margin:10px 0 0}
+/* 🖥️ MONTE O PC (cooperativo, 05/12/2026) */
+.pr-montepc{min-width:420px;max-width:640px;text-align:left}
+.pr-enc{background:#fef3c7;border:3px solid #1d1d3a;border-radius:12px;padding:8px 12px;margin:0 0 10px;font-size:1.05rem}
+.pr-bancada{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:10px}
+.pr-slot{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px;border:3px dashed #94a3b8;border-radius:12px;background:#f1f5f9;font:inherit;cursor:pointer}
+.pr-slot span{font-size:2rem}.pr-slot b{font-size:.85rem}.pr-slot i{font-style:normal;font-size:.75rem;color:#64748b}
+.pr-slot.prox{border-color:#f59e0b;background:#fffbeb;outline:3px solid #fbbf24}
+.pr-slot.cheio{border-style:solid;border-color:#22c55e;background:#dcfce7;cursor:default}
+.pr-slot:disabled{cursor:default}
+.pr-mao-tit{font-weight:800;margin:4px 0 6px}
+.pr-mao{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.pr-peca{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:150px;padding:8px;border:3px solid #1d1d3a;border-radius:12px;background:#fff;box-shadow:3px 3px 0 #1d1d3a;font:inherit;cursor:pointer;text-align:left}
+.pr-peca span{font-size:1.8rem}.pr-peca b{font-size:.9rem}.pr-peca small{font-size:.75rem;color:#475569;line-height:1.25}
+.pr-peca.sel{outline:4px solid #f59e0b;background:#fffbeb}
+.pr-peca:disabled{opacity:.55;cursor:default}
+.pr-erro{background:#fee2e2;border:3px solid #dc2626;border-radius:12px;padding:8px 12px;font-weight:700;margin:0 0 8px}
+.pr-passar{margin-top:2px}
+.pr-mini-pc{font-size:2rem;display:flex;flex-direction:column}.pr-mini-pc small{font-size:1rem;font-weight:800}
 .pr-figs{display:flex;gap:8px;justify-content:center;align-items:center;margin-top:16px;font-weight:800}
 .pr-fig{width:44px;height:44px;border:3px solid #1d1d3a;border-radius:12px;background:#fff;font-size:1.35rem;box-shadow:3px 3px 0 #1d1d3a;cursor:pointer}
 .pr-fig.espera{animation:pr-nao .3s}
