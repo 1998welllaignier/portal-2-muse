@@ -26,7 +26,8 @@
   const JOGOS = {
     velha: { nome: "Jogo da velha", ic: "⭕❌", cel: 9 },
     lig4: { nome: "Lig 4", ic: "🔴🟡", cel: 42 },
-    ppt: { nome: "Pedra, papel e tesoura", ic: "✊✋✌️" }
+    ppt: { nome: "Pedra, papel e tesoura", ic: "✊✋✌️" },
+    montepc: { nome: "Monte o PC", ic: "🖥️" }
   };
   const LINHAS3 = [[0, 1, 2], [3, 4, 5], [6, 7, 8], [0, 3, 6], [1, 4, 7], [2, 5, 8], [0, 4, 8], [2, 4, 6]];
   function venceuVelha(t) { for (const l of LINHAS3) if (t[l[0]] && t[l[0]] === t[l[1]] && t[l[1]] === t[l[2]]) return { v: t[l[0]], l }; return null; }
@@ -35,9 +36,28 @@
       for (const [dc, dr] of [[1, 0], [0, 1], [1, 1], [1, -1]]) if (at(c + dc, r + dr) === v && at(c + 2 * dc, r + 2 * dr) === v && at(c + 3 * dc, r + 3 * dr) === v) return { v, l: [0, 1, 2, 3].map(k => (r + k * dr) * 7 + c + k * dc) }; }
     return null; }
   const PPT_GANHA = { pedra: "tesoura", tesoura: "papel", papel: "pedra" };
+  /* 🖥️ MONTE O PC (cooperativo, 05/12/2026): os dois alunos montam juntos um computador numa bancada.
+     Ordem lógica de montagem: gabinete → placa-mãe → processador → cooler → memória RAM → SSD → fonte → placa de vídeo.
+     Cada peça traz o que ela é (em português simples) e por que ela entra naquela hora. */
+  const MONTEPC_PECAS = {
+    gabinete: { art: "o", nome: "Gabinete", ic: "🗄️", oque: "A caixa do computador, onde todas as peças são montadas e protegidas.", porque: "Tudo é montado dentro do gabinete, então ele é a base: sem a caixa, não há onde fixar as peças.", porqueCurto: "a caixa é a base de tudo" },
+    placamae: { art: "a", nome: "Placa-mãe", ic: "🟩", oque: "A placa grande que liga todas as peças do computador.", porque: "A placa-mãe é fixada dentro do gabinete, por isso a caixa vem primeiro.", porqueCurto: "ela é fixada dentro do gabinete" },
+    cpu: { art: "o", nome: "Processador (CPU)", ic: "🧠", oque: "O cérebro do computador: faz as contas e manda em tudo. CPU quer dizer Unidade Central de Processamento.", porque: "O processador é encaixado na placa-mãe, no lugar chamado soquete, antes das outras peças.", porqueCurto: "ele é encaixado na placa-mãe" },
+    cooler: { art: "o", nome: "Cooler", ic: "🌀", oque: "O ventilador que esfria o processador para ele não esquentar demais.", porque: "O cooler fica em cima do processador, esfriando ele enquanto trabalha.", porqueCurto: "ele esfria o processador" },
+    ram: { art: "a", nome: "Memória RAM", ic: "🧩", oque: "A memória de curto prazo: guarda o que o computador está usando agora.", porque: "A memória RAM é encaixada nos espaços da placa-mãe, depois que o processador já está no lugar.", porqueCurto: "ela é encaixada na placa-mãe" },
+    ssd: { art: "o", nome: "SSD", ic: "💾", oque: "Onde os arquivos ficam guardados, mesmo com o computador desligado. O SSD é mais rápido que o HD.", porque: "O SSD é ligado à placa-mãe e guardado dentro do gabinete.", porqueCurto: "ele é ligado à placa-mãe" },
+    fonte: { art: "a", nome: "Fonte de alimentação", ic: "🔌", oque: "Ela transforma a energia da tomada na energia que o computador pode usar.", porque: "A fonte é fixada no gabinete e ligada à placa-mãe e às outras peças.", porqueCurto: "ela alimenta a placa-mãe e as peças" },
+    gpu: { art: "a", nome: "Placa de vídeo", ic: "🎮", oque: "Ela desenha as imagens, os vídeos e os jogos na tela.", porque: "A placa de vídeo é grande e entra por último na placa-mãe, para não atrapalhar a montagem das outras peças.", porqueCurto: "ela é grande e entra por último" }
+  };
+  const MONTEPC_ORDEM = ["gabinete", "placamae", "cpu", "cooler", "ram", "ssd", "fonte", "gpu"];
+  const MONTEPC_ENCOMENDAS = [
+    { id: "escola", ic: "🏫", nome: "PC para a escola", txt: "O cliente quer um computador para estudar, pesquisar e fazer os trabalhos da turma.", destaque: "ssd" },
+    { id: "jogos", ic: "🎮", nome: "PC para jogos", txt: "O cliente quer um computador para jogar com os amigos depois da aula.", destaque: "gpu" },
+    { id: "videos", ic: "🎬", nome: "PC para editar vídeos", txt: "O cliente quer um computador para gravar e editar os vídeos da turma.", destaque: "ram" }
+  ];
   // pontos de cada fim (venceu · empate · jogou até o fim), escolhidos no painel
   const PONTOS = { "532": [5, 3, 2], "1053": [10, 5, 3], "0": [0, 0, 0] };
-  const CFG_PADRAO = { liga: true, onde: "ambos", jogos: { velha: true, lig4: true, ppt: true }, tempo: 20, pts: "532", dupla: "metade", ppt: 3, proj: "todos", tutorial: "auto" };
+  const CFG_PADRAO = { liga: true, onde: "ambos", jogos: { velha: true, lig4: true, ppt: true, montepc: true }, tempo: 20, pts: "532", dupla: "metade", ppt: 3, proj: "todos", tutorial: "auto" };
   const cfgPraca = c => { const x = Object.assign({}, CFG_PADRAO, c || {}); x.jogos = Object.assign({}, CFG_PADRAO.jogos, (c || {}).jogos || {}); return x; };
   const ESPERA_CONVITE = 30000, MAX_CONVITES_MIN = 3, RECUSAS_BLOQUEIO = 2, AUSENCIAS_FIM = 3, PARES_CHEIOS = 3;
 
@@ -99,6 +119,8 @@
       m.na = nomeDe(m.a); m.nb = nomeDe(m.b);
       if (jogo === "velha") m.tab = Array(9).fill(0);
       else if (jogo === "lig4") m.tab = Array(42).fill(0);
+      else if (jogo === "montepc") { m.encomenda = MONTEPC_ENCOMENDAS[Math.floor(Math.random() * MONTEPC_ENCOMENDAS.length)].id; m.colocadas = []; m.erro = null;
+        m.maos = {}; m.maos[m.a] = MONTEPC_ORDEM.filter((p, i) => i % 2 === 0); m.maos[m.b] = MONTEPC_ORDEM.filter((p, i) => i % 2 === 1); }
       else { m.vez = null; m.rod = 1; m.placar = { [m.a]: 0, [m.b]: 0 }; m.alvo = Math.ceil((r.cfg.ppt === 5 ? 5 : 3) / 2); m.feito = {}; r.esc[pid] = {}; }
       m.perde[m.a] = 0; m.perde[m.b] = 0;
       estado.partidas[pid] = m; [a, b].forEach(id => { Object.keys(r.espera).forEach(j => { if (r.espera[j] === id) delete r.espera[j]; }); delete r.conv[id]; });
@@ -110,7 +132,10 @@
     function fecharMesa(m, venc, mot) {
       if (m.fim) return; const r = estado.pr, [pv, pe, pf] = PONTOS[r.cfg.pts] || PONTOS["532"], k = par(m.a, m.b), ja = r.pares[k] || 0;
       const meia = r.cfg.dupla === "metade" && ja >= PARES_CHEIOS, aj = v => meia ? Math.round(v / 2) : v, pts = {};
-      if (mot === "encerrada" || mot === "largada") { pts[m.a] = aj(pf); pts[m.b] = aj(pf); }
+      if (m.jogo === "montepc" && (mot === "ausente" || mot === "desistiu" || mot === "saiu")) venc = null;   // 🖥️ no cooperativo, perder é em dupla: ninguém vence sozinho
+      if (m.jogo === "montepc" && mot === "montou") { pts[m.a] = aj(pv); pts[m.b] = aj(pv); r.vit[m.a] = (r.vit[m.a] || 0) + 1; r.vit[m.b] = (r.vit[m.b] || 0) + 1; }
+      else if (m.jogo === "montepc" && (mot === "ausente" || mot === "desistiu" || mot === "saiu")) { pts[m.a] = 0; pts[m.b] = 0; }
+      else if (mot === "encerrada" || mot === "largada") { pts[m.a] = aj(pf); pts[m.b] = aj(pf); }
       else if (!venc) { pts[m.a] = aj(pe); pts[m.b] = aj(pe); }
       else { const perd = venc === m.a ? m.b : m.a; pts[venc] = aj(pv); pts[perd] = mot === "desistiu" || mot === "ausente" || mot === "saiu" ? 0 : aj(pf); }
       if (venc && !["encerrada", "largada"].includes(mot)) r.vit[venc] = (r.vit[venc] || 0) + 1;
@@ -121,6 +146,7 @@
     }
     function jogar(m, de, mv) {
       const r = estado.pr, outro = de === m.a ? m.b : m.a, k = de === m.a ? 1 : 2;
+      if (m.jogo === "montepc") return jogarMontepc(m, de, mv);
       if (m.jogo === "ppt") { if (!PPT_GANHA[mv] || m.feito[de]) return false; r.esc[m.id] = r.esc[m.id] || {}; r.esc[m.id][de] = mv; m.feito[de] = 1; m.perde[de] = 0; resolverPpt(m); return true; }
       if (m.vez !== de) return false;
       if (m.jogo === "velha") { const i = +mv; if (!(i >= 0 && i < 9) || m.tab[i]) return false; m.tab[i] = k; m.ult = i; }
@@ -129,6 +155,22 @@
       const v = m.jogo === "velha" ? venceuVelha(m.tab) : venceuLig4(m.tab);
       if (v) { m.linha = v.l; fecharMesa(m, de, "linha"); return true; }
       if (m.tab.every(Boolean)) { fecharMesa(m, null, "empate"); return true; }
+      m.vez = outro; m.prazo = Date.now() + r.cfg.tempo * 1000; return true;
+    }
+    /* 🖥️ MONTE O PC: a jogada é "peca:slot" (ex.: "cpu:cpu") ou "passar".
+       Peça no lugar errado ou fora de hora não entra: fica uma explicação curta em m.erro e a vez passa. */
+    function jogarMontepc(m, de, mv) {
+      const r = estado.pr, outro = de === m.a ? m.b : m.a, P = MONTEPC_PECAS;
+      if (m.vez !== de) return false;
+      const passarVez = () => { m.vez = outro; m.prazo = Date.now() + r.cfg.tempo * 1000; m.perde[de] = 0; };
+      if (mv === "passar") { m.erro = null; passarVez(); return true; }
+      const partes = String(mv || "").split(":"), peca = partes[0], slot = partes[1];
+      if (!P[peca] || !(m.maos[de] || []).includes(peca)) return false;
+      const prox = MONTEPC_ORDEM[m.colocadas.length], art = a => a === "a" ? "a" : "o";
+      if (peca !== prox) { m.erro = { de, txt: "Ainda não é a vez d" + art(P[peca].art) + " " + P[peca].nome + ". Antes vem " + art(P[prox].art) + " " + P[prox].nome + ", porque " + P[prox].porqueCurto + "." }; passarVez(); return true; }
+      if (slot !== peca) { m.erro = { de, txt: "A " + P[peca].nome + " vai no lugar d" + art(P[peca].art) + " " + P[peca].nome + ", não no lugar d" + art((P[slot] || {}).art || "a") + " " + (P[slot] ? P[slot].nome : "outra peça") + "." }; passarVez(); return true; }
+      m.maos[de] = m.maos[de].filter(p => p !== peca); m.colocadas.push(peca); m.ult = peca; m.erro = null; m.perde[de] = 0;
+      if (m.colocadas.length >= MONTEPC_ORDEM.length) { fecharMesa(m, null, "montou"); return true; }
       m.vez = outro; m.prazo = Date.now() + r.cfg.tempo * 1000; return true;
     }
     function resolverPpt(m, tempo) {
@@ -154,7 +196,7 @@
         if (m.jogo === "ppt") return resolverPpt(m, true);
         m.perde[m.vez] = (m.perde[m.vez] || 0) + 1;
         if (m.perde[m.vez] >= AUSENCIAS_FIM) return fecharMesa(m, m.vez === m.a ? m.b : m.a, "ausente");
-        m.pulou = m.vez; m.vez = m.vez === m.a ? m.b : m.a; m.prazo = agora + r.cfg.tempo * 1000; });
+        m.pulou = m.vez; if (m.jogo === "montepc") m.erro = null; m.vez = m.vez === m.a ? m.b : m.a; m.prazo = agora + r.cfg.tempo * 1000; });
       Object.keys(r.conv).forEach(de => { if (agora - r.conv[de].em > ESPERA_CONVITE) { delete r.conv[de]; mudou = true; } });
       Object.values(estado.partidas).forEach(m => { if (m.fim && m.rev && Object.keys(m.rev).length && agora - m.fim.em > 60000) { m.rev = {}; mudou = true; } });
       if (mudou || (r.cfg.liga && agora - vivoPub > 60000)) publicar();
@@ -195,7 +237,8 @@
         const m = estado.partidas[dd.pid]; if (!m || !m.fim || (m.a !== de && m.b !== de) || Date.now() - m.fim.em > 60000) return true;
         m.rev = m.rev || {}; m.rev[de] = 1; const outro = de === m.a ? m.b : m.a;
         if (m.rev[outro] && podeJogar(de) && podeJogar(outro) && !ativa(de) && !ativa(outro) && r.cfg.jogos[m.jogo]) { m.rev = {}; const n = abrirMesa(m.jogo, de, outro);
-          if (n.a === m.a) { [n.a, n.b, n.na, n.nb] = [n.b, n.a, n.nb, n.na]; n.vez = n.jogo === "ppt" ? null : n.a; }   // na revanche, começa quem não começou
+          if (n.a === m.a) { [n.a, n.b, n.na, n.nb] = [n.b, n.a, n.nb, n.na]; n.vez = n.jogo === "ppt" ? null : n.a;
+            if (n.jogo === "montepc") { const mh = n.maos[n.a]; n.maos[n.a] = n.maos[n.b]; n.maos[n.b] = mh; } }   // na revanche, começa quem não começou
         }
         return true;
       }
@@ -275,5 +318,5 @@
     return { processar, ligar, ligada, meta, danca, praca, encerrar, tirarDaFila, largada, mesas, parar, _tick: tick };
   }
 
-  P.juntos = { entrar, carteiro, FIGS, ESPERA_FIG, ESPERA_DANCA, JOGOS, PONTOS, CFG_PADRAO, cfgPraca, venceuVelha, venceuLig4, ESPERA_CONVITE, PARES_CHEIOS };
+  P.juntos = { entrar, carteiro, FIGS, ESPERA_FIG, ESPERA_DANCA, JOGOS, PONTOS, CFG_PADRAO, cfgPraca, venceuVelha, venceuLig4, ESPERA_CONVITE, PARES_CHEIOS, MONTEPC: { PECAS: MONTEPC_PECAS, ORDEM: MONTEPC_ORDEM, ENCOMENDAS: MONTEPC_ENCOMENDAS } };
 })();
