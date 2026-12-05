@@ -280,7 +280,7 @@
   let tent = 0;
   // fora do portal (página inicial, sem Firebase): lê a mesma escolha pela API pública do Firestore
   function lerREST() {
-    fetch("https://firestore.googleapis.com/v1/projects/portal-da-informatica/databases/(default)/documents/config/tema")
+    fetch("https://firestore.googleapis.com/v1/projects/portal-2-muse/databases/(default)/documents/config/tema")
       .then(r => r.ok ? r.json() : null).then(j => { const v = j && j.fields && j.fields.modo && j.fields.modo.stringValue; P.temaGlobal = v || "auto"; P.aplicarTemaGlobal(P.temaGlobal); }).catch(() => {});
   }
   (function lerGlobal() {
