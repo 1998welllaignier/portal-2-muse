@@ -469,21 +469,28 @@ desktop.addEventListener("contextmenu",e=>{
  if(alvo){abrirMenuArquivo(alvo,e.clientX,e.clientY);return;}
  if(e.target.closest(".janela")||e.target.closest(".barra-tarefas")||e.target.closest(".menu-iniciar"))return;
  // botão direito na área de trabalho
- if(missao===2&&passoAtual===0){
+ // Missão 2 tem 2 passos: (1) o próprio botão direito e (2) clicar em
+ // Personalizar. Antes, o botão direito não contava como passo 1, então o
+ // clique em Personalizar só avançava de 0 para 1 e a missão ficava presa
+ // no "Passo 2 de 2". Além disso, reabrir o menu no passo 2 chamava errar()
+ // e o Personalizar não concluía nada. Corrigido: o botão direito conta
+ // como passo 1, e o Personalizar conclui a missão (passo 2).
+ if(missao===2){
+   const eraPasso1=passoAtual===0;
    menuContexto(e.clientX,e.clientY,[
-     {texto:"🖼️ Personalizar",acao:()=>{abrirConfigPara("fundo");acertarPasso("Você usou o atalho! O Personalizar abriu o Plano de fundo.");}},
+     {texto:"🖼️ Personalizar",acao:()=>{abrirConfigPara("fundo");if(passoAtual<1)passoAtual=1;acertarPasso("Você usou o atalho! O Personalizar abriu o Plano de fundo.");}},
      {texto:"🔄 Atualizar",acao:()=>errar("Atualizar só redesenha a tela. O certo é Personalizar.")},
      {texto:"➕ Novo",acao:()=>errar("Novo cria um arquivo. O certo é Personalizar.")},
      {separador:true,texto:"Dica: Personalizar abre as Configurações de aparência."}
    ]);
- } else {
-   menuContexto(e.clientX,e.clientY,[
-     {texto:"🖼️ Personalizar",acao:()=>abrirConfigPara("fundo")},
-     {texto:"🔄 Atualizar",acao:()=>dizer("Tela atualizada.","")},
-     {texto:"➕ Novo",acao:()=>dizer("Aqui você criaria um arquivo novo.","")}
-   ]);
-   if(missao===2)errar("o botão direito foi na área de trabalho, mas o passo pede o menu — clique em Personalizar quando ele abrir.");
+   if(eraPasso1){passoAtual=1;mostrarMissao();dizer("✅ Menu aberto! Agora clique em Personalizar.","ok");}
+   return;
  }
+ menuContexto(e.clientX,e.clientY,[
+   {texto:"🖼️ Personalizar",acao:()=>abrirConfigPara("fundo")},
+   {texto:"🔄 Atualizar",acao:()=>dizer("Tela atualizada.","")},
+   {texto:"➕ Novo",acao:()=>dizer("Aqui você criaria um arquivo novo.","")}
+ ]);
 });
 function abrirMenuArquivo(el,x,y){
  const nome=el.dataset.file;
